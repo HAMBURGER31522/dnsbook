@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="bi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Services Record (SRV) — DNS for Rocket Scientists</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script>
+(function(){try{var d=document.documentElement,l=localStorage.getItem('dnsbook-lang'),t=localStorage.getItem('dnsbook-theme');
+if(l)d.dataset.lang=l;if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;
+if(localStorage.getItem('dnsbook-side')==='closed')d.dataset.side='closed';}catch(e){}})();
+</script>
+</head>
+<body data-page="en-only">
+<a class="skip" href="#main">跳到正文</a>
+<header class="bar">
+  <button class="bracket" id="tocBtn" aria-controls="side" aria-expanded="false"><span>[</span> 目录 <span>]</span></button>
+  <a class="brand" href="../index.html">DNS for Rocket Scientists</a>
+  <div class="ctl">
+    <div class="seg" id="langSeg" role="radiogroup" aria-label="语言">
+      <i class="pill" aria-hidden="true"></i>
+      <button role="radio" data-v="bi">对照</button><button role="radio" data-v="zh">中</button><button role="radio" data-v="en">EN</button>
+    </div>
+    <button class="theme" id="themeBtn" aria-label="切换深浅色"><span data-v="light">Light</span> | <span data-v="dark">Dark</span></button>
+  </div>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<nav class="side" id="side" aria-label="目录">
+  <ol class="toc"><li class="d0"><a href="../index.html"><span class="l-en">DNS for Rocket Scientists</span></a></li><li class="d0"><a href="../todo.html"><span class="l-en">DNS for Rocket Scientists - To Do</span></a></li><li class="d0"><a href="../changelog.html"><span class="l-en">DNS for Rocket Scientists - Change Log</span></a></li><li class="d0"><a href="../ch1/index.html"><span class="l-en">Chapter 1 BoilerPlate &amp; Terminology</span></a></li><li class="d0"><a href="../ch2/index.html"><span class="l-en">2. DNS Concepts</span></a></li><li class="d0"><a href="../ch3/index.html"><span class="l-en">3. DNS Reverse Mapping</span></a></li><li class="d0"><a href="../ch4/index.html"><span class="l-en">4. DNS Configuration Types</span></a></li><li class="d0"><a href="../ch5/index.html"><span class="l-en">Chapter 5. BIND (Berkeley Internet Name Domain)</span></a></li><li class="d1"><a href="../ch5/win2k.html"><span class="l-en">Chapter 5. Bind on Windows</span></a></li><li class="d0"><a href="../ch6/index.html"><span class="l-en">6. DNS Sample BIND Configurations</span></a></li><li class="d0"><a href="../ch7/index.html"><span class="l-en">7. &#x27;named.conf&#x27; Configuration</span></a></li><li class="d1"><a href="../ch7/queries.html"><span class="l-en">DNS BIND9 Query Statements</span></a></li><li class="d1"><a href="../ch7/xfer.html"><span class="l-en">DNS BIND Zone Transfers and Updates</span></a></li><li class="d1"><a href="../ch7/statements.html"><span class="l-en">7. List of Statements</span></a></li><li class="d1"><a href="../ch7/bind9_features.html"><span class="l-en">BIND9 - Features by Version</span></a></li><li class="d1"><a href="../ch7/acl.html"><span class="l-en">DNS BIND acl clause</span></a></li><li class="d1"><a href="../ch7/controls.html"><span class="l-en">DNS BIND controls clause</span></a></li><li class="d1"><a href="../ch7/include.html"><span class="l-en">DNS BIND &#x27;named.conf&#x27; include statement</span></a></li><li class="d1"><a href="../ch7/key.html"><span class="l-en">DNS BIND key Clause</span></a></li><li class="d1"><a href="../ch7/logging.html"><span class="l-en">DNS BIND9 logging Clause</span></a></li><li class="d1"><a href="../ch7/options.html"><span class="l-en">7. Options Clause</span></a></li><li class="d1"><a href="../ch7/server.html"><span class="l-en">DNS BIND Server Clause</span></a></li><li class="d1"><a href="../ch7/trusted_keys.html"><span class="l-en">ch7/trusted-keys.md</span></a></li><li class="d1"><a href="../ch7/view.html"><span class="l-en">DNS BIND view Clause</span></a></li><li class="d1"><a href="../ch7/zone.html"><span class="l-en">DNS BIND zone clause</span></a></li><li class="d1"><a href="../ch7/rpz.html"><span class="l-en">BIND9 - Response Policy Zone Configuration</span></a></li><li class="d0"><a href="index.html"><span class="l-en">Chapter 8. DNS Resource Records (RRs)</span></a></li><li class="d1"><a href="include.html"><span class="l-en">$INCLUDE Directive</span></a></li><li class="d1"><a href="origin.html"><span class="l-en">Chapter 8 - $ORIGIN Directive</span></a></li><li class="d1"><a href="generate.html"><span class="l-en">$GENERATE Directive</span></a></li><li class="d1"><a href="a.html"><span class="l-en">IPv4 Address Record (A)</span></a></li><li class="d1"><a href="aaaa.html"><span class="l-en">IPv6 Address Record (AAAA)</span></a></li><li class="d1"><a href="cname.html"><span class="l-en">Canonical Name Record (CNAME)</span></a></li><li class="d1"><a href="dname.html"><span class="l-en">DNAME - Redirection in the DNS</span></a></li><li class="d1"><a href="hinfo.html"><span class="l-en">System Information Record (HINFO)</span></a></li><li class="d1"><a href="key.html"><span class="l-en">Public Key Record (KEY)</span></a></li><li class="d1"><a href="mx.html"><span class="l-en">Mail Exchange Record (MX)</span></a></li><li class="d1"><a href="naptr.html"><span class="l-en">Name Authority Pointer (NAPTR) RR</span></a></li><li class="d1"><a href="ns.html"><span class="l-en">Name Server Record (NS)</span></a></li><li class="d1"><a href="ptr.html"><span class="l-en">Pointer Record (PTR)</span></a></li><li class="d1"><a href="sig.html"><span class="l-en">Signature Record (SIG)</span></a></li><li class="d1"><a href="soa.html"><span class="l-en">Start of Authority Resource Record (SOA RR)</span></a></li><li class="d1"><a href="srv.html" aria-current="page"><span class="l-en">Services Record (SRV)</span></a></li><li class="d1"><a href="txt.html"><span class="l-en">Text Record (TXT)</span></a></li><li class="d0"><a href="../ch9/index.html"><span class="l-en">Chapter 9. HOWTOs</span></a></li><li class="d1"><a href="../ch9/rr.html"><span class="l-en">HOWTO - Configure Load Balancing</span></a></li><li class="d1"><a href="../ch9/suppress.html"><span class="l-en">HOWTO support http://example.com</span></a></li><li class="d1"><a href="../ch9/subdomain.html"><span class="l-en">HOWTO - Configure Sub-domains (a.k.a subzones)</span></a></li><li class="d1"><a href="../ch9/delegate.html"><span class="l-en">HOWTO - Delegate a Sub-domain (a.k.a. subzone)</span></a></li><li class="d1"><a href="../ch9/mail.html"><span class="l-en">HOWTO - Configure Mail Servers fail-over</span></a></li><li class="d1"><a href="../ch9/serial.html"><span class="l-en">HOWTO Fix SOA RR serial numbers</span></a></li><li class="d1"><a href="../ch9/spf.html"><span class="l-en">HOWTO - Define an SPF Record</span></a></li><li class="d1"><a href="../ch9/dkim.html"><span class="l-en">HOWTO define DKIM/ADSP RRs</span></a></li><li class="d1"><a href="../ch9/dhcp.html"><span class="l-en">DNS - DDNS with DHCPv4 and DHCPv6</span></a></li><li class="d1"><a href="../ch9/dnsbl.html"><span class="l-en">DNSBL (DNS Black List)</span></a></li><li class="d1"><a href="../ch9/redirect.html"><span class="l-en">Chapter 9. HOWTO redirect zones</span></a></li><li class="d1"><a href="../ch9/rpz.html"><span class="l-en">BIND9 - Configuring a DNS firewall with RPZ</span></a></li><li class="d0"><a href="../ch10/index.html"><span class="l-en">Chapter 10. DNS Diagnostics and Tools</span></a></li><li class="d0"><a href="../ch13/index.html"><span class="l-en">Chapter 13. Security</span></a></li><li class="d0"><a href="../ch15/index.html"><span class="l-en">Chapter 15 DNS Messages</span></a></li><li class="d0"><a href="../appendices.html"><span class="l-en">Appendices</span></a></li><li class="d0"><a href="../apa/index.html"><span class="l-en">Appendix A: Notes, Tips and Explanations</span></a></li><li class="d1"><a href="../apa/ttl.html"><span class="l-en">Time-to-Live (TTL) Values</span></a></li><li class="d1"><a href="../apa/origin.html"><span class="l-en">$ORIGIN, @ and blank Substitution</span></a></li><li class="d1"><a href="../apa/dot.html"><span class="l-en">The DOT in a Zone File</span></a></li><li class="d1"><a href="../apa/zones.html"><span class="l-en">Zones and Zone files</span></a></li><li class="d1"><a href="../apa/query.html"><span class="l-en">DNS Queries</span></a></li><li class="d1"><a href="../apa/resolver.html"><span class="l-en">Resolvers</span></a></li><li class="d1"><a href="../apa/referral.html"><span class="l-en">DNS Referrals</span></a></li><li class="d1"><a href="../apa/resource.html"><span class="l-en">Resource Records</span></a></li><li class="d1"><a href="../apa/conf.html"><span class="l-en">BIND: named.conf file</span></a></li><li class="d1"><a href="../apa/classless.html"><span class="l-en">Classless Routing Overview</span></a></li><li class="d0"><a href="../apb.html"><span class="l-en">Appendix B:</span></a></li><li class="d0"><a href="../apc/index.html"><span class="l-en">Appendix C: DNS Resources</span></a></li><li class="d0"><a href="../apd/index.html"><span class="l-en">Appendix D: DNS and Relevant RFCs</span></a></li><li class="d0"><a href="../apb/index.html"><span class="l-en">Appendix B: Domains and Registration</span></a></li><li class="d0"><a href="../ch12/index.html"><span class="l-en">Chapter 12. BIND API(s)</span></a></li><li class="d0"><a href="../info/index.html"><span class="l-en">DNS Articles and Information</span></a></li></ol>
+</nav>
+<main id="main" class="main">
+  <article class="doc">
+    <h1 class="title"><span class="l-en">Services Record (SRV)</span></h1>
+    <div class="unit reveal"><div class="src"><div class="l-en"><p>Defined in <a href="../apd/rfc2782/index.html">RFC 2782</a>. The SRV RR identifies the host(s) that will support a particular service. The <a href="mx.html">MX</a> RR is a specialised example of service discovery while the SRV RR is a general purpose RR to discover any service. The SRV RR allows control over prioritisation of delivery and usage. It is not widely supported except notably by <a href="http://www.openldap.org">OpenLDAP</a> and increasingly by SIP (VoIP) systems in conjunction with the <a href="naptr.html">NAPTR RR</a>. Ugly format may not be helping!</p><p>The theory behind SRV is that, given a domain name, for instance, example.com, and a service name, for example, web (http) which runs on a protocol (tcp in the web case case), a DNS query may be issued to find the host name that provides such a service for the domain - and which may, or may not, be within the domain - see example 2 below.</p></div></div></div>
+<h4 id="srv-syntax" class="reveal"><span class="l-en">SRV Syntax</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code>srvce.prot.owner-name  ttl  class   rr  pri  weight port target
+_http._tcp.example.com.       IN    SRV 0    5      80   www.example.com.
+</code></pre><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Field</strong></td>
+<td><strong>Description</strong></td>
+</tr>
+<tr>
+<td>srvce</td>
+<td>Defines the symbolic service name (see  <a href="http://www.iana.org/assignments/port-numbers">IANA port-numbers</a>) prepended with a '_' (underscore). Case insensitive. Common values are:  - _http - web service - _ftp - file transfer service - _ldap - LDAP service - _imap - IMAP mail service - _PKIXREP - PKIX Repository (X.509 certificates)</td>
+</tr>
+<tr>
+<td>prot</td>
+<td>Defines the protocol name (see <a href="http://www.iana.org/assignments/service-names">IANA service-names</a>) prepended with a '_' (underscore). Case insensitive. Common values are  - _tcp - TCP protocol - _udp - UDP protocol  <strong>Notes:</strong> Use of SRV in PKIX (X.509) handing. RFC 4210 defines service names of certificates, crls, pgpkeys, pgprevokations all with a protocol of tcp to indicate the use of the CMP protocol over HTTP/HTTPS. Thus, a certificate store supporting CMP may be discovered for the domain exmple.com by a query for _certificates._tcp.example.com. In a slightly bizarre variation, RFC 4386 (INFORMATIONAL status), also defines the use of the _PKIXREP service for discovery of X.509 certificate repositories and other PKIX services, the protocol field, contains what other users of the SRV define as the service name. Thus, for the service name _PKIXREP the protocol values would be:  - _ldap - The certificate respository server uses LDAP - _http - The certificate respository server uses HTTP - _ocsp - The server provides an Online Certificate Status Protocol service  One assumes that additional values such as _cmp, _svcp or _crl (X.509/PKIX protocols) could also be used to describe alternative PKIX services even though these are not mentioned in RFC 4386. Finally, OCSP (RFC 2560) suggests the service can run over many transport protocols such as LDAP, HTTP or SMTP and thus the SVR definition proposed for PKIXREQ service would not contain enough information - because it does not differentiate between a number of possible transports - to allow true service discovery. Altogether a strange RFC. (<a href="../../../tech/survival/ssl.html">More info on X.509 and TLS/SSL</a>.</td>
+</tr>
+<tr>
+<td>owner-name</td>
+<td>Incomprehensible description in RFC 2782. Defines the base domain (or zone) name. This RR obeys the normal name rules such that leaving the entry blank (without a dot) will substitute the current the zone root (or the current $ORIGIN), or you can explicitly add it as in the above _http._tcp.example.com. <a href="../apa/dot.html">(with a dot)</a>.</td>
+</tr>
+<tr>
+<td>ttl</td>
+<td>Optional. Standard TTL parameter. <a href="../apa/ttl.html">For more information about TTL values</a>.</td>
+</tr>
+<tr>
+<td>class</td>
+<td>Optional. Standard CLASS parameter. Normally IN for Internet class. <a href="index.html#generic">For more information</a>.</td>
+</tr>
+<tr>
+<td>pri</td>
+<td>The relative Priority of this service (range 0 - 65535). Lowest is highest priority, usage is the same as the <a href="mx.html">MX</a> <strong>pref</strong> field.</td>
+</tr>
+<tr>
+<td>weight</td>
+<td>Used when more than one service has the same priority. A 16 bit unsigned integer in the range 0 - 65535. The value 0 indicates no weighting should be applied. If the weight is 1 or greater it is a relative number in which the highest is most frequently delivered, that is, given two SRV records both with Priority = 0, one with weight = 1 the other weight = 6, the one with weight 6 will have its RR delivered first 6 times out of 7 by the name server.</td>
+</tr>
+<tr>
+<td>port</td>
+<td>Normally the port number assigned to the symbolic service but this is not a requirement, for instance, it is permissible to define a _http service with a port number of 8100 rather than the more normal port 80.</td>
+</tr>
+<tr>
+<td>target</td>
+<td>The name of the host that will provide this service. Does not have to be in the same zone (domain). May be just a host name or a <a href="../apa/dot.html">FQDN</a>.</td>
+</tr>
+</tbody>
+</table></div></div></div>
+<h4 id="examples" class="reveal"><span class="l-en">Examples:</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>This example is taken from the RFC and is designed to make everything clear(!). The second example shows a real world LDAP service definition. The third shows a mythical IMAP server example and the fourth shows a real'ish SIP example.</p><pre><code>$ORIGIN example.com.
+@               SOA server.example.com. hostmaster.example.com. (
+                          1995032001 3600 3600 604800 86400 )
+                NS  server.example.com.
+                NS  ns1.ip-provider.net.
+                NS  ns2.ip-provider.net.
+; foobar - use old-slow-box or new-fast-box if either is
+; available, make three quarters of the logins go to
+; new-fast-box.
+_foobar._tcp    SRV 0 1 9 old-slow-box.example.com.
+                SRV 0 3 9 new-fast-box.example.com.
+; if neither old-slow-box or new-fast-box is up, switch to
+; using the sysdmin's box and the server
+                SRV 1 0 9 sysadmins-box.example.com.
+                SRV 1 0 9 server.example.com.
+server           A   172.30.79.10
+old-slow-box     A   172.30.79.11
+sysadmins-box    A   172.30.79.12
+new-fast-box     A   172.30.79.13
+; NO other services are supported
+*._tcp          SRV  0 0 0 .
+*._udp          SRV  0 0 0 .
+</code></pre></div></div></div>
+<h3 id="example-2" class="reveal"><span class="l-en">Example 2</span></h3>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>This example is taken from the <a href="http://www.openldap.org/faq/data/cache/395.html">OpenLDAP</a> site and allows a simple discovery process of the LDAP server for the zone by interrogation of the DNS.</p><pre><code>$ORIGIN example.com.
+...
+; defines an ldap service available at the host jim.example.com
+_ldap._tcp.example.com.    SRV 0 0 389 jim
+; if the service (LDAP) were hosted by another organization
+; the reference could be external
+; in this case the host ldap.example.net hosts the LDAP service for
+; example.com 
+_ldap._tcp.example.com.    SRV 0 0 389 ldap.example.net.
+</code></pre><p>OpenLDAP publish an SRV RR which may be obtained by issuing an SRV query to _ldap._tcp.openldap.org.</p></div></div></div>
+<h3 id="example-3" class="reveal"><span class="l-en">Example 3</span></h3>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>An MX RR defines the name of the host that will receive incoming mail for a domain using an SMTP service - though theorectically there is nothing to stop an alternate MX RR definition using an SRV RR with a symbolic service name of _smtp and a protocol of _tcp - if it were supported, which it is not. This example would allow a mail client (assuming it supported such a service) to find an IMAP server for a domain in order to read the mail using the IMAP protocol in this case (it could equally have been pop3, in which case, simply substitute _pop3 for _imap in the examples below):</p><pre><code>$ORIGIN example.com.
+...
+; defines an IMAP service available at the host imap.example.com
+; using the normal imap port number
+_imap._tcp.example.com.    SRV 0 0 143 imap
+; above could have written as
+; _imap._tcp    SRV 0 0 143 imap
+; OR even
+; _imap._tcp.example.com.    SRV 0 0 143 imap.example.com.
+; the imap service could be hosted on a non-standard 
+; port number - in the case below port 8800
+_imap._tcp    SRV 0 0 8800 imap
+; if the service (IMAP) were hosted by another organization
+; the reference could be external
+; in the case below the host imap2.example.net provides 
+; the IMAP service for example.com 
+_imap._tcp    SRV 0 0 143 imap2.example.net.
+</code></pre><p>To use such an SRV would require that the mail client support the feature. As far as we know none do. But it is a nifty idea.</p></div></div></div>
+<h3 id="example-4" class="reveal"><span class="l-en">Example 4</span></h3>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The next example shows the use of the SRV for provision of SIP (VoIP) services for a domain.</p><pre><code>$ORIGIN example.com.
+...
+; defines an SIP service available at the host sip.example.com
+; using a port number of 6201 with the normal sip udp protocol
+_sip._udp.example.com.    SRV 0 0 6201 sip
+; above could have written as
+; _sip._udp    SRV 0 0 6201 sip
+; OR even
+; _sip._udp.example.com.    SRV 0 0 6201 sip.example.com.
+; adding a second SRV RR with a lower priority allows failover
+; to sip2 in the case that sip is not available
+_sip._udp    SRV 1 0 5523 sip2.example.com.
+</code></pre><hr></div></div></div>
+  </article>
+  <nav class="pn"><a class="prev" href="soa.html"><small>上一篇 Previous</small><span class="l-en">Start of Authority Resource Record (SOA RR)</span><span class="l-zh">Start of Authority Resource Record (SOA RR)</span></a><a class="next" href="txt.html"><small>下一篇 Next</small><span class="l-en">Text Record (TXT)</span><span class="l-zh">Text Record (TXT)</span></a></nav>
+  <footer class="foot">
+    <p>原著 © ZyTrax, Inc.《DNS for Rocket Scientists》，以 <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 授权；本站据 Internet Archive 2026-04-10 快照恢复，中文翻译与批注为衍生作品，同样以 CC BY-NC 4.0 发布，仅供非商业学习。</p>
+  </footer>
+</main>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" hidden><div class="sheet-grip"></div><div class="sheet-in" id="sheetIn"></div></div>
+<script src="../app.js" defer></script>
+</body>
+</html>

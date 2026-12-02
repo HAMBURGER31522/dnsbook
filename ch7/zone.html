@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="bi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DNS BIND zone clause — DNS for Rocket Scientists</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script>
+(function(){try{var d=document.documentElement,l=localStorage.getItem('dnsbook-lang'),t=localStorage.getItem('dnsbook-theme');
+if(l)d.dataset.lang=l;if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;
+if(localStorage.getItem('dnsbook-side')==='closed')d.dataset.side='closed';}catch(e){}})();
+</script>
+</head>
+<body data-page="en-only">
+<a class="skip" href="#main">跳到正文</a>
+<header class="bar">
+  <button class="bracket" id="tocBtn" aria-controls="side" aria-expanded="false"><span>[</span> 目录 <span>]</span></button>
+  <a class="brand" href="../index.html">DNS for Rocket Scientists</a>
+  <div class="ctl">
+    <div class="seg" id="langSeg" role="radiogroup" aria-label="语言">
+      <i class="pill" aria-hidden="true"></i>
+      <button role="radio" data-v="bi">对照</button><button role="radio" data-v="zh">中</button><button role="radio" data-v="en">EN</button>
+    </div>
+    <button class="theme" id="themeBtn" aria-label="切换深浅色"><span data-v="light">Light</span> | <span data-v="dark">Dark</span></button>
+  </div>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<nav class="side" id="side" aria-label="目录">
+  <ol class="toc"><li class="d0"><a href="../index.html"><span class="l-en">DNS for Rocket Scientists</span></a></li><li class="d0"><a href="../todo.html"><span class="l-en">DNS for Rocket Scientists - To Do</span></a></li><li class="d0"><a href="../changelog.html"><span class="l-en">DNS for Rocket Scientists - Change Log</span></a></li><li class="d0"><a href="../ch1/index.html"><span class="l-en">Chapter 1 BoilerPlate &amp; Terminology</span></a></li><li class="d0"><a href="../ch2/index.html"><span class="l-en">2. DNS Concepts</span></a></li><li class="d0"><a href="../ch3/index.html"><span class="l-en">3. DNS Reverse Mapping</span></a></li><li class="d0"><a href="../ch4/index.html"><span class="l-en">4. DNS Configuration Types</span></a></li><li class="d0"><a href="../ch5/index.html"><span class="l-en">Chapter 5. BIND (Berkeley Internet Name Domain)</span></a></li><li class="d1"><a href="../ch5/win2k.html"><span class="l-en">Chapter 5. Bind on Windows</span></a></li><li class="d0"><a href="../ch6/index.html"><span class="l-en">6. DNS Sample BIND Configurations</span></a></li><li class="d0"><a href="index.html"><span class="l-en">7. &#x27;named.conf&#x27; Configuration</span></a></li><li class="d1"><a href="queries.html"><span class="l-en">DNS BIND9 Query Statements</span></a></li><li class="d1"><a href="xfer.html"><span class="l-en">DNS BIND Zone Transfers and Updates</span></a></li><li class="d1"><a href="statements.html"><span class="l-en">7. List of Statements</span></a></li><li class="d1"><a href="bind9_features.html"><span class="l-en">BIND9 - Features by Version</span></a></li><li class="d1"><a href="acl.html"><span class="l-en">DNS BIND acl clause</span></a></li><li class="d1"><a href="controls.html"><span class="l-en">DNS BIND controls clause</span></a></li><li class="d1"><a href="include.html"><span class="l-en">DNS BIND &#x27;named.conf&#x27; include statement</span></a></li><li class="d1"><a href="key.html"><span class="l-en">DNS BIND key Clause</span></a></li><li class="d1"><a href="logging.html"><span class="l-en">DNS BIND9 logging Clause</span></a></li><li class="d1"><a href="options.html"><span class="l-en">7. Options Clause</span></a></li><li class="d1"><a href="server.html"><span class="l-en">DNS BIND Server Clause</span></a></li><li class="d1"><a href="trusted_keys.html"><span class="l-en">ch7/trusted-keys.md</span></a></li><li class="d1"><a href="view.html"><span class="l-en">DNS BIND view Clause</span></a></li><li class="d1"><a href="zone.html" aria-current="page"><span class="l-en">DNS BIND zone clause</span></a></li><li class="d1"><a href="rpz.html"><span class="l-en">BIND9 - Response Policy Zone Configuration</span></a></li><li class="d0"><a href="../ch8/index.html"><span class="l-en">Chapter 8. DNS Resource Records (RRs)</span></a></li><li class="d1"><a href="../ch8/include.html"><span class="l-en">$INCLUDE Directive</span></a></li><li class="d1"><a href="../ch8/origin.html"><span class="l-en">Chapter 8 - $ORIGIN Directive</span></a></li><li class="d1"><a href="../ch8/generate.html"><span class="l-en">$GENERATE Directive</span></a></li><li class="d1"><a href="../ch8/a.html"><span class="l-en">IPv4 Address Record (A)</span></a></li><li class="d1"><a href="../ch8/aaaa.html"><span class="l-en">IPv6 Address Record (AAAA)</span></a></li><li class="d1"><a href="../ch8/cname.html"><span class="l-en">Canonical Name Record (CNAME)</span></a></li><li class="d1"><a href="../ch8/dname.html"><span class="l-en">DNAME - Redirection in the DNS</span></a></li><li class="d1"><a href="../ch8/hinfo.html"><span class="l-en">System Information Record (HINFO)</span></a></li><li class="d1"><a href="../ch8/key.html"><span class="l-en">Public Key Record (KEY)</span></a></li><li class="d1"><a href="../ch8/mx.html"><span class="l-en">Mail Exchange Record (MX)</span></a></li><li class="d1"><a href="../ch8/naptr.html"><span class="l-en">Name Authority Pointer (NAPTR) RR</span></a></li><li class="d1"><a href="../ch8/ns.html"><span class="l-en">Name Server Record (NS)</span></a></li><li class="d1"><a href="../ch8/ptr.html"><span class="l-en">Pointer Record (PTR)</span></a></li><li class="d1"><a href="../ch8/sig.html"><span class="l-en">Signature Record (SIG)</span></a></li><li class="d1"><a href="../ch8/soa.html"><span class="l-en">Start of Authority Resource Record (SOA RR)</span></a></li><li class="d1"><a href="../ch8/srv.html"><span class="l-en">Services Record (SRV)</span></a></li><li class="d1"><a href="../ch8/txt.html"><span class="l-en">Text Record (TXT)</span></a></li><li class="d0"><a href="../ch9/index.html"><span class="l-en">Chapter 9. HOWTOs</span></a></li><li class="d1"><a href="../ch9/rr.html"><span class="l-en">HOWTO - Configure Load Balancing</span></a></li><li class="d1"><a href="../ch9/suppress.html"><span class="l-en">HOWTO support http://example.com</span></a></li><li class="d1"><a href="../ch9/subdomain.html"><span class="l-en">HOWTO - Configure Sub-domains (a.k.a subzones)</span></a></li><li class="d1"><a href="../ch9/delegate.html"><span class="l-en">HOWTO - Delegate a Sub-domain (a.k.a. subzone)</span></a></li><li class="d1"><a href="../ch9/mail.html"><span class="l-en">HOWTO - Configure Mail Servers fail-over</span></a></li><li class="d1"><a href="../ch9/serial.html"><span class="l-en">HOWTO Fix SOA RR serial numbers</span></a></li><li class="d1"><a href="../ch9/spf.html"><span class="l-en">HOWTO - Define an SPF Record</span></a></li><li class="d1"><a href="../ch9/dkim.html"><span class="l-en">HOWTO define DKIM/ADSP RRs</span></a></li><li class="d1"><a href="../ch9/dhcp.html"><span class="l-en">DNS - DDNS with DHCPv4 and DHCPv6</span></a></li><li class="d1"><a href="../ch9/dnsbl.html"><span class="l-en">DNSBL (DNS Black List)</span></a></li><li class="d1"><a href="../ch9/redirect.html"><span class="l-en">Chapter 9. HOWTO redirect zones</span></a></li><li class="d1"><a href="../ch9/rpz.html"><span class="l-en">BIND9 - Configuring a DNS firewall with RPZ</span></a></li><li class="d0"><a href="../ch10/index.html"><span class="l-en">Chapter 10. DNS Diagnostics and Tools</span></a></li><li class="d0"><a href="../ch13/index.html"><span class="l-en">Chapter 13. Security</span></a></li><li class="d0"><a href="../ch15/index.html"><span class="l-en">Chapter 15 DNS Messages</span></a></li><li class="d0"><a href="../appendices.html"><span class="l-en">Appendices</span></a></li><li class="d0"><a href="../apa/index.html"><span class="l-en">Appendix A: Notes, Tips and Explanations</span></a></li><li class="d1"><a href="../apa/ttl.html"><span class="l-en">Time-to-Live (TTL) Values</span></a></li><li class="d1"><a href="../apa/origin.html"><span class="l-en">$ORIGIN, @ and blank Substitution</span></a></li><li class="d1"><a href="../apa/dot.html"><span class="l-en">The DOT in a Zone File</span></a></li><li class="d1"><a href="../apa/zones.html"><span class="l-en">Zones and Zone files</span></a></li><li class="d1"><a href="../apa/query.html"><span class="l-en">DNS Queries</span></a></li><li class="d1"><a href="../apa/resolver.html"><span class="l-en">Resolvers</span></a></li><li class="d1"><a href="../apa/referral.html"><span class="l-en">DNS Referrals</span></a></li><li class="d1"><a href="../apa/resource.html"><span class="l-en">Resource Records</span></a></li><li class="d1"><a href="../apa/conf.html"><span class="l-en">BIND: named.conf file</span></a></li><li class="d1"><a href="../apa/classless.html"><span class="l-en">Classless Routing Overview</span></a></li><li class="d0"><a href="../apb.html"><span class="l-en">Appendix B:</span></a></li><li class="d0"><a href="../apc/index.html"><span class="l-en">Appendix C: DNS Resources</span></a></li><li class="d0"><a href="../apd/index.html"><span class="l-en">Appendix D: DNS and Relevant RFCs</span></a></li><li class="d0"><a href="../apb/index.html"><span class="l-en">Appendix B: Domains and Registration</span></a></li><li class="d0"><a href="../ch12/index.html"><span class="l-en">Chapter 12. BIND API(s)</span></a></li><li class="d0"><a href="../info/index.html"><span class="l-en">DNS Articles and Information</span></a></li></ol>
+</nav>
+<main id="main" class="main">
+  <article class="doc">
+    <h1 class="title"><span class="l-en">DNS BIND zone clause</span></h1>
+    <div class="unit reveal"><div class="src"><div class="l-en"><p>This section describes the zone clause which controls the properties and functionality associated with each zone. The zone clause may take many <a href="statements.html">statements</a> to provide a high degree of granularity. <strong>statements</strong> have global scope if they are specified in an options clause not associated with a particular zone. Using a <strong>statement</strong> in a zone clause means it is applicable only to that zone and will, for the specific zone, always override any global statement (defined in a <a href="options.html">options</a> clause).</p><p>The zone clause can take any of the statements shown below, the items in square brackets after each statement indicate what other clauses the statement can appear in.</p><pre><code>  allow-notify { address_match_list }; [ Opt, View, Zone ]
+  allow-query { address_match_list }; [ Opt, View, Zone ]
+  allow-transfer { address_match_list }; [ Opt, View, Zone ]
+  allow-update { address_match_list }; [ Zone ]
+  allow-update-forwarding { address_match_list }; [ Opt, View, Zone ]
+  also-notify [port gp-num] [dscp gd-num] { (masters-list|IP-address )[port p-num] [dscp d-num] 
+              [key key-name] ; [... ;] }; [ Opt, View, Zone ] BIND 9.9+
+  also-notify { ip_addr [port ip_port] ; ... ] }; [ Opt, View, Zone ] Pre BIND 9.9
+  alt-transfer-source ( ipv4 | * ) [ port ( integer | * )]; [ Opt, View, Zone ]
+  alt-transfer-source-v6 ( ipv6 | * ) [ port ( integer | * ) ]; [ Opt, View, Zone ]
+  check-names ( fail | warn | ignore ); [ Zone ]
+  database &quot;database-name params&quot;; [ Zone ]
+  delegation-only ( yes | no ) ; [ Zone ]
+  dialup dialup_options; [ Opt, View, Zone ]
+  file &quot;file_name&quot; ; [ Zone ]
+  forward ( only | first ); [ Opt, View, Zone ]
+  forwarders { ipv4_addr | ipv6_addr [port ip_port] ; ... ] }; [ Opt, View, Zone ]
+  in-view view-name; [ Zone ] [Def=N/A]
+  ixfr-from-differences ( yes | no); [ Opt, View, Zone ]
+  key-directory path_name; [ Opt, View, Zone ]
+  masterfile-format ( text|raw | map ); [ Opt, View, Zone ]
+  masters [port pg-port] [dscp dscp-num] { 
+   ( masters-list | ip-addr [port p-port] [dscp dscp-num] [key key-name] ) ; [...] } ; ] [ Zone ]   
+  max-journal-size size_in_bytes; [ Opt, View, Zone ]
+  max-refresh-time seconds ; [ Opt, View, Zone ]
+  max-retry-time seconds ; [ Opt, View, Zone ]
+  max-transfer-idle-in minutes; [ Opt, View, Zone ]
+  max-transfer-idle-out minutes; [ Opt, View, Zone ]
+  max-transfer-time-in minutes; [ Opt, View, Zone ]
+  max-transfer-time-out minutes; [ Opt, View, Zone ]
+  min-refresh-time seconds ; [ Opt, View, Zone ]
+  min-retry-time seconds ; [ Opt, View, Zone ]
+  multi-master ( yes | no ) ; [ Opt, View, Zone ]
+  notify ( yes | no | explicit ); [ Opt, View, Zone ]
+  notify-source (ip4_addr | *) [port ip_port] ; [ Opt, View, Zone ]
+  notify-source-v6 (ip6_addr | *) [port ip_port] ; [ Opt, View, Zone ]
+  sig-validity-interval number ; [ Opt, View, Zone ]
+  sig-validity-interval days ; [ Opt, View, Zone ]
+  server-addresses server-addresses {ip-address; [...;]}; [ Zone ] [Def=N/A]
+  server-names { dom-name; [ ...; ] }; [ Zone ] [Def=N/A]
+  transfer-source (ip4_addr | *) [port ip_port] ; [ Opt, View, Zone ]
+  transfer-source-v6 (ip6_addr | *) [port ip_port] ; [ Opt, View, Zone ]
+  type zone_type; [ Zone ]
+  update-policy { update_policy_rule [...] }; [ Zone ]
+  use-alt-transfer-source ( yes | no ); [ Opt, View, Zone ]
+  zone-statistics ( yes | no ) ; [ Opt, View, Zone ]
+</code></pre><p><a href="#contents"><img alt="up icon" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h2 id="zone-clause-syntax" class="reveal"><span class="l-en">zone Clause Syntax</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code>zone &quot;zone_name&quot; [class] {
+   // zone statements
+};
+zone &quot;example.com&quot; {
+       ....
+};
+</code></pre><p>The <strong>zone_name</strong> field is a quoted string and defines the zone to which the statements in this zone clause apply, for instance, "example.com". <strong>class</strong> is optional and if omitted class IN is defaulted.</p></div></div></div>
+<h2 id="check-names" class="reveal"><span class="l-en">check-names</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> check-names (warn|fail|ignore) ;
+ check-names fail;
+</code></pre><p>The check-names statement will cause any host name for the zone to be checked for compliance with RFC 952 and RFC 1123 and take the defined action. Care should be taken when using this statement because many modern RRs, for example, SRV use names which do not meet these standards (they contain underscore) but which are permitted by RFC 2181 which greatly liberalized the rules for names (see <a href="../apa/names.html">labels and names</a>). The default is not to perform host name checks. <a href="hkpng.html#check-names">check-names</a> may also appear in a <a href="view.html">view</a> or <a href="options.html">options</a> clause where it has a <strong>different</strong> syntax.</p></div></div></div>
+<h2 id="file" class="reveal"><span class="l-en">file</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> file &quot;file_name&quot;;
+ file &quot;slave/example.com&quot;;
+</code></pre><p>Defines the file used by the zone in quoted string format, for instance, "slave/example.com" - or whatever convention you use. The <strong>file</strong> entry is mandatory for <strong>master</strong> and <strong>hint</strong> and optional - but highly recommended - for <strong>slave</strong> and not required for <strong>forward</strong> zones. The file may be an absolute path or relative to <a href="hkpng.html#directory">directory</a>.</p><p><strong>Note:</strong> If a type Slave has a file statement then any zone transfer will cause it to update this file. If the slave is reloaded then it will read this file and immediately start answering queries for the domain. If no file is specified it will immediately try to contact the Master and initiate a zone transfer. For obvious reasosn the Slave cannot to zone queries until this zone transfer is complete. If the Master is not available or the Slave fails to contact the Master, for whatever reason, the zone may be left with no effective Authoritative Name Servers.</p><pre><code>// defines an optional slave file used to save zone data
+ type slave;
+ file &quot;slave/example.com&quot;;
+
+// defines a master zone file 
+ type master;
+ file &quot;master/example.net&quot;;
+</code></pre></div></div></div>
+<h2 id="in-view" class="reveal"><span class="l-en">in-view</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code>in-view &quot;view-name&quot;;
+in-view &quot;internal&quot;;
+</code></pre><p>BIND9.10+ only. Only valid within a zone clause. Allows a zone clause within one view to be used by another view. The <strong>view-name</strong> must refer to a valid view which contains a zone of the same name and the view containing the zone must have been previously defined (only backward references to views are allowed, not forward references). The in-view zone uses all the statements in the previously defined zone clause and thus is particularly useful if you defined a shed-load of stuff in the previous zone clause. Only <a href="queries.html#forward">forward</a> and <a href="queries.html#forwarders">forwarders</a> statements are allowed in <strong>in-view</strong> zone clauses. Example:</p><pre><code>// defines an optional slave file used to save zone data
+view &quot;mordor&quot; {
+ ...
+ zone example.com {
+  // shed load of statements
+  // type may be master, slave etc.
+  ...
+ };
+};
+
+view &quot;gondor&quot; {
+ ...
+ zone example.com {
+  in-view &quot;mordor&quot;;
+  // valid back-reference to previous defined view
+  // a forward reference to &quot;khand&quot; would fail
+  // forward and forwarders statements are allowed - nothing else
+ };
+};
+
+view &quot;khand&quot; {
+ ...
+ zone example.com {
+  in-view &quot;mordor&quot;;
+ };
+};
+</code></pre></div></div></div>
+<h2 id="masterfile-format" class="reveal"><span class="l-en">masterfile-format</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code>masterfile-format text | raw | map;
+masterfile-format map;
+</code></pre><p>controls the format used to load the master file, May take the values <strong>text</strong> (default except for slaves where it is <strong>raw</strong>) indicating a normal text zones file, <strong>raw</strong> defines the binary zone format used in zone transfers and is selectively output from the <strong>named-compilezone</strong> utility and <strong>map</strong> is a (faster) alternative output from the <strong>named-compilezone</strong> utility consisting of a pure binary image of the zone used internally by BIND. The statement may appear in a <a href="zone.html">zone</a>, <a href="options.html">options</a> or <a href="view.html">view</a> clause.</p></div></div></div>
+<h2 id="masters" class="reveal"><span class="l-en">masters</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code>masters [port pg-num] [dscp dscp-num] { (masters-list | IP-address )[port p-num] [dscp dscp-num] 
+              [key key-name] ; [... ;] };
+masters port 11234 {ns1.example.com; ns2.example.com key zt-key; 2001:db8:0:1::34 port 57;};
+</code></pre><p>The masters statement is valid only with slave zones and defines one or more IP addresses and optional port numbers of servers that hold the master zone file. The slave will use the defined IP address(es) to update the zone file when the <a href="../ch8/soa.html">SOA RR refresh</a> parameter is reached (or a NOTIFY message is received). The pg-num parameter changes the port number used for zone transfers for all the listed servers (the default is port 53). The p-num parameter changes the port number for the specific IP address only. <strong>masters-list</strong> may be used to reference a list of masters defined in a <a href="masters.html">masters</a> clause. The <strong>key-name</strong> field defines the key to be used to authenticate the zone transfers when using TSIG and references the name of a <a href="key.html">key clause</a>; a corresponding key clause with the same <strong>key-name</strong> must be present in the master server(s) for the zone. From BIND9.10 the statement also allows the use of a <strong>DiffServ</strong> Differentiated Service Code Point (DSCP) number (range 0 - 95, where supported by the OS) to be used to identify the traffic classification. The following example shows three masters for the zone, the first two will use port 1127 for zone transfers, the second will also use a TSIG key-name of <strong>zt-key</strong> and the IPv6 address will use port 1128:</p><pre><code>// named.conf fragment
+zone &quot;example.com&quot; in {
+    type slave;
+    file &quot;slave/example.com&quot;;
+    masters port 1127 {192.168.2.7; 10.2.3.15 key zt-key; 2001:db8:0:1::15 port 1128;};
+};
+</code></pre><p>This example shows the usage with a master clause and an override to use port 1127 for all masters listed in the good-masters clause:</p><pre><code>// named.conf fragment
+
+masters good-masters {192.168.2.7;10.2.3.15;2001:db8:0:1::15};
+...
+zone &quot;example.com&quot; in {
+    type slave;
+    file &quot;slave/example.com&quot;;
+    masters port 1127 {good-masters;};
+};
+server-addresses
+
+server-addresses {ip-address; [...;]};
+server-addresses { 192.168.2.57; 2001:db8:0:1;;17;};
+
+BIND9.8+. Only used when zone type is static-stub. This defines the ip-address(es) (either IPv4 or IPv6) that will be configured as glue RRs using A (IPv4) or AAAA (IPv6) for the name server either defined by the server-names or in its absence for a name server at the apex of the static-stub zone. Example with no server-names:
+
+...
+zone example.com {
+  type static-stub;
+  server-addresses { 192.168.2.57; 2001:db8:0:1::17;};
+};
+
+; server synthesizes static-stub zone
+$ORIGIN example.com.
+...
+     NS example.com.
+example.com. A 192.168.2.57 ; glue record
+example.com. AAAA 2001:db8:0:1::17 ; glue record
+
+server-names
+
+server-names { dom-name; [ ...; ] };
+server-names { ns2.example.org;ns34.example.net;};
+
+BIND9.8+. Only used when zone type is static-stub. This defines one or more dom-name(es) that will be synthesized as the NS RR(a) for the zone. If no server-addresses are defined then these names must be out-of-zone static-stub zone to allow A/AAAA resolution (inside the zone they would require glue A/AAAA records. Example with no server-addresses:
+
+...
+zone example.com {
+  type static-stub;
+  server-names { ns2.example.org;ns34.example.net;};
+};
+
+; server synthesizes static-stub zone
+$ORIGIN example.com.
+...
+
+example.com. NS ns2.example.org.
+example.com. NS ns34.example.net.
+
+type
+
+ type zone_type;
+ type forward;
+
+Where zone_type may take one of the following values:
+
+delegation-only
+Indicates only referrals (or delegations) will be issued for the zone and should used for TLDs only not leaf (non TLD) zones. The generation of referrals in leaf zones is determined by the RRs contained in it (see Chapter 9 Delegation of Sub-domains).
+
+forward
+A zone of type forward is simply a way to configure forwarding on a per-domain or per zone basis. To be effective both a forward and forwarders statement should be included. If no forwarders statement is present or an empty list is provided then no forwarding will be done for the domain canceling the effects of any forwarders in the options clause.
+
+hint
+The initial set of root-servers is defined using a hint zone. When the server starts up it uses the hints zone file to find a root name server and get the most recent list of root name servers. If no hint zone is specified for class IN, the server uses a compiled-in default set of root servers. Classes other than IN have no built-in defaults hints. 'hint' zone files are covered in more detail under required zones.
+
+in-view
+Not valid for the type statement but removes the need for any type definition. See in-view statement.
+
+master
+The server reads the zone data direct from local storage (a zone file) and provides authoritative answers for the zone.
+
+redirect
+BIND9.9+. Applicable to recursive servers (resolvers) only. Allows the user to control the behavior of (to redirect) an NXDOMAIN response received only from a non-DNSSEC (unsigned) zone (that is, the NXDOMAIN response is not signed - it is not a PNE response) for certain users, controlled by an allow-query statement, or certain zones defined in a normal zone file specified by a file statement. The zone files used are not visible in any normal manner (they cannot be explicitly queried, addressed for the purposes of zone transfer or from rndc) but are in all other respects normal zone files. This is a very powerful feature and should be used with caution. For example, if an ISP in Argentina wished to promote an Argentinian Registration service (country code .ar) then it could define the following:
+
+// snippet from recursive named.conf
+...
+zone &quot;ar&quot; {
+  type redirect;
+  file &quot;ar.zone&quot;;
+  allow-query {any;}; ; all users
+  ; this is not an OPEN resolver since the any 
+  ; applies only to NXDOMAIN responses
+  ; the initial query scope (defined in the options clause)
+  ; determines the OPEN/CLOSED status 
+};
+...
+
+; ar.zone zone file snippet
+; 
+$ORIGIN ar.
+...
+; uses wildcard to soak up all responses for any .ar domain
+*.ar.    A 192.168.2.3  ; web service
+;OR
+*.ar.    NS ns.example.ar.
+...
+
+If a web service is configured at 192.168.2.3 then it could, as an example, return a page offering to register this domain name, or it could simply make a benign service announcement suggesting some corrective action, or as in the second option it could point at a name server which could take some domain name specific action. The scope of the zone file is essentially unlimited thus, a zone &quot;.&quot; clause (not to be confused with a hints file which would use type hints; not type redirect;) would pick up all NXDOMAINs for any TLD, whereas a zone &quot;co.uk&quot; clause would only pick up commercial domain names in the UK.
+Only a single redirect zone is allowed or when used with view clauses only a single redirect per view. (Only the file, allow-query and masterfile-format statements are allowed i redirect zone clauses.)
+
+slave
+A slave zone is a replica of the master zone and obtains its zone data by zone transfer operations. The slave will respond authoritatively for the zone as long as it has valid (not timed out) zone data defined by the expiry parameter of the SOA RR. The mandatory masters statement specifies one or more IP addresses of master servers that the slave contacts to refresh or update its copy of the zone data. When the TTL specified by the refresh parameter is reached the slave will query the SOA RR from the zone master. If the sn paramater (serial number) is greater than the current value a zone tansfer is initiated. If the slave cannot obtain a new copy of the zone data when the SOA expiry value is reached then it will stop responding for the zone. Authentication between the zone slave and zone master can be performed with per-server TSIG keys (see masters statement). By default zone transfers are made using port 53 but this can be changed using the masters statement. If an optional file statement is defined then the zone data will be written to this file whenever the zone is changed and reloaded from this file on a server restart. If the file statement is not present then the slave cannot respond to zone queries until it has carried out a zone transfer, thus, if the zone master is unavailable on a slave load the slave cannot respond to queries for the zone.
+
+static-stub
+A stub zone is similar to a slave zone except that it replicates only the NS records of a master zone instead of the entire zone (essentially providing a referral only service). Unlike Stub zones which take their NS RRs from the real zone master Static-Stub zones allow the user to configure the NS RRs (using server-names) or addresses (using server-addresses) that will be provided in the referral (overriding any valid data in the cache). The net effect of the static-stub is that the user is enabled (in a recursive resolver) to redirect a zone, whether for good or evil purposes is a local decision. (In addition to server-names and server-addresses only allow-query and zone-statistics statements are allowed when type static-stub; is present.)
+
+stub
+A stub zone is similar to a slave zone except that it replicates only the NS records of a master zone instead of the entire zone (essentially providing a referral only service). Stub zones are not a standard part of the DNS they are a feature specific to the BIND implementation and should not be used unless there is a specific requirement. 
+</code></pre></div></div></div>
+  </article>
+  <nav class="pn"><a class="prev" href="view.html"><small>上一篇 Previous</small><span class="l-en">DNS BIND view Clause</span><span class="l-zh">DNS BIND view Clause</span></a><a class="next" href="rpz.html"><small>下一篇 Next</small><span class="l-en">BIND9 - Response Policy Zone Configuration</span><span class="l-zh">BIND9 - Response Policy Zone Configuration</span></a></nav>
+  <footer class="foot">
+    <p>原著 © ZyTrax, Inc.《DNS for Rocket Scientists》，以 <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 授权；本站据 Internet Archive 2026-04-10 快照恢复，中文翻译与批注为衍生作品，同样以 CC BY-NC 4.0 发布，仅供非商业学习。</p>
+  </footer>
+</main>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" hidden><div class="sheet-grip"></div><div class="sheet-in" id="sheetIn"></div></div>
+<script src="../app.js" defer></script>
+</body>
+</html>

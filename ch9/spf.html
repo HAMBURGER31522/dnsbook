@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="bi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HOWTO - Define an SPF Record — DNS for Rocket Scientists</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script>
+(function(){try{var d=document.documentElement,l=localStorage.getItem('dnsbook-lang'),t=localStorage.getItem('dnsbook-theme');
+if(l)d.dataset.lang=l;if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;
+if(localStorage.getItem('dnsbook-side')==='closed')d.dataset.side='closed';}catch(e){}})();
+</script>
+</head>
+<body data-page="en-only">
+<a class="skip" href="#main">跳到正文</a>
+<header class="bar">
+  <button class="bracket" id="tocBtn" aria-controls="side" aria-expanded="false"><span>[</span> 目录 <span>]</span></button>
+  <a class="brand" href="../index.html">DNS for Rocket Scientists</a>
+  <div class="ctl">
+    <div class="seg" id="langSeg" role="radiogroup" aria-label="语言">
+      <i class="pill" aria-hidden="true"></i>
+      <button role="radio" data-v="bi">对照</button><button role="radio" data-v="zh">中</button><button role="radio" data-v="en">EN</button>
+    </div>
+    <button class="theme" id="themeBtn" aria-label="切换深浅色"><span data-v="light">Light</span> | <span data-v="dark">Dark</span></button>
+  </div>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<nav class="side" id="side" aria-label="目录">
+  <ol class="toc"><li class="d0"><a href="../index.html"><span class="l-en">DNS for Rocket Scientists</span></a></li><li class="d0"><a href="../todo.html"><span class="l-en">DNS for Rocket Scientists - To Do</span></a></li><li class="d0"><a href="../changelog.html"><span class="l-en">DNS for Rocket Scientists - Change Log</span></a></li><li class="d0"><a href="../ch1/index.html"><span class="l-en">Chapter 1 BoilerPlate &amp; Terminology</span></a></li><li class="d0"><a href="../ch2/index.html"><span class="l-en">2. DNS Concepts</span></a></li><li class="d0"><a href="../ch3/index.html"><span class="l-en">3. DNS Reverse Mapping</span></a></li><li class="d0"><a href="../ch4/index.html"><span class="l-en">4. DNS Configuration Types</span></a></li><li class="d0"><a href="../ch5/index.html"><span class="l-en">Chapter 5. BIND (Berkeley Internet Name Domain)</span></a></li><li class="d1"><a href="../ch5/win2k.html"><span class="l-en">Chapter 5. Bind on Windows</span></a></li><li class="d0"><a href="../ch6/index.html"><span class="l-en">6. DNS Sample BIND Configurations</span></a></li><li class="d0"><a href="../ch7/index.html"><span class="l-en">7. &#x27;named.conf&#x27; Configuration</span></a></li><li class="d1"><a href="../ch7/queries.html"><span class="l-en">DNS BIND9 Query Statements</span></a></li><li class="d1"><a href="../ch7/xfer.html"><span class="l-en">DNS BIND Zone Transfers and Updates</span></a></li><li class="d1"><a href="../ch7/statements.html"><span class="l-en">7. List of Statements</span></a></li><li class="d1"><a href="../ch7/bind9_features.html"><span class="l-en">BIND9 - Features by Version</span></a></li><li class="d1"><a href="../ch7/acl.html"><span class="l-en">DNS BIND acl clause</span></a></li><li class="d1"><a href="../ch7/controls.html"><span class="l-en">DNS BIND controls clause</span></a></li><li class="d1"><a href="../ch7/include.html"><span class="l-en">DNS BIND &#x27;named.conf&#x27; include statement</span></a></li><li class="d1"><a href="../ch7/key.html"><span class="l-en">DNS BIND key Clause</span></a></li><li class="d1"><a href="../ch7/logging.html"><span class="l-en">DNS BIND9 logging Clause</span></a></li><li class="d1"><a href="../ch7/options.html"><span class="l-en">7. Options Clause</span></a></li><li class="d1"><a href="../ch7/server.html"><span class="l-en">DNS BIND Server Clause</span></a></li><li class="d1"><a href="../ch7/trusted_keys.html"><span class="l-en">ch7/trusted-keys.md</span></a></li><li class="d1"><a href="../ch7/view.html"><span class="l-en">DNS BIND view Clause</span></a></li><li class="d1"><a href="../ch7/zone.html"><span class="l-en">DNS BIND zone clause</span></a></li><li class="d1"><a href="../ch7/rpz.html"><span class="l-en">BIND9 - Response Policy Zone Configuration</span></a></li><li class="d0"><a href="../ch8/index.html"><span class="l-en">Chapter 8. DNS Resource Records (RRs)</span></a></li><li class="d1"><a href="../ch8/include.html"><span class="l-en">$INCLUDE Directive</span></a></li><li class="d1"><a href="../ch8/origin.html"><span class="l-en">Chapter 8 - $ORIGIN Directive</span></a></li><li class="d1"><a href="../ch8/generate.html"><span class="l-en">$GENERATE Directive</span></a></li><li class="d1"><a href="../ch8/a.html"><span class="l-en">IPv4 Address Record (A)</span></a></li><li class="d1"><a href="../ch8/aaaa.html"><span class="l-en">IPv6 Address Record (AAAA)</span></a></li><li class="d1"><a href="../ch8/cname.html"><span class="l-en">Canonical Name Record (CNAME)</span></a></li><li class="d1"><a href="../ch8/dname.html"><span class="l-en">DNAME - Redirection in the DNS</span></a></li><li class="d1"><a href="../ch8/hinfo.html"><span class="l-en">System Information Record (HINFO)</span></a></li><li class="d1"><a href="../ch8/key.html"><span class="l-en">Public Key Record (KEY)</span></a></li><li class="d1"><a href="../ch8/mx.html"><span class="l-en">Mail Exchange Record (MX)</span></a></li><li class="d1"><a href="../ch8/naptr.html"><span class="l-en">Name Authority Pointer (NAPTR) RR</span></a></li><li class="d1"><a href="../ch8/ns.html"><span class="l-en">Name Server Record (NS)</span></a></li><li class="d1"><a href="../ch8/ptr.html"><span class="l-en">Pointer Record (PTR)</span></a></li><li class="d1"><a href="../ch8/sig.html"><span class="l-en">Signature Record (SIG)</span></a></li><li class="d1"><a href="../ch8/soa.html"><span class="l-en">Start of Authority Resource Record (SOA RR)</span></a></li><li class="d1"><a href="../ch8/srv.html"><span class="l-en">Services Record (SRV)</span></a></li><li class="d1"><a href="../ch8/txt.html"><span class="l-en">Text Record (TXT)</span></a></li><li class="d0"><a href="index.html"><span class="l-en">Chapter 9. HOWTOs</span></a></li><li class="d1"><a href="rr.html"><span class="l-en">HOWTO - Configure Load Balancing</span></a></li><li class="d1"><a href="suppress.html"><span class="l-en">HOWTO support http://example.com</span></a></li><li class="d1"><a href="subdomain.html"><span class="l-en">HOWTO - Configure Sub-domains (a.k.a subzones)</span></a></li><li class="d1"><a href="delegate.html"><span class="l-en">HOWTO - Delegate a Sub-domain (a.k.a. subzone)</span></a></li><li class="d1"><a href="mail.html"><span class="l-en">HOWTO - Configure Mail Servers fail-over</span></a></li><li class="d1"><a href="serial.html"><span class="l-en">HOWTO Fix SOA RR serial numbers</span></a></li><li class="d1"><a href="spf.html" aria-current="page"><span class="l-en">HOWTO - Define an SPF Record</span></a></li><li class="d1"><a href="dkim.html"><span class="l-en">HOWTO define DKIM/ADSP RRs</span></a></li><li class="d1"><a href="dhcp.html"><span class="l-en">DNS - DDNS with DHCPv4 and DHCPv6</span></a></li><li class="d1"><a href="dnsbl.html"><span class="l-en">DNSBL (DNS Black List)</span></a></li><li class="d1"><a href="redirect.html"><span class="l-en">Chapter 9. HOWTO redirect zones</span></a></li><li class="d1"><a href="rpz.html"><span class="l-en">BIND9 - Configuring a DNS firewall with RPZ</span></a></li><li class="d0"><a href="../ch10/index.html"><span class="l-en">Chapter 10. DNS Diagnostics and Tools</span></a></li><li class="d0"><a href="../ch13/index.html"><span class="l-en">Chapter 13. Security</span></a></li><li class="d0"><a href="../ch15/index.html"><span class="l-en">Chapter 15 DNS Messages</span></a></li><li class="d0"><a href="../appendices.html"><span class="l-en">Appendices</span></a></li><li class="d0"><a href="../apa/index.html"><span class="l-en">Appendix A: Notes, Tips and Explanations</span></a></li><li class="d1"><a href="../apa/ttl.html"><span class="l-en">Time-to-Live (TTL) Values</span></a></li><li class="d1"><a href="../apa/origin.html"><span class="l-en">$ORIGIN, @ and blank Substitution</span></a></li><li class="d1"><a href="../apa/dot.html"><span class="l-en">The DOT in a Zone File</span></a></li><li class="d1"><a href="../apa/zones.html"><span class="l-en">Zones and Zone files</span></a></li><li class="d1"><a href="../apa/query.html"><span class="l-en">DNS Queries</span></a></li><li class="d1"><a href="../apa/resolver.html"><span class="l-en">Resolvers</span></a></li><li class="d1"><a href="../apa/referral.html"><span class="l-en">DNS Referrals</span></a></li><li class="d1"><a href="../apa/resource.html"><span class="l-en">Resource Records</span></a></li><li class="d1"><a href="../apa/conf.html"><span class="l-en">BIND: named.conf file</span></a></li><li class="d1"><a href="../apa/classless.html"><span class="l-en">Classless Routing Overview</span></a></li><li class="d0"><a href="../apb.html"><span class="l-en">Appendix B:</span></a></li><li class="d0"><a href="../apc/index.html"><span class="l-en">Appendix C: DNS Resources</span></a></li><li class="d0"><a href="../apd/index.html"><span class="l-en">Appendix D: DNS and Relevant RFCs</span></a></li><li class="d0"><a href="../apb/index.html"><span class="l-en">Appendix B: Domains and Registration</span></a></li><li class="d0"><a href="../ch12/index.html"><span class="l-en">Chapter 12. BIND API(s)</span></a></li><li class="d0"><a href="../info/index.html"><span class="l-en">DNS Articles and Information</span></a></li></ol>
+</nav>
+<main id="main" class="main">
+  <article class="doc">
+    <h1 class="title"><span class="l-en">HOWTO - Define an SPF Record</span></h1>
+    <div class="unit reveal"><div class="src"><div class="l-en"><p>This page defines configuration of a Sender Policy Framework (SPF) record for a domain and its mail servers. <a href="dkim.html">DKIM/ADSP</a> is an alternative or complimentary approach involving the signing of mail to authenticate the sender domain. DKIM is significantly more complex than SPF but provides significantly more functionality. Finally, the <a href="dmarc.html">DMARC</a> RR provides a method by which a domain can advise the mail receiver whether mail originating from a domain will have DKIM, SPF or both, what to do with mail that fails either DKIM or SPF checks and whether it wishes failure reports.</p><p><strong><grovelling apology></strong> The <a href="#macro">macro feature</a> of SPF was incorrectly documented using parenthesis, these should have been braces ({}).<strong></grovelling apology></strong></p></div></div></div>
+<h2 id="spf-introduction-and-overview" class="reveal"><span class="l-en">SPF Introduction and Overview</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>SPF was initiated by Meng Weng Wong of pobox.com to enable validation of legitimate sources of email for a domain and is an IETF standard (<a href="../apd/rfc7208.txt">RFC 7208</a>).</p><p>Briefly, the design intent of the SPF resource record (RR) is to allow a receiving MTA (Message Transfer Agent) to interrogate the Name Server (DNS) of the domain which appears in the email (the <strong>sender</strong>) and determine if the originating IP of the mail (the <strong>source</strong>) is authorized to send mail for the <strong>sender</strong>'s domain. The mail sender is required to publish an SPF TXT RR (documented here) in the DNS zone file for their domain but this is transparent to the sending MTA. That is, the sending MTA does not use the sending domain's SPF RR(s) but the receiving domain's MTA will interrogate and use the sending domain's SPF RR(s).</p><p>The SPF information must be defined using a standard <a href="../ch8/txt.html">TXT</a> resource record (RR).</p><p><strong>Note:</strong> The current SPF RFC (<a href="../apd/rfc7208.txt">RFC 7208</a>) has essentially moved the SPF RR (defined by <a href="../apd/rfc4408.txt">RFC 4408</a>) to a deprecated status. The logic behind this advice is that while your DNS may support the SPF RR capability, it's the receiving MTA's DNS (and the MTA's SPF handler) which determines SPF processing and it may not support the SPF RR type but will ALWAYS support the TXT RR type. For the foreseeable future if a domain has both a SPF TXT RR and an SPF RR it will do no harm to leave the SPF RR in place but it should be removed at the earliest sensible opportunity. No mail domains should be using an SPF RR only since this has never been a recomended practice. This page has removed all references to the SPF RR except for this explanation. The term SPF TXT RR, while a little long-winded, is used throughout to mean a TXT RR with the SPF-specific data encoded within its <strong>text</strong> field.</p><p>If a SPF TXT RR exists and authorizes the <strong>source</strong> IP address the mail can be accepted by the MTA. If the SPF TXT RR does not authorize the IP address, the mail can be bounced - it did not originate from an authorized <strong>source</strong> for the <strong>sender</strong>'s domain.</p><p>Most Open Source MTAs (as well as commercial mail software) have been modified (or have plug-ins) to use the SPF record. There is no down-side (assuming you get the SPF TXT RR right) and plenty of potential up-side (elimination/reduction of some spam categories) in implementing the SPF record.</p><p>We use the following terminology to try to simplify the descriptions below:</p><ol>
+<li><strong>sender</strong> - the full email address of the originator of the mail item (typically uses <strong>return-path</strong> in the actual SPF checks), for instance, me@example.com</li>
+<li><strong>source-ip</strong> - the IP address of the SMTP server trying to send this message</li>
+<li><strong>sender-domain</strong> the domain name part of the <strong>sender</strong>'s email address, for instance, assume the <strong>sender</strong> is info@example.com the <strong>sender-domain</strong> is example.com.</li>
+</ol><p>The SPF record defines one or more tests to carry out to verify the <strong>sender</strong>. Each test returns a condition code (<strong>pre</strong> below). The first test to <strong>pass</strong> will terminate SPF processing.</p><p>Configuration of an SPF record may look complicated (all those blasted options) but in practise tends to be quite simple once you understand what it is trying to do. While we suggest you slog your way through the description below, those of a more impatient disposition may want to simply jump to the <a href="#examples">examples</a>, select the one that most closely fits the circumstances and then go back and read the appropriate text to understand what it is doing.</p></div></div></div>
+<h2 id="spf-txt-rr-format-gruesome-details" class="reveal"><span class="l-en">SPF TXT RR Format - Gruesome Details</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The standard SPF TXT resource record format is defined as:</p><pre><code>name  ttl  class   TXT     &quot;SPF-specific text&quot;
+</code></pre><p>The SPF TXT RR is a  <a href="../ch8/txt.html">standard TXT resource record</a> with SPF-specific data encoded within the <strong>text</strong> field and is defined by <a href="../apd/rfc7208.txt">RFC 7208</a>. The TXT RR is the only RR type currently defined to support SPF functionality. The previous version of the RFC (<a href="../apd/rfc4408.txt">RFC 4408</a>) defined, and allowed use of, an SPF RR type. The SPF RR type has, essentially, been deprecated but should continue to work in DNS software that supports it (not all do) for the foreseeable future but should be removed from the zone file at the earliest sensible opportunity.</p><p>The SPF data is entirely contained in the <strong>text</strong> field (a quoted string). SPF defines the contents of the quoted string as follows:</p><pre><code>v=spf1 [[pre] type ] ... [mod]
+</code></pre><p>As may be seen the SPF TXT RR allows multiple <strong>type</strong> arguments to be included. Processing cycles from left to right until either a conclusive result is obtained or until the <strong>type</strong> arguments have been exhausted. The last <strong>type</strong> argument should be <a href="#all-type">all</a> which terminates the validation sequence.</p><p><strong>Where:</strong></p><table>
+<thead>
+<tr>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v=spf1</td>
+</tr>
+<tr>
+<td>Mandatory. Defines the version being used. Currently the only version supported is <strong>spf1</strong>.</td>
+</tr>
+<tr>
+<td>pre</td>
+</tr>
+<tr>
+<td>Optional (defaults to +). May take one of the following values:</td>
+</tr>
+<tr>
+<td>type</td>
+</tr>
+<tr>
+<td>Defines the mechanism <strong>type</strong> to use for verification of the sender. May take one of the following values: Basic Mechanisms These <strong>types</strong> do NOT define a verification mechanism but affect the verification sequence.   1. <strong>include</strong> - Recurse (restart) testing using supplied domain. The <strong>sender-domain</strong> is replaced with the included domain name. Example:      <code>; spf record for example.com    $ORIGIN example.com.    ....    example.com.  IN TXT "v=spf1 include:example.net -all"    ; use the SPF details for example.net     ; in the above case to replace example.com's SPF    ; or     example.com.  IN TXT "v=spf1 mx include:example.net -all"    ; additive - use MX RR for example.com    ; AND if that fails use example.nets's SPF</code> 2. <strong>all</strong> - The <strong>all</strong> <strong>type</strong> terminates processing (but may be optionally followed by a <a href="#mod">mod</a> value). The <strong>all</strong> type is defined to be optional but it is a Good Thing™ to include since it explicitly defines the end of the argument chain. It is normally present in the form <strong>-all</strong> to signify that if processing reaches this point without a prior match the result will be <strong>fail</strong> (the receiving MTA should reject the mail item). But if you are not sure that the tests are conclusive you could use <strong>?all</strong> (Neutral result and the default if no <strong>all</strong> type is present and there is no <a href="redirect/index.html">redirect</a>) which could (depending on the receiving MTA policy) allow mail to be accepted even if all previous checks failed. If <strong>+all</strong> is present this indicates that, even if every test has failed, the receiving MTA should still accept the mail item. In summary, this means the sender has no idea where the mail is coming from and (other than initial testing) is pretty pointless.  Sender Mechanisms These <strong>types</strong> define a verification mechanism.   1. <a href="#ip4">ip4</a> - use IP Version 4 addresses, for example, 192.168.3.0 for verification 2. <a href="#ip6">ip6</a> - use IP Version 6 addresses for verification, for example, 2001:db8::10 for verification 3. <a href="#a">a</a> - use DNS <a href="../ch8/a.html">A RRs</a> for verification 4. <a href="#mx">mx</a> - use DNS <a href="../ch8/mx.html">MX RRs</a> for verification 5. <a href="#ptr">ptr</a> - use DNS <a href="../ch8/ptr.html">PTR RRs</a> for verification 6. <a href="#exists">exists</a> - test for existence of domain</td>
+</tr>
+<tr>
+<td>mod</td>
+</tr>
+<tr>
+<td>Two optional record modifiers are defined. If present they should follow the last <strong>type</strong> directive i.e. after the <strong>all</strong>. The current values defined are as follows:</td>
+</tr>
+</tbody>
+</table></div></div></div>
+<h2 id="macro-expansion" class="reveal"><span class="l-en">Macro-Expansion</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>SPF defines a number of macro-expansion features as defined below:</p><p><strong>Note:</strong> all macro-expansion delimiters use braces {}.</p><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Modifier</td>
+<td>Description</td>
+</tr>
+<tr>
+<td>%{c}</td>
+<td>Only allowed in TXT records referenced by the <strong>exp</strong> field. The IP of the receiving MTA.</td>
+</tr>
+<tr>
+<td>%{d}</td>
+<td>The current domain, normally the sender-domain %{o} but replaced by the value of any <strong>domain</strong> argument in the <a href="#sender-mechanism">sender mechanism</a> type.</td>
+</tr>
+<tr>
+<td>%{h}</td>
+<td>The domain name supplied on HELO or EHLO, normally the hostname of the sending SMTP server.</td>
+</tr>
+<tr>
+<td>%{i}</td>
+<td>sender-ip The IP of SMTP server sending mail for user, say, info@example.com.</td>
+</tr>
+<tr>
+<td>%{l}</td>
+<td>replace with local part of sender, for instance, if sender is info@example.com, the local part is <strong>info</strong>.</td>
+</tr>
+<tr>
+<td>%{o}</td>
+<td>The sender-domain, for instance, if email address is info@example.com the sender-domain is <strong>example.com</strong>.</td>
+</tr>
+<tr>
+<td>%{p}</td>
+<td>The validated domain name. The name obtained using the PTR RR of the sender-ip. Use of this macro will require an additional query unless a ptr <a href="#sender-mechanism">sender mechanism</a> is used. <strong>Note:</strong> Both the %p and the ptr sender mechanism are strongly discouraged by <a href="../apd/rfc7208.txt">RFC 7208</a> which even goes so far as to suggest their immediate removal for performance reasons. ooh.</td>
+</tr>
+<tr>
+<td>%{r}</td>
+<td>Only allowed in TXT records referenced by the exp field. The name of the host performing the SPF check. Normally the same as the receiving MTA.</td>
+</tr>
+<tr>
+<td>%{t}</td>
+<td>Only allowed in TXT records referenced by the exp field. Current timestamp.</td>
+</tr>
+<tr>
+<td>%{s}</td>
+<td>Replace with sender email address, for instance, info@example.com</td>
+</tr>
+<tr>
+<td>%{v}</td>
+<td>Replaced with "in-addr" if sender-ip is an IPv4 address and "ip6" if an IPv6 address. Used to construct reverse map strings.</td>
+</tr>
+</tbody>
+</table><p>The above macros may take one or more additional arguments as follows:</p><ol>
+<li>r - Indicates reverse the order of the field, for instance, %{or} would display example.com as com.example and %{ir} would display 192.168.0.2 as 2.0.168.192. The normal split uses "." (dot) as the separator but any other character may be used to define the split but a "." (dot) is always used when rejoining so, for instance, %{sr@} would display info@example.com as example.com.info.</li>
+<li>digit - the presence of a digit (range 1 to 128) limits the number of right most elements displayed, for instance, %{d1} displays only <strong>com</strong> only from <strong>example.com</strong> but %{d5} would display five right hand elements up to the maximum available, in this case it will display <strong>example.com</strong> since that is all that is available.</li>
+</ol></div></div></div>
+<h2 id="examples" class="reveal"><span class="l-en">Examples</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p><strong>Note:</strong> In the various example fragments shown below we use the terms 'domain SPF' and 'mail host SPF'. The <strong>domain SPF</strong> can be placed anywhere at the top, or apex, of the domain according to taste, say, immediately after the <a href="../ch8/soa.html">SOA</a> RR or most typically after the <a href="../ch8/mx.html">MX</a> RR ('cos it just makes sense). A <strong>mail host SPF</strong> is an optional and defensive strategy since some SPF library routines can use the full name of the sending MTA (from the HELO/EHLO) to look for the SPF TXT RR. This optional RR will normally be placed immediately after the <a href="../ch8/a.html">A</a> or <a href="../ch8/aaaa.html">AAAA</a> RR which defines the mail server.</p></div></div></div>
+<h4 id="example-1" class="reveal"><span class="l-en">Example 1</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>Example 1: Assumes a single mail server which both sends and receives mail for the domain.</p><pre><code>; zone file fragment for example.com
+$ORIGIN example.com.
+....
+              IN  MX 10 mail.example.com.
+; SPF stuff
+; domain SPF
+example.com.  IN  TXT   &quot;v=spf1 mx -all&quot;
+# this could have been writen as either
+@             IN  TXT   &quot;v=spf1 mx -all&quot;
+              IN  TXT   &quot;v=spf1 mx -all&quot;
+....
+mail          IN  A     192.168.0.4
+; defensive mail host SPF
+mail          IN  TXT   &quot;v=spf1 a -all&quot;
+</code></pre><p><strong>Notes:</strong></p><ol>
+<li>The SPF record states that the A record of mail.example.com alone is permitted to send mail for the domain.</li>
+<li>The domain SPF is returned from a <strong>sender-domain</strong> query constructed from the <strong>sender</strong>'s email address. Thus, if the <strong>sender</strong> = info@example.com, then <strong>sender-domain</strong> = example.com. The SPF record only allows the MX host to send for the domain.</li>
+<li>The mail host SPF is present <strong>in case</strong> the receiving MTA uses a reverse query to obtain the <strong>source-ip</strong> host name and then does a query for the SPF record of that host.</li>
+<li>If the domain contains multiple MX servers the domain SPF would stay the same but each mail host should have a mail host SPF/TXT RR.</li>
+</ol></div></div></div>
+<h4 id="example-2" class="reveal"><span class="l-en">Example 2</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>Example 2: Assumes the domain will send mail through an offsite mail server, for instance, an ISP:</p><pre><code>; zone file fragment for example.com
+$ORIGIN example.com.
+....
+             IN  MX 10  mail.offsite.com.
+; SPF stuff
+; domain SPF
+example.com. IN  TXT    &quot;v=spf1 include:offsite.com -all&quot;
+; the above could also have been written as either
+@            IN  TXT    &quot;v=spf1 include:offsite.com -all&quot;
+             IN  TXT    &quot;v=spf1 include:offsite.com -all&quot;
+; WARNING: offsite.com MUST have a valid SPF definition
+....
+</code></pre><p><strong>Notes:</strong></p><ol>
+<li>This format should be used IF AND ONLY IF you know that <strong>offsite.com</strong> has a valid SPF configuration.</li>
+<li><strong>include</strong> recurses (restarts) verification using the SPF records for offsite.com. Mail configuration changes are localised at offsite.com which may simplify administration.</li>
+<li><strong>include</strong> could have been replaced with <a href="#redirect">redirect</a>.</li>
+<li>In the case where <strong>offsite.com</strong> does NOT have an SPF TXT RR then an <strong>ip4</strong> variant can be used as a weak alternative. Assume, in the example above that the SMTP server of offsite.com is smtp.offsite.com (pretty creative!) whose IPv4 address is 192.168.3.7 then we could use the following SPF TXT formats:</li>
+</ol><p><code>; SPF stuff
+   ; domain SPF
+   example.com. IN  TXT    "v=spf1 ip4:192.168.3.7 -all"</code></p><p>The above is a weak alternative because <strong>offsite.com</strong> may in turn relay or send mail from other host names or even use other host domain names. It should be used only in extreme cases or when the ISPs mail architecture is well known.</p></div></div></div>
+<h4 id="example-3" class="reveal"><span class="l-en">Example 3</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>Example 3: Assumes we are the host for a number of virtual mail domains AND that we can send mail from any host in our subnet.</p><p>Zone file fragment for one of the virtual mail domains:</p><pre><code>; zone file fragment for vhost1.com
+$ORIGIN vhost1.com.
+....
+            IN  MX 10 mail.example.com.
+; SPF stuff
+; domain SPF
+vhost1.com. IN  TXT   &quot;v=spf1 include:example.com -all&quot;
+; the above could also have been written as either
+@           IN  TXT   &quot;v=spf1 include:example.com -all&quot;
+            IN  TXT   &quot;v=spf1 include:example.com -all&quot;
+....
+</code></pre><p><strong>Notes:</strong></p><ol>
+<li>The domain SPF is returned from a <strong>sender-domain</strong> query constructed from the <strong>sender</strong>'s email address. Thus, if the <strong>sender</strong> = info@vhost1.com, then <strong>sender-domain</strong> = vhost1.com. The SPF TXT RR recurses to the domain example.com for verification. That is, the receiving MTA will read the SPF TXT RR from example.com to verify the mail.</li>
+</ol><p>Zone file for example.com</p><pre><code>; zone file fragment for example.com
+....
+             IN  MX 10   mail.example.com.
+; SPF stuff
+; domain SPF - any host from
+; 192.168.0.1 to 192.168.0.30 (32 - bcast and mcast = 30)
+; can send mail
+example.com.  IN  TXT    &quot;v=spf1 ip4:192.168.0/27 -all&quot;
+; the above could have been written as either
+@             IN  TXT    &quot;v=spf1 ip4:192.168.0/27 -all&quot;
+              IN  TXT    &quot;v=spf1 ip4:192.168.0/27 -all&quot;
+
+....
+; defensive mail host SPF
+mail          IN  TXT    &quot;v=spf1 ip4:192.168.0/27 -all&quot;
+</code></pre><p><strong>Notes:</strong></p><ol>
+<li>This SPF record allows any host in the 32 address subnet which contains 192.168.0 to send mail for this and any host virtual domain, for instance, vhost1.com in the above example. NOTE: while /27 allows 32 IP addresses subnet rules remove 192.168.0.0 and 192.168.0.31 as the network and broadcast addresses respectively. [<a href="../../../tech/protocols/ip_classes.html">read more about IPv4 Classes</a>]</li>
+<li>The domain SPF is returned from a <strong>sender-domain</strong> query constructed from the <strong>sender</strong>'s email address. Thus, if the <strong>sender</strong> = info@example.com <strong>sender-domain</strong> = example.com.</li>
+<li>In the above scenario we could have used a slightly shorter version such as:</li>
+</ol><p><code>example.com. IN  TXT    "v=spf1 mx/27 -all"</code></p><p>This record has the same effect as <strong>a:192.168.0/27</strong> above but will cost a further DNS look up operation whereas the IP is already available.
+4. The above scenario relies on the fact that customers will only send mail via the domain example.com, that is, they will NOT send via another ISP at home or when travelling. If you are not sure if this is the case you can terminate the sequence with <strong>?all</strong> which says <strong>kinda pass (soft fail)</strong> and let the mail go through - perhaps using the <a href="dmarc.html">DMARC RR</a> to have such instances reported to you by the receiving MTA.
+5. If the domain contains multiple MX servers the domain SPF would stay the same but each mail host should have a defensive SPF record.</p></div></div></div>
+<h4 id="example-4" class="reveal"><span class="l-en">Example 4</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>Example 4: Assumes that the domain never sends mail from ANY location - ever. Typically you would do this to prevent bogus mail for everyone else - it is a supreme act of self-sacrifice!</p><pre><code>; zone file fragment for example.com
+; zone does NOT contain MX record(s)
+...
+; SPF stuff
+; domain SPF
+example.com. IN  TXT   &quot;v=spf1 -all&quot;
+; the above could have been written as either
+@            IN  TXT   &quot;v=spf1 -all&quot;
+             IN  TXT   &quot;v=spf1 -all&quot;
+....
+</code></pre><p><strong>Notes:</strong></p><ol>
+<li>This SPF test will always fail since the only condition it tests is the <strong>all</strong> which results in a <strong>fail</strong>.</li>
+<li>You will get a warm inner glow for the rest of your life if you implement this type of SPF TXT RR. We're talking a serious incentive here folks.</li>
+<li>If your domain does not receive mail then, due to the somewhat strange procedures defined in RFC 5321 (section 5), simply not publishing an <a href="../ch8/mx.html">MX RR</a> may still result in A/AAAA lookups thus generating unwanted and useless traffic. Instead a NULL MX RR should be published (see <a href="../apd/rfc7505.txt">RFC 7505</a> with the following format:.</li>
+</ol><p><code># zone file fragment for example.com
+   # which will not accept any incoming email
+   ...
+   $ORIGIN example.com.
+   ...
+   # NULL MX RR 
+   # the dot (.) signifies a null name
+   # and indicates definitively this domain cannot receive email
+   # use of zero in pref field indicates the highest preference
+   # This MUST be the only MX RR for this domain
+       MX  0 .
+   ...</code></p></div></div></div>
+<h4 id="example-5" class="reveal"><span class="l-en">Example 5</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>Example 5: Illustrates various macro expansion features:</p><pre><code>; zone file fragment for example.com
+$ORIGIN example.org.
+....
+            IN  MX 10 mail.example.com.
+; SPF records
+; domain SPF
+@       IN  TXT   &quot;v=spf1 exists:%{ir}.%{v}.arpa -all exp=badguy.example.com&quot;
+...
+badguy  IN  TXT  &quot;The email from %{s} using SMTP server at %{i} 
+                     was rejected by %{c} (%{r}) at %{t} because it failed 
+                     the SPF records check for the domain %{p}. 
+                     Please visit http://abuse.example.com/badguys.html
+                     for more information&quot;
+....
+</code></pre><p><strong>Notes:</strong></p><ol>
+<li>The badguy TXT above is split across multiple lines for presentation reasons only and should appear on a single line in the zone file.</li>
+<li>The <strong>exists:%{ir}.%{v}.arpa</strong> test is a great example BUT IT WILL NOT WORK (sigh!) because the <strong>exists</strong> type checks for an A RR, whereas a reverse lookup is defined using a <a href="../ch8/ptr.html">PTR RR</a>. But it does show the power of macro-expansion and we could not think of a better example or use. However, Stuart Gatham could and suggested using the reversed IP address in a <a href="dnsbl.html">DNS Black List (DNSBL)</a> as shown here:</li>
+</ol><p><code>@       IN  TXT   "v=spf1 exists:%{ir}.blacklist.example.com -all exp=badguy.example.com"</code></p><p>If using this method you may also want to change the text in the <strong>badguy.example.com</strong> record to reflect the new failure. Many thanks for the suggestion.</p><hr></div></div></div>
+  </article>
+  <nav class="pn"><a class="prev" href="serial.html"><small>上一篇 Previous</small><span class="l-en">HOWTO Fix SOA RR serial numbers</span><span class="l-zh">HOWTO Fix SOA RR serial numbers</span></a><a class="next" href="dkim.html"><small>下一篇 Next</small><span class="l-en">HOWTO define DKIM/ADSP RRs</span><span class="l-zh">HOWTO define DKIM/ADSP RRs</span></a></nav>
+  <footer class="foot">
+    <p>原著 © ZyTrax, Inc.《DNS for Rocket Scientists》，以 <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 授权；本站据 Internet Archive 2026-04-10 快照恢复，中文翻译与批注为衍生作品，同样以 CC BY-NC 4.0 发布，仅供非商业学习。</p>
+  </footer>
+</main>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" hidden><div class="sheet-grip"></div><div class="sheet-in" id="sheetIn"></div></div>
+<script src="../app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="bi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 5. Bind on Windows — DNS for Rocket Scientists</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script>
+(function(){try{var d=document.documentElement,l=localStorage.getItem('dnsbook-lang'),t=localStorage.getItem('dnsbook-theme');
+if(l)d.dataset.lang=l;if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;
+if(localStorage.getItem('dnsbook-side')==='closed')d.dataset.side='closed';}catch(e){}})();
+</script>
+</head>
+<body data-page="en-only">
+<a class="skip" href="#main">跳到正文</a>
+<header class="bar">
+  <button class="bracket" id="tocBtn" aria-controls="side" aria-expanded="false"><span>[</span> 目录 <span>]</span></button>
+  <a class="brand" href="../index.html">DNS for Rocket Scientists</a>
+  <div class="ctl">
+    <div class="seg" id="langSeg" role="radiogroup" aria-label="语言">
+      <i class="pill" aria-hidden="true"></i>
+      <button role="radio" data-v="bi">对照</button><button role="radio" data-v="zh">中</button><button role="radio" data-v="en">EN</button>
+    </div>
+    <button class="theme" id="themeBtn" aria-label="切换深浅色"><span data-v="light">Light</span> | <span data-v="dark">Dark</span></button>
+  </div>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<nav class="side" id="side" aria-label="目录">
+  <ol class="toc"><li class="d0"><a href="../index.html"><span class="l-en">DNS for Rocket Scientists</span></a></li><li class="d0"><a href="../todo.html"><span class="l-en">DNS for Rocket Scientists - To Do</span></a></li><li class="d0"><a href="../changelog.html"><span class="l-en">DNS for Rocket Scientists - Change Log</span></a></li><li class="d0"><a href="../ch1/index.html"><span class="l-en">Chapter 1 BoilerPlate &amp; Terminology</span></a></li><li class="d0"><a href="../ch2/index.html"><span class="l-en">2. DNS Concepts</span></a></li><li class="d0"><a href="../ch3/index.html"><span class="l-en">3. DNS Reverse Mapping</span></a></li><li class="d0"><a href="../ch4/index.html"><span class="l-en">4. DNS Configuration Types</span></a></li><li class="d0"><a href="index.html"><span class="l-en">Chapter 5. BIND (Berkeley Internet Name Domain)</span></a></li><li class="d1"><a href="win2k.html" aria-current="page"><span class="l-en">Chapter 5. Bind on Windows</span></a></li><li class="d0"><a href="../ch6/index.html"><span class="l-en">6. DNS Sample BIND Configurations</span></a></li><li class="d0"><a href="../ch7/index.html"><span class="l-en">7. &#x27;named.conf&#x27; Configuration</span></a></li><li class="d1"><a href="../ch7/queries.html"><span class="l-en">DNS BIND9 Query Statements</span></a></li><li class="d1"><a href="../ch7/xfer.html"><span class="l-en">DNS BIND Zone Transfers and Updates</span></a></li><li class="d1"><a href="../ch7/statements.html"><span class="l-en">7. List of Statements</span></a></li><li class="d1"><a href="../ch7/bind9_features.html"><span class="l-en">BIND9 - Features by Version</span></a></li><li class="d1"><a href="../ch7/acl.html"><span class="l-en">DNS BIND acl clause</span></a></li><li class="d1"><a href="../ch7/controls.html"><span class="l-en">DNS BIND controls clause</span></a></li><li class="d1"><a href="../ch7/include.html"><span class="l-en">DNS BIND &#x27;named.conf&#x27; include statement</span></a></li><li class="d1"><a href="../ch7/key.html"><span class="l-en">DNS BIND key Clause</span></a></li><li class="d1"><a href="../ch7/logging.html"><span class="l-en">DNS BIND9 logging Clause</span></a></li><li class="d1"><a href="../ch7/options.html"><span class="l-en">7. Options Clause</span></a></li><li class="d1"><a href="../ch7/server.html"><span class="l-en">DNS BIND Server Clause</span></a></li><li class="d1"><a href="../ch7/trusted_keys.html"><span class="l-en">ch7/trusted-keys.md</span></a></li><li class="d1"><a href="../ch7/view.html"><span class="l-en">DNS BIND view Clause</span></a></li><li class="d1"><a href="../ch7/zone.html"><span class="l-en">DNS BIND zone clause</span></a></li><li class="d1"><a href="../ch7/rpz.html"><span class="l-en">BIND9 - Response Policy Zone Configuration</span></a></li><li class="d0"><a href="../ch8/index.html"><span class="l-en">Chapter 8. DNS Resource Records (RRs)</span></a></li><li class="d1"><a href="../ch8/include.html"><span class="l-en">$INCLUDE Directive</span></a></li><li class="d1"><a href="../ch8/origin.html"><span class="l-en">Chapter 8 - $ORIGIN Directive</span></a></li><li class="d1"><a href="../ch8/generate.html"><span class="l-en">$GENERATE Directive</span></a></li><li class="d1"><a href="../ch8/a.html"><span class="l-en">IPv4 Address Record (A)</span></a></li><li class="d1"><a href="../ch8/aaaa.html"><span class="l-en">IPv6 Address Record (AAAA)</span></a></li><li class="d1"><a href="../ch8/cname.html"><span class="l-en">Canonical Name Record (CNAME)</span></a></li><li class="d1"><a href="../ch8/dname.html"><span class="l-en">DNAME - Redirection in the DNS</span></a></li><li class="d1"><a href="../ch8/hinfo.html"><span class="l-en">System Information Record (HINFO)</span></a></li><li class="d1"><a href="../ch8/key.html"><span class="l-en">Public Key Record (KEY)</span></a></li><li class="d1"><a href="../ch8/mx.html"><span class="l-en">Mail Exchange Record (MX)</span></a></li><li class="d1"><a href="../ch8/naptr.html"><span class="l-en">Name Authority Pointer (NAPTR) RR</span></a></li><li class="d1"><a href="../ch8/ns.html"><span class="l-en">Name Server Record (NS)</span></a></li><li class="d1"><a href="../ch8/ptr.html"><span class="l-en">Pointer Record (PTR)</span></a></li><li class="d1"><a href="../ch8/sig.html"><span class="l-en">Signature Record (SIG)</span></a></li><li class="d1"><a href="../ch8/soa.html"><span class="l-en">Start of Authority Resource Record (SOA RR)</span></a></li><li class="d1"><a href="../ch8/srv.html"><span class="l-en">Services Record (SRV)</span></a></li><li class="d1"><a href="../ch8/txt.html"><span class="l-en">Text Record (TXT)</span></a></li><li class="d0"><a href="../ch9/index.html"><span class="l-en">Chapter 9. HOWTOs</span></a></li><li class="d1"><a href="../ch9/rr.html"><span class="l-en">HOWTO - Configure Load Balancing</span></a></li><li class="d1"><a href="../ch9/suppress.html"><span class="l-en">HOWTO support http://example.com</span></a></li><li class="d1"><a href="../ch9/subdomain.html"><span class="l-en">HOWTO - Configure Sub-domains (a.k.a subzones)</span></a></li><li class="d1"><a href="../ch9/delegate.html"><span class="l-en">HOWTO - Delegate a Sub-domain (a.k.a. subzone)</span></a></li><li class="d1"><a href="../ch9/mail.html"><span class="l-en">HOWTO - Configure Mail Servers fail-over</span></a></li><li class="d1"><a href="../ch9/serial.html"><span class="l-en">HOWTO Fix SOA RR serial numbers</span></a></li><li class="d1"><a href="../ch9/spf.html"><span class="l-en">HOWTO - Define an SPF Record</span></a></li><li class="d1"><a href="../ch9/dkim.html"><span class="l-en">HOWTO define DKIM/ADSP RRs</span></a></li><li class="d1"><a href="../ch9/dhcp.html"><span class="l-en">DNS - DDNS with DHCPv4 and DHCPv6</span></a></li><li class="d1"><a href="../ch9/dnsbl.html"><span class="l-en">DNSBL (DNS Black List)</span></a></li><li class="d1"><a href="../ch9/redirect.html"><span class="l-en">Chapter 9. HOWTO redirect zones</span></a></li><li class="d1"><a href="../ch9/rpz.html"><span class="l-en">BIND9 - Configuring a DNS firewall with RPZ</span></a></li><li class="d0"><a href="../ch10/index.html"><span class="l-en">Chapter 10. DNS Diagnostics and Tools</span></a></li><li class="d0"><a href="../ch13/index.html"><span class="l-en">Chapter 13. Security</span></a></li><li class="d0"><a href="../ch15/index.html"><span class="l-en">Chapter 15 DNS Messages</span></a></li><li class="d0"><a href="../appendices.html"><span class="l-en">Appendices</span></a></li><li class="d0"><a href="../apa/index.html"><span class="l-en">Appendix A: Notes, Tips and Explanations</span></a></li><li class="d1"><a href="../apa/ttl.html"><span class="l-en">Time-to-Live (TTL) Values</span></a></li><li class="d1"><a href="../apa/origin.html"><span class="l-en">$ORIGIN, @ and blank Substitution</span></a></li><li class="d1"><a href="../apa/dot.html"><span class="l-en">The DOT in a Zone File</span></a></li><li class="d1"><a href="../apa/zones.html"><span class="l-en">Zones and Zone files</span></a></li><li class="d1"><a href="../apa/query.html"><span class="l-en">DNS Queries</span></a></li><li class="d1"><a href="../apa/resolver.html"><span class="l-en">Resolvers</span></a></li><li class="d1"><a href="../apa/referral.html"><span class="l-en">DNS Referrals</span></a></li><li class="d1"><a href="../apa/resource.html"><span class="l-en">Resource Records</span></a></li><li class="d1"><a href="../apa/conf.html"><span class="l-en">BIND: named.conf file</span></a></li><li class="d1"><a href="../apa/classless.html"><span class="l-en">Classless Routing Overview</span></a></li><li class="d0"><a href="../apb.html"><span class="l-en">Appendix B:</span></a></li><li class="d0"><a href="../apc/index.html"><span class="l-en">Appendix C: DNS Resources</span></a></li><li class="d0"><a href="../apd/index.html"><span class="l-en">Appendix D: DNS and Relevant RFCs</span></a></li><li class="d0"><a href="../apb/index.html"><span class="l-en">Appendix B: Domains and Registration</span></a></li><li class="d0"><a href="../ch12/index.html"><span class="l-en">Chapter 12. BIND API(s)</span></a></li><li class="d0"><a href="../info/index.html"><span class="l-en">DNS Articles and Information</span></a></li></ol>
+</nav>
+<main id="main" class="main">
+  <article class="doc">
+    <h1 class="title"><span class="l-en">Chapter 5. Bind on Windows</span></h1>
+    <div class="unit reveal"><div class="src"><div class="l-en"><ol>
+<li><a href="index.html#fbsd">FreeBSD Install (4.x and 5.x)</a></li>
+<li><a href="index.html#fc2">Linux Install (Fedora Core 2)</a></li>
+<li><a href="#win-7">Windows Install - Windows 10/7</a></li>
+<li><a href="#win2k">Windows Install NT 4.0</a></li>
+<li><a href="#2k">Windows Install Win 2000 Server</a></li>
+</ol></div></div></div>
+<h2 id="windows-10-7-installation" class="reveal"><span class="l-en">Windows 10/7 Installation</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>This section describes installation of BIND 9.7.2-P2 under Windows 10 and 7 Home Premium (64 bit) on a modestly powered laptop using the standard binary package - but applies to all later releases as well (Note: Installation updated to BIND 9.10.4-P1). It is presented here in the hope that it will encourage readers to explore BIND 9 on the nearly ubiquitous platform and especially since some of the changes in procedure illustrated reflect current Windows architectural changes (especially in the area of security practices) and therefore are likely to be more useful over time. The installation process was found to be fast and, relatively, simple.</p><p><strong>Note:</strong> Many people - especially those who like to experiment - lose patience with the User Account Control (UAC) features of modern Windows platforms (Vista, Server 2008+, 7 and 10 - we will mercifully draw a veil over Windows 8) and turn it off completely. This is entirely a matter of choice and taste. The system used to illustrate the installation uses an unmodified Windows 10/7 UAC. There is no need to sacrifice UAC capabilities in order to install and use BIND 9.</p><p><strong>A troglodyte's lament and apology:</strong> Windows 10/7 have many features to allow customization of displays and menus. Consequently some of the screens displayed may not look exactly like those on another system. Notes are supplied where there is a high likelihood this may be the case. The Windows 10/7 configuration perhaps reflects the author's attempts to make all Windows systems look as much as possible like a much-missed, frozen-in-time, Windows NT 4.0 system he used for many years before being, reluctantly, dragged into the current era.</p><ol>
+<li>Download the latest stable version of Bind from the ISC site ( <a href="https://www.isc.org/downloads/">www.isc.org/downloads</a> - expand the BIND tab and select the lastest stable 32 or 64 bit version as you choose and unzip it into any suitable temporary location, for example, c:\temp\bind.</li>
+<li>There is a file called readme1st.txt with the distribution that provides some useful information about the installation. In particular it mentions that BIND (or named.exe) will run as a service on Windows and will require a user account called <strong>named</strong> with specific permissions. The install process will create the required account and basic permissions.</li>
+<li>In the temporary directory (c:\temp\bind), find and right-click BindInstall.exe, which will display the screen shown:</li>
+</ol><p><img alt="Win 7 run as administrator" src="win_7_1.jpg"></p><p>From the popup window select 'Run as administrator' to provide the right permissions required for the installation.
+4. BIND 9 install will display the screen shown below:</p><p><img alt="Bind9 install" src="win_7_2.jpg"></p><p>The password entry is mandatory with the default <strong>named</strong> account. The readme1st.txt file contains descriptions of other accounts that may not require a password if you wish to experiment. The test installation used the default Service Account Name as shown above. The default install directory is C:\Program Files\ISC BIND 9. Do not check the box labeled Start BIND Service after Install. The Tools Only box works as advertised - leave it unchecked for this install - unless, of course, you only want the tools and not the DNS server. Click the Install button.</p><p><strong>Notes:</strong></p><ol>
+<li>Since dinosaurs roamed the earth BIND on Windows was installed into %SYSTEM ROOT%\dns (typically C:\windows\sysWOW64\dns on 64 bit windows). At some point in BIND 9.10's evolution this changed to use C:\Program Files\ISC BIND 9 (C:\Program Files (x86)\ISC BIND 9 if a 32 bit BIND install is done on a Windows 64 bit platform). The notes below have been updated to relect this new location (existing installations which pre-date the change will still use C:\windows\sysWOW64\dns).</li>
+<li>The install process creates a user account, if using AD then the created password has to be compatible with any defined AD password policy for account creation.</li>
+<li>Use Windows Explorer to navigate to the directory called C:\Program Files\ISC BIND 9\etc (C:\Program Files(x86)\ISC BIND 9\etc if using a 32 bit BIND install on a 64 bit windows platform). Place or create the master.localhost, localhost.rev, named.conf and root.servers files in the C:\Program Files\ISC BIND 9\etc subdirectory. (If the 32 bit version of BIND was installed on a Windows 64 bit platform the paths should be modified to be C:\Program Files (x86)\ISC BIND 9\etc.) The named.conf file is a standard resolver (Caching-only DNS Server) modified to reflect the Windows path values in the installation and shown below. BIND will accept either Windows or Unix line termination conventions.</li>
+</ol><p>```
+   // generated by ME
+   // CACHING NAME SERVER for WINDOWS 
+   //  Oct 2016
+   //  a. changed directory statement to windows format
+   //  b. changed location of log file to named\log\named.log
+   //   c. changed location of all zone files to named\zones
+   //   d. added pid-file directive in named\run\named.pid
+   options {
+     directory "C:\Program Files\ISC BIND 9\etc";
+     // version added for security, otherwise may be able
+     // to exploit known weaknesses
+     version "not currently available";
+     pid-file "named.pid";
+     recursion yes;
+     // the following statement closed the server but limits
+     // limits queries to the location PC only
+     // alternatively use allow-recursion {192.188.2/24;}; (change IP as required) 
+     // or allow-recursion {"localnets"}; if your netmask is appropriate
+     listen-on {127.0.0.1;};
+   };</p><p>// log to named.log events from info UP in severity (no debug)
+   // defaults to use 3 files in rotation
+   // failure messages up to this point are in the event log
+     logging{
+     channel my_log{
+       file "named.log" versions 3 size 250k;
+       severity info;
+     };
+     category default{
+       my_log;
+     };
+   };
+   zone "." {
+     type hint;
+     file "root.servers";
+   };</p><p>zone "localhost" in{
+     type master;
+     file "master.localhost";
+     allow-update{none;};
+   };
+   zone "0.0.127.in-addr.arpa" in{
+     type master;
+     file "localhost.rev";
+     allow-update{none;};
+   };
+   ```
+6. Windows 10/7 uses the NTFS filesystem and assuming the PID and log files are written to the installed directories no further permissions need to be set. Writing PID and log files into the /etc subdirectory may offend the aesthetic values of certain readers but has the merit of requiring the minimal work - always an important consideration. If the reader is still offended by this gross breach of normal *nix practice then appropriately named subdirectories can be created - but permissions will need to be added to allow the named account to write to these locations. The broad principle of setting permissions is shown in the next section.
+7. If the UAC system denies you access to the Windows, Program Files (Program Files (x86)), sysWOW64 or other required directories for adding or modifying files then you will need to change permission. One method of doing this is illustrated. Select the required directory (directory, right-click, and from the pop-up menu click Properties. This will display a tabbed window from which the Security tab should be selected. Select the Users account (secondary description will reflect the name of the users PC) and confirm that Full Control (or Write as a minimum) is enabled as shown:</p><p><img alt="Windows 7 add users and permissions" src="win_7_3.jpg">
+8. If the required permissions are not available click the Edit button, again select the Users account and then add the required permissions (see below). Finally, click OK. Windows will prompt with a warning along the lines that the sun will fall out of the sky if you continue, but in spite of that just click OK:</p><p><img alt="Windows 7 add users and permissions" src="win_7_4.jpg">
+9. BIND installs software to a nonstandard location. To use diagnostic tools such as dig and other command-line tools, the full path will be required (good fun if you enjoy typing) or the Windows path environment variable can be changed to include the BIND installation directory. You can then forget where the BIND tools are installed! The path variable can be set using the following procedure. Select Start-&gt; Control Panel -&gt;System -&gt;Advanced System Settings. In the resulting window select the advanced tab and click Environmental Variables (see below). If you enjoy typing long paths at the command prompt you can ignore this item.</p><p><img alt="Windows 7 environmental variables" src="win_7_5.jpg"></p><p>On the resulting screen select the path variable in the lower widow and click Edit. At the end of the line add the following ;C:\Program Files\ISC BIND 9\bin (or ;C:\Program Files (x86)\ISC BIND 9\bin for 32-bit BIND install on a Windows 64 bit platform) and click OK. (In Windows 10 the path is displayed more conveniently as a series of line items. Clicking the New Button (on the right of the window) will generate an empty new line to accomodate the above path.) See below:</p><p><img alt="Windows 7 environmental variables" src="win_7_6.jpg"></p><p><strong>Note:</strong> The path separator on Windows is a semicolon, not a colon, as in the Unix world. Setting the path has the effect of automatically locating, say, dig or nsupdate. However, there is a Windows version of nslookup that will be found first. Using the BIND version of nslookup either requires a full path command, such as C:\Program Files\ISC BIND 9\bin\nslookup.exe (or C:\Program Files (x86)\ISC BIND 9\bin\nslookup.exe for a 32-bit BIND install on a Windows 64 bit platform) when running it from the command line. Alternatively, the preceding path directive can be placed first in the path list, which, in turn, has the disadvantage that it will add an extra check for all other program loading operations that use normal Windows locations.
+10. As both a test of the success of the path change operation and in order to add the required rndc key file prior to staring bind run rndc-confgen from a command prompt. Click the Start icon and then click the Run button (if the run button is not present it may be added by right-clicking the Start icon, selecting Properties and then Customize from the Start Menu tab - all kinds of interesting goodies are also available using this procedure). At the run prompt type cmd and OK. At the resulting command prompt (aka DOS Box) enter rndc-confgen -a to write the rndc.key file as shown below:</p><p><img alt="Windows 7 rndc-confgen" src="win_7_7.jpg">
+11. Now the installation is ready to replace the normal Windows 10/7 DNS Client with the BIND 9 version. Click the Start icon, click Administrative Tools (or Start -&gt;Control Panel -&gt;Administrative Tools) and select Services. At the resulting screen find and right-click the DNS Client entry, then click Properties. The screen shown below will be displayed:</p><p><img alt="Windows 7 services" src="win_7_8.jpg"></p><p>Select Manual (or Disabled) from the drop down box, then click the Stop button. Finally, click OK to close the window. At this point the PC has no DNS service and any applications that depend on it will fail temporarily until we start the BIND 9 replacement service.
+12. Find and select the service named ISC BIND, right-click and click the Start menu item as shown below:</p><p><img alt="Windows 7 start BIND 9 service" src="win_7_9.jpg">
+13. Finally, the PC may need to be configured to use the local DNS service other than one which may have been allocated by DHCP or a similar service. Click the Start icon -&gt; Control Panel -&gt; Network and Sharing Center, then from the resulting window select Local Area Network and click Properties. See Figure below:</p><p><img alt="Windows 7 network properties" src="win_7_10.jpg"></p><p>From the properties screen select Internet Protocol Version 4 (TCP/IPv4) then click Properties. See below:</p><p><img alt="Windows 7 TCP/IP services" src="win_7_11.jpg"></p><p>In the TCP/IPv4 Properties window click the radio button 'Use the following DNS server addresses', then enter the IPv4 address of the PC or more simply, as shown, its loopback or local address 127.0.0.1 (see below). Click OK to dismiss all previous windows and we are now fully operational using a BIND 9 caching resolver (assuming use of the named.conf file shown previously - though any configuration can be used depending on local needs).</p><p><img alt="Windows 7 TCP/IP services" src="win_7_12.jpg">
+14. To fully test the server, it is necessary to reboot. When the server has rebooted, use Event Viewer to check the Applications log for failure messages, and then use Task Manager to check that the ISC BIND service started up (it loads as named.exe).</p><p>Installing BIND on Windows is a simple task requiring some modest user intervention. The entire process takes less than 10 minutes. If you need or want consistency of DNS for maintenance and other purposes across mixed Windows, Unix, Linux, or BSD environments, using BIND is the only solution. As a happy side benefit, you also get dig, nsupdate, rndc, nsupdate and other tools, meaning that you can diagnose, update, and control BIND installations on other OS platforms from a Windows desktop, laptop or server.</p></div></div></div>
+<h2 id="winnt-4-0-and-win2k-installation" class="reveal"><span class="l-en">WinNT 4.0 and Win2k Installation</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p><strong><Obsolete Historical Information></strong> Left in to remind us what the world used to look like when we were young and innocent (well perhaps not that innocent...).</p><p>We decided that it was time to try out BIND 9 on our aging NT 4.0 desktops and a Win2000 server that we keep around for some light relief. We primarily wanted to use dig consistently across all our systems so that we could forget <em>nslookup</em> and this seemed like the ideal way to do it as well as provide some local DNS cache services on all our remaining NT 4.0 desktops. We had a couple of problems mostly due to BIND's normal paucity of documentation. Still, it's good to see that some things in life don't change.</p><p><strong>Note:</strong></p><ol>
+<li>As of BIND 9.3.2 NT 4.0 is no longer supported by ISC BIND releases. That's the bad news, the good news is Windows XP and Server 2003 are now supported. So you can read about NT 4.0 installation just like you would a history book - stuff that happened in the past or skip to <a href="#2k">Windows 2000 install</a> or <a href="#win-7">Windows 7 install</a> if you subscribe to the theory that 'history is bunk'.</li>
+<li>New Windows installers now offer a 'tools only' installation option. However, if you want to put the tools on a USB stick it may be quicker to just download the installer, unzip and copy whatever tools you require, such as dig.exe, and the following addition files: libbind9.dll, libdns.dll, libisc.dll, libisccfg.dll and liblwres.dll onto your USB stick thingy. With the USB thingy clutched in your hot sticky fingers you are good to go.</li>
+</ol></div></div></div>
+<h2 id="install-on-nt-4-0" class="reveal"><span class="l-en">Install on NT 4.0</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>If anyone remembers NT 4.0, this may be of historical interest, Alternatively, to others it may bring back memories of when the world, and they, were young and innocent. Did we really say that?</p><p>We took a low risk approach to set up a simple caching DNS server and defaulted everything. This was what we did:</p><ol>
+<li>We down-loaded Bind 9.3.0.zip from the ISC site and unzipped it into a temporary location. So far so good.</li>
+<li>We found the <readme1st.txt> file in the temporary install directory and took the 15 seconds required to read this copious document. The most interesting thing at this point is that Bind9 is going to run as an NT service and that it appears it will require a unique NT account, passwords and special permissions. Very unwindows like.</li>
+<li>From here on out we are logged in as a local administrator on the NT 4.0 PC.</li>
+<li>We added a new user account called <strong>named</strong> (the default assumed by the BIND install) using Start-&gt;programs-&gt;administrative tools-&gt;user manager. Entered passwords and set <em>user can't change password</em> and <em>password never expires</em> options. Otherwise it's a normal account so far - but it requires NT service logon capabilities. So we have a little more work to do. We subsequently installed BIND 9 on <a href="#2k">Windows 2000</a> and discovered the install process will create the required <strong>named</strong> account automatically so you can bypass this step.</li>
+<li>In User Manager select <em>User Rights</em> from <em>Policies</em> menu, check the <em>Show Advanced User Rights</em> and then find and select the <em>log on as a service</em> right and click the <em>Add</em> button.</li>
+<li>Select the local PC if you are working in a domain and because, by default, it only shows the groups click <em>Show Users</em> then select the <em>named</em> account and click the <em>Add</em> button on this window to assign the <em>log on as a service</em> to the <em>named</em> account. We did not remove any rights so we suspected the BIND install would object during the install because the readme1st.txt file suggests that if there any more permissions than the <strong>one</strong> required (<em>log on as a service</em>) it will send you a little message. If you are allergic to messages and have a couple of minutes to spare you can remove the excess rights. We didn't - we love chatty messages and were quite looking forward to it! Kill all the User Manager windows and we're done with this phase. Again as we subsequently discovered the install process automatically creates the relevant account with the correct permissions.</li>
+<li>Back to our temporary directory and double click the BindInstall.exe and up pops this screen:</li>
+</ol><p><img alt="Bind9 Install screen" src="../../../images/bind9_install.jpg"></p><p>We just added the password for the <em>named</em> account and noted in passing that the default install directory is c:\Winnt\system32\dns (or %SystemRoot%\system32\dns in windows terms) and clicked the <em>Install</em> button. The install appeared to run like a dream. And yes, we got our little message about too many permissions. It was the highlight of the install. <strong>Note:</strong> We did not check the box labelled <em>Start BIND Service after Install</em>, we have some more stuff to do before run the service.
+8. We set up a directory called c:\Winnnt\system32\dns\etc\named and then created three sub-directories called run, zones and log. You can do this anywhere but we were a little suspicious of Bind9's ability to figure out Windows paths so we did it this way.</p><p>We placed our master.localhost, localhost.rev and root.servers files in the zones sub-directory and the named.conf file below into the %SystemRoot%\system32\dns\etc directory.</p><p>```
+   // generated by ME
+   // CACHING NAME SERVER for NT 4.0
+   // 1. dec 2004
+   //   a. changed directory statement to windows format
+   //   b. changed location of log file to named\log\named.log
+   //   c. changed location of all zone files to named\zones
+   //   d. added pid-file directive in named\run\named.pid
+   options {
+    directory "C:\Winnt\system32\dns\etc";
+    // version added for security otherwise may be able to exploit known weaknesses 
+    version "not currently available";
+    pid-file "named\run\named.pid";
+    recursion yes;
+   };</p><p>// log to named\log\named.log events from info UP in severity (no debug)
+   // defaults to use 3 files in rotation
+   // failure messages up to this point are in the event log
+    logging{
+    channel my_log{
+        file "named\log\named.log" versions 3 size 250k;
+        severity info;
+    };
+    category default{
+        my_log;
+    };
+   };
+   zone "." {
+    type hint;
+    file "named\zones\root.servers";
+   };</p><p>zone "localhost" in{
+    type master;
+    file "named\zones\master.localhost";
+    allow-update{none;};
+   };
+   zone "0.0.127.in-addr.arpa" in{
+    type master;
+    file "named\zones\localhost.rev";
+    allow-update{none;};
+   };
+   ```
+9. We used windows explorer to give the account <em>named</em> full control over the directory c:\Winnt\system32\dns with the <em>inherit</em> property set so all lower directories pick up the same permissions. The install process does not set permissions - as we subsequently discovered on Windows 2000 - so this step is essential.
+10. We are lazy and forgetful so decided to add the BIND9 bin directory (%SystemRoot%\system32\dns\bin) to the Windows path since we are going to use <em>dig</em> for sure on a regular basis and in a couple of days we will have forgotten where is it - scrub that idea - in a couple of hours we will have forgotten where it is. So Start-&gt;settings-&gt;control panel-&gt;system and check the environment tab. Find and click the Path and <strong>Add</strong> the following (or wherever your BIND9 bin directory is).</p><p><code>;%SystemRoot%\system32\dns\bin</code></p><p>Click <em>Set</em> and exit. <strong>Note:</strong> the separator on windows is a semi-colon not a colon as in the *nix world. Cost us 10 minutes with a magnifying glass to fix that one.</p><ul>
+<li>Time to start the service. Start-&gt;settings-&gt;control panel-&gt;services. Select ISC BIND and try and start it. It failed for us with a login error. So we re-entered the password (using <em>User Manager</em>) and tried again and it worked. The standard install is set for automatic start so we re-booted the PC and checked that <em>named.exe</em> was started with <em>Task Manager</em>. It was.<ul>
+<li>Finally we opened a dos box and tried a dig command. Seemed to run a bit slowly but we got our results. And yes we had already forgotten where we installed bind. Thank goodness we set the path variable.</li>
+</ul>
+</li>
+</ul><p>We have not used the service frequently but we were pleasantly surprised at how easy it was to install. Task Manager shows about 380K of memory usage which is by no means excessive. If you want consistently of DNS across a mixed Windows and *nix environment using BIND is the only way to do it.</p><p><a href="#contents"><img alt="Up Arrow" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h2 id="win2k-installation" class="reveal"><span class="l-en">Win2k Installation</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>This section describes installation of BIND 9.3.0 on Windows 2000 server.</p><p>Having setup BIND on NT 4.0 we decided to install BIND on a server - again as a simple caching server. This was what we did:</p><ol>
+<li>We down-loaded Bind 9.3.0.zip from the ISC site and unzipped it into a temporary location. So far so good.</li>
+<li>We found the <readme1st.txt> file in the temporary install directory and took the 15 seconds required to read this copious document. The most interesting thing at this point is that Bind9 is going to run as an NT service and that it appears it will require a unique NT account, passwords and special permissions. The install process creates the required account but we manually set the account up under <a href="#nt4">NT 4.0</a> entirely due to a misplaced mistrust in BIND's install process and because the documentation did not tell us it would do so.</li>
+<li>In our temporary directory we double clicked BindInstall.exe and up pops this screen:</li>
+</ol><p><img alt="Bind9 Install screen" src="../../../images/bind9_install.jpg"></p><p>The password entry is optional - you can leave it blank or not as you choose - we left it blank (but see <a href="#nt4">NT 4.0</a>). We noted in passing that the default install directory is c:\Winnt\system32\dns (or %SystemRoot%\system32\dns in windows terms) and clicked the <em>Install</em> button. The install appeared to run like a dream. We did not check the box labelled <em>Start BIND Service after Install</em>, we have some more stuff to do before run the service.
+4. We set up a directory called c:\Winnnt\system32\dns\etc\named and then created three sub-directories called run, zones and log. You can do this anywhere but we were a little suspicious of Bind9's ability to figure out Windows paths so we did it this way.</p><p>We placed our master.localhost, localhost.rev and root.servers files in the zones sub-directory and the named.conf file below into the %SystemRoot%\system32\dns\etc directory.</p><p>```
+   // generated by ME
+   // CACHING NAME SERVER for NT 4.0
+   // 1. dec 2004
+   //   a. changed directory statement to windows format
+   //   b. changed location of log file to named\log\named.log
+   //   c. changed location of all zone files to named\zones
+   //   d. added pid-file directive in named\run\named.pid
+   options {
+    directory "C:\Winnt\system32\dns\etc";
+    // version added for security otherwise may be able to exploit known weaknesses 
+    version "not currently available";
+    pid-file "named\run\named.pid";
+    recursion yes;
+   };</p><p>// log to named\log\named.log events from info UP in severity (no debug)
+   // defaults to use 3 files in rotation
+   // failure messages up to this point are in the event log
+    logging{
+    channel my_log{
+        file "named\log\named.log" versions 3 size 250k;
+        severity info;
+    };
+    category default{
+        my_log;
+    };
+   };
+   zone "." {
+    type hint;
+    file "named\zones\root.servers";
+   };</p><p>zone "localhost" in{
+    type master;
+    file "named\zones\master.localhost";
+    allow-update{none;};
+   };
+   zone "0.0.127.in-addr.arpa" in{
+    type master;
+    file "named\zones\localhost.rev";
+    allow-update{none;};
+   };
+   ```
+5. We used windows explorer to give the account <em>named</em> everything except full control over the directory c:\Winnt\system32\dns with the <em>inherit</em> property set so all lower directories pick up the same permissions. This is essential to avoid permission errors when you start the BIND service.</p><p>Select the BIND install directory (this shows the default in c:\%SystemRoot%\system32\dns)in Windows Explorer:</p><p><img alt="Bind9 directory permissions" src="../../../images/dns_3.jpg"></p><p>Right click <em>properties</em> then <em>permissions</em> and find and select the named account and <em>Add</em>:</p><p><img alt="Bind9 directory permissions" src="../../../images/dns_4.jpg"></p><p>Add all permissions except full control and leave the <em>inherit</em> check box set (the default):</p><p><img alt="Bind9 directory permissions" src="../../../images/dns_5.jpg">
+6. We are lazy and forgetful so decided to add the BIND9 bin directory (%SystemRoot%\system32\dns\bin) to the Windows path since we are going to use <em>dig</em> for sure on a regular basis and in a couple of days we will have forgotten where is it - scrub that idea - in a couple of hours we will have forgotten where it is. So Start-&gt;settings-&gt;control panel-&gt;system:</p><p><img alt="Bind9 path variable" src="../../../images/path_0.jpg"></p><p>Click Environment Variables from the Advanced tab:</p><p><img alt="Bind9 directory permissions" src="../../../images/path_1.jpg"></p><p>Find and double click the path line and <strong>Add</strong> the following (or wherever your BIND9 bin directory is located):</p><p><img alt="Bind9 directory permissions" src="../../../images/path_2.jpg"></p><p>Click <em>OK</em> and exit. <strong>Note:</strong> the separator on windows is a semi-colon not a colon as in the *nix world. Cost us 10 minutes with a magnifying glass to fix that one.
+7. Time to start the BIND service. This is a Server so the standard Windows DNS services is activated by default. First we have to disable it using Computer Management; expand <em>Services and Applications</em> then double click <em>Services</em> and find DNS Server:</p><p><img alt="Bind9 Services" src="../../../images/dns_1.jpg"></p><p>Double click DNS Server and disable the service then click <em>Stop</em> then <em>OK</em>:</p><p><img alt="Bind9 Services" src="../../../images/dns_2.jpg"></p><p>Find and double click ISC BIND:</p><p><img alt="Bind9 Services" src="../../../images/dns_7.jpg"></p><p>Double click ISC BIND and click <em>Start</em> (the service is set to <em>Automatic</em> by default which means it will load on start-up:</p><p><img alt="Bind9 Services" src="../../../images/dns_6.jpg"></p><p>Any errors will be logged under <em>Applications</em> in the <em>Event Log</em>.
+8. Finally we opened a DOS box (Start-&gt;run-&gt;cmd) and tried a dig command:</p><p><code>dig @192.168.2.2 example.com any</code></p><p>Seemed to run a bit slowly but we got our results. And yes, we had already forgotten where we installed bind. Thank goodness we set the path variable.</p><p><strong>Note:</strong> The @192.168.2.2 is required to force use of the local service irrespective of the TCP configuration.
+9. We changed the DNS settings to use the local DNS service (Start-&gt;Control Panel-&gt;Network and dial-up Connections-&gt;select Local LAN-&gt;Properties-&gt;find and double click Internet TCP/IP) and re-booted the PC. We used <em>Task Manager</em> to check that the ISC BIND service started-up (is loads as <em>named.exe</em>):</p><p><img alt="Bind9 Services" src="../../../images/dns_8.jpg"></p><p>We were pleasantly surprised at how easy it was to install. If you want consistently of DNS for maintenance and other purposes across a mixed Windows and *nix environment using BIND is the only way to do it. As serious side benefit you get <em>dig</em> and other tools as a bonus.</p><p><a href="#contents"><img alt="Up Arrow" src="../../../images/go_up.gif"></a></p><hr></div></div></div>
+  </article>
+  <nav class="pn"><a class="prev" href="index.html"><small>上一篇 Previous</small><span class="l-en">Chapter 5. BIND (Berkeley Internet Name Domain)</span><span class="l-zh">Chapter 5. BIND (Berkeley Internet Name Domain)</span></a><a class="next" href="../ch6/index.html"><small>下一篇 Next</small><span class="l-en">6. DNS Sample BIND Configurations</span><span class="l-zh">6. DNS Sample BIND Configurations</span></a></nav>
+  <footer class="foot">
+    <p>原著 © ZyTrax, Inc.《DNS for Rocket Scientists》，以 <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 授权；本站据 Internet Archive 2026-04-10 快照恢复，中文翻译与批注为衍生作品，同样以 CC BY-NC 4.0 发布，仅供非商业学习。</p>
+  </footer>
+</main>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" hidden><div class="sheet-grip"></div><div class="sheet-in" id="sheetIn"></div></div>
+<script src="../app.js" defer></script>
+</body>
+</html>

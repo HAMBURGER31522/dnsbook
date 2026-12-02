@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="bi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 15 DNS Messages — DNS for Rocket Scientists</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script>
+(function(){try{var d=document.documentElement,l=localStorage.getItem('dnsbook-lang'),t=localStorage.getItem('dnsbook-theme');
+if(l)d.dataset.lang=l;if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;
+if(localStorage.getItem('dnsbook-side')==='closed')d.dataset.side='closed';}catch(e){}})();
+</script>
+</head>
+<body data-page="en-only">
+<a class="skip" href="#main">跳到正文</a>
+<header class="bar">
+  <button class="bracket" id="tocBtn" aria-controls="side" aria-expanded="false"><span>[</span> 目录 <span>]</span></button>
+  <a class="brand" href="../index.html">DNS for Rocket Scientists</a>
+  <div class="ctl">
+    <div class="seg" id="langSeg" role="radiogroup" aria-label="语言">
+      <i class="pill" aria-hidden="true"></i>
+      <button role="radio" data-v="bi">对照</button><button role="radio" data-v="zh">中</button><button role="radio" data-v="en">EN</button>
+    </div>
+    <button class="theme" id="themeBtn" aria-label="切换深浅色"><span data-v="light">Light</span> | <span data-v="dark">Dark</span></button>
+  </div>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<nav class="side" id="side" aria-label="目录">
+  <ol class="toc"><li class="d0"><a href="../index.html"><span class="l-en">DNS for Rocket Scientists</span></a></li><li class="d0"><a href="../todo.html"><span class="l-en">DNS for Rocket Scientists - To Do</span></a></li><li class="d0"><a href="../changelog.html"><span class="l-en">DNS for Rocket Scientists - Change Log</span></a></li><li class="d0"><a href="../ch1/index.html"><span class="l-en">Chapter 1 BoilerPlate &amp; Terminology</span></a></li><li class="d0"><a href="../ch2/index.html"><span class="l-en">2. DNS Concepts</span></a></li><li class="d0"><a href="../ch3/index.html"><span class="l-en">3. DNS Reverse Mapping</span></a></li><li class="d0"><a href="../ch4/index.html"><span class="l-en">4. DNS Configuration Types</span></a></li><li class="d0"><a href="../ch5/index.html"><span class="l-en">Chapter 5. BIND (Berkeley Internet Name Domain)</span></a></li><li class="d1"><a href="../ch5/win2k.html"><span class="l-en">Chapter 5. Bind on Windows</span></a></li><li class="d0"><a href="../ch6/index.html"><span class="l-en">6. DNS Sample BIND Configurations</span></a></li><li class="d0"><a href="../ch7/index.html"><span class="l-en">7. &#x27;named.conf&#x27; Configuration</span></a></li><li class="d1"><a href="../ch7/queries.html"><span class="l-en">DNS BIND9 Query Statements</span></a></li><li class="d1"><a href="../ch7/xfer.html"><span class="l-en">DNS BIND Zone Transfers and Updates</span></a></li><li class="d1"><a href="../ch7/statements.html"><span class="l-en">7. List of Statements</span></a></li><li class="d1"><a href="../ch7/bind9_features.html"><span class="l-en">BIND9 - Features by Version</span></a></li><li class="d1"><a href="../ch7/acl.html"><span class="l-en">DNS BIND acl clause</span></a></li><li class="d1"><a href="../ch7/controls.html"><span class="l-en">DNS BIND controls clause</span></a></li><li class="d1"><a href="../ch7/include.html"><span class="l-en">DNS BIND &#x27;named.conf&#x27; include statement</span></a></li><li class="d1"><a href="../ch7/key.html"><span class="l-en">DNS BIND key Clause</span></a></li><li class="d1"><a href="../ch7/logging.html"><span class="l-en">DNS BIND9 logging Clause</span></a></li><li class="d1"><a href="../ch7/options.html"><span class="l-en">7. Options Clause</span></a></li><li class="d1"><a href="../ch7/server.html"><span class="l-en">DNS BIND Server Clause</span></a></li><li class="d1"><a href="../ch7/trusted_keys.html"><span class="l-en">ch7/trusted-keys.md</span></a></li><li class="d1"><a href="../ch7/view.html"><span class="l-en">DNS BIND view Clause</span></a></li><li class="d1"><a href="../ch7/zone.html"><span class="l-en">DNS BIND zone clause</span></a></li><li class="d1"><a href="../ch7/rpz.html"><span class="l-en">BIND9 - Response Policy Zone Configuration</span></a></li><li class="d0"><a href="../ch8/index.html"><span class="l-en">Chapter 8. DNS Resource Records (RRs)</span></a></li><li class="d1"><a href="../ch8/include.html"><span class="l-en">$INCLUDE Directive</span></a></li><li class="d1"><a href="../ch8/origin.html"><span class="l-en">Chapter 8 - $ORIGIN Directive</span></a></li><li class="d1"><a href="../ch8/generate.html"><span class="l-en">$GENERATE Directive</span></a></li><li class="d1"><a href="../ch8/a.html"><span class="l-en">IPv4 Address Record (A)</span></a></li><li class="d1"><a href="../ch8/aaaa.html"><span class="l-en">IPv6 Address Record (AAAA)</span></a></li><li class="d1"><a href="../ch8/cname.html"><span class="l-en">Canonical Name Record (CNAME)</span></a></li><li class="d1"><a href="../ch8/dname.html"><span class="l-en">DNAME - Redirection in the DNS</span></a></li><li class="d1"><a href="../ch8/hinfo.html"><span class="l-en">System Information Record (HINFO)</span></a></li><li class="d1"><a href="../ch8/key.html"><span class="l-en">Public Key Record (KEY)</span></a></li><li class="d1"><a href="../ch8/mx.html"><span class="l-en">Mail Exchange Record (MX)</span></a></li><li class="d1"><a href="../ch8/naptr.html"><span class="l-en">Name Authority Pointer (NAPTR) RR</span></a></li><li class="d1"><a href="../ch8/ns.html"><span class="l-en">Name Server Record (NS)</span></a></li><li class="d1"><a href="../ch8/ptr.html"><span class="l-en">Pointer Record (PTR)</span></a></li><li class="d1"><a href="../ch8/sig.html"><span class="l-en">Signature Record (SIG)</span></a></li><li class="d1"><a href="../ch8/soa.html"><span class="l-en">Start of Authority Resource Record (SOA RR)</span></a></li><li class="d1"><a href="../ch8/srv.html"><span class="l-en">Services Record (SRV)</span></a></li><li class="d1"><a href="../ch8/txt.html"><span class="l-en">Text Record (TXT)</span></a></li><li class="d0"><a href="../ch9/index.html"><span class="l-en">Chapter 9. HOWTOs</span></a></li><li class="d1"><a href="../ch9/rr.html"><span class="l-en">HOWTO - Configure Load Balancing</span></a></li><li class="d1"><a href="../ch9/suppress.html"><span class="l-en">HOWTO support http://example.com</span></a></li><li class="d1"><a href="../ch9/subdomain.html"><span class="l-en">HOWTO - Configure Sub-domains (a.k.a subzones)</span></a></li><li class="d1"><a href="../ch9/delegate.html"><span class="l-en">HOWTO - Delegate a Sub-domain (a.k.a. subzone)</span></a></li><li class="d1"><a href="../ch9/mail.html"><span class="l-en">HOWTO - Configure Mail Servers fail-over</span></a></li><li class="d1"><a href="../ch9/serial.html"><span class="l-en">HOWTO Fix SOA RR serial numbers</span></a></li><li class="d1"><a href="../ch9/spf.html"><span class="l-en">HOWTO - Define an SPF Record</span></a></li><li class="d1"><a href="../ch9/dkim.html"><span class="l-en">HOWTO define DKIM/ADSP RRs</span></a></li><li class="d1"><a href="../ch9/dhcp.html"><span class="l-en">DNS - DDNS with DHCPv4 and DHCPv6</span></a></li><li class="d1"><a href="../ch9/dnsbl.html"><span class="l-en">DNSBL (DNS Black List)</span></a></li><li class="d1"><a href="../ch9/redirect.html"><span class="l-en">Chapter 9. HOWTO redirect zones</span></a></li><li class="d1"><a href="../ch9/rpz.html"><span class="l-en">BIND9 - Configuring a DNS firewall with RPZ</span></a></li><li class="d0"><a href="../ch10/index.html"><span class="l-en">Chapter 10. DNS Diagnostics and Tools</span></a></li><li class="d0"><a href="../ch13/index.html"><span class="l-en">Chapter 13. Security</span></a></li><li class="d0"><a href="index.html" aria-current="page"><span class="l-en">Chapter 15 DNS Messages</span></a></li><li class="d0"><a href="../appendices.html"><span class="l-en">Appendices</span></a></li><li class="d0"><a href="../apa/index.html"><span class="l-en">Appendix A: Notes, Tips and Explanations</span></a></li><li class="d1"><a href="../apa/ttl.html"><span class="l-en">Time-to-Live (TTL) Values</span></a></li><li class="d1"><a href="../apa/origin.html"><span class="l-en">$ORIGIN, @ and blank Substitution</span></a></li><li class="d1"><a href="../apa/dot.html"><span class="l-en">The DOT in a Zone File</span></a></li><li class="d1"><a href="../apa/zones.html"><span class="l-en">Zones and Zone files</span></a></li><li class="d1"><a href="../apa/query.html"><span class="l-en">DNS Queries</span></a></li><li class="d1"><a href="../apa/resolver.html"><span class="l-en">Resolvers</span></a></li><li class="d1"><a href="../apa/referral.html"><span class="l-en">DNS Referrals</span></a></li><li class="d1"><a href="../apa/resource.html"><span class="l-en">Resource Records</span></a></li><li class="d1"><a href="../apa/conf.html"><span class="l-en">BIND: named.conf file</span></a></li><li class="d1"><a href="../apa/classless.html"><span class="l-en">Classless Routing Overview</span></a></li><li class="d0"><a href="../apb.html"><span class="l-en">Appendix B:</span></a></li><li class="d0"><a href="../apc/index.html"><span class="l-en">Appendix C: DNS Resources</span></a></li><li class="d0"><a href="../apd/index.html"><span class="l-en">Appendix D: DNS and Relevant RFCs</span></a></li><li class="d0"><a href="../apb/index.html"><span class="l-en">Appendix B: Domains and Registration</span></a></li><li class="d0"><a href="../ch12/index.html"><span class="l-en">Chapter 12. BIND API(s)</span></a></li><li class="d0"><a href="../info/index.html"><span class="l-en">DNS Articles and Information</span></a></li></ol>
+</nav>
+<main id="main" class="main">
+  <article class="doc">
+    <h1 class="title"><span class="l-en">Chapter 15 DNS Messages</span></h1>
+    <div class="unit reveal"><div class="src"><div class="l-en"><ol>
+<li><a href="#overview">15.1 Overview Generic Format</a></li>
+<li><a href="#header">15.2 The Message Header</a></li>
+<li><a href="#question">15.3 The DNS Question (Question Section)</a></li>
+<li><a href="#answer">15.4 The DNS Answer (Answer Section)</a></li>
+<li><a href="#authority">15.5 Domain Authority (Authority Section)</a></li>
+<li><a href="#additional">15.6 Additional Information (Additional Section)</a></li>
+</ol></div></div></div>
+<h2 id="15-1-overview" class="reveal"><span class="l-en">15.1 Overview</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>This section details the format of messages that pass between a <a href="../apa/resolver.html">Resolver</a> and a DNS system. The really smart thing to do is install <a href="http://www.wireshark.org">wireshark</a> and let it do all the analysis for you. However, if you are in de-bug mode then you may need this stuff. This where the Rocket Scientists wannabees hang out. Welcome.</p><p>Message formats are defined in <a href="../apd/rfc1035.txt">RFC 1035</a>.</p><p>The good news is that each message has the same generic format with 5 sections. This is the last good news.</p><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Section</td>
+<td>Meaning/Use</td>
+</tr>
+<tr>
+<td><a href="#header">Section 1</a></td>
+<td>Message Header</td>
+</tr>
+<tr>
+<td><a href="#question">Section 2</a></td>
+<td>The DNS question being asked (aka Question Section)</td>
+</tr>
+<tr>
+<td><a href="#answer">Section 3</a></td>
+<td>The Resource Record(s) which answer the question (aka Answer Section)</td>
+</tr>
+<tr>
+<td><a href="#authority">Section 4</a></td>
+<td>The Resource Record(s) which point to the domain authority (aka Authority Section)</td>
+</tr>
+<tr>
+<td><a href="#additional">Section 5</a></td>
+<td>The Resource Record(s) which may hold additional information (aka Additional Section)</td>
+</tr>
+</tbody>
+</table><p><strong>Notes:</strong></p><ol>
+<li>Unused sections are not present - determined by count values in the message header</li>
+</ol><p><a href="#contents"><img alt="Up Arrow" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h2 id="15-2-the-message-header" class="reveal"><span class="l-en">15.2 The Message Header</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>Present in all messages. Never empty. Contains various flags and values which control the transaction. If you are not comfortable with bits, bytes and hex values take up origami or read this <a href="#jogger">quick memory jogger</a>. And while you are in this receptive mode you may want remind yourself that <a href="#numbering">bit numbering standards</a> are a real mess.</p><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+<td>7</td>
+<td>8</td>
+<td>9</td>
+<td>10</td>
+<td>11</td>
+<td>12</td>
+<td>13</td>
+<td>14</td>
+<td>15</td>
+</tr>
+<tr>
+<td><a href="#mid">Message ID</a></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="#qrbit">QR</a></td>
+<td><a href="#opcode">OPCODE</a></td>
+<td></td>
+<td></td>
+<td></td>
+<td><a href="#aabit">AA</a></td>
+<td><a href="#tcbit">TC</a></td>
+<td><a href="#rdbit">RD</a></td>
+<td><a href="#rabit">RA</a></td>
+<td><a href="#res1">res1</a></td>
+<td><a href="#res2">res2</a></td>
+<td><a href="#res3">res3</a></td>
+<td><a href="#rcode">RCODE</a></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="#qdcount">QDCOUNT</a> (No. of items in Question Section)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="#ancount">ANCOUNT</a> (No. of items in Answer Section)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="#nscount">NSCOUNT</a> (No. of items in Authority Section)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><a href="#arcount">ARCOUNT</a> (No. of items in Additional Section)</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table><p>The following table defines the field values above:</p><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Section</td>
+<td>Meaning/Use</td>
+</tr>
+<tr>
+<td>Message ID</td>
+<td>16 bit message ID supplied by the requestion (the questioner) and reflected back unchanged by the responder (answerer). Identifies the transaction.</td>
+</tr>
+<tr>
+<td>QR</td>
+<td>Query - Response bit. Set to 0 by the questioner (query) and to 1 in the response (answer).</td>
+</tr>
+<tr>
+<td>OPCODE</td>
+<td>Identifies the request/operation type. Currently assigned values are:</td>
+</tr>
+<tr>
+<td>AA</td>
+<td>Authoritative Answer. Valid in responses only. Because of aliases multiple owners may exists so the AA bit corresponds to the name which matches the query name, OR the first owner name in the answer section.</td>
+</tr>
+<tr>
+<td>TC</td>
+<td>TrunCation - specifies that this message was truncated due to length greater than that permitted on the transmission channel. Set on all truncated messages except the last one.</td>
+</tr>
+<tr>
+<td>RD</td>
+<td>Recursion Desired - this bit may be set in a query and is copied into the response if recursion supported by this Name Server. If Recursion is rejected by this Name Server, for example it has been configured as Authoritative Only, the response (answer) does not have this bit set. Recursive query support is optional.</td>
+</tr>
+<tr>
+<td>RA</td>
+<td>Recursion Available - this bit is valid in a response (answer) and denotes whether recursive query support is available (1) or not (0) in the name server.</td>
+</tr>
+<tr>
+<td>RCODE</td>
+<td>Identifies the response type to the query. Ignored on a request (question). Currently assigned values:</td>
+</tr>
+<tr>
+<td>QDCOUNT</td>
+<td>Unsigned 16 bit integer specifying the number of entries in the Question Section.</td>
+</tr>
+<tr>
+<td>ANCOUNT</td>
+<td>Unsigned 16 bit integer specifying the number of resource records in the Answer Section. May be 0 in which case no answer record is present in the message.</td>
+</tr>
+<tr>
+<td>NSCOUNT</td>
+<td>Unsigned 16 bit integer specifying the number of name server resource records in the Authority Section. May be 0 in which case no authority record(s) is(are) present in the message.</td>
+</tr>
+<tr>
+<td>ARCOUNT</td>
+<td>Unsigned 16 bit integer specifying the number of resource records in the Additional Section. May be 0 in which case no addtional record(s) is(are) present in the message.</td>
+</tr>
+</tbody>
+</table><p><strong>Notes:</strong></p><p><a href="#contents"><img alt="Up Arrow" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h2 id="15-3-the-dns-question-question-section" class="reveal"><span class="l-en">15.3 The DNS Question (Question Section)</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>While it is normal to have only one question per message, it is permissible to have any number defined by <a href="#qdcount">QDCOUNT</a> each question has the same format as defined below:</p><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Field Name</td>
+<td>Meaning/Use</td>
+</tr>
+<tr>
+<td><a href="#qname">QNAME</a></td>
+<td>The domain name being queried</td>
+</tr>
+<tr>
+<td><a href="#qtype">QTYPE</a></td>
+<td>The resource records being requested</td>
+</tr>
+<tr>
+<td><a href="#qclass">QCLASS</a></td>
+<td>The Resource Record(s) class being requested, for instance, internet, chaos etc.</td>
+</tr>
+</tbody>
+</table><p>Each field has the following format:</p><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td>Meaning/Use</td>
+</tr>
+<tr>
+<td>QNAME</td>
+<td>The name being queried, its content will depend upon the QTYPE (below), for example, a request for an A record will typically require a host part, such as, www.example.com, an MX query will only require a base domain name, such as, example.com. The name being queried is split into <strong>labels</strong> by removing the separating dots. Each label is represented as a length/data pair as follows:</td>
+</tr>
+<tr>
+<td>QTYPE</td>
+<td>Unsigned 16 bit value. The resource records being requested. These values are assigned by <a href="http://www.iana.org/assignments/dns-parameters">IANA</a> and a complete list of values may be obtained from them. The following are the most commonly used values:</td>
+</tr>
+<tr>
+<td>QCLASS</td>
+<td>Unsigned 16 bit value. The CLASS of resource records being requested e.g. Internet, CHAOS etc. These values are assigned by <a href="http://www.iana.org/assignments/dns-parameters">IANA</a> and a complete list of values may be obtained from them. The following are the most commonly used values:</td>
+</tr>
+</tbody>
+</table><p><a href="#contents"><img alt="Up Arrow" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h2 id="15-4-the-dns-answer-answer-section" class="reveal"><span class="l-en">15.4 The DNS Answer (Answer Section)</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The Answer, Authority and Additional Section all comprise RRs and hence share the same format. The section the record appears in determines its type e.g. an A RR can appear in the Answer or Additional section. So far this stuff has been relatively straightforward if messy - take a deep breath before reading on. The format of these records is:</p><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Field Name</td>
+<td>Meaning/Use</td>
+</tr>
+<tr>
+<td><a href="#name">NAME</a></td>
+<td>The name being returned e.g. www or ns1.example.net If the name is in the same domain as the question then typically only the host part (label) is returned, if not then a FQDN is returned.</td>
+</tr>
+<tr>
+<td><a href="#type">TYPE</a></td>
+<td>The RR type, for example, SOA or AAAA</td>
+</tr>
+<tr>
+<td><a href="#class">CLASS</a></td>
+<td>The RR class, for instance, Internet, Chaos etc.</td>
+</tr>
+<tr>
+<td><a href="#ttl">TTL</a></td>
+<td>The TTL in seconds of the RR, say, 2800</td>
+</tr>
+<tr>
+<td><a href="#rdlength">RLENGTH</a></td>
+<td>The length of RR specific data in octets, for example, 27</td>
+</tr>
+<tr>
+<td><a href="#rdata">RDATA</a></td>
+<td>The RR specific data (see Binary RR Formats below) whose length is defined by RDLENGTH, for instance, 192.168.254.2</td>
+</tr>
+</tbody>
+</table><p>The various fields have the following meanings:</p><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Name</td>
+<td>Meaning/Use</td>
+</tr>
+<tr>
+<td>NAME</td>
+<td>This name reflects the <a href="#qname">QNAME</a> of the question i.e. any may take one of TWO formats. The first format is the <strong>label</strong> format defined for <a href="#qname">QNAME</a> above. The second format is a pointer (in the interests of data compression which to fair to the original authors was far more important then than now). A pointer is an unsigned 16-bit value with the following format (the top two bits of 11 indicate the pointer format):   </td>
+</tr>
+<tr>
+<td>TYPE</td>
+<td>Unsigned 16 bit value. The resource record types - determines the content of the <a href="#rdata">RDATA</a> field. These values are assigned by <a href="http://www.iana.org/assignments/dns-parameters">IANA</a> and a complete list of values may be obtained from them. The following are the most commonly used values:   </td>
+</tr>
+<tr>
+<td>CLASS</td>
+<td>Unsigned 16 bit value. The CLASS of resource records being requested, for example, Internet, CHAOS etc. These values are assigned by <a href="http://www.iana.org/assignments/dns-parameters">IANA</a> and a complete list of values may be obtained from them. The following are the most commonly used values:   </td>
+</tr>
+<tr>
+<td>TTL</td>
+<td>Unsigned 32 bit value. The time in seconds that the record may be cached. A value of 0 indicates the record should not be cached.</td>
+</tr>
+<tr>
+<td>RDLENGTH</td>
+<td>Unsigned 16-bit value that defines the length in bytes (octets) of the RDATA record.</td>
+</tr>
+<tr>
+<td>RDATA</td>
+<td>Each (or rather most) resource record types have a specific RDATA format which reflect their resource record format as defined below:<a href="../ch8/ns.html">SOA</a></td>
+</tr>
+</tbody>
+</table><p><a href="#contents"><img alt="Up Arrow" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h2 id="15-5-domain-authority-authority-section" class="reveal"><span class="l-en">15.5 Domain Authority (Authority Section)</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>Only relevant in query response (the count of additional records will be 0 for queries). You will be delighted to know that authority records have exactly the same format as <a href="#answer">Answer records</a> it is simply their position in an authority section that determines they are authority records (and that they will be of Resource Record (RR) type <a href="../ch8/ns.html">NS</a>).</p><p><a href="#contents"><img alt="Up Arrow" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h2 id="15-6-additional-information-additional-section" class="reveal"><span class="l-en">15.6 Additional Information (Additional Section)</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>Only relevant in query responses (the count of additional records will be 0 for queries). You will be delighted to know that additional records have exactly the same format as <a href="#answer">Answer records</a> it is simply their position in an additional section that determines they are additional records.</p><p>Theoretically, any Resource Record (RR) type can appear in an additional section if it will help (or be essential) in providing query resolution. In practice this section almost exculsively contains the <a href="../ch8/a.html">A</a> or <a href="../ch8/aaaa.html">AAAA</a> (IP Address) records of the Name Servers defined in the Authority section.</p><p><a href="#contents"><img alt="Up Arrow" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h2 id="memory-jogger-binary-decimal-and-hexadecimal" class="reveal"><span class="l-en">Memory jogger - Binary, decimal and hexadecimal</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The contents of an 8 bit byte (an octet) may be expressed in decimal (base 10), binary (base 2) or hexadecimal (base 16 - 0-9, A-F) as follows:</p><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Decimal</td>
+<td>Hexadecimal</td>
+<td>Binary</td>
+</tr>
+<tr>
+<td>0</td>
+<td>00</td>
+<td>0000 0000</td>
+</tr>
+<tr>
+<td>65</td>
+<td>41</td>
+<td>0100 0001</td>
+</tr>
+<tr>
+<td>187</td>
+<td>BB</td>
+<td>1011 1011</td>
+</tr>
+<tr>
+<td>255</td>
+<td>FF</td>
+<td>1111 1111</td>
+</tr>
+</tbody>
+</table><p>To convert a dotted decimal IP e.g. 192.168.0.5 to hexadecimal, take each dotted decimal value and convert it using a hex calculator (standard windows calculator in scientific mode will do the job). This will yield C0.A8.00.05 for our example above.</p><p><a href="#contents"><img alt="Up Arrow" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h4 id="bit-numbering" class="reveal"><span class="l-en">Bit numbering</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>Bit numbering can be very confusing with various standard bodies adopting different conventions. The following are all valid, and used, bit numbering <strong>conventions</strong> for describing an 8 bit byte (an octet).</p><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Memory contents</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Bit numbering conventions</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Left to right base 0 (IETF)</td>
+<td>0</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Left to right base 1</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+<td>7</td>
+<td>8</td>
+</tr>
+<tr>
+<td>Right to left base 1 (ITU)</td>
+<td>8</td>
+<td>7</td>
+<td>6</td>
+<td>5</td>
+<td>4</td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Power of 2</td>
+<td>7</td>
+<td>6</td>
+<td>5</td>
+<td>4</td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+<td>0</td>
+</tr>
+</tbody>
+</table><p>Always check what convention is used on any specification. The convention used by the IETF is a LEFT to RIGHT number starting from (base) ZERO. Many (but not all) C compliers allocate bits in a field using this convention.</p><p><a href="#contents"><img alt="Up Arrow" src="../../../images/go_up.gif"></a></p><hr></div></div></div>
+  </article>
+  <nav class="pn"><a class="prev" href="../ch13/index.html"><small>上一篇 Previous</small><span class="l-en">Chapter 13. Security</span><span class="l-zh">Chapter 13. Security</span></a><a class="next" href="../appendices.html"><small>下一篇 Next</small><span class="l-en">Appendices</span><span class="l-zh">Appendices</span></a></nav>
+  <footer class="foot">
+    <p>原著 © ZyTrax, Inc.《DNS for Rocket Scientists》，以 <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 授权；本站据 Internet Archive 2026-04-10 快照恢复，中文翻译与批注为衍生作品，同样以 CC BY-NC 4.0 发布，仅供非商业学习。</p>
+  </footer>
+</main>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" hidden><div class="sheet-grip"></div><div class="sheet-in" id="sheetIn"></div></div>
+<script src="../app.js" defer></script>
+</body>
+</html>

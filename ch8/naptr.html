@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="bi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Name Authority Pointer (NAPTR) RR — DNS for Rocket Scientists</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script>
+(function(){try{var d=document.documentElement,l=localStorage.getItem('dnsbook-lang'),t=localStorage.getItem('dnsbook-theme');
+if(l)d.dataset.lang=l;if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;
+if(localStorage.getItem('dnsbook-side')==='closed')d.dataset.side='closed';}catch(e){}})();
+</script>
+</head>
+<body data-page="en-only">
+<a class="skip" href="#main">跳到正文</a>
+<header class="bar">
+  <button class="bracket" id="tocBtn" aria-controls="side" aria-expanded="false"><span>[</span> 目录 <span>]</span></button>
+  <a class="brand" href="../index.html">DNS for Rocket Scientists</a>
+  <div class="ctl">
+    <div class="seg" id="langSeg" role="radiogroup" aria-label="语言">
+      <i class="pill" aria-hidden="true"></i>
+      <button role="radio" data-v="bi">对照</button><button role="radio" data-v="zh">中</button><button role="radio" data-v="en">EN</button>
+    </div>
+    <button class="theme" id="themeBtn" aria-label="切换深浅色"><span data-v="light">Light</span> | <span data-v="dark">Dark</span></button>
+  </div>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<nav class="side" id="side" aria-label="目录">
+  <ol class="toc"><li class="d0"><a href="../index.html"><span class="l-en">DNS for Rocket Scientists</span></a></li><li class="d0"><a href="../todo.html"><span class="l-en">DNS for Rocket Scientists - To Do</span></a></li><li class="d0"><a href="../changelog.html"><span class="l-en">DNS for Rocket Scientists - Change Log</span></a></li><li class="d0"><a href="../ch1/index.html"><span class="l-en">Chapter 1 BoilerPlate &amp; Terminology</span></a></li><li class="d0"><a href="../ch2/index.html"><span class="l-en">2. DNS Concepts</span></a></li><li class="d0"><a href="../ch3/index.html"><span class="l-en">3. DNS Reverse Mapping</span></a></li><li class="d0"><a href="../ch4/index.html"><span class="l-en">4. DNS Configuration Types</span></a></li><li class="d0"><a href="../ch5/index.html"><span class="l-en">Chapter 5. BIND (Berkeley Internet Name Domain)</span></a></li><li class="d1"><a href="../ch5/win2k.html"><span class="l-en">Chapter 5. Bind on Windows</span></a></li><li class="d0"><a href="../ch6/index.html"><span class="l-en">6. DNS Sample BIND Configurations</span></a></li><li class="d0"><a href="../ch7/index.html"><span class="l-en">7. &#x27;named.conf&#x27; Configuration</span></a></li><li class="d1"><a href="../ch7/queries.html"><span class="l-en">DNS BIND9 Query Statements</span></a></li><li class="d1"><a href="../ch7/xfer.html"><span class="l-en">DNS BIND Zone Transfers and Updates</span></a></li><li class="d1"><a href="../ch7/statements.html"><span class="l-en">7. List of Statements</span></a></li><li class="d1"><a href="../ch7/bind9_features.html"><span class="l-en">BIND9 - Features by Version</span></a></li><li class="d1"><a href="../ch7/acl.html"><span class="l-en">DNS BIND acl clause</span></a></li><li class="d1"><a href="../ch7/controls.html"><span class="l-en">DNS BIND controls clause</span></a></li><li class="d1"><a href="../ch7/include.html"><span class="l-en">DNS BIND &#x27;named.conf&#x27; include statement</span></a></li><li class="d1"><a href="../ch7/key.html"><span class="l-en">DNS BIND key Clause</span></a></li><li class="d1"><a href="../ch7/logging.html"><span class="l-en">DNS BIND9 logging Clause</span></a></li><li class="d1"><a href="../ch7/options.html"><span class="l-en">7. Options Clause</span></a></li><li class="d1"><a href="../ch7/server.html"><span class="l-en">DNS BIND Server Clause</span></a></li><li class="d1"><a href="../ch7/trusted_keys.html"><span class="l-en">ch7/trusted-keys.md</span></a></li><li class="d1"><a href="../ch7/view.html"><span class="l-en">DNS BIND view Clause</span></a></li><li class="d1"><a href="../ch7/zone.html"><span class="l-en">DNS BIND zone clause</span></a></li><li class="d1"><a href="../ch7/rpz.html"><span class="l-en">BIND9 - Response Policy Zone Configuration</span></a></li><li class="d0"><a href="index.html"><span class="l-en">Chapter 8. DNS Resource Records (RRs)</span></a></li><li class="d1"><a href="include.html"><span class="l-en">$INCLUDE Directive</span></a></li><li class="d1"><a href="origin.html"><span class="l-en">Chapter 8 - $ORIGIN Directive</span></a></li><li class="d1"><a href="generate.html"><span class="l-en">$GENERATE Directive</span></a></li><li class="d1"><a href="a.html"><span class="l-en">IPv4 Address Record (A)</span></a></li><li class="d1"><a href="aaaa.html"><span class="l-en">IPv6 Address Record (AAAA)</span></a></li><li class="d1"><a href="cname.html"><span class="l-en">Canonical Name Record (CNAME)</span></a></li><li class="d1"><a href="dname.html"><span class="l-en">DNAME - Redirection in the DNS</span></a></li><li class="d1"><a href="hinfo.html"><span class="l-en">System Information Record (HINFO)</span></a></li><li class="d1"><a href="key.html"><span class="l-en">Public Key Record (KEY)</span></a></li><li class="d1"><a href="mx.html"><span class="l-en">Mail Exchange Record (MX)</span></a></li><li class="d1"><a href="naptr.html" aria-current="page"><span class="l-en">Name Authority Pointer (NAPTR) RR</span></a></li><li class="d1"><a href="ns.html"><span class="l-en">Name Server Record (NS)</span></a></li><li class="d1"><a href="ptr.html"><span class="l-en">Pointer Record (PTR)</span></a></li><li class="d1"><a href="sig.html"><span class="l-en">Signature Record (SIG)</span></a></li><li class="d1"><a href="soa.html"><span class="l-en">Start of Authority Resource Record (SOA RR)</span></a></li><li class="d1"><a href="srv.html"><span class="l-en">Services Record (SRV)</span></a></li><li class="d1"><a href="txt.html"><span class="l-en">Text Record (TXT)</span></a></li><li class="d0"><a href="../ch9/index.html"><span class="l-en">Chapter 9. HOWTOs</span></a></li><li class="d1"><a href="../ch9/rr.html"><span class="l-en">HOWTO - Configure Load Balancing</span></a></li><li class="d1"><a href="../ch9/suppress.html"><span class="l-en">HOWTO support http://example.com</span></a></li><li class="d1"><a href="../ch9/subdomain.html"><span class="l-en">HOWTO - Configure Sub-domains (a.k.a subzones)</span></a></li><li class="d1"><a href="../ch9/delegate.html"><span class="l-en">HOWTO - Delegate a Sub-domain (a.k.a. subzone)</span></a></li><li class="d1"><a href="../ch9/mail.html"><span class="l-en">HOWTO - Configure Mail Servers fail-over</span></a></li><li class="d1"><a href="../ch9/serial.html"><span class="l-en">HOWTO Fix SOA RR serial numbers</span></a></li><li class="d1"><a href="../ch9/spf.html"><span class="l-en">HOWTO - Define an SPF Record</span></a></li><li class="d1"><a href="../ch9/dkim.html"><span class="l-en">HOWTO define DKIM/ADSP RRs</span></a></li><li class="d1"><a href="../ch9/dhcp.html"><span class="l-en">DNS - DDNS with DHCPv4 and DHCPv6</span></a></li><li class="d1"><a href="../ch9/dnsbl.html"><span class="l-en">DNSBL (DNS Black List)</span></a></li><li class="d1"><a href="../ch9/redirect.html"><span class="l-en">Chapter 9. HOWTO redirect zones</span></a></li><li class="d1"><a href="../ch9/rpz.html"><span class="l-en">BIND9 - Configuring a DNS firewall with RPZ</span></a></li><li class="d0"><a href="../ch10/index.html"><span class="l-en">Chapter 10. DNS Diagnostics and Tools</span></a></li><li class="d0"><a href="../ch13/index.html"><span class="l-en">Chapter 13. Security</span></a></li><li class="d0"><a href="../ch15/index.html"><span class="l-en">Chapter 15 DNS Messages</span></a></li><li class="d0"><a href="../appendices.html"><span class="l-en">Appendices</span></a></li><li class="d0"><a href="../apa/index.html"><span class="l-en">Appendix A: Notes, Tips and Explanations</span></a></li><li class="d1"><a href="../apa/ttl.html"><span class="l-en">Time-to-Live (TTL) Values</span></a></li><li class="d1"><a href="../apa/origin.html"><span class="l-en">$ORIGIN, @ and blank Substitution</span></a></li><li class="d1"><a href="../apa/dot.html"><span class="l-en">The DOT in a Zone File</span></a></li><li class="d1"><a href="../apa/zones.html"><span class="l-en">Zones and Zone files</span></a></li><li class="d1"><a href="../apa/query.html"><span class="l-en">DNS Queries</span></a></li><li class="d1"><a href="../apa/resolver.html"><span class="l-en">Resolvers</span></a></li><li class="d1"><a href="../apa/referral.html"><span class="l-en">DNS Referrals</span></a></li><li class="d1"><a href="../apa/resource.html"><span class="l-en">Resource Records</span></a></li><li class="d1"><a href="../apa/conf.html"><span class="l-en">BIND: named.conf file</span></a></li><li class="d1"><a href="../apa/classless.html"><span class="l-en">Classless Routing Overview</span></a></li><li class="d0"><a href="../apb.html"><span class="l-en">Appendix B:</span></a></li><li class="d0"><a href="../apc/index.html"><span class="l-en">Appendix C: DNS Resources</span></a></li><li class="d0"><a href="../apd/index.html"><span class="l-en">Appendix D: DNS and Relevant RFCs</span></a></li><li class="d0"><a href="../apb/index.html"><span class="l-en">Appendix B: Domains and Registration</span></a></li><li class="d0"><a href="../ch12/index.html"><span class="l-en">Chapter 12. BIND API(s)</span></a></li><li class="d0"><a href="../info/index.html"><span class="l-en">DNS Articles and Information</span></a></li></ol>
+</nav>
+<main id="main" class="main">
+  <article class="doc">
+    <h1 class="title"><span class="l-en">Name Authority Pointer (NAPTR) RR</span></h1>
+    <div class="unit reveal"><div class="src"><div class="l-en"><p>The NAPTR RR is part of the Dynamic Delegation Discovery System (DDDS) defined in <a href="../apd/rfc3401.txt">RFC 3401</a>, <a href="../apd/rfc3402.txt">RFC 3402</a>, <a href="../apd/rfc3403.txt">RFC 3403</a>, <a href="../apd/rfc3404.txt">RFC 3404</a> and <a href="../apd/rfc3405.txt">RFC 3405</a>. Doubtless there may have been a good reason for the title Dynamic Delegation Discovery System (DDDS) at one point in time and space or at least in 2002 when the RFCs were published. At this distance it simply looks like a someone wanted to invent a mnemonic.</p><p>Sadly the title obscures a powerful set of rules, of which the NAPTR RR is but one part, whereby an application can take some data (an Application User String or AUS), apply a Well Known First Rule to the AUS (transform the data), then use the transformed data to read from a database (in most cases this is an NAPTR RR from the DNS). The NAPTR RRs are then processed by the application, based on the defined Priority and Order sequence, the value of the flags and service parameters, to generate an FQDN (Fully Qualified Domain Name) or, using the algorithm contained in the NAPTR (a sed-like regular expression), a URI of some sort. If that sounds complicated it's because expressed in the general purpose language of the RFCs it is pretty complicated. The key point about the DDDS system is that is defines a general purpose method for either finding an FQDN (either an <a href="srv.html">SRV RR</a> or an <a href="a.html">A RR</a>/<a href="aaaa.html">AAAA RR</a>) or re-directing to a URI. The NAPTR is a small (but extremely important) part of DDDS and its functionality can only be truly understood when read in conjunction with the detailed specification of an application which uses DDDS such as ENUM (defined by <a href="../apd/rfc6116.txt">RFC 6116</a>), SIP (RFC 3263), S-NAPTR (<a href="../apd/rfc3958.txt">RFC 3958</a>) or U-NAPTR (<a href="../apd/rfc4848.txt">RFC 4848</a>).</p><p>On first glance the NAPTR RR looks brutually complex. On second and third glances it remains so. Persevere, there is a end to the misery. The bright dawn of understanding will come. Only later than you had hoped.</p><ol>
+<li><a href="#syntax">NAPTR Syntax</a></li>
+<li><a href="#discovery">NAPTR Use in DNS Discovery (non-ENUM use)</a></li>
+<li><a href="#enum-ddds">ENUM DDDS Application Overview</a></li>
+<li><a href="#enum">NAPTR ENUM Use</a></li>
+<li><a href="#enum-examples">ENUM Examples</a></li>
+<li><a href="#tester">NAPTR Regexp Tester</a></li>
+</ol></div></div></div>
+<h2 id="naptr-syntax" class="reveal"><span class="l-en">NAPTR Syntax</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The generic NAPTR format is defined and the various fields explained. However, in order to make any sense of NAPTR (defined by <a href="../apd/rfc3403.txt">RFC 3403</a>) it needs to be explained in the context of an application. The sections that follow and the examples use the ENUM application, other applications have different rule-sets (but the DDDS principles remain the same) and the appropriate RFC should be consulted. Starting with the NAPTR RR generic format:</p></div></div></div>
+<h4 id="format" class="reveal"><span class="l-en">Format</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code># generic format
+owner-name  ttl  class   NAPTR  order pref flag params regexp replace
+# NAPTR example 
+2.1.2.1  IN NAPTR  10 100 &quot;U&quot; &quot;E2U+sip&quot; &quot;!^\\+44111555(.+)$!sip:7\\1@sip.example.com!&quot; . 
+</code></pre><p>Where owner-name, ttl and class have the same meaning as with other RR types:</p><p><strong>order</strong> 16 bit unsigned value (range 0 to 65535) the lowest number having the highest order, thus an order of 10 is of more importance (has a higher order value) than an order of 50.</p><p><strong>pref</strong> Pref(erence) is nominally used only when two NAPTR RRs with the same owner-name also have the same <strong>order</strong> value and is used to indicate the users preference (all other things being equal). 16 bit unsigned value (range 0 to 65535) lower values having a higher preference, thus a preference of 10 is higher (is more preferred) than a preference of 50. Since NAPTR RRs carry additional information, applications may ignore the user preference field in order to find a suitable protocol in the <a href="#naptr-params">params</a> field.</p><p><strong>flag</strong> Defined in <a href="rfc3404.txt">RFC 3404 Section 4.3</a>. Each flag is a single character from the set A-Z and 0-9. Almost all current applications that use NAPTR/DDDS support only a single flag but the specs caution that future applications may use more than one flag. Flag is defined to be application specific, that is, each application may define a specific use of the flag or which flags are valid, but applications are not supposed to define an alternative meaning for the flag. The flag is enclosed in quotes (""). Currently defined values are:</p><ol>
+<li>U - a terminal condition - the result of the <a href="#naptr-regexp">regexp</a> is a valid URI</li>
+<li>S - a terminal condition - the <a href="#naptr-replace">replace</a> field contains the FQDN of an <a href="srv.html">SRV RR</a>.</li>
+<li>A - a terminal condition - the <a href="#naptr-replace">replace</a> field contains the FQDN of an <a href="a.html">A RR</a> (or <a href="aaaa.html">AAAA RR</a>).</li>
+<li>P - a non-terminal condition - the protocol/services part of the <a href="#naptr-params">params</a> field determines the application specific behavior and subsequent processing lies outside the definition of DDDS.</li>
+<li>"" (empty string) - a non-terminal condition defined by the ENUM application (<a href="../apd/rfc6116.txt">RFC 6166</a>) to indicate that <a href="#naptr-regexp">regexp</a> is empty and the <a href="#naptr-replace">replace</a> field contains the FQDN of another NAPTR RR.</li>
+</ol><p><strong>params</strong> defines the application specific service parameters. The generic format (defined in <a href="../apd/rfc3404.txt">RFC 3404 Section 4.4</a>) is:</p><pre><code>protocol+rs
+</code></pre><p>Where:</p><ol>
+<li><strong>protocol</strong> defines the protocol used by the DDDS application. Protocol is a little misleading since it typically defines the service to be supported, such as E2U (E.164 to URI).</li>
+<li><strong>rs</strong> is the resolution service. There may be 0 or more resolution services each separated by +. ENUM further defines this to be a <strong>type</strong> field and allows a <strong>subtype</strong> separated by a colon (:). See <a href="#enum">ENUM</a>.</li>
+</ol><p>While the DDDS specification defines a nominal format for this field almost every application uses some variant form.</p><p><strong>regexp</strong> Defined in <a href="../apd/rfc3402.txt">RFC 3402 Section 3.2</a> and enclosed in quotes (""). This field defines a sed-style (sed is a unix utility) substitution expression which is applied to the AUS. This expression takes the following format:</p><pre><code>delimit ere delimit substitution delimit flag
+</code></pre><p>Where:</p><ol>
+<li><strong>delimit</strong> defines any suitable delimiting character. The same delimit character must be used in all three delimit fields in the <strong>regexp</strong> field. The delimiting character should be chosen to ensure it does not appear within the <strong>ere</strong> or <strong>substitution</strong> fields otherwise it will have to be escaped (leading to excessively gruesome strings). Most examples show the use of the ! character for this purpose since it is not valid in an E.164 number or a URI whereas the common sed delimiter character (/) appears in many styles of URI.</li>
+</ol><p><strong>ere</strong> an extended regular expression as defined in IEEE POSIX 1003.2 (Section 2.8). This expression is applied to the AUS and the interim results are then applied to the <strong>substitution</strong> expression to create a final result. There is a <a href="../../../tech/web/regex.html">regular expression tutorial here - including sed examples</a> for the regular-expression-challenged reader (and aren't most of us).</p><p><strong>substitution</strong> the interim results from the <strong>ere</strong> expression are applied to this expression to create a final result string. This expression can simply replace (ignore) the AUS (which happens frequently in ENUM) or using back references (of the form \1 through \9 and described in <a href="../../../tech/web/regex.html">this tutorial</a>) to manipulate or transform the AUS.</p><p><strong>flag</strong> an optional flag which, if present, must be "i" and indicates that a case insensitive <strong>ere</strong> will be performed.</p><p><strong>Note:</strong> The complete <strong>regexp</strong> appears inside a quoted string ("") in the DNS NAPTR RR. When used within a quoted string the \ (used as an escape character within the <strong>ere</strong> and <strong>substitution</strong> expressions) must be escaped by an additional \ (RFC 1464)). When sent on-the-wire the extra \ is removed resulting in valid <strong>ere</strong> and <strong>substitution</strong> expressions. Thus, if the NAPTR RR contains "!(\+441115551234)!tel:\1!" (invalid <strong>ere</strong> and <strong>substitution</strong> expressions) it will be sent on-the-wire as !(+441115551234)!tel:\1! (valid <strong>ere</strong> and <strong>substitution</strong> expressions).</p></div></div></div>
+<h4 id="regexp-examples" class="reveal"><span class="l-en">regexp Examples</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>In all cases the strings shown are as they would appear in the NAPTR RR - <a href="#dns-backslash">see note about escaping DNS backslash</a>.</p><p>```
+   # all examples use ! as the delimiter for consistency
+   # and simplicity
+   # AUS = +441115551234 in all cases</p><p>!(\+441115551234)!tel:\1!
+   # explicit check of all characters in string
+   # the +441115551234 because of () creates a group
+   # which is referenced by \1 in substitution
+   # result = tel:+441115551234</p><p>!^(\+441115551234)$!tel:\1!
+   # this is functionally identical to the expression
+   # above but uses ^ and $ to anchor both ends of
+   # the expression, there is no technical reason to do this
+   # within an ere and the RFCs are silent on the topic
+   # result = tel:+441115551234</p><p>!(.+)!tel:\1!
+   # given the AUS of +441115551234
+   # the expression (.+) sets back ref 1 = +441115551234
+   # . = any character, + = 0 or more times
+   # result = tel:+441115551212</p><p>!\+44111(.+)!sip:775\1@some.example.com!
+   # given the AUS of +441115551234 provides partial replacement
+   # removes the 44111 part and substitutes 775
+   # result = sip:7755551234@some.example.com</p><p>!.<em>!sip:jim@sip.example.com!
+   # reads and ignores AUS using .</em>
+   # and is called a simple replacement expression
+   # result = sip:james@sip.example.com
+   ```</p><p><strong>replace</strong> The replace string if not present must be indicated by a single dot (.). It is an error to have both a <strong>replace</strong> field and a <strong>regexp</strong> field, if <strong>replace</strong> is present then <strong>regexp</strong> should be an empty string (""). If present the <strong>replace</strong> field is assumed to be a valid FQDN (Fully Qualified domain Name which must always end with a dot) which may be used as a NAPTR RR lookup (ENUM application with flag = "" (empty)) or for S-NAPTR, SIP or U-NAPTR applications an SRV RR lookup (flag = "S") or an A/AAAA RR lookup (flag="A").</p></div></div></div>
+<h2 id="naptr-use-in-dns-discovery" class="reveal"><span class="l-en">NAPTR Use in DNS Discovery</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>Many of the uses of DDDS (and the NAPTR RR) are related to discovery of the location of a server which supports a specific service type. This use is similar to that of the <a href="srv.html">SRV RR</a> but the sense of NAPTR allows for greater user control over the granularity of services provided. The following notes identify some of the key characteristics of such services:</p><ol>
+<li><strong>SIP</strong> (<a href="../apd/rfc3263.txt">RFC 3263</a>) recommends that when initiating contact an initial lookup for an NAPTR RR is performed at the base domain name. Thus, if trying to resolve sip:me@some.example.com then an NAPTR lookup is done with the domain name some.example.com. Only if this fails should an SRV lookup be performed. The sense here is that NAPTR allows the user to define the preferred types of service to be used in the NAPTR RRs whereas the SRV RR provides operational details such as port number or server name. Because it is a discovery method is does not use the <strong>regexp</strong> field. The SIP NAPTR RR uses the <a href="#naptr-replace">replace</a> field with the "S" flag resulting in an SRV lookup. SIP NAPTR examples (from the RFC):</li>
+</ol><p><code>NAPTR 50   50  "s"  "SIPS+D2T"     ""  _sips._tcp.example.com.
+     NAPTR 90   50  "s"  "SIP+D2T"      ""  _sip._tcp.example.com
+     NAPTR 100  50  "s"  "SIP+D2U"      ""  _sip._udp.example.com.</code></p><p>The <a href="#naptr-params">params</a> field follows the <strong>protocol+rs</strong> format of the DDDS specification. IANA maintains a list of <a href="http://www.iana.org/assignments/sip-table/sip-table.xhtml">protocol types used by SIP</a>.
+2. <strong>S-NAPTR</strong> (<a href="../apd/rfc3263.txt">RFC 3263</a>) defines Straightforward NAPTR in which any service type can be discovered using NAPTR RRs. Because it is a discovery method is does not use the <strong>regexp</strong> field. S-NAPTR applications use the empty flag ("") to indicate the <a href="#naptr-replace">replace</a> field contains the domain name of a further NAPTR RR (like ENUM). The flags "S" and "A" (the only other ones supported) respectively indicate the <strong>replace</strong> field contains names used for lookups of SRV or A/AAAA RRs. Some examples from the RFC:</p><p><code>NAPTR 100   10   ""    "WP:whois++"      ( ; service
+                          ""                  ; regexp
+                          bunyip.example.     ; replace (NAPTR lookup)
+                                                  )
+   NAPTR 100   20   "s"   "WP:ldap"         ( ; service
+                          ""                  ; regexp
+                          _ldap._tcp.myldap.example.com. ; replace (SRV lookup)</code></p><p>The <a href="#naptr-params">params</a> field uses a variation of the <strong>protocol+rs</strong> formula of the DDDS specification. IANA maintains a list of <a href="http://www.iana.org/assignments/s-naptr-parameters/s-naptr-parameters.xhtml">applications which are registered to use S-NAPTR</a>.
+3. <strong>U-NAPTR</strong> (<a href="../apd/rfc4848.txt">RFC 4848</a>) defines the same methods as those for S-NAPTR (using "", "S" and "A" flags and the <strong>replace</strong> field) but additionally provides support for the "U" flag for creating URIs and thus uses the <a href="#naptr-regexp">regexp</a> BUT limits registered applications using the feature to use only the <strong>substitution</strong> form of <strong>regexp</strong> thus meaning that <strong>ere</strong> processing is not required. U-NAPTR supported <strong>regexp</strong> fields must be of the form (from the RFC):</p><p><code>"!.*!&lt;URI&gt;!"
+   # the .* (any character 1 or more times)
+   # is fixed by the RFC and essentially ignores 
+   # the AUS data. The result will always be URI</code></p></div></div></div>
+<h2 id="enum-ddds-application-overview" class="reveal"><span class="l-en">ENUM DDDS Application Overview</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The DDDS system assumes that an application (or agent) captures or otherwise obtains a string of data by some automagical process. In the case of ENUM (<a href="../apd/rfc6116.txt">RFC 6116</a>) this string is assumed to be a telephone number in E.164 format (the full +country code, area code, NXX code, exchange number, for example, +1-212-555-1212 or +44-288-555-1212). The application creates an Application User String (AUS) which, in the case of ENUM, strips out any non-numeric characters, thus if the captured number was +44-111-555-1234 the AUS becomes +441115551234. The AUS is then transformed by the First Well Known Rule of the ENUM application into a domain name by removing the plus sign, reversing the digits, separating then with a dot and appending the name .e164.arpa (see <a href="../ch3/index.html">reverse numbering</a> for similar techniques being applied to IP addresses). The AUS transform looks like this:</p><pre><code>AUS = +441115551234
+# remove +
+441115551234
+# reverse digits
+432155511144
+# separate with a dot
+4.3.2.1.5.5.5.1.1.1.4.4
+# append .e164.arpa.
+4.3.2.1.5.5.5.1.1.1.4.4.e164.arpa
+</code></pre><p><strong>Note:</strong> The AUS remains unchanged and is used in subsequent processing.</p><p>The resulting domain name (4.3.2.1.5.5.5.1.1.1.4.4.e164.arpa) is then used in a DNS query for one or more NAPTR RR(s). The NAPTR RR(s) are then processed to find a URI. This process is shown diagrammatically in figure 1 below (while the diagram is specific to ENUM the flow is essentially the same for any application which uses DDDS):</p><p><img alt="ENUM Application" src="enum_1.png"></p><p>Figure 1 - ENUM Application Processing</p></div></div></div>
+<h2 id="naptr-enum-use" class="reveal"><span class="l-en">NAPTR ENUM Use</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The ENUM application defines the following application specific rules:</p><ol>
+<li>The Application User String (AUS) must begin with +.</li>
+<li><a href="#naptr-flag">flag</a> only the U and "" empty flag are used. The U flag indicates the results of the <a href="#naptr-regexp">regexp</a> will be a URI suitable for the protocol defined in <a href="#naptr-params">params</a> (the <a href="#naptr-replace">replace</a> field is ignored and must be a dot(.)). If the flag is "" (empty) then the <a href="#naptr-replace">replace</a> field must contain an FQDN (and the <strong>regexp</strong> field must be an empty string ("")) which will be used to obtain further NAPTR RR(s) from the DNS.</li>
+<li><a href="#naptr-params">params</a> uses a serious variant of the DDDS standard <strong>params</strong> definition. This field must start with the value E2U (E.164 to URI). The generic form of this field used by ENUM is:</li>
+</ol><p><code>E2U+enumservice[+enumservice]
+   enumservice = type[:subtype]</code></p><p>The type and subtype fields are defined in the list maintained by <a href="http://www.iana.org/assignments/enum-services/enum-services.xhtml">IANA Enumservice Registrations</a> Examples of valid definitions from this list are:</p><p><code>E2U+pres
+   E2U+voice:tel+sms:tel (compound form)
+   E2U+web:http
+   E2U+sms:mailto
+   E2U+sms:tel
+   E2U+sip
+   E2U+pstn
+   E2U+tel</code></p><p>In addition ENUM allows a type definition to begin with X- to indicate an experimental service (example X-TSIP could indicate an experimental SIP service extension under test), or P- to indicate a private ENUM service (for example P-mms could indicate a private multi-media service). Types that begin P- are intended to have private scope, that is they should only be used within a private network and should never appear in NAPTR RRs which are visible on the public (global) internet.
+4. <a href="../apd/rfc4725.txt">RFC 4725</a> defines the method of delegation of the E.164.arpa tree.</p></div></div></div>
+<h2 id="enum-examples" class="reveal"><span class="l-en">ENUM Examples</span></h2>
+<h4 id="example-1" class="reveal"><span class="l-en">Example 1</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code>; zone file fragment for 5.5.5.1.1.1.4.4.E164.ARPA
+; user calls +44-111-555-1212 AUS = +441115551212
+$TTL 2d ; zone TTL default = 2 days or 172800 seconds
+$ORIGIN 5.5.5.1.1.1.4.4.E164.ARPA.
+....
+2.1.2.1     NAPTR (
+   10   ;order
+   100  ; preference
+   &quot;U&quot; ; terminal flag
+   &quot;E2U+sip&quot; ;sp
+   &quot;!^\\+44111555(.+)$!sip:7\\1@sip.example.com!&quot; ;ere
+   .) ; replace
+           NAPTR 10 101 &quot;u&quot; &quot;E2U+pres&quot; &quot;!^.*$!mailto:sheila@example.com!&quot; .
+
+# first NAPTR result = sip:71212@sip.example.com
+# second NAPTR ( typically used only if 1 fails)
+# result = mailto:sheila@example.com
+</code></pre><p><strong>Note:</strong> The DNS requires <a href="#dns-backslash">\ escaping when used inside quoted strings</a> as shown in the example. Note also the multi-line format used in the first NAPTR RR to allow comments against individual fields, the second NAPTR uses the single line format. Both are permitted by DNS and may be freely mixed in a zone file.</p></div></div></div>
+<h4 id="example-2" class="reveal"><span class="l-en">Example 2</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code>; zone file fragment for 5.5.5.1.1.1.4.4.E164.ARPA
+; compound example
+; user calls +44-111-555-1212 AUS = +441115551212
+$TTL 2d ; zone TTL default = 2 days or 172800 seconds
+$ORIGIN 5.5.5.1.1.1.4.4.E164.ARPA.
+....
+2.1.2.1     NAPTR (
+   10   ;order
+   100  ; preference
+   &quot;U&quot; ; terminal flag
+   &quot;E2U+voice:tel+sms:tel&quot; ;sp
+   &quot;!^(.+)$!tel:\\1!&quot; ;ere
+   .) ; replace
+           NAPTR 10 101 &quot;u&quot; &quot;E2U+sms&quot; &quot;!^.*$!mailto:sheila@example.com!&quot; .
+
+# first NAPTR result = tel:+441115551212
+# and may be used for a call (voice) or sms
+# this NAPTR regexp could have been written
+# &quot;!^(+441115551212)$!tel:\\1!&quot;
+# second NAPTR ( typically used only if 1 fails)
+# result = mailto:sheila@example.com
+</code></pre></div></div></div>
+<h2 id="naptr-regexp-tester" class="reveal"><span class="l-en">NAPTR Regexp Tester</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>This NAPTR tester uses your browser's regular expression Javascript function (use View Source in your browser for the Javascript source code). It provides the functionality of the sed-like features of the NAPTR <strong>regexp</strong> field. Unlike the NAPTR it shows the intermediate results after the <a href="#naptr-regexp">ere phase</a> of the <strong>regexp</strong> as well as the final substitution phase. This may be useful for debugging expressions. While it has a number of ENUM specific features it may be used for any DDDS applications that use the <strong>regexp</strong> field of the NAPTR RR (not all do) by simply entering the AUS directly as described below.</p><p>If you are using the tester for ENUM enter or copy/paste the calling string in full E.164 format starting with + and including -, space or dot separators as required (all separators must be the same character) in the box labeled <strong>Call String:</strong>. The AUS is produced from this entry and placed in the <strong>AUS:</strong> box and the calculated domain name for the AUS is placed in the <strong>Query:</strong> box. By leaving <strong>Call String:</strong> blank and entering the AUS-under-test directly in the <strong>AUS:</strong> box ENUM AUS production is bypassed (and Query is set to empty). The rest of the tester is DDDS application agnostic. The <a href="#naptr-regexp">regexp</a> field without the enclosing "" should be entered or copy/pasted in the box labeled <strong>Regexp:</strong>. This field should be as it appears in the operational NAPTR RR including <a href="#dns-backslash">escaped \ characters</a>.</p><p>Click the <strong>Test</strong> button and interim (post <strong>ere</strong>) results will appear in the box labeled <strong>I-Results:</strong> the first line begins with <strong>Ere</strong> and shows the <a href="#naptr-regexp">ere</a> expression used (minus all DNS \ escape characters). The final <strong>substitution</strong> result will appear in the <strong>Final:</strong> box the first line of which begins with <strong>Sub:</strong> and shows the extracted substitution expression used (minus all DNS \ escape characters). If you are very lucky the results may even be what you expect. Errors will appear in the <strong>Final:</strong> box with some, hopefully, useful diagnostics. All matches are displayed separately showing the found text and its character position in the string. If the "i" flag is present in the <strong>regexp</strong> then a case insensitive <strong>ere</strong> will be performed thus [AZ] will find the "a" in "cat", whereas without the "i" flag [aZ] would be required to find the "a" in "cat". <strong>Clear</strong> will zap all the fields - including the <strong>regexp</strong> that you just took 6 hours to develop. <strong>Use with care.</strong> See the notes below for limitations, support and capabilities.</p><p><strong>Notes:</strong></p><ol>
+<li>If the regular expression is invalid or syntactically incorrect the tester will display in the <strong>Final:</strong> box exactly what your browser thought of your attempt - sometimes it might even be useful.</li>
+<li>The <strong>I-Results</strong> field shows (assuming your syntax is valid) the value of any backreference variables (in the range \1 - \9). If none exist (there were no subexpressions or groups in the regular expression) then, surprisingly, none will be displayed.</li>
+<li>There is a <a href="../../../tech/web/regex.html">regular expression tutorial here</a> and if you want to mess around with a simple regex tester (without all the NAPTR stuff ) <a href="../../../tech/web/regex.html#experiment">there is one here</a>.</li>
+</ol><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Call String:</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>AUS:</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Query:</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Regexp:</strong></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>I-Results:</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Final:</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table><p><strong>Notes:</strong></p><ol>
+<li>Javascript implementations may vary from browser to browser. This feature was tested with MSIE 10, Gecko (Firefox 25.0.1), Opera 11.10 and Chrome (31.0.1650.57 m) - so will likely work with any WebKit based browser, which obviously includes Safari (and now even Opera!)). If the tester does not work for you we are very, very sad - but yell at your browser supplier not us. However, if you do think you have found an error please take the time to email using the link at the foot of this page.</li>
+<li>If you get the message <strong>Match(es) = zero length</strong> in the results field this implies your browser's Javascript engine has choked on executing the <strong>ere</strong> expression. It has returned a valid match (there may be others in the string) but has (incorrectly) returned a length of 0 for the number of characters in the match. This appears to happen (Moz/FF and IE tested) when searching for a single character in a string when using the meta characters ? and *. For example, the regular expression <strong>e?</strong> on any string will generate the error (this expression will yield a match on every character in the string and is probably not what the user wanted).</li>
+</ol><hr></div></div></div>
+  </article>
+  <nav class="pn"><a class="prev" href="mx.html"><small>上一篇 Previous</small><span class="l-en">Mail Exchange Record (MX)</span><span class="l-zh">Mail Exchange Record (MX)</span></a><a class="next" href="ns.html"><small>下一篇 Next</small><span class="l-en">Name Server Record (NS)</span><span class="l-zh">Name Server Record (NS)</span></a></nav>
+  <footer class="foot">
+    <p>原著 © ZyTrax, Inc.《DNS for Rocket Scientists》，以 <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 授权；本站据 Internet Archive 2026-04-10 快照恢复，中文翻译与批注为衍生作品，同样以 CC BY-NC 4.0 发布，仅供非商业学习。</p>
+  </footer>
+</main>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" hidden><div class="sheet-grip"></div><div class="sheet-in" id="sheetIn"></div></div>
+<script src="../app.js" defer></script>
+</body>
+</html>

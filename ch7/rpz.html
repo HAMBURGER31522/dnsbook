@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="bi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BIND9 - Response Policy Zone Configuration — DNS for Rocket Scientists</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script>
+(function(){try{var d=document.documentElement,l=localStorage.getItem('dnsbook-lang'),t=localStorage.getItem('dnsbook-theme');
+if(l)d.dataset.lang=l;if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;
+if(localStorage.getItem('dnsbook-side')==='closed')d.dataset.side='closed';}catch(e){}})();
+</script>
+</head>
+<body data-page="en-only">
+<a class="skip" href="#main">跳到正文</a>
+<header class="bar">
+  <button class="bracket" id="tocBtn" aria-controls="side" aria-expanded="false"><span>[</span> 目录 <span>]</span></button>
+  <a class="brand" href="../index.html">DNS for Rocket Scientists</a>
+  <div class="ctl">
+    <div class="seg" id="langSeg" role="radiogroup" aria-label="语言">
+      <i class="pill" aria-hidden="true"></i>
+      <button role="radio" data-v="bi">对照</button><button role="radio" data-v="zh">中</button><button role="radio" data-v="en">EN</button>
+    </div>
+    <button class="theme" id="themeBtn" aria-label="切换深浅色"><span data-v="light">Light</span> | <span data-v="dark">Dark</span></button>
+  </div>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<nav class="side" id="side" aria-label="目录">
+  <ol class="toc"><li class="d0"><a href="../index.html"><span class="l-en">DNS for Rocket Scientists</span></a></li><li class="d0"><a href="../todo.html"><span class="l-en">DNS for Rocket Scientists - To Do</span></a></li><li class="d0"><a href="../changelog.html"><span class="l-en">DNS for Rocket Scientists - Change Log</span></a></li><li class="d0"><a href="../ch1/index.html"><span class="l-en">Chapter 1 BoilerPlate &amp; Terminology</span></a></li><li class="d0"><a href="../ch2/index.html"><span class="l-en">2. DNS Concepts</span></a></li><li class="d0"><a href="../ch3/index.html"><span class="l-en">3. DNS Reverse Mapping</span></a></li><li class="d0"><a href="../ch4/index.html"><span class="l-en">4. DNS Configuration Types</span></a></li><li class="d0"><a href="../ch5/index.html"><span class="l-en">Chapter 5. BIND (Berkeley Internet Name Domain)</span></a></li><li class="d1"><a href="../ch5/win2k.html"><span class="l-en">Chapter 5. Bind on Windows</span></a></li><li class="d0"><a href="../ch6/index.html"><span class="l-en">6. DNS Sample BIND Configurations</span></a></li><li class="d0"><a href="index.html"><span class="l-en">7. &#x27;named.conf&#x27; Configuration</span></a></li><li class="d1"><a href="queries.html"><span class="l-en">DNS BIND9 Query Statements</span></a></li><li class="d1"><a href="xfer.html"><span class="l-en">DNS BIND Zone Transfers and Updates</span></a></li><li class="d1"><a href="statements.html"><span class="l-en">7. List of Statements</span></a></li><li class="d1"><a href="bind9_features.html"><span class="l-en">BIND9 - Features by Version</span></a></li><li class="d1"><a href="acl.html"><span class="l-en">DNS BIND acl clause</span></a></li><li class="d1"><a href="controls.html"><span class="l-en">DNS BIND controls clause</span></a></li><li class="d1"><a href="include.html"><span class="l-en">DNS BIND &#x27;named.conf&#x27; include statement</span></a></li><li class="d1"><a href="key.html"><span class="l-en">DNS BIND key Clause</span></a></li><li class="d1"><a href="logging.html"><span class="l-en">DNS BIND9 logging Clause</span></a></li><li class="d1"><a href="options.html"><span class="l-en">7. Options Clause</span></a></li><li class="d1"><a href="server.html"><span class="l-en">DNS BIND Server Clause</span></a></li><li class="d1"><a href="trusted_keys.html"><span class="l-en">ch7/trusted-keys.md</span></a></li><li class="d1"><a href="view.html"><span class="l-en">DNS BIND view Clause</span></a></li><li class="d1"><a href="zone.html"><span class="l-en">DNS BIND zone clause</span></a></li><li class="d1"><a href="rpz.html" aria-current="page"><span class="l-en">BIND9 - Response Policy Zone Configuration</span></a></li><li class="d0"><a href="../ch8/index.html"><span class="l-en">Chapter 8. DNS Resource Records (RRs)</span></a></li><li class="d1"><a href="../ch8/include.html"><span class="l-en">$INCLUDE Directive</span></a></li><li class="d1"><a href="../ch8/origin.html"><span class="l-en">Chapter 8 - $ORIGIN Directive</span></a></li><li class="d1"><a href="../ch8/generate.html"><span class="l-en">$GENERATE Directive</span></a></li><li class="d1"><a href="../ch8/a.html"><span class="l-en">IPv4 Address Record (A)</span></a></li><li class="d1"><a href="../ch8/aaaa.html"><span class="l-en">IPv6 Address Record (AAAA)</span></a></li><li class="d1"><a href="../ch8/cname.html"><span class="l-en">Canonical Name Record (CNAME)</span></a></li><li class="d1"><a href="../ch8/dname.html"><span class="l-en">DNAME - Redirection in the DNS</span></a></li><li class="d1"><a href="../ch8/hinfo.html"><span class="l-en">System Information Record (HINFO)</span></a></li><li class="d1"><a href="../ch8/key.html"><span class="l-en">Public Key Record (KEY)</span></a></li><li class="d1"><a href="../ch8/mx.html"><span class="l-en">Mail Exchange Record (MX)</span></a></li><li class="d1"><a href="../ch8/naptr.html"><span class="l-en">Name Authority Pointer (NAPTR) RR</span></a></li><li class="d1"><a href="../ch8/ns.html"><span class="l-en">Name Server Record (NS)</span></a></li><li class="d1"><a href="../ch8/ptr.html"><span class="l-en">Pointer Record (PTR)</span></a></li><li class="d1"><a href="../ch8/sig.html"><span class="l-en">Signature Record (SIG)</span></a></li><li class="d1"><a href="../ch8/soa.html"><span class="l-en">Start of Authority Resource Record (SOA RR)</span></a></li><li class="d1"><a href="../ch8/srv.html"><span class="l-en">Services Record (SRV)</span></a></li><li class="d1"><a href="../ch8/txt.html"><span class="l-en">Text Record (TXT)</span></a></li><li class="d0"><a href="../ch9/index.html"><span class="l-en">Chapter 9. HOWTOs</span></a></li><li class="d1"><a href="../ch9/rr.html"><span class="l-en">HOWTO - Configure Load Balancing</span></a></li><li class="d1"><a href="../ch9/suppress.html"><span class="l-en">HOWTO support http://example.com</span></a></li><li class="d1"><a href="../ch9/subdomain.html"><span class="l-en">HOWTO - Configure Sub-domains (a.k.a subzones)</span></a></li><li class="d1"><a href="../ch9/delegate.html"><span class="l-en">HOWTO - Delegate a Sub-domain (a.k.a. subzone)</span></a></li><li class="d1"><a href="../ch9/mail.html"><span class="l-en">HOWTO - Configure Mail Servers fail-over</span></a></li><li class="d1"><a href="../ch9/serial.html"><span class="l-en">HOWTO Fix SOA RR serial numbers</span></a></li><li class="d1"><a href="../ch9/spf.html"><span class="l-en">HOWTO - Define an SPF Record</span></a></li><li class="d1"><a href="../ch9/dkim.html"><span class="l-en">HOWTO define DKIM/ADSP RRs</span></a></li><li class="d1"><a href="../ch9/dhcp.html"><span class="l-en">DNS - DDNS with DHCPv4 and DHCPv6</span></a></li><li class="d1"><a href="../ch9/dnsbl.html"><span class="l-en">DNSBL (DNS Black List)</span></a></li><li class="d1"><a href="../ch9/redirect.html"><span class="l-en">Chapter 9. HOWTO redirect zones</span></a></li><li class="d1"><a href="../ch9/rpz.html"><span class="l-en">BIND9 - Configuring a DNS firewall with RPZ</span></a></li><li class="d0"><a href="../ch10/index.html"><span class="l-en">Chapter 10. DNS Diagnostics and Tools</span></a></li><li class="d0"><a href="../ch13/index.html"><span class="l-en">Chapter 13. Security</span></a></li><li class="d0"><a href="../ch15/index.html"><span class="l-en">Chapter 15 DNS Messages</span></a></li><li class="d0"><a href="../appendices.html"><span class="l-en">Appendices</span></a></li><li class="d0"><a href="../apa/index.html"><span class="l-en">Appendix A: Notes, Tips and Explanations</span></a></li><li class="d1"><a href="../apa/ttl.html"><span class="l-en">Time-to-Live (TTL) Values</span></a></li><li class="d1"><a href="../apa/origin.html"><span class="l-en">$ORIGIN, @ and blank Substitution</span></a></li><li class="d1"><a href="../apa/dot.html"><span class="l-en">The DOT in a Zone File</span></a></li><li class="d1"><a href="../apa/zones.html"><span class="l-en">Zones and Zone files</span></a></li><li class="d1"><a href="../apa/query.html"><span class="l-en">DNS Queries</span></a></li><li class="d1"><a href="../apa/resolver.html"><span class="l-en">Resolvers</span></a></li><li class="d1"><a href="../apa/referral.html"><span class="l-en">DNS Referrals</span></a></li><li class="d1"><a href="../apa/resource.html"><span class="l-en">Resource Records</span></a></li><li class="d1"><a href="../apa/conf.html"><span class="l-en">BIND: named.conf file</span></a></li><li class="d1"><a href="../apa/classless.html"><span class="l-en">Classless Routing Overview</span></a></li><li class="d0"><a href="../apb.html"><span class="l-en">Appendix B:</span></a></li><li class="d0"><a href="../apc/index.html"><span class="l-en">Appendix C: DNS Resources</span></a></li><li class="d0"><a href="../apd/index.html"><span class="l-en">Appendix D: DNS and Relevant RFCs</span></a></li><li class="d0"><a href="../apb/index.html"><span class="l-en">Appendix B: Domains and Registration</span></a></li><li class="d0"><a href="../ch12/index.html"><span class="l-en">Chapter 12. BIND API(s)</span></a></li><li class="d0"><a href="../info/index.html"><span class="l-en">DNS Articles and Information</span></a></li></ol>
+</nav>
+<main id="main" class="main">
+  <article class="doc">
+    <h1 class="title"><span class="l-en">BIND9 - Response Policy Zone Configuration</span></h1>
+    <div class="unit reveal"><div class="src"><div class="l-en"><p>Response Policy Zone (RPZ) is a BIND9.10+ feature - the basic capability was released with BIND9.8 but has gone through a number of iterations and upgrades. The BIND9.10 feature set is defined here (RPZ Format 3). Earlier specifications, and their BIND9 implementation, had somewhat fewer features that impaired their usefulness. The RPZ Format 3 specification anticipates future changes but has, so far, enabled backward and forward compatibility.</p><ol>
+<li><a href="#response-policy">response-policy statement</a></li>
+<li><a href="#policy-zone">Defining RPZ zones</a></li>
+<li><a href="#zone-notes">Operational Notes and Observations</a></li>
+<li><a href="#policy-defs">RPZ Policy Definitions</a></li>
+<li><a href="#policy-actions">Policy Actions</a></li>
+<li><a href="#policy-triggers">Policy Triggers</a></li>
+<li><a href="#rpz-examples">RPZ Examples</a></li>
+<li><a href="../ch9/rpz.html">Configuring a DNS firewall with RPZ</a></li>
+</ol><p><strong>Note:</strong> RPZ is not a standard DNS feature defined by an IETF RFC (though we note an RFC draft submission in December 2016'ish). It is, however, an <strong>Open</strong> specification (currently Format 3) whose <a href="https://kb.isc.org/getAttach/22/AA-00512/rpz.pdf">authors have made it freely available</a>. It is Copyrighted by ISC but annotated "Distribution of this memo is unlimited, if full attribution is given". However, it must be noted that any specification changes/updates are at the whim of its authors. The RPZ specification defines the use of standard zone files whose RR definitions invoke <a href="#policy-defs">Policy Actions by using Policy Triggers</a> in what one may call a Policy Rule Set (though this term is not used in the specification). RPZ is invoked (and its behavior controlled) in BIND9 using a <a href="#response-policy">response-policy</a> statement (in named.conf) which is unique to BIND9 and is not defined within the RPZ specification - other implementations will use their own configuration styles and parameter sets. RPZ, by default, does not invoke policy processing on DNSSEC responses (though this can be modified with the <a href="#break-dnssec">break-dnssec</a> parameter). For those familiar with the technology, RPZ is similar to, but significantly more complex and flexible than, <a href="../ch9/dnsbl.html">DNS Black Lists (DNSBL)</a> - a reputational anti-spam technique.</p><p><strong>Note:</strong> There are discrepancies between the RPZ specification (Format 3) and the BIND9 implementation (noted as [not in Format 3] in text). This page documents the BIND9 implementation, verified by source code inspection, unless otherwise noted.</p><p>In summary, RPZ allows the operator of a name server - in most, but not all cases, a recursive server (resolver) - to control the behavior of responses to queries. This has many implications. Most are entirely positive in that known "bad guys" can be prevented from causing malicious damage by eliminating them at their source - the DNS system. However, the same technology can also be used to implement less positive actions including outright blocking of sites or even TLDs for commercial or other more dubious reasons by ISPs, employers or other organizations that operate DNS infrastructure. It can clearly be argued that such technology already exists, albeit in different forms. This cat is already out of the bag. Nevertheless, RPZ, by reducing the entry-level threshold, may make it more ubiquitous and, in turn, more open to potential abuse and collateral damage effects. As a trivial example, debugging of user access problems may no longer be a simple question of checking all the usual suspects for error-free operation. There could now be one or more levels of RPZ processing in the round-trip between the user, their desired internet destination and its response path.</p></div></div></div>
+<h2 id="response-policy-statement" class="reveal"><span class="l-en">response-policy statement</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The <strong>response-policy</strong> statement, which may appear in a global <a href="options.html">options</a> or <a href="view.html">view</a> clause, controls the behavior of RPZ policy processing and has, for BIND9, a rather unusual syntax:</p></div></div></div>
+<h4 id="syntax" class="reveal"><span class="l-en">Syntax</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code>response-policy { zone zone-name 
+   [ policy (given|disabled|passthru|drop|nxdomain|nodata|tcp-only| cname domain-name)
+   [ recursive-only yes_or_no ] 
+   [ max-policy-ttl seconds ] 
+   [ log yes_or_no]
+   ; ... } 
+   [ recursive-only yes_or_no ] 
+   [ max-policy-ttl seconds ]
+   [ break-dnssec yes_or_no ]
+   [ min-ns-dots number ]
+   [ qname-wait-recurse yes_or_no ]
+   [ nsip-wait-recurse yes_or_no] ;
+# example
+response-policy {zone &quot;dontlike&quot; ; zone &quot;likeless&quot; policy passthru;} recursive-only yes;
+</code></pre><p>Items in bold are keywords. The <strong>response-policy</strong> statement is split into two sections. A zone section in which multiple (up to 32) zones together with zone specific behavior modification parameters are defined - zone specific parameters always override global definitions in the <strong>response-policy</strong> statement. The zone section is delimited by braces {}. The global section applies behavior control parameters to all the zones defined in the <strong>response-policy</strong> statement (unless overridden with zone specific parameters) and is delimited by the terminating ;. Multiple parameters in either the zone or global section are space separated.</p><p>Where:</p><ol>
+<li><strong>zone:</strong> The <strong>zone</strong> keyword starts a zone definition within the zone section of the <strong>response-policy</strong> statement. The zone-name must be a quoted string and defines the zones that will be searched (in the order in which they are defined - the zone definitions constitute an ordered set) when RPZ policy processing is invoked. There can be up to 32 zone definitions (BIND 9.10+). Each zone defined in the response-policy statement must also be defined within a normal <a href="zone.html">zone clause</a>, which may, in turn, be inside a <a href="view.html">view clause</a> as shown below:</li>
+</ol><p><code>options {
+     ...
+     response-policy {zone "evenless" ;
+       zone "noway"; };
+     ...
+   };
+   ...
+   zone "evenless" {
+     type master;
+     file "master/evenless.map";
+    ...
+     };
+   view "mordor" {
+   ...
+   zone "noway" {
+     type slave;
+     file "slave/noway.map";
+     ...
+     };
+   };</code>
+2. <strong>policy:</strong> Is an optional zone-specific parameter (cannot appear in the global section) and defines any override to the <a href="#policy-defs">Policy Actions</a> in the RPZ zone file.</p><ol>
+<li><strong>given:</strong> Is the default action and defines no overrides - the zone file Policy Actions are unchanged.</li>
+<li><strong>disabled:</strong> All Policy Actions for this zone are disabled but all items are logged to the <a href="logging.html">rpz category</a> thus also making it a useful testing option since it will log all RPZ trigger events. <strong>Note:</strong> Even with logging <strong>severity info;</strong> RPZ only logs the owner-name (left-hand) Trigger not the substituted (re-written) RR/target-name part.</li>
+<li><strong>passthru:</strong> Every Trigger in the RPZ zone is actioned as a PASSTHRU irrespective of its actual Policy Action.</li>
+<li><strong>drop:</strong> Every Trigger in the RPZ zone is actioned as a DROP irrespective of its actual Policy Action.</li>
+<li><strong>nxdomain:</strong> Every Trigger in the RPZ zone is actioned as an NXDOMAIN irrespective of its actual Policy Action.</li>
+<li><strong>nodata:</strong> Every Trigger in the RPZ zone is actioned as a NODATA irrespective of its actual Policy Action.</li>
+<li><strong>tcp-only:</strong> Every Trigger in the RPZ zone is actioned as TCP-ONLY irrespective of its actual Policy Action.</li>
+<li><strong>cname domain:</strong> Every Trigger in the RPZ zone returns a CNAME with the defined <strong>domain</strong> value irrespective of its actual Policy Action. Thus, if <strong>policy cname badguy.example.com</strong> is defined in the <strong>response-policy</strong> statement for an RPZ zone then every RR in the zone that triggers policy processing will return CNAME badguy.example.com even if the Policy Trigger and Policy Action specified, say, <strong>some-name A 192.168.2.3</strong> (a <a href="#policy-local-data">Local-data</a> Policy Action).</li>
+<li><strong>recursive-only</strong> May appear inside an specific zone definition (in the zone section) of a <strong>response-policy</strong> statement in which case it affects only that zone, or outside (in the global section) where it affects all zones (unless overridden by the same parameter inside any specific zone definition). <strong>recursive-only</strong> takes the values yes or no (seems pretty cut and dried). Yes (the default) indicates that the policy process is invoked only on recursive queries <a href="../ch15/index.html#header">(RD bit = 1)</a>. No causes the policy process to be invoked on every query received by the server.</li>
+<li><strong>max-policy-ttl:</strong> May appear inside an specific zone definition (in the zone section) of a <strong>response-policy</strong> statement in which case it affects only that zone, or outside (in the global section) where it affects all zones (unless overridden by the same parameter inside any specific zone definition). The outcome of policy processing changes the response in the resolvers cache. By default, irrespective, of the original response TTL, the modified response TTL is set to 5 seconds. Thus, if you want to force the responses to live in the cache for a long period then define a (much) longer ttl value with a parameter like, say, <strong>max-policy-ttl 172800</strong> (2 days defined in seconds). Consider, however, that any updated RPZ zone files (master or slave) may modify the behavior of any policy trigger or action including removing it entirely. Modifying the default TTL value to an long time period - a superficially attractive strategy - may have the unintended consequence of marooning unnecessary records in the cache.</li>
+<li><strong>log</strong> [BIND 9.11 feature] May only appear in a zone section. Takes the single value yes or no. Yes (default) indicates RPZ operations for the zone will be logged to the RPZ category. No suppresses RPZ logging for the zone.</li>
+<li><strong>break-dnssec:</strong> May only appear in the global section of the <strong>response-policy</strong> statement. By default RPZ does not process queries that request DNSSEC data (<a href="../ch15/index.html#header">DO = 1</a>) or that have DNSSEC RRs in the answer. Setting <strong>break-dnssec yes</strong> will override this default and cause policy processing on all DNSSEC queriies. However, the constructed response will not have any DNSSEC material added and therefore cannot be verified by the client (it may have the unintended consequence of looking like a bogus response or even an injection attack to the client).</li>
+<li><strong>min-ns-dots:</strong> May only appear in the global section of the <strong>response-policy</strong> statement. Defines the minimum number of dot separators that must appear in any query question name (<a href="../ch15/index.html#question">the QNAME</a>) to invoke policy processing. Thus, if <strong>min-ns-dots</strong> has a value of 1 (the default) all queries with a name (QNAME) of the form example.com, mail.example.com or those containing more dots will invoke policy processing. Those with zero dots will by-pass policy processing - in the example (and default) case this would by-pass policy processing for QNAMEs containing only root or a TLD name.</li>
+<li><strong>qname-wait-recurse:</strong> May only appear in the global section of the <strong>response-policy</strong> statement. Takes the single value of either yes (default) or no. In normal operation, policy processing is invoked only when the results of any query are available (when the query process completes - successfully or unsuccessfully). This allows the "normal" resolver cache to contain the real results but can delay query response to the end user to an unacceptable level. The value <strong>no</strong> allows policy processing to occur when the query is received without waiting for a response. This behaviour control effectively only applies to <a href="#policy-qname">QNAME</a> Policy Triggers since all other triggers require query results to determine their actions.</li>
+<li><strong>nsip-wait-recurse:</strong> [BIND 9.11 feature] May only appear in the global section of the <strong>response-policy</strong> statement. Takes the single value of either yes (default) or no. In normal operation, policy processing is invoked only when the results of any query are available (when the query process completes - successfully or unsuccessfully). This allows the "normal" resolver cache to contain the real results but can delay query response to the end user to an unacceptable level. The value <strong>no</strong> indicates that if the result of the Name Server lookup is in the cache the NS-IP Trigger will be processed normally. If the data is not available in the cache the NS-IP Trigger will be bypassed but the NS lookup operation will continue, meaning it will subsequently be cached and invoke normal NS-IP Policy Trigger operations. Essentially, no bypasses the first occurrence of all NS-IP Triggers.</li>
+</ol><p><a href="#rpz-examples">response-policy examples.</a></p></div></div></div>
+<h2 id="rpz-zones-files" class="reveal"><span class="l-en">RPZ Zones Files</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>RPZ uses zone files with normal RRs to define <a href="#policy-actions">Policy Actions</a> and <a href="#policy-triggers">Policy Triggers</a>. The zone is defined in a normal <a href="zone.html">zone clause</a> which may be inside a <a href="view.html">view clause</a>. RPZ zones may be queried (if a master only by a slave to read its SOA RR, if a slave, never) so their infrastructure records (SOA and NS) have to satisfy minimal zone validation rules, that is the SOA RR must exist, but since no delegation will result from, or any delegation be referred to, RPZ zones only a single NS RR is required which can take the name of <strong>localhost</strong> (further discussion at <a href="#rpz-domain-names">RPZ Domain Names</a>) obviating the need for any corresponding A/AAAA RR (localhost is out-of-zone). RPZ zones can be masters or slaves in the normal manner, indeed the designers of RPZ envisaged that RPZ zone files may be distributed (using zone transfer) by commercial enterprises, affinity groups or other such organizations.</p><p>RPZ zones have special characteristics that merit special attention, in particular they are likely to be big and may, by their very nature, become the target of attackers. The following items may be worth consideration:</p><ol>
+<li><strong>Query limiting:</strong> As noted above an RPZ master only needs to be queried by a valid slave in order to read its SOA RR (for zone transfer action). An <a href="query.html#allow-query">allow-query</a> statement listing all slave servers or referencing an <a href="acl.html">ACL clause</a> is appropriate. An RPZ slave does not need to be queried at all. An <strong>allow-query {none;};</strong> statement is appropriate to implement this.</li>
+<li><strong>NOTIFY:</strong> Assuming RPZ is using a typical master/slave system then an attacker, by bombarding slaves with fake NOTIFY messages, can cause significant traffic to be generated from slaves to masters (reading the SOA RR). In a common scenario where a central RPZ zone may be distributed to many 100s or even 1000s of slaves this bogus traffic could become significant and constitute a DDoS attack. Since BIND9.9 the <a href="xfer.html#also-notify">also-notify statement</a> allows the same parameter set as the <a href="zone.html#masters">masters statement</a> including the reference to a <a href="masters.html">masters clause</a> and a key, meaning that TSIG may now be used to authenticate <strong>NOTIFY</strong> messages. Use of a non-standard port for NOTIFY messages should not be overlooked as a trivial, but highly effective, method to filter out any unwanted traffic. Changing this port number from time to time, perhaps even frequently, will further help to make an attacker's life more miserable - always a good thing. The following fragment shows possible NOTIFY measures:</li>
+</ol><p>```
+   // example.com named.conf fragment
+   options {
+    ...
+   };
+   // key clauses should always be included
+   // include "keys/rpz-key.clause";
+   // with read-only permission for bind/named
+   key "rpz-key"{
+    ...
+   };
+   masters "notify-these" {
+    ...
+   };
+   // force use of TSIG to slave
+   server 192.168.2.5 {
+     keys ("rpz-key";};
+   };
+   zone "rpz.example.com" {
+     type master;
+     ...
+     also-notify {"notify-these" port 7222 key "rpz-key";};
+   };</p><p>// slave server example.net named.conf fragment
+   options }
+    ...
+    listen-on port 53 {192.168.2.17;}; // local IP std port
+    listen-on port 7222 {192.168.2.17;}; // for notifies
+   };
+   // key clauses should always be included
+   // include "keys/rpz-key.clause";
+   // with read-only permission for bind/named
+   key "rpz-key"{
+    ...
+   };
+   // force use of TSIG in traffic from/to master
+   server 10.0.150.3 {
+     keys ("rpz-key";};
+   };</p><p>zone "rpz.example.com" {
+     type slave;
+     ...
+     masters {10.0.150.3 port 7222 key "rpz-key";};
+   };
+   ```
+3. <strong>Zone Transfer:</strong> Unauthorised zone transfers normally constitute only a DoS/DDoS threat (exceptionally a content disclosure threat). Clearly, in the RPZ case the DoS/DDoS threat is significant but the content disclosure threat is acute. The use of TSIG, to authorize the requestor of the zone transfer, becomes essential in this context. An attacker could create a very useful DDoS attack (especially if a bot-army was included) simply by sending zone transfer requests even though doomed to failure - it always takes time to process negative responses and the TCP overhead would be invoked even in such failure case wasting system resources. Again, the use of a non-standard port (with frequent changes) helps to reduce DoS/DDoS potential. The fragment below shows the use of zone transfer techniques:</p><p><strong>Note:</strong> If NOTIFY messages are being authorized by TSIG then the same key should be used for NOTIFY and zone transfer. This reduces the chances of operational errors and key exposure during key distribution, especially if a large number of RPZ slave servers are active. It is also good practice to use a separate key for each slave. This minimizes the number of entities involved in the case of any key compromise or normal key roll-over (periodic replacement). When a large number of slaves are involved this can result in a complex control process for the master distribution point - not to mention a huge named.conf file.</p><p>```
+   // master example.com named.conf fragment
+   options {
+    ...
+   };
+   // key clauses should always be included
+   // include "keys/rpz-key.clause";
+   // with read-only permission for bind/named
+   key "rpz-key"{
+    ...
+   };
+   // also-notify list
+   masters "notify-these" {
+    ...
+   };
+   // force use of TSIG in traffic from/to slave
+   server 192.168.2.5 {
+     keys ("rpz-key";};
+   };
+   zone "rpz.example.com" {
+     type master;
+     ...
+     also-notify {"notify-these" port 7222 key "rpz-key";};
+   };</p><p>// slave server example.net named.conf fragment
+   options }
+    ...
+   };
+   // key clauses should always be included
+   // include "keys/rpz-key.clause";
+   // with read-only permission for bind/named
+   key "rpz-key"{
+    ...
+   };
+   // force use of TSIG in traffic from/to master
+   server 10.0.150.3 {
+     keys ("rpz-key";};
+   };</p><p>zone "rpz.example.com" {
+     type slave;
+     ...
+     masters {10.0.150.3 port 7222 key "rpz-key";};
+   };
+   ```
+4. <strong>Zone size:</strong> RPZ zones are likely to be extremely large - perhaps &gt; 1 million records. BIND 9.10 provides a new <strong>map</strong> option for <strong>named-compilezone</strong> and the <a href="zone.html#masterfile-format">masterfile-format statement</a> to enable significantly faster zone load speeds. In addition, to minimize file transfer sizes, assuming one or more slaves will request zone transfers from the RPZ zone, the <a href="hkpng.html/ixfr_from_differences/index.html">ixfr-from-differences statement</a> can be used to create a difference file even if dynamic update is not being used. The following shows these features in use:</p><p><strong>Note:</strong> It appears that as of Jan 2015 Bind 9.10's map zone load feature is supported for all zones files EXCEPT RPZ zones. Strange ommission. We leave the section below intact since it can only be a matter of time before this changes since RPZ zones are likely to be among the biggest out there. RPZ really does need the fastest possible zone load service available.</p><p>```
+   # convert zone from text to map format
+   named-compilezone -f map -o master/rpz.map rpz.example.com master/rpz.zone</p><p>// example.com named.conf fragment
+   options {
+    ...
+    ixfr-from-differences yes;
+    ...
+   };
+   zone "rpz.example.com"{
+     type master;
+     file "master/rpz.map";
+     masterfile-format map;
+     ...
+   };
+   ```
+5. <strong>RPZ Domain Names:</strong> RPZ zones have little visibily and therefore can beak most of the normal rules for zone naming and definition, indeed much of the documentation does in fact make this out to be a positive attribute that brings some inherent security benefits. Thus, it is permissible to use a domain name such as <strong>badguys</strong>, or <strong>slimeballs</strong> or slightly more prosaically, <strong>rpzlist</strong>. Indeed, this page uses this fact to have some fun with RPZ domain names. Since these strange'ish domain names are, by their very nature unreachable by any normal means they have instrinsic security - they cannot be queried, though that will not stop a potential attacker from attempting the query - even failed queries consitute a server load, and a lot of failed queries (from a bot army) can constitute a serious server load. So the first question regarding RPZ is - will my use of RPZ constitute a DoS/DDoS threat escalation? RPZ goes to some length to disguise its presence by allowing normal DNS operations to complete before invoking its processing. This means that a rogue operator will see no change in <strong>normal</strong> traffic originating from an RPZ-enabled site and thus no cause for alarm. (This behavior can be modified using <a href="#qname-wait-recurse">qname-wait-recurse</a> which should be carefully considered before implementation.) However, use of the Policy Actions <a href="#policy-nxdomain">NXDOMAIN</a> and <a href="#policy-nodata">NODATA</a> will cause domain name leakage due to the way the message is reported (the SOA RR of the RPZ domain is displayed in the Authority Section of the returned query). An obvious domain name, for example, <strong>RPZ-Badguys</strong> will be a sure give-away that RPZ is implemented and perhaps incur revenge attacks. An entirely prosaic domain name, containing no mention of RPZ, is perhaps a wiser choice, examples could include <strong>domain.example.com</strong> or <strong>first.example.com</strong> from within the end users domain name set, but with no corresponding zone RR, would still achieve the required goals. Furthermore, the suggested use of <strong>localhost</strong> (which will also appear in NXDOMAIN and NODATA responses) is a potential give-away that RPZ is in use. Any valid looking out-of-zone NS RR will suffice, such as <strong>ns27.example.net</strong>, or even a fairly visible domain-name, since it will never be used in any delegation processing.</p><p><strong>Operational Notes:</strong></p><ol>
+<li>All owner-names (right-hand-names) that appear in an RPZ must be unqualified (or relative), that is they must not terminate with a dot. Unless, of course, you enjoy typing out the $ORIGIN name on each such name in which case they can be FQDNs.</li>
+<li>While it is always good practice to use an $ORIGIN name in every zone file it is practically essential for RPZ domains. BIND9 will synthesize missing $ORIGIN names from the name used in the zone file but this can have unintended side effects and reduce flexibility in zone naming as discussed next.</li>
+<li>The RPZ zone name as it appears in the $ORIGIN directive must look valid but is not otherwise significant in that it will never appear in a delegated query operation from a slave (slaves directly access the master using an IP address in a <a href="zone.html#masters">masters statement</a> not a query operation). Indeed, for obvious reasons, users may wish to ensure RPZ zone domain names are not resolvable via any public name server.</li>
+<li>The <a href="#response-policy">response-policy statement</a> will take up to 32 zone names. It is superficially attractive to group each <a href="#policy-triggers">Policy Trigger</a> type into a separate zone file. Recall, however that policy processing will search the zone files in the order in which they appear in the <strong>response-policy statement</strong> thus significant negative search overheads could be incurred. It may make more sense to segregate files based on their search characteristics. For example, placing all address based triggers (CLIENT-IP, IP, NSIP) into a single file since these always begin with a numeric value whereas few QNAME or NSDNAME targets will. Alternatively, where such segregation is impossible or difficult, define smaller files before larger files in the <strong>response-policy statement</strong> order unless their hit frequency is extremely low. Finally, zone files are always sorted into canonical order, thus, specific rules-within-zone-files may not appear in the correct order, in this case separation into a separate zone file which appears earlier in the zone order may be the only solution.</li>
+</ol></div></div></div>
+<h2 id="policy-definitions-actions-and-triggers" class="reveal"><span class="l-en">Policy Definitions (Actions and Triggers)</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The RPZ policy definition uses the terms Policy Actions and Policy Triggers. This can initially appear confusing (perhaps not just initially). RPZ systems use standard RRs within a zone file to define the required policy outcomes. The Policy Triggers are defined using the owner-name (right-hand) part of the RR and the Policy Actions use a combination of the RR type and the left-hand expression as shown below:</p><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Standard RR Format</strong></td>
+<td>owner-name (label)</td>
+<td>RR Type</td>
+<td>RR Parameters</td>
+</tr>
+<tr>
+<td><strong>Response Policy Use</strong></td>
+<td>Policy Trigger</td>
+<td>Determines Policy Action</td>
+<td></td>
+</tr>
+</tbody>
+</table><p>RPZ supports (BIND9.10) the following Policy Actions and Policy Triggers:</p><p><strong>Policy Actions</strong></p><ol>
+<li><a href="#policy-nxdomain">NXDOMAIN</a> Return name does not exist.</li>
+<li><a href="#policy-nodata">NODATA</a> Return name exists but with no answer data.</li>
+<li><a href="#policy-passthru">PASSTHRU</a> Do nothing - normally defines an exception in a range.</li>
+<li><a href="#policy-tcp-only">TCP-Only</a> Force use of TCP. [not in Format 3]</li>
+<li><a href="#policy-drop">DROP</a> Causes client timeout. [not in format 3]</li>
+<li><a href="#policy-local-data">Local-Data</a> Response data defined by RR and target-name/left-hand expression.</li>
+</ol><p><strong>Policy Triggers</strong></p><ol>
+<li><a href="#policy-qname-trigger">QNAME</a> Trigger on query name.</li>
+<li><a href="#policy-client-ip-trigger">CLIENT-IP</a> Trigger on DNS client IP.</li>
+<li><a href="#policy-ip-trigger">IP</a> Trigger on query response IP.</li>
+<li><a href="#policy-nsdname-trigger">NSDNAME</a> Trigger on NS name during delegation.</li>
+<li><a href="#policy-nsip-trigger">NS-IP</a> Trigger on NS IP during delegation.</li>
+</ol><p><strong>Policy Actions</strong></p><p>Policy Actions define the required outcome or result and are relatively straightforward. They are defined using the RR type and target-name (left-hand-name) of the RR as shown in the table below:</p><p><strong>Note:</strong> Any Policy Trigger can be used with any Policy Action while the table shows only the most common types used with each Policy Action.</p><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Outcome</td>
+<td>Policy Trigger  (LH name)</td>
+<td>RR</td>
+<td>RH Value</td>
+<td>Policy Action</td>
+</tr>
+<tr>
+<td>NXDOMAIN</td>
+<td><a href="#policy-qname-trigger">QNAME</a>  <a href="#policy-ip-trigger">IP</a>  <a href="#policy-nsdname-trigger">NSDNAME</a>  <a href="#policy-nsip-trigger">NSIP</a></td>
+<td>CNAME</td>
+<td>.</td>
+<td>RPZ processing returns NXDOMAIN (name does not exist) irrespective of actual result received. <strong>Note:</strong> RFC2308 mandates that NXDOMAIN responses will have the SOA RR of the authoritative zone placed in the response <a href="../ch15/index.html#authority">Authority Section</a>. When RPZ action takes place the authority (and hence the SOA RR returned) is the RPZ domain. RPZ Domain name leakage will result. (see operational note on <a href="#rpz-domain-names">RPZ domain names</a>.)</td>
+</tr>
+<tr>
+<td>NODATA</td>
+<td><a href="#policy-qname-trigger">QNAME</a>  <a href="#policy-ip-trigger">IP</a>  <a href="#policy-nsdname-trigger">NSDNAME</a>  <a href="#policy-nsip-trigger">NSIP</a></td>
+<td>CNAME</td>
+<td>*.</td>
+<td>RPZ processing returns NODATA (name exists but no answers returned) irrespective of actual result received. <strong>Note:</strong> RFC2308 mandates that NODATA responses will have the SOA RR of the authoritative zone placed in the response <a href="../ch15/index.html#authority">Authority Section</a>. When RPZ action takes place the authority (and hence the SOA RR returned) is the RPZ domain. RPZ Domain name leakage will result. (see operational note on <a href="#rpz-domain-names">RPZ domain names</a>.)</td>
+</tr>
+<tr>
+<td>Unchanged</td>
+<td><a href="#policy-qname-trigger">QNAME</a>  <a href="#policy-ip-trigger">IP</a>  <a href="#policy-nsdname-trigger">NSDNAME</a>  <a href="#policy-nsip-trigger">NSIP</a></td>
+<td>CNAME</td>
+<td>rpz-passthru.</td>
+<td>PASSTHRU (was NOOP). This identifies an exception (a whitelisted name) and can be used to override an action covering, say, a large IP address block or a specific subdomain to reduce the number of zone file records required to implement any given policy. When <strong>rpz-passthru.</strong> is detected no RPZ policy processing takes place (the PASSTHRU Action) and the query is processed, and responded to, normally. There is an older (obsoleted, but still supported in the code for backward compatibility) form of PASSTHRU in which the LH domain-name and the RH domain-name are identical.</td>
+</tr>
+<tr>
+<td>Nothing</td>
+<td><a href="#policy-qname-trigger">QNAME</a>  <a href="#policy-ip-trigger">IP</a>  <a href="#policy-nsdname-trigger">NSDNAME</a>  <a href="#policy-nsip-trigger">NSIP</a></td>
+<td>CNAME</td>
+<td>rpz-drop.</td>
+<td>DROP. No response is returned to the user query irrespective of results obtained. This has the effect of causing an end user timeout (which is typically 5 seconds or even longer) thus causing a slowdown in query retries and query load. (In the case of a specific response, such as NODATA, the end user may simply retry immediately with implications for query load.) This kind of action is sometimes referred to generically as a <strong>tar-pit</strong> strategy.</td>
+</tr>
+<tr>
+<td>Truncated</td>
+<td><a href="#policy-client-ip-trigger">CLIENT-IP</a></td>
+<td>CNAME</td>
+<td>rpz-tcp-only.</td>
+<td>TCP-ONLY. Causes a truncated message to be sent (<a href="../ch15/index.html#header">without TC set)</a> forcing the user to retry with a TCP connection with its higher connection time overheaad. The objective of this trigger is to slow down clients known to be involved with DDoS amplification attacks. The effect of this Trigger is a one shot deal. The subsequent TCP connection will connect normally. The net effect is to slow down client processing by a relatively modest amount which may be better than nothing. This trigger is primarily intended to be used with the <a href="#policy-client-ip-trigger">Client-IP Trigger</a> but can be used with other trigger types if required.</td>
+</tr>
+<tr>
+<td>Modified</td>
+<td><a href="#policy-qname-trigger">QNAME</a>  <a href="#policy-ip-trigger">IP</a>  <a href="#policy-nsdname-trigger">NSDNAME</a>  <a href="#policy-nsip-trigger">NSIP</a></td>
+<td>anything</td>
+<td>anything</td>
+<td>(Local-Data) This Policy Action allows the operator to define any desired outcome. As an example a CNAME RR (or A/AAAA RR) could be used to send the user to a web page describing what action had been taken, to make a commercial offer or, well, anything else imaginable. Example:  <code>$ORIGIN rpz.example.com. ... # sends any QNAME query to anything from # example.org to block.example.com  # which could be a web site or ...anything example.org   CNAME block.example.net. *.example.org CNAME block.example.com. # two CNAMEs are required to block the entire domain # the first could omitted if you want to  # allow, say, MX queries or delegations to be handled normally</code></td>
+</tr>
+</tbody>
+</table></div></div></div>
+<h2 id="policy-triggers" class="reveal"><span class="l-en">Policy Triggers</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>Policy Triggers need careful consideration since the most obvious trigger may not always be the most effective expressed either in terms of volume (how many RPZ RRs are needed to achieve a given result and how big is the resulting zone file - with its search time implications) or efficiency (eliminating the source of bad behavior will always be more effective than dealing with its results). It is worth spending the time to understand the detail implications and scope of each trigger type since serious collateral damage can result from poorly designed triggers or triggers with excessive scope. A key issue for policy designers may be to understand the detailed pathology of the problem they are trying to solve before rushing to design a solution. It may be relatively trivial to discover that domain A or B is generating a problem, however, it may be far more difficult, yet ultimately far more rewarding (not to say, effective), to discover what infrastructure (such as name servers) are supporting A or B since C or D (using the same infrastructure) may be just about to cause a problem. RPZ, certainly when used to prevent malicious behavior, is mostly about perceived reputation.</p></div></div></div>
+<h4 id="policy-trigger-qname-trigger" class="reveal"><span class="l-en">Policy Trigger - QNAME Trigger</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The QNAME Trigger operates on the <a href="../ch15/index.html#question">question name</a> of a query. Thus, if a user wants to go a web site such as www.example.com they will issue a query for the A or AAAA RR with this name. Use of the wildcard format (*.example.com) offers an apparently easy way to block any specific site and all its subdomains (such as www in this case) in the RPZ zone file. It the most obvious trigger and indeed for singleton sites that have otherwise no distinguising pathology it may be the most efficient. However, in order to obtain the final response (policy processing, by default, is only invoked after the completion of the full query cycle) the recursive server will have to follow the delegation hierarchy which is exclusively related to the processing of NS RRs and their corresponding A/AAAA RRs. These NS/A/AAAA RRs will be available before (perhaps significantly before) the final query result (QNAME behaviour timing may be controlled by the <a href="#qname-wait-recurse">qname-wait-recurse parameter</a>). Thus, it may be worth exploring the use of <a href="#policy-nsdname-trigger">NSDNAME</a> or <a href="#policy-nsip-trigger">NSIP</a> Triggers especially if these NS records or IP addresses are complicit in multiple malicious domains.</p></div></div></div>
+<h4 id="policy-trigger-ip-trigger" class="reveal"><span class="l-en">Policy Trigger - IP Trigger</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The IP Trigger operates on the <a href="../ch15/index.html#answer">answer section</a> to an A/AAAA query. Recursive processing involving handling the hierarchical delegations (which will involve receiving A/AAAA responses for NS RRs) is invisible to this trigger. If the NS names or addresses are significant then either the <a href="#policy-nsdname-trigger">NSDNAME</a> or <a href="#policy-nsip-trigger">NSIP</a> Triggers must be used. IP Address blocking is a potentially very blunt weapon. As an example, most web servers today host multiple (perhaps in the 100s or 1,000s) of web sites each with a different domain name but with a single IP Address. Simply blocking an IP address without careful consideration may involve unacceptable collateral damage by blocking many other, entirely benign, web sites.</p><ol>
+<li><strong>IPv4 IP Trigger Name Format</strong> The keyword label of rpz-ip invokes this trigger type. The IPv4 address is written in the form <strong>prefix.a4.a3.a2.a1.rpz-ip</strong> that is, the IPv4 address is reversed in the normal manner for <a href="../ch3/index.html">IPv4 Reverse maps</a>, prepended with an <a href="../../../tech/protocols/ip_classes.html#slash">IP Prefix</a> and .rpz-ip is finally appended to this transformed address - this will always result (correctly) in an unqualified or relative name - it must not end with a dot. The following examples show a number of permutations:</li>
+</ol><p>```
+   # blocking a single ip address of 192.168.2.3
+   # rewritten as 192.168.2.3/32
+   # IPv4 Trigger transform
+   32.3.2.168.192.rpz-ip</p><h1>blocking 32 IPv4s containing 192.168.2.73</h1>
+<p># rewritten as 192.168.2.73/27
+   # IPv4 Trigger transform
+   27.73.2.168.192.rpz-ip</p><h1>blocking 256 IP of 192.168.2/24</h1>
+<p># rewritten as 192.168.2.0/24
+   # IPv4 Trigger transform
+   24.0.2.168.192.rpz-ip
+   ```</p><p><strong>Note:</strong> All 4 IPv4 address elements must be present (they can be padded with 0) even if not required by the IP Prefix. <a href="../../../tech/protocols/ip_classes.html#calculator">If you need an IPv4 Calculator</a>.
+2. <strong>IPv6 IP Trigger Name Format</strong> The keyword label of rpz-ip invokes this trigger type. The IPv6 address is written in the form <strong>prefix.w8.w7.w6.w5.w4.w3.w2.w1.rpz-ip</strong> that is, the IPv6 address elements separated by : are reversed, the : replaced with a dot, the IPv6 Prefix is prepended to this and finally .rpz-ip is appended to this transformed address - this will always result (correctly) in an unqualified or relative name - it must not end with a dot. The special string "zz" may be used as a substitute for <a href="../../../tec/protocols/ipv6.html#ipv6">the IPv6 address form ::</a>. (<strong>Note:</strong> This format uses the IPv6 16-bit word elements and must not be confused with the normal IPv6 reverse address format which uses a nibble format.) The following examples show a number of permutations:</p><p>```
+   # blocking a single ip address of 2001:db8:0:1::57
+   # rewritten as 2001:db8:0:1::57/128
+   # IPv6 Trigger transform
+   128.57.zz.1.0.db8.2001.rpz-ip</p><h1>blocking user allocation of 2001:db8.0.1::/48</h1>
+<p># rewritten as - unchanged
+   # IPv6 Trigger transform
+   48.zz.1.0.db8.2001.rpz-ip</p><h1>blocking an IPv4-mapped IPv6 address 2001:db8:0:1:0:FFFF:192.168.05</h1>
+<p># rewritten as 2001:db8:0:1:0:FFFF:C0A8:5/128 
+   # IPv6 Trigger transform
+   128.5.C0A8.FFFF.0.1.0.db8.2001.rpz-ip
+   ```</p><p><strong>Note:</strong> <a href="../../../tech/protocols/ipv6.html#calculator">If you need an IPv6 Calculator</a></p></div></div></div>
+<h4 id="policy-trigger-client-ip-trigger-not-in-format-3" class="reveal"><span class="l-en">Policy Trigger - Client IP Trigger [not in Format 3]</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The Client IP Trigger operates on the client IP address - the IP address of the entity that initiated the query - unlike the <a href="#policy-ip-trigger">IP-TRIGGER</a> which operates on the A/AAAA RR in the query <a href="../ch15/index.html#answer">answer section</a>). It is especially designed to deal with zombied (or otherwise infected systems) on the client size of the resolver which may be involved in DDoS amplification attacks. Used in conjunction with a <a href="#policy-drop">Nothing (DROP) Policy Action</a> to cause a likely (5 seconds or more) timeout in the client would also have the effect of mitigating traffic to the local server (as well, obviously, as the intended destination). However, such a strategy would make the client unable to access any external resources. A pretty draconian step.</p><p>The CLIENT-IP trigger uses the same <a href="#ipv4-ip-trigger">IPv4 address</a> format and <a href="#ipv6-ip-trigger">IPv6 address</a> format as IP-Trigger but "rpz-client-ip" is appended. Some examples:</p><pre><code># blocking a single client ip address of 192.168.2.3
+# rewritten as 192.168.2.3/32
+# IPv4 Trigger transform
+32.3.2.168.192.rpz-client-ip
+
+# blocking a single client ip address of 2001:db8:0:1::57
+# rewritten as 2001:db8:0:1::57/128
+# IPv6 Trigger transform
+128.57.zz.1.0.db8.2001.rpz-client-ip
+</code></pre></div></div></div>
+<h4 id="policy-trigger-nsdname-trigger" class="reveal"><span class="l-en">Policy Trigger - NSDNAME Trigger</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The NSDNAME trigger is invoked through the use of the rpz-nsdname label. Policy processing involves searching NS RRs for the appearance of the defined name server during recursive processing of the delegation from the root to the final end user query result. NS results will obviously arrive before (if the NS RR is already in the cache due to previous, perhaps unrelated, queries, significantly before) the final query answer, so this trigger will occur earlier in the query processing than either the QNAME or IP Triggers. Again, this may be a blunt weapon. Any single name server may handle 100s or even 1,000s of zones and unacceptable collateral damage may result from blocking it. Equally, the 100s or 1,000s of zones serviced by this NS name may all be the source of problems in which case it becomes a highly effective solution. The exact pathology of the problem needs to be understood before this, extremely powerful, trigger is used. Examples:</p><pre><code># single name server block
+ns1.example.com.rpz-nsdname
+</code></pre></div></div></div>
+<h4 id="policy-trigger-nsip-trigger" class="reveal"><span class="l-en">Policy Trigger - NSIP Trigger</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The NSIP trigger is invoked through the use of the rpz-nsip label. Any server (with an IPv4 or IPv6 address) may have multiple names (the zone file contains multiple A/AAAA RRs). This is a trivial and normal configuration used by many organizations. Thus, a name of ns.example.com and ns35.example.com or even ns7.example.net may all resolve to the same IP address. The NSDNAME Trigger will not be completely effective in this case unless all possible NS names are discovered. The NSIP Trigger causes policy processing to search A/AAAA RRs answers returned when resolving NS RRs during recursive processing of the delegation from the root to the final end user query result. These results will obviously arrive before (if the A/AAAA RR is already in the cache due to previous, perhaps unrelated, queries, significantly before) the final query answer so this trigger will occur earlier in the query cycle than either the QNAME or IP Triggers. The same cautions hold here as for the NSDNAME Trigger. The name server(s) at this address may handle 100s or even 1,000s of zones and unacceptable collateral damage may result from blocking it. Equally the 100s or 1,000s of zones serviced by name servers at this address may all be the source of problems in which case it becomes a highly effective solution. The exact pathology of the problem needs to be understood before this, extremely powerful, trigger is used. The name format for the NSIP is exactly the same as that for <a href="#ipv4-ip-trigger">the IPv4 Trigger</a> or the <a href="#ipv6-ip-trigger">IPv6 IP Trigger</a>. Examples:</p><pre><code># blocking an NS IPv4 address of 192.168.2.3
+# rewritten as 192.168.2.3/32
+# IPv4 NSIP Trigger transform
+32.3.2.168.192.rpz-nsip
+
+# blocking an NS IPv6 address of 2001:db8:0:1::57
+# rewritten as 2001:db8:0:1::57/128
+# IPv6 NSIP transform
+128.57.zz.1.0.db8.2001.rpz-nsip
+</code></pre></div></div></div>
+<h2 id="examples" class="reveal"><span class="l-en">Examples</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>This example shows the named.conf fragments (master and slave) to typically invoke RPZ (there is also an <a href="../ch9/rpz.html">example of a RPZ firewall configuration</a>):</p><pre><code>// master example.con named.conf
+options {
+  ...
+  // for discussion on domain names used in rpz
+  response-policy {zone &quot;domain.example.com&quot;;} max-policy-ttl 3600;
+  ...
+};
+// also-notify list
+masters &quot;notify-these&quot; {
+ ...
+};
+// key clause should always use include
+key &quot;rpz-key&quot; {
+  ...
+};
+// force use of TSIG with this slave
+server 192.168.2.5 {
+  keys {&quot;rpz-key&quot;;};
+}
+zone &quot;domain.example.com&quot; {
+  type master;
+  ...
+  also-notify {&quot;notify-these&quot; port 7222 key &quot;rpz-key&quot;;};
+};
+
+// slave example.com named.conf fragment
+// slave server example.net named.conf fragment
+options }
+ ...
+ listen-on port 53 {192.168.2.17;}; // local IP std port
+ listen-on port 7222 {192.168.2.17;}; // for notifies
+};
+// key clauses should always be included
+// include &quot;keys/rpz-key.clause&quot;;
+// with read-only permission for bind/named
+key &quot;rpz-key&quot;{
+ ...
+};
+// force use of TSIG in traffic from/to master
+server 10.0.150.3 {
+  keys (&quot;rpz-key&quot;;};
+};
+
+zone &quot;domain.example.com&quot; {
+  type slave;
+  ...
+  masters {10.0.150.3 port 7222 key &quot;rpz-key&quot;;};
+};
+</code></pre><p>An example RPZ zone file containing an example of all Policy Triggers and Policy Actions:</p><pre><code>$TTL 2h;
+$ORIGIN domain.example.com.
+@               SOA nsd.example.net. hostmaster.example.com ( 1 12h 15m 3w 2h)
+                NS nsd.example.net.  // out-of-zone no A/AAAA RR required
+; begin RPZ RR definitions
+
+;; QNAME Trigger
+
+; QNAME Trigger NXDOMAIN Action
+; kills whole domain
+example.org        CNAME .
+*.example.org      CNAME .
+
+; stops www.example.org etc.
+; but would allow reading of MX/NS/SOA at apex
+*.example.org      CNAME .
+
+; QNAME Trigger NODATA Action
+; kills whole domain
+example.org        CNAME *.
+*.example.org      CNAME *.
+
+; QNAME Trigger PASSTHRU Action
+; typically only used for bypass
+mail.example.org        CNAME rpz-passthru.
+
+; QNAME Trigger DROP Action
+; kills whole domain
+example.org        CNAME rpz-drop.
+*.example.org      CNAME rpz-drop.
+
+; QNAME Trigger Truncate Action
+; kills whole domain
+example.org        CNAME rpz-tcp-only.
+*.example.org      CNAME rpz-tcp-only.
+
+; QNAME Trigger Local-Data Action
+; sends to a local website
+; kills whole domain
+example.org        CNAME explanation.example.com.
+*.example.org      CNAME explanation.example.com.
+// OR
+; QNAME Trigger Local-Data Action
+; where 192.168.2.5 is a dedicated (non shared) website
+; kills whole domain
+example.org        A 192.168.2.5
+*.example.org      A 192.168.2.5
+
+;; CLIENT-IP Trigger
+;; with client IP or 192.168.2.3
+
+; CLIENT-IP Trigger DROP Action
+; kills all DNS activity from this client
+32.3.2.168.192.rpz-client-ip CNAME rpz-drop.
+
+; CLIENT-IP Trigger TCP-ONLY Action
+; slows-up all DNS activity from this client
+32.3.2.168.192.rpz-client-ip CNAME rpz-tcp-only.
+
+;; IP Trigger
+;; with IP range 192.168.254.0/24
+
+; IP Trigger NXDOMAIN Action
+; any answer containing IP range
+24.0.254.168.192.rpz-ip CNAME .
+
+; IP Trigger NODATA Action
+; any answer containing IP range
+24.0.254.168.192.rpz-ip CNAME *.
+
+; IP Trigger DROP Action
+; any answer containing IP range
+24.0.254.168.192.rpz-ip CNAME rpz-drop.
+
+; IP Trigger Local-Data Action
+; any answer containing IP range
+24.0.254.168.192.rpz-ip CNAME explanation.example.com.
+
+; IP Trigger PASSTHRU Action
+; exception for 192.168.254.47 from 192.168.254.0/24
+32.47.254.168.192.rpz-ip CNAME rpz-passthru.
+
+;; NSDNAME Trigger
+;; if ns1.example.org appears in the authority section
+;; of any answer
+
+; NSDNAME Trigger NXDOMAIN Action
+; kills specific name server
+ns1.example.org.rpz-nsdname CNAME .
+; this will kill any name servers from example.org
+example.org.rpz-nsdname     CNAME .
+*.example.org.rpz-nsdname   CNAME .
+
+; NSDNAME Trigger NODATA Action
+; kills specific name server
+ns1.example.org.rpz-nsdname CNAME *.
+; this will kill any name servers from example.org
+example.org.rpz-nsdname     CNAME *.
+*.example.org.rpz-nsdname   CNAME *.
+
+; NSDNAME Trigger PASSTHRU Action
+; exception for ns47.example.org
+ns47.example.org.rpz-nsdname CNAME rpz-passthru.
+
+; NSDNAME Trigger NODATA Action
+; kills specific name server
+ns1.example.org.rpz-nsdname CNAME rpz-drop.
+; this will kill any name servers from example.org
+example.org.rpz-nsdname     CNAME rpz-drop.
+*.example.org.rpz-nsdname   CNAME rpz-drop.
+
+; NSDNAME Trigger TCP-ONLY Action
+; kills specific name server
+ns1.example.org.rpz-nsdname CNAME rpz-drop.
+; this will kill any name servers from example.org
+example.org.rpz-nsdname     CNAME rpz-tcp-only.
+*.example.org.rpz-nsdname   CNAME rpz-tcp-only.
+
+; NSDNAME Trigger Local-Data Action
+; send to a specific website
+ns1.example.org.rpz-nsdname CNAME explanation.example.com.
+; this will kill any name servers from example.org
+example.org.rpz-nsdname     CNAME explanation.example.com.
+*.example.org.rpz-nsdname   CNAME explanation.example.com.
+
+;; NS-IP Trigger
+;; if 192.168.2.7 appears in the Additional Section
+;; of any answer
+
+; NS-IP Trigger NXDOMAIN Action
+32.7.2.168.192.rpz-nsip CNAME .
+
+; NS-IP Trigger NODATA Action
+32.7.2.168.192.rpz-nsip CNAME *.
+
+; NS-IP Trigger DROP Action
+32.7.2.168.192.rpz-nsip CNAME rpz-drop.
+
+; NS-IP Trigger Local-Data Action
+; send to a specific website
+32.7.2.168.192.rpz-nsip CNAME explanation.example.com.
+
+; NS-IP Trigger DROP Action
+; for whole 192.168.2.7/27
+27.7.2.168.192.rpz-nsip CNAME rpz-drop.
+; with exception for 192.168.2.15
+32.15.2.168.192.rpz-nsip CNAME rpz-passthru.
+</code></pre><hr></div></div></div>
+  </article>
+  <nav class="pn"><a class="prev" href="zone.html"><small>上一篇 Previous</small><span class="l-en">DNS BIND zone clause</span><span class="l-zh">DNS BIND zone clause</span></a><a class="next" href="../ch8/index.html"><small>下一篇 Next</small><span class="l-en">Chapter 8. DNS Resource Records (RRs)</span><span class="l-zh">Chapter 8. DNS Resource Records (RRs)</span></a></nav>
+  <footer class="foot">
+    <p>原著 © ZyTrax, Inc.《DNS for Rocket Scientists》，以 <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 授权；本站据 Internet Archive 2026-04-10 快照恢复，中文翻译与批注为衍生作品，同样以 CC BY-NC 4.0 发布，仅供非商业学习。</p>
+  </footer>
+</main>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" hidden><div class="sheet-grip"></div><div class="sheet-in" id="sheetIn"></div></div>
+<script src="../app.js" defer></script>
+</body>
+</html>

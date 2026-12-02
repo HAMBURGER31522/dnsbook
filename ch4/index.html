@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="bi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>4. DNS Configuration Types — DNS for Rocket Scientists</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script>
+(function(){try{var d=document.documentElement,l=localStorage.getItem('dnsbook-lang'),t=localStorage.getItem('dnsbook-theme');
+if(l)d.dataset.lang=l;if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;
+if(localStorage.getItem('dnsbook-side')==='closed')d.dataset.side='closed';}catch(e){}})();
+</script>
+</head>
+<body data-page="en-only">
+<a class="skip" href="#main">跳到正文</a>
+<header class="bar">
+  <button class="bracket" id="tocBtn" aria-controls="side" aria-expanded="false"><span>[</span> 目录 <span>]</span></button>
+  <a class="brand" href="../index.html">DNS for Rocket Scientists</a>
+  <div class="ctl">
+    <div class="seg" id="langSeg" role="radiogroup" aria-label="语言">
+      <i class="pill" aria-hidden="true"></i>
+      <button role="radio" data-v="bi">对照</button><button role="radio" data-v="zh">中</button><button role="radio" data-v="en">EN</button>
+    </div>
+    <button class="theme" id="themeBtn" aria-label="切换深浅色"><span data-v="light">Light</span> | <span data-v="dark">Dark</span></button>
+  </div>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<nav class="side" id="side" aria-label="目录">
+  <ol class="toc"><li class="d0"><a href="../index.html"><span class="l-en">DNS for Rocket Scientists</span></a></li><li class="d0"><a href="../todo.html"><span class="l-en">DNS for Rocket Scientists - To Do</span></a></li><li class="d0"><a href="../changelog.html"><span class="l-en">DNS for Rocket Scientists - Change Log</span></a></li><li class="d0"><a href="../ch1/index.html"><span class="l-en">Chapter 1 BoilerPlate &amp; Terminology</span></a></li><li class="d0"><a href="../ch2/index.html"><span class="l-en">2. DNS Concepts</span></a></li><li class="d0"><a href="../ch3/index.html"><span class="l-en">3. DNS Reverse Mapping</span></a></li><li class="d0"><a href="index.html" aria-current="page"><span class="l-en">4. DNS Configuration Types</span></a></li><li class="d0"><a href="../ch5/index.html"><span class="l-en">Chapter 5. BIND (Berkeley Internet Name Domain)</span></a></li><li class="d1"><a href="../ch5/win2k.html"><span class="l-en">Chapter 5. Bind on Windows</span></a></li><li class="d0"><a href="../ch6/index.html"><span class="l-en">6. DNS Sample BIND Configurations</span></a></li><li class="d0"><a href="../ch7/index.html"><span class="l-en">7. &#x27;named.conf&#x27; Configuration</span></a></li><li class="d1"><a href="../ch7/queries.html"><span class="l-en">DNS BIND9 Query Statements</span></a></li><li class="d1"><a href="../ch7/xfer.html"><span class="l-en">DNS BIND Zone Transfers and Updates</span></a></li><li class="d1"><a href="../ch7/statements.html"><span class="l-en">7. List of Statements</span></a></li><li class="d1"><a href="../ch7/bind9_features.html"><span class="l-en">BIND9 - Features by Version</span></a></li><li class="d1"><a href="../ch7/acl.html"><span class="l-en">DNS BIND acl clause</span></a></li><li class="d1"><a href="../ch7/controls.html"><span class="l-en">DNS BIND controls clause</span></a></li><li class="d1"><a href="../ch7/include.html"><span class="l-en">DNS BIND &#x27;named.conf&#x27; include statement</span></a></li><li class="d1"><a href="../ch7/key.html"><span class="l-en">DNS BIND key Clause</span></a></li><li class="d1"><a href="../ch7/logging.html"><span class="l-en">DNS BIND9 logging Clause</span></a></li><li class="d1"><a href="../ch7/options.html"><span class="l-en">7. Options Clause</span></a></li><li class="d1"><a href="../ch7/server.html"><span class="l-en">DNS BIND Server Clause</span></a></li><li class="d1"><a href="../ch7/trusted_keys.html"><span class="l-en">ch7/trusted-keys.md</span></a></li><li class="d1"><a href="../ch7/view.html"><span class="l-en">DNS BIND view Clause</span></a></li><li class="d1"><a href="../ch7/zone.html"><span class="l-en">DNS BIND zone clause</span></a></li><li class="d1"><a href="../ch7/rpz.html"><span class="l-en">BIND9 - Response Policy Zone Configuration</span></a></li><li class="d0"><a href="../ch8/index.html"><span class="l-en">Chapter 8. DNS Resource Records (RRs)</span></a></li><li class="d1"><a href="../ch8/include.html"><span class="l-en">$INCLUDE Directive</span></a></li><li class="d1"><a href="../ch8/origin.html"><span class="l-en">Chapter 8 - $ORIGIN Directive</span></a></li><li class="d1"><a href="../ch8/generate.html"><span class="l-en">$GENERATE Directive</span></a></li><li class="d1"><a href="../ch8/a.html"><span class="l-en">IPv4 Address Record (A)</span></a></li><li class="d1"><a href="../ch8/aaaa.html"><span class="l-en">IPv6 Address Record (AAAA)</span></a></li><li class="d1"><a href="../ch8/cname.html"><span class="l-en">Canonical Name Record (CNAME)</span></a></li><li class="d1"><a href="../ch8/dname.html"><span class="l-en">DNAME - Redirection in the DNS</span></a></li><li class="d1"><a href="../ch8/hinfo.html"><span class="l-en">System Information Record (HINFO)</span></a></li><li class="d1"><a href="../ch8/key.html"><span class="l-en">Public Key Record (KEY)</span></a></li><li class="d1"><a href="../ch8/mx.html"><span class="l-en">Mail Exchange Record (MX)</span></a></li><li class="d1"><a href="../ch8/naptr.html"><span class="l-en">Name Authority Pointer (NAPTR) RR</span></a></li><li class="d1"><a href="../ch8/ns.html"><span class="l-en">Name Server Record (NS)</span></a></li><li class="d1"><a href="../ch8/ptr.html"><span class="l-en">Pointer Record (PTR)</span></a></li><li class="d1"><a href="../ch8/sig.html"><span class="l-en">Signature Record (SIG)</span></a></li><li class="d1"><a href="../ch8/soa.html"><span class="l-en">Start of Authority Resource Record (SOA RR)</span></a></li><li class="d1"><a href="../ch8/srv.html"><span class="l-en">Services Record (SRV)</span></a></li><li class="d1"><a href="../ch8/txt.html"><span class="l-en">Text Record (TXT)</span></a></li><li class="d0"><a href="../ch9/index.html"><span class="l-en">Chapter 9. HOWTOs</span></a></li><li class="d1"><a href="../ch9/rr.html"><span class="l-en">HOWTO - Configure Load Balancing</span></a></li><li class="d1"><a href="../ch9/suppress.html"><span class="l-en">HOWTO support http://example.com</span></a></li><li class="d1"><a href="../ch9/subdomain.html"><span class="l-en">HOWTO - Configure Sub-domains (a.k.a subzones)</span></a></li><li class="d1"><a href="../ch9/delegate.html"><span class="l-en">HOWTO - Delegate a Sub-domain (a.k.a. subzone)</span></a></li><li class="d1"><a href="../ch9/mail.html"><span class="l-en">HOWTO - Configure Mail Servers fail-over</span></a></li><li class="d1"><a href="../ch9/serial.html"><span class="l-en">HOWTO Fix SOA RR serial numbers</span></a></li><li class="d1"><a href="../ch9/spf.html"><span class="l-en">HOWTO - Define an SPF Record</span></a></li><li class="d1"><a href="../ch9/dkim.html"><span class="l-en">HOWTO define DKIM/ADSP RRs</span></a></li><li class="d1"><a href="../ch9/dhcp.html"><span class="l-en">DNS - DDNS with DHCPv4 and DHCPv6</span></a></li><li class="d1"><a href="../ch9/dnsbl.html"><span class="l-en">DNSBL (DNS Black List)</span></a></li><li class="d1"><a href="../ch9/redirect.html"><span class="l-en">Chapter 9. HOWTO redirect zones</span></a></li><li class="d1"><a href="../ch9/rpz.html"><span class="l-en">BIND9 - Configuring a DNS firewall with RPZ</span></a></li><li class="d0"><a href="../ch10/index.html"><span class="l-en">Chapter 10. DNS Diagnostics and Tools</span></a></li><li class="d0"><a href="../ch13/index.html"><span class="l-en">Chapter 13. Security</span></a></li><li class="d0"><a href="../ch15/index.html"><span class="l-en">Chapter 15 DNS Messages</span></a></li><li class="d0"><a href="../appendices.html"><span class="l-en">Appendices</span></a></li><li class="d0"><a href="../apa/index.html"><span class="l-en">Appendix A: Notes, Tips and Explanations</span></a></li><li class="d1"><a href="../apa/ttl.html"><span class="l-en">Time-to-Live (TTL) Values</span></a></li><li class="d1"><a href="../apa/origin.html"><span class="l-en">$ORIGIN, @ and blank Substitution</span></a></li><li class="d1"><a href="../apa/dot.html"><span class="l-en">The DOT in a Zone File</span></a></li><li class="d1"><a href="../apa/zones.html"><span class="l-en">Zones and Zone files</span></a></li><li class="d1"><a href="../apa/query.html"><span class="l-en">DNS Queries</span></a></li><li class="d1"><a href="../apa/resolver.html"><span class="l-en">Resolvers</span></a></li><li class="d1"><a href="../apa/referral.html"><span class="l-en">DNS Referrals</span></a></li><li class="d1"><a href="../apa/resource.html"><span class="l-en">Resource Records</span></a></li><li class="d1"><a href="../apa/conf.html"><span class="l-en">BIND: named.conf file</span></a></li><li class="d1"><a href="../apa/classless.html"><span class="l-en">Classless Routing Overview</span></a></li><li class="d0"><a href="../apb.html"><span class="l-en">Appendix B:</span></a></li><li class="d0"><a href="../apc/index.html"><span class="l-en">Appendix C: DNS Resources</span></a></li><li class="d0"><a href="../apd/index.html"><span class="l-en">Appendix D: DNS and Relevant RFCs</span></a></li><li class="d0"><a href="../apb/index.html"><span class="l-en">Appendix B: Domains and Registration</span></a></li><li class="d0"><a href="../ch12/index.html"><span class="l-en">Chapter 12. BIND API(s)</span></a></li><li class="d0"><a href="../info/index.html"><span class="l-en">DNS Articles and Information</span></a></li></ol>
+</nav>
+<main id="main" class="main">
+  <article class="doc">
+    <h1 class="title"><span class="l-en"><ol start="4">
+<li>DNS Configuration Types</li>
+</ol></span></h1>
+    <div class="unit reveal"><div class="src"><div class="l-en"><p>Most DNS servers are schizophrenic - they may be masters (authoritative) for some <a href="../apa/zones.html">zones</a>, slaves for others and provide resolver or forwarding services for others. Many observers object to the concept of DNS <strong>types</strong> partly because of the schizophrenic behaviour of most DNS servers (they are frequently of more than one <strong>type</strong>) and partly to avoid confusion with the named.conf zone parameter 'type' which only allows master, slave, stub, forward, hint. Nevertheless, the following terms are commonly used to describe the primary functionality of DNS servers.</p><p><strong>Notes:</strong></p><ol>
+<li>Running any DNS server that supports recursive queries received from any or all users (an Open DNS) is an Extremely Bad Idea ™. While an Open DNS may look like a friendly and neighbourly thing to do such a server may be used in DDoS attacks and carries a significantly increased risk of cache poisoning. It is always possible to define the range of IP addresses that are allowed or permitted to use the recursive feature of any DNS server. Such a server is termed Closed. The various configurations have been modified to ensure that the DNS stays Closed to non-permitted users.</li>
+<li>One of the basic rules of security is that only the minimum services necessary to meet the objectives should be deployed. This means that a secure DNS server should provide only a single function, for instance, authoritative only, or caching only, not both capabilities in the same server. This is a correct but idealistic position, generally possible only in larger organizations. In practice many of us run mixed mode DNS servers. While much can be done to mitigate any security implications it must always be accepted that, in mixed configurations, increased risk is the downside of flexibility.</li>
+</ol></div></div></div>
+<h2 id="contents" class="reveal"><span class="l-en">Contents</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><ol>
+<li><a href="#master">4.1 Master (a.k.a. Primary) DNS Server</a></li>
+<li><a href="#slave">4.2 Slave (a.k.a Secondary) DNS Server</a></li>
+<li><a href="#slave-master">4.2.1 But Slaves can also be Masters</a></li>
+<li><a href="#caching">4.3 Resolver (a.k.a. caching, hint) DNS Server</a></li>
+<li><a href="#forwarding">4.4 Forwarding (a.k.a Proxy, Client, Remote) DNS Server</a></li>
+<li><a href="#stealth">4.5 Stealth (a.k.a. DMZ or Hidden Master) DNS Server</a></li>
+<li><a href="#authoritative">4.6 Authoritative Only DNS Server</a></li>
+<li><a href="#split">4.7 Split Horizon DNS Server</a></li>
+</ol></div></div></div>
+<h2 id="4-1-master-primary-name-servers" class="reveal"><span class="l-en">4.1 Master (Primary) Name Servers</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>A Master DNS defines one or more <a href="../apa/zones.html">zone files</a> for which this DNS is <strong>Authoritative</strong> ('type master'). The zone has been delegated (via an <a href="../ch8/ns.html">NS Resource Record</a>) to this DNS.</p><p>The term <strong>master</strong> was introduced with BIND 8.x and replaced the term 'primary'.</p><p><img alt="dns master server" src="master.png"></p><p>Diagram 1 DNS Master</p><p>Master status is defined in BIND by including 'type master' in the zone declaration section of the  <a href="../apa/conf.html">named.conf file</a> as shown by the following fragment.</p><pre><code>// example.com fragment from named.conf 
+// defines this server as a zone master
+zone &quot;example.com&quot; in{
+    type master;
+    file &quot;pri.example.com&quot;;
+};
+</code></pre><p><strong>Notes:</strong></p><ol>
+<li>The terms Primary and Secondary DNS entries in Windows TCP/IP network properties mean nothing, they may reflect the 'master' and 'slave' name-server or they may not - you decide this based on operational need, not BIND configuration.</li>
+<li>It is important to understand that a zone 'master' is simply a server which gets its zone data from a local source as opposed to a 'slave' which gets its zone data from an external (networked) source (typically the 'master' but not always). This apparently trivial point means that you can have any number of 'master' servers for any zone if it makes operational sense. You have to ensure (by a manual or other process) that the zone files are synchronised but apart from this there is nothing to prevent it.</li>
+<li>Just to confuse things still further you may run across the term 'Primary Master' this has a special meaning in the context of <a href="../ch2/index.html#dyn-update">dynamic DNS updates</a> and is defined to be the name server that appears in the <a href="../ch8/soa.html">SOA RR record</a>.</li>
+</ol><p>When a master DNS receives <a href="../apa/query.html">Queries</a> for a zone for which it is authoritative then it will respond as 'Authoritative' (AA bit is set in a query response).</p><p>If a DNS server receives a query for a zone for which it is neither a Master nor a <a href="#slave">Slave</a> then it will act as configured (in BIND this behaviour is defined in the  <a href="../apa/conf.html">named.conf file)</a>:</p><ol>
+<li>If <a href="#cache">caching behaviour</a> is permitted and recursive queries are allowed the server will completely answer the request or return an error.</li>
+<li>If <a href="#cache">caching behaviour</a> is permitted and Iterative (non-recursive) queries are allowed the server can respond with the complete answer (if it is already in the cache because of another request), a referral or return an error.</li>
+<li>If caching behaviour is NOT permitted (an <a href="#authoritative">'Authoritative Only'</a> DNS server) the server will return a referral or an error.</li>
+</ol><p>A master DNS server can NOTIFY zone changes to defined (typically slave) servers - this is the default behaviour. NOTIFY messages ensure zone changes are rapidly propagated to the slaves (interrupt driven) rather than rely on the slave server periodically polling for changes. The BIND default is to notify the servers defined in <a href="../ch8/ns.html">NS records</a> for the zone - except itself, obviously.</p><p>A zone master can be 'hidden' (only one or more of the slaves know of its existence). There is no requirement in such a configuration for the master server to appear in an NS RR for the domain. The only requirement is that two (or more) name servers support the zone. Both servers could be any combination of master-slave, slave-slave or even master-master.</p><p>If you are running <a href="#stealth">Stealth Servers</a> and wish them to be notified you will have to add an <a href="../ch7/xfer.html#also-notify">also-notify parameter</a> as shown in the BIND  <a href="../apa/conf.html">named.conf</a>  file fragment below:</p><pre><code>// example.com fragment from named.conf 
+// defines this server as a zone master
+// 192.168.0.2 is a stealth server NOT listed in a NS record
+zone &quot;example.com&quot; in{
+    type master;
+    also-notify {192.168.0.2;};
+    file &quot;pri/pri.example.com&quot;;
+};
+</code></pre><p>You can turn off all NOTIFY operations by specifying <a href="../ch7/xfer.html#notify">'notify no'</a> in the zone declaration.</p><p>Example configuration files for a master DNS <a href="../ch6/index.html#master">are provided</a>.</p><p><a href="#contents"><img alt="up icon" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h2 id="4-2-slave-name-servers" class="reveal"><span class="l-en">4.2 Slave Name Servers</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>A Slave DNS gets its zone data using a zone transfer operation (typically from a zone master) and it will respond as authoritative for those zones for which it is defined to be a 'slave' and for which it has a currently valid zone configuration. It is impossible to determine from a query result that it came from a zone master or slave.</p><p><img alt="DNS Master - Slave" src="master_slave.png"></p><p>Diagram 2 DNS Slave Server</p><p>The term 'slave' was introduced with BIND 8.x and replaced the term 'secondary'.</p><p>There can be any number of slave DNS's for any given zone.</p><p>Slave status is defined in BIND by including 'type slave' in the zone declaration section of the  <a href="../apa/conf.html">named.conf file</a> as shown by the following fragment.</p><pre><code>// example.com fragment from named.conf 
+// defines this server as a zone slave
+zone &quot;example.com&quot; in{
+    type slave;
+    file &quot;sec/sec.example.com&quot;;
+    masters {192.168.23.17;};
+};
+</code></pre><p><strong>Notes:</strong></p><ol>
+<li>The master DNS for each zone is defined in the 'masters' statement of the zone clause and allows slaves to refresh their zone record when the 'expiry' parameter of the <a href="../ch8/soa.html">SOA Record</a> is reached. If a slave cannot reach the master DNS when the 'expiry' time has been reached it will stop responding to requests for the zone. It will not use time-expired data.</li>
+<li>The file parameter is optional and allows the slave to write the transferred zone to disc and hence if BIND is restarted before the 'expiry' time the Slave server will use the saved data. In large DNS systems this can save a considerable amount of network traffic.</li>
+</ol><p>Assuming NOTIFY is allowed in the master DNS for the zone (the default behaviour) then zone changes are propagated to all the servers defined with <a href="../ch8/ns.html">NS Records</a> in the zone file. Other acceptable NOTIFY sources can be defined using the <a href="../ch7/xfer.html#also-notify">also-notify</a> parameter in named.conf.</p><p>Example configuration files for a slave DNS <a href="../ch6/index.html#slave">are provided</a>.</p><p><a href="#contents"><img alt="up icon" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h2 id="4-2-1-but-slaves-can-also-be-masters" class="reveal"><span class="l-en">4.2.1 But Slaves can also be Masters</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>Oh, stop this pain. This section can get a bit confusing. Read it only when accompanied by your favorite keep-me-awake-cos-I-can't-take-anymore-of-this-stuff beverage.</p><p>The definition of a slave server is simply that it gets its zone data via zone transfer, whereas a master gets its zone data from a local file system. The source of the zone transfer could just as easily be another slave as a master.</p><p>So what sane human would want to do that?</p><ol>
+<li>Assume you want to hide your master servers in, say, a <a href="#stealth">stealth</a> configuration then at least one slave server will sit on the public side of a firewall, or similar configuration, providing perimeter defence. To provide resilience you would need two or more such public slaves. The second slave can be updated from the same master as the first or it could be updated from the slave server - we'll call it the 'boss' slave to avoid getting into tortuous terminology (is it a master-slave or a slave-master?). To configure this miracle the second slave server would define the 'boss' slave's IP in its <a href="../ch7/zone.html#masters">masters</a> statement. When the 'boss' slave has sucessfully transfered a zone file (from the master) it will send out NOTIFY messages (the default) unless configured not to do so. This type of configuration will marginally increase latency for updating the zone on the second slave - but that may be more than offset by increased stealth.</li>
+<li>In a DNSSEC environment the master will likely have all kinds of whizzo dodads concerned with keeping keys secure. Whereas DNSSEC slaves simply send the data in the zone file in response to queries and have no requirements for secure key maintenance. Hidden master configurations will become increasingly the norm in this environment.</li>
+</ol><p><a href="#contents"><img alt="up icon" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h2 id="4-3-resolver-or-caching-name-servers" class="reveal"><span class="l-en">4.3 Resolver or Caching Name Servers</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>A DNS Reolver (frequently known as a caching or even recursive Name Server) obtains information from another server (a Authoritative Name Server) in response to a host query and then saves (caches) the data locally. On a second or subsequent request for the same data the Resolver (Caching Name Server) will respond with its locally stored data (from the cache) until the <a href="../apa/ttl.html">time-to-live (TTL)</a> value of the response expires, at which time the server will refresh the data from the zone master.</p><p>If the resolver (caching name server) obtains its data directly from a zone master it will respond as 'authoritative', if the data is supplied from its cache the response is 'non-authoritative'.</p><p>The default BIND behaviour is to cache and this is associated with the <a href="../ch7/queries.html#recursion">recursion</a> parameter (the default is 'recursion yes'). There are many configuration examples which show caching behaviour being defined using a <em>type hint</em> statement in a zone declaration. These configurations confuse two distinct but related functions. If a server is going to provide caching services then it must support <a href="../ch2/index.html#recursive">recursive queries</a> and recursive queries need access to the root servers which is provided via the 'type hint' statement.</p><p><img alt="DNS Resolver (caching server)" src="recursive_query.png"></p><p>Diagram 3 DNS Resolver (Recursive Server)</p><p>A Resolver (caching name server) will typically have a <a href="../apa/conf.html">named.conf file</a> which includes the following fragment:</p><pre><code>// options section fragment of named.conf 
+// recursion yes is the default and may be omitted
+options {
+    directory &quot;/var/named&quot;;
+    version &quot;not currently available&quot;;
+    recursion yes;
+};
+// zone section
+....
+// the DOT indicates the root domain = all domains
+zone &quot;.&quot; IN {
+    type hint;
+    file &quot;root.servers&quot;;
+};
+</code></pre><p><strong>Notes:</strong></p><ol>
+<li>BIND defaults to <a href="../ch2/index.html#recursive">recursive queries</a> which by definition provides caching behaviour. The named.conf <a href="../ch7/queries.html#recursion">recursion</a> parameter controls this behaviour.</li>
+<li>The zone '.' is shorthand for the root domain which translates to 'any domain not defined as either a master or slave in this named.conf file'.</li>
+<li>cache data is discarded when BIND is restarted.</li>
+</ol><p>The most common DNS server caching configurations are:</p><ul>
+<li>A DNS server acting as master or slave for one or more zones (domains) and as resolver (caching name server) for all other requests. This could be termed a general purpose DNS server.</li>
+<li>A Resolver only (caching only) server - typically used to minimise external access or to compensate for slow external links. This is sometimes called a Proxy server though we prefer to associate the term with a <a href="#forwarding">Forwarding server</a></li>
+</ul><p>To cache or not is a crucial question in the world of DNS. BIND is regarded as the reference implementation of the DNS specification. As such it provides excellent - if complex to configure - functionality. The down side of generality is suboptimal performance on any single function - in particular caching involves a non-trivial performance overhead.</p><p>For general usage the breadth of BIND functionality typically offsets any performance concerns. However, if the DNS is being 'hit' thousands of times per second performance is a major factor. There are now <a href="../apc/index.html">a number of alternate Open Source DNS servers</a> some of which stress performance. These servers typically do NOT provide caching services (they are said to be <a href="#authoritative">'Authoritative only' servers)</a>.</p><p>Example configuration files for a caching DNS <a href="../ch6/index.html#caching">are provided</a>.</p><p><strong>Note:</strong> The response to a query is Authoritative under three conditions:</p><ol>
+<li>The response is received from a Zone master.</li>
+<li>The response is received from a Zone slave with non time-expired zone data.</li>
+<li>The response is received by a caching server directly from either a Zone master or slave. If the response is supplied from the cache it is not authoritative.</li>
+</ol><p><a href="#contents"><img alt="up icon" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h2 id="4-4-forwarding-a-k-a-proxy-name-servers" class="reveal"><span class="l-en">4.4 Forwarding (a.k.a Proxy) Name Servers</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>A forwarding (a.k.a. Proxy, Client, Remote) server is one which simply forwards requests to another DNS and caches the results. On its face this looks like a pretty pointless exercise. It is, however, a frequently undervalued and extremely useful configuration in a number of situations:</p><ol>
+<li>Where access to the external network is slow or expensive:</li>
+</ol><ol>
+<li>Local DNS caching - results are cached in the forwarding server so that frequently requested domains will provide fast results from the cache.</li>
+<li>The Remote (forwarded to) DNS server provides recursive query support resulting in a single query across the network (from the forwarding DNS to the 'forwared to' DNS) thus reducing traffic congestion (on busy networks), traffic volume (on expensive networks) and increasing performance (on slow networks).</li>
+<li>Forwarding servers also can be used to ease the burden of local administration by providing a single point at which changes to remote name servers may be managed, rather than having to update all hosts. Thus, all hosts in a particular network section or area can be configured to point to a fixed forwarding DNS which can be configured to stream DNS traffic as desired and changed over time with minimal effort.</li>
+<li>Sanitizing traffic. Especially in larger private networks it may be sensible to stream DNS traffic for local domain access by forwarding to the local DNS servers while forwarding external DNS requests to a <strong>dirty</strong> or hardened caching DNS (or resolver).</li>
+<li>Forwarding can also be used as part of a <a href="#stealth">Split Server</a> configuration for perimeter defence.</li>
+</ol><p><img alt="DNS Forwarding Server" src="forward.png"></p><p>Diagram 4 - DNS Forvarding Server</p><p>BIND allows configuration of forwarding using the <a href="../ch7/queries.html#forward">forward</a> and <a href="../ch7/queries.html#forwarders">forwarders</a> parameters either at a 'global' level (in an options section) or on a per-zone basis in a zone section of the <a href="../apa/conf.html">named.conf file</a>. Both configurations are shown in the examples below:</p></div></div></div>
+<h4 id="global-forwarding-all-requests" class="reveal"><span class="l-en">Global Forwarding - All Requests</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code>// options section fragment of named.conf 
+// forwarders can have multiple choices
+options {
+    directory &quot;/var/named&quot;;
+    version &quot;not currently available&quot;;
+    forwarders {10.0.0.1; 10.0.0.2;};
+    forward only;
+};
+// zone file sections
+....
+</code></pre></div></div></div>
+<h4 id="per-domain-forwarding" class="reveal"><span class="l-en">Per Domain Forwarding</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code>// zone section fragment of named.conf 
+zone &quot;example.com&quot; IN {
+    type forward;
+    forwarders {10.0.0.1; 10.0.0.2;};
+};
+</code></pre><p>Where dial-up links are used with DNS forwarding servers BIND's general purpose nature and strict standards adherence may not make it an optimal solution. A number of the <a href="../apc/index.html">Alternate DNS solutions</a> specifically target support for such links. BIND provides two parameters dialup and heartbeat-interval (neither of which is currently supported by BIND 9) as well as a number of others which can be used to minimise connection time.</p><p>Example configuration files for a forwarding DNS <a href="../ch6/index.html#forwarding">are provided</a>.</p><p><a href="#contents"><img alt="up icon" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h2 id="4-5-stealth-a-k-a-dmz-or-hidden-master-name-server" class="reveal"><span class="l-en">4.5 Stealth (a.k.a. DMZ or Hidden Master) Name Server</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>A stealth server is defined as being a name server which does not appear in any <strong>publicly visible</strong> <a href="../ch8/ns.html">NS Records</a> for the domain. The stealth server can be roughly defined as having the following characteristics:</p><ol>
+<li>The organisation needs a public DNS to enable access to its public services e.g. web, mail ftp etc..</li>
+<li>The organisation does not want the world to see any of its internal hosts either by interrogation (query or zone transfer) or should the DNS service be compromised.</li>
+</ol><p>A Stealth configuration is shown in Figure 4-5.</p><p><img alt="Split (Stealth) Server configuration" src="stealth_typical.png"></p><p>Figure 4-5 Stealth Server Topology</p><p>The external server(s) is(are) configured to provide <a href="#authoritative">Authoritative Only</a> responses and no caching (no recursive queries accepted). The zone file for this server would be unique and would contain ONLY those systems or services that are publicly visible e.g. SOA, NS records for the public (not stealth) name servers, MX record(s) for mail servers and www and ftp service A records. Zone transfers can be allowed between the public servers as required but they MUST NOT transfer or accept transfers from the Stealth server. While this may seem to create more work, the concern is that should the host running the external service be compromised then inspection of the named.conf or zone files must provide no more information than is already publically visible. If 'master', 'allow-notify','allow-transfer' options are present in named.conf (each of which will contain a private IP) then the attacker has gained more knowledge about the organisation - they have penetrated the 'veil of privacy'.</p><p>There are a number of articles which suggest that the <a href="../ch7/view.html">view statement</a> may be used to provide similar functionality using a single server but this does not address the problem of the DNS host system being compromised and by simple inspection of the named.conf file additional data about the organisation could be discovered. In our opinion 'view' does not provide adequate security in a 'Split DNS' solution.</p><p>A minimal public zone file is shown below:</p><pre><code>; public zone master file
+; provides minimal public visibility of external services
+example.com.  IN      SOA   ns.example.com. root.example.com. (
+                              2003080800 ; se = serial number
+                              3h         ; ref = refresh
+                              15m        ; ret = update retry
+                              3w         ; ex = expiry
+                              3h      ; min = minimum
+                              )
+              IN      NS      ns1.example.com.
+              IN      NS      ns2.example.com.
+              IN      MX  10  mail.example.com.
+ns1           IN      A       192.168.254.1
+ns2           IN      A       192.168.254.2
+mail          IN      A       192.168.254.3
+www           IN      A       192.168.254.4
+ftp           IN      A       192.168.254.5
+</code></pre><p>The internal server (the Stealth Server) can be configured to make visible internal and external services, provide recursive queries and all manner of other services. This server would use a private zone master file which could look like this:</p><pre><code>; private zone master file used by stealth server(s)
+; provides public and private services and hosts
+example.com.  IN      SOA   ns.example.com. root.example.com. (
+                              2003080800 ; se = serial number
+                              3h         ; ref = refresh
+                              15m        ; ret = update retry
+                              3w         ; ex = expiry
+                              3h         ; min = minimum
+                              )
+              IN      NS      ns1.example.com.
+              IN      NS      ns2.example.com.
+              IN      MX  10  mail.example.com.
+; public hosts
+ns1           IN      A       192.168.254.1
+ns2           IN      A       192.168.254.2
+mail          IN      A       192.168.254.3
+www           IN      A       192.168.254.4
+ftp           IN      A       192.168.254.5
+; private hosts 
+joe           IN      A       192.168.254.6
+bill          IN      A       192.168.254.7
+fred          IN      A       192.168.254.8
+....
+accounting    IN      A       192.168.254.28
+payroll       IN      A       192.168.254.29
+</code></pre><p>Using BIND 9's <a href="../ch7/view.html">view</a> statement can provide different services to internal and external requests can reduce further the Stealth server's visibility e.g. forwarding all DNS internal requests to the external server.</p><p>Example configuration files for a stealth DNS <a href="../ch6/index.html#stealth">are provided</a>.</p><p><a href="#contents"><img alt="up icon" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h2 id="4-6-authoritative-only-server" class="reveal"><span class="l-en">4.6 Authoritative Only Server</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The term <strong>Authoritative Only</strong> is normally used to describe two concepts:</p><ol>
+<li>The server will deliver Authoritative Responses - it is a zone master or slave for one or more domains.</li>
+<li>The server will NOT cache.</li>
+</ol><p>There are two configurations in which Authoritative Only servers are typically used:</p><ol>
+<li>As the public or external server in a <a href="#stealth">Stealth (a.k.a. DMZ or Hidden Master) DNS</a> used to provide perimeter security.</li>
+<li>High Performance DNS servers. In this context general purpose DNS servers such as BIND may not provide an ideal solution and there are a number of <a href="../apc/index.html">Open Source Alternatives</a> some of which specialise in high performance Authoritative only solutions.</li>
+</ol><p>You cannot completely turn off caching in BIND but you can control it and provide the functionality described above by simply turning off recursion in the 'option' section of named.conf as shown in the example below.</p><pre><code>// options section fragment of named.conf 
+// recursion no = limits caching
+options {
+    directory &quot;/var/named&quot;;
+    version &quot;not currently available&quot;;
+    recursion no;
+};
+// zone file sections
+....
+</code></pre><p>BIND provides three more parameters to control caching, <a href="../ch7/queries.html#max-cache-size">max-cache-size</a> and <a href="../ch7/queries.html#max-cache-ttl">max-cache-ttl</a> neither of which will have much effect on performance in this particular case and <a href="../ch7/queries.html#allow-recursion">allow-recursion</a> which uses a list of hosts that are permitted to use recursion (all others are not).</p><p>Example configuration files for a authoritative-only DNS <a href="../ch6/index.html#authoritative">are provided</a>.</p><p><a href="#contents"><img alt="up icon" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h2 id="4-7-split-horizon-dns-server" class="reveal"><span class="l-en">4.7 Split Horizon DNS Server</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>This section was introduced at the suggestion of Maren Leizaola - many thanks for both taking the time to write and for providing interesting usage examples.</p><p>The term <strong>Split Horizon</strong> is normally used to describe a DNS server that will give different responses (IP addresses) based on the source address, or some other characteristic, of the query. While it has similar configuration properties to the <a href="#stealth">Stealth Server</a> it can also be used in a varity of unique situations such as:</p><ol>
+<li><strong>Geographic Mapping:</strong> Assume that, for example, a web service is replicated in a number of locations (for either performance or access latency reasons) then a specific IP address may be returned based on the source address of the query to ensure the shortest possible path from the user to the service. For those familiar with <strong>anycast</strong> you could consider this as a poor man's anycast service.</li>
+<li><strong>Naming Consistency:</strong> Assume that you have, say, a corporate in-house LDAP service and that you want to keep certain highly secure data on one server only accessible to certain individuals or organizational sections, which have unique or identifiable IP addresses or address ranges, but for reasons of consistency (scripts, configuration files etc) you want both the secure and insecure LDAP services to be named, say, ldap.example.com.</li>
+<li><strong>Load Balancing:</strong> Assume that an analysis of incoming service requests shows that their source-ip addresses can be grouped into ranges: 50% from IP1 to IP2, 30% from IP3 to IP4 with the remaining 20% being random. In this case rather than simply provide multiple A/AAAA RRs (where load balancing is essentially random) it may be more effective to use a split-horizon strategy to separately satisfy the 30% and 50% loads and with a third service (essentially an else condition) satisfying the remaining load.</li>
+</ol><p>Other possibilities may strike imaginative readers. The unifying element is that some characteristic of the incoming query will cause the DNS to generate a query-dependent result.</p><p>BIND's <a href="../ch7/view.html">view</a> clause provides a method that can be used to build such configurations and example files <a href="../ch6/index.html#split-view">are provided</a> .</p><p><a href="#contents"><img alt="up icon" src="../../../images/go_up.gif"></a></p><hr></div></div></div>
+  </article>
+  <nav class="pn"><a class="prev" href="../ch3/index.html"><small>上一篇 Previous</small><span class="l-en">3. DNS Reverse Mapping</span><span class="l-zh">3. DNS Reverse Mapping</span></a><a class="next" href="../ch5/index.html"><small>下一篇 Next</small><span class="l-en">Chapter 5. BIND (Berkeley Internet Name Domain)</span><span class="l-zh">Chapter 5. BIND (Berkeley Internet Name Domain)</span></a></nav>
+  <footer class="foot">
+    <p>原著 © ZyTrax, Inc.《DNS for Rocket Scientists》，以 <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 授权；本站据 Internet Archive 2026-04-10 快照恢复，中文翻译与批注为衍生作品，同样以 CC BY-NC 4.0 发布，仅供非商业学习。</p>
+  </footer>
+</main>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" hidden><div class="sheet-grip"></div><div class="sheet-in" id="sheetIn"></div></div>
+<script src="../app.js" defer></script>
+</body>
+</html>

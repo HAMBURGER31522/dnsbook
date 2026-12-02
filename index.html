@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="bi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DNS for Rocket Scientists — DNS for Rocket Scientists</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="./fonts/fonts.css">
+<link rel="stylesheet" href="./style.css">
+<script>
+(function(){try{var d=document.documentElement,l=localStorage.getItem('dnsbook-lang'),t=localStorage.getItem('dnsbook-theme');
+if(l)d.dataset.lang=l;if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;
+if(localStorage.getItem('dnsbook-side')==='closed')d.dataset.side='closed';}catch(e){}})();
+</script>
+</head>
+<body data-page="en-only">
+<a class="skip" href="#main">跳到正文</a>
+<header class="bar">
+  <button class="bracket" id="tocBtn" aria-controls="side" aria-expanded="false"><span>[</span> 目录 <span>]</span></button>
+  <a class="brand" href="./index.html">DNS for Rocket Scientists</a>
+  <div class="ctl">
+    <div class="seg" id="langSeg" role="radiogroup" aria-label="语言">
+      <i class="pill" aria-hidden="true"></i>
+      <button role="radio" data-v="bi">对照</button><button role="radio" data-v="zh">中</button><button role="radio" data-v="en">EN</button>
+    </div>
+    <button class="theme" id="themeBtn" aria-label="切换深浅色"><span data-v="light">Light</span> | <span data-v="dark">Dark</span></button>
+  </div>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<nav class="side" id="side" aria-label="目录">
+  <ol class="toc"><li class="d0"><a href="index.html" aria-current="page"><span class="l-en">DNS for Rocket Scientists</span></a></li><li class="d0"><a href="todo.html"><span class="l-en">DNS for Rocket Scientists - To Do</span></a></li><li class="d0"><a href="changelog.html"><span class="l-en">DNS for Rocket Scientists - Change Log</span></a></li><li class="d0"><a href="ch1/index.html"><span class="l-en">Chapter 1 BoilerPlate &amp; Terminology</span></a></li><li class="d0"><a href="ch2/index.html"><span class="l-en">2. DNS Concepts</span></a></li><li class="d0"><a href="ch3/index.html"><span class="l-en">3. DNS Reverse Mapping</span></a></li><li class="d0"><a href="ch4/index.html"><span class="l-en">4. DNS Configuration Types</span></a></li><li class="d0"><a href="ch5/index.html"><span class="l-en">Chapter 5. BIND (Berkeley Internet Name Domain)</span></a></li><li class="d1"><a href="ch5/win2k.html"><span class="l-en">Chapter 5. Bind on Windows</span></a></li><li class="d0"><a href="ch6/index.html"><span class="l-en">6. DNS Sample BIND Configurations</span></a></li><li class="d0"><a href="ch7/index.html"><span class="l-en">7. &#x27;named.conf&#x27; Configuration</span></a></li><li class="d1"><a href="ch7/queries.html"><span class="l-en">DNS BIND9 Query Statements</span></a></li><li class="d1"><a href="ch7/xfer.html"><span class="l-en">DNS BIND Zone Transfers and Updates</span></a></li><li class="d1"><a href="ch7/statements.html"><span class="l-en">7. List of Statements</span></a></li><li class="d1"><a href="ch7/bind9_features.html"><span class="l-en">BIND9 - Features by Version</span></a></li><li class="d1"><a href="ch7/acl.html"><span class="l-en">DNS BIND acl clause</span></a></li><li class="d1"><a href="ch7/controls.html"><span class="l-en">DNS BIND controls clause</span></a></li><li class="d1"><a href="ch7/include.html"><span class="l-en">DNS BIND &#x27;named.conf&#x27; include statement</span></a></li><li class="d1"><a href="ch7/key.html"><span class="l-en">DNS BIND key Clause</span></a></li><li class="d1"><a href="ch7/logging.html"><span class="l-en">DNS BIND9 logging Clause</span></a></li><li class="d1"><a href="ch7/options.html"><span class="l-en">7. Options Clause</span></a></li><li class="d1"><a href="ch7/server.html"><span class="l-en">DNS BIND Server Clause</span></a></li><li class="d1"><a href="ch7/trusted_keys.html"><span class="l-en">ch7/trusted-keys.md</span></a></li><li class="d1"><a href="ch7/view.html"><span class="l-en">DNS BIND view Clause</span></a></li><li class="d1"><a href="ch7/zone.html"><span class="l-en">DNS BIND zone clause</span></a></li><li class="d1"><a href="ch7/rpz.html"><span class="l-en">BIND9 - Response Policy Zone Configuration</span></a></li><li class="d0"><a href="ch8/index.html"><span class="l-en">Chapter 8. DNS Resource Records (RRs)</span></a></li><li class="d1"><a href="ch8/include.html"><span class="l-en">$INCLUDE Directive</span></a></li><li class="d1"><a href="ch8/origin.html"><span class="l-en">Chapter 8 - $ORIGIN Directive</span></a></li><li class="d1"><a href="ch8/generate.html"><span class="l-en">$GENERATE Directive</span></a></li><li class="d1"><a href="ch8/a.html"><span class="l-en">IPv4 Address Record (A)</span></a></li><li class="d1"><a href="ch8/aaaa.html"><span class="l-en">IPv6 Address Record (AAAA)</span></a></li><li class="d1"><a href="ch8/cname.html"><span class="l-en">Canonical Name Record (CNAME)</span></a></li><li class="d1"><a href="ch8/dname.html"><span class="l-en">DNAME - Redirection in the DNS</span></a></li><li class="d1"><a href="ch8/hinfo.html"><span class="l-en">System Information Record (HINFO)</span></a></li><li class="d1"><a href="ch8/key.html"><span class="l-en">Public Key Record (KEY)</span></a></li><li class="d1"><a href="ch8/mx.html"><span class="l-en">Mail Exchange Record (MX)</span></a></li><li class="d1"><a href="ch8/naptr.html"><span class="l-en">Name Authority Pointer (NAPTR) RR</span></a></li><li class="d1"><a href="ch8/ns.html"><span class="l-en">Name Server Record (NS)</span></a></li><li class="d1"><a href="ch8/ptr.html"><span class="l-en">Pointer Record (PTR)</span></a></li><li class="d1"><a href="ch8/sig.html"><span class="l-en">Signature Record (SIG)</span></a></li><li class="d1"><a href="ch8/soa.html"><span class="l-en">Start of Authority Resource Record (SOA RR)</span></a></li><li class="d1"><a href="ch8/srv.html"><span class="l-en">Services Record (SRV)</span></a></li><li class="d1"><a href="ch8/txt.html"><span class="l-en">Text Record (TXT)</span></a></li><li class="d0"><a href="ch9/index.html"><span class="l-en">Chapter 9. HOWTOs</span></a></li><li class="d1"><a href="ch9/rr.html"><span class="l-en">HOWTO - Configure Load Balancing</span></a></li><li class="d1"><a href="ch9/suppress.html"><span class="l-en">HOWTO support http://example.com</span></a></li><li class="d1"><a href="ch9/subdomain.html"><span class="l-en">HOWTO - Configure Sub-domains (a.k.a subzones)</span></a></li><li class="d1"><a href="ch9/delegate.html"><span class="l-en">HOWTO - Delegate a Sub-domain (a.k.a. subzone)</span></a></li><li class="d1"><a href="ch9/mail.html"><span class="l-en">HOWTO - Configure Mail Servers fail-over</span></a></li><li class="d1"><a href="ch9/serial.html"><span class="l-en">HOWTO Fix SOA RR serial numbers</span></a></li><li class="d1"><a href="ch9/spf.html"><span class="l-en">HOWTO - Define an SPF Record</span></a></li><li class="d1"><a href="ch9/dkim.html"><span class="l-en">HOWTO define DKIM/ADSP RRs</span></a></li><li class="d1"><a href="ch9/dhcp.html"><span class="l-en">DNS - DDNS with DHCPv4 and DHCPv6</span></a></li><li class="d1"><a href="ch9/dnsbl.html"><span class="l-en">DNSBL (DNS Black List)</span></a></li><li class="d1"><a href="ch9/redirect.html"><span class="l-en">Chapter 9. HOWTO redirect zones</span></a></li><li class="d1"><a href="ch9/rpz.html"><span class="l-en">BIND9 - Configuring a DNS firewall with RPZ</span></a></li><li class="d0"><a href="ch10/index.html"><span class="l-en">Chapter 10. DNS Diagnostics and Tools</span></a></li><li class="d0"><a href="ch13/index.html"><span class="l-en">Chapter 13. Security</span></a></li><li class="d0"><a href="ch15/index.html"><span class="l-en">Chapter 15 DNS Messages</span></a></li><li class="d0"><a href="appendices.html"><span class="l-en">Appendices</span></a></li><li class="d0"><a href="apa/index.html"><span class="l-en">Appendix A: Notes, Tips and Explanations</span></a></li><li class="d1"><a href="apa/ttl.html"><span class="l-en">Time-to-Live (TTL) Values</span></a></li><li class="d1"><a href="apa/origin.html"><span class="l-en">$ORIGIN, @ and blank Substitution</span></a></li><li class="d1"><a href="apa/dot.html"><span class="l-en">The DOT in a Zone File</span></a></li><li class="d1"><a href="apa/zones.html"><span class="l-en">Zones and Zone files</span></a></li><li class="d1"><a href="apa/query.html"><span class="l-en">DNS Queries</span></a></li><li class="d1"><a href="apa/resolver.html"><span class="l-en">Resolvers</span></a></li><li class="d1"><a href="apa/referral.html"><span class="l-en">DNS Referrals</span></a></li><li class="d1"><a href="apa/resource.html"><span class="l-en">Resource Records</span></a></li><li class="d1"><a href="apa/conf.html"><span class="l-en">BIND: named.conf file</span></a></li><li class="d1"><a href="apa/classless.html"><span class="l-en">Classless Routing Overview</span></a></li><li class="d0"><a href="apb.html"><span class="l-en">Appendix B:</span></a></li><li class="d0"><a href="apc/index.html"><span class="l-en">Appendix C: DNS Resources</span></a></li><li class="d0"><a href="apd/index.html"><span class="l-en">Appendix D: DNS and Relevant RFCs</span></a></li><li class="d0"><a href="apb/index.html"><span class="l-en">Appendix B: Domains and Registration</span></a></li><li class="d0"><a href="ch12/index.html"><span class="l-en">Chapter 12. BIND API(s)</span></a></li><li class="d0"><a href="info/index.html"><span class="l-en">DNS Articles and Information</span></a></li></ol>
+</nav>
+<main id="main" class="main">
+  <article class="doc">
+    <h1 class="title"><span class="l-en">DNS for Rocket Scientists</span></h1>
+    <div class="unit reveal"><div class="src"><div class="l-en"><p>This Open Source Guide is about DNS and (mostly) BIND 9.x on Linux (Fedora Core), BSD's (FreeBSD, OpenBSD and NetBSD) and Windows (Windows 7 and 10). It is meant for newbies, Rocket Scientist wannabees and anyone in between.</p><p>This Guide was born out of our first attempts a number of years ago at trying to install a much needed DNS service on an early Redhat Linux system. We completed the DNS 'rite of passage' and found it a pretty unedifying and pointless experience.</p><p><strong>Health Warning:</strong> This is still a work-in-progress. If you find errors don't grumble - tell us. Look at our <a href="todo.html">to do list</a> and if you want to contribute something please do so.</p><p><strong><gratuitous publicity></strong> The newly published book <a href="http://www.netwidget.net/books/apress/dns">Pro DNS and BIND</a> was largely based on this material but significantly extends it - including DNS security (including DNSSEC.bis), IPv6, DNS APIs and complete reference sections on named.conf and RR types. We are outrageously biased but think it is an essential addition to the DNS admin's library. <strong></gratuitious publicity></strong></p><h1>Section 1 Overview</h1><p>What's new in Guide version <a href="changelog.html">0.1.47</a></p></div></div></div>
+<h2 id="1-boilerplate-and-terminology-ch1-index-md" class="reveal"><span class="l-en"><a href="ch1/index.html">1. Boilerplate and Terminology</a></span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><ol>
+<li><a href="ch1/index.html#objectives">1.1 Objectives and Scope</a></li>
+<li><a href="ch1/index.html#how">1.2 How to read this Guide</a></li>
+<li><a href="ch1/index.html#terminology">1.3 Terminology and Conventions used</a></li>
+<li><a href="ch1/index.html#ack">1.4 Acknowledgements</a></li>
+<li><a href="ch1/index.html#license">1.5 Copyright and License</a></li>
+</ol></div></div></div>
+<h2 id="2-dns-overview-ch2-index-md" class="reveal"><span class="l-en"><a href="ch2/index.html">2. DNS - Overview</a></span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><ol>
+<li><a href="ch2/index.html#history">2.1 A brief History of Name Servers</a></li>
+<li><a href="ch2/index.html#concepts">2.2 DNS Concepts &amp; Implementation</a></li>
+<li><a href="ch2/index.html#overview">2.2.1 DNS Overview</a></li>
+<li><a href="ch2/index.html#domains">2.2.2 Domains and Delegation</a></li>
+<li><a href="ch2/index.html#structure">2.2.3 DNS Organization and Structure</a></li>
+<li><a href="ch2/index.html#components">2.2.4 DNS System Components</a></li>
+<li><a href="ch2/index.html#zones">2.2.5 Zones and Zone Files</a></li>
+<li><a href="ch2/index.html#queries">2.2.6 DNS Queries</a><ol>
+<li><a href="ch2/index.html#recursive">2.2.6.1 Recursive Queries</a></li>
+<li><a href="ch2/index.html#iterative">2.2.6.2 Iterative Queries</a></li>
+<li><a href="ch2/index.html#reverse">2.2.6.3 Inverse Queries</a></li>
+</ol>
+</li>
+<li><a href="ch2/index.html#update">2.2.7 Zone Updates</a><ol>
+<li><a href="ch2/index.html#axfr-update">2.2.7.1 Full Zone Transfer (AXFR)</a></li>
+<li><a href="ch2/index.html#ixfr-update">2.2.7.2 Incremental Zone Transfer (IXFR)</a></li>
+<li><a href="ch2/index.html#notify">2.2.7.3 Notify (NOTIFY)</a></li>
+<li><a href="ch2/index.html#dyn-update">2.2.7.4 Dynamic Zone Updates</a></li>
+<li><a href="ch2/index.html#dyn-alt">2.2.7.5 Alternative Dynamic DNS Approaches</a></li>
+</ol>
+</li>
+<li><a href="ch2/index.html#security">2.3 DNS Security Overview</a></li>
+<li><a href="ch2/index.html#security-threats">2.3.1 Security Threats</a></li>
+<li><a href="ch2/index.html#security-types">2.3.2 Security Types</a></li>
+<li><a href="ch2/index.html#security-local">2.3.3 Local Security</a>  <ul>
+<li><a href="ch2/index.html#security-servers">2.3.4 Server-Server (TSIG Transactions)</a></li>
+<li><a href="ch2/index.html#security-clients">2.3.5 Server-Client (DNSSEC)</a></li>
+</ul>
+</li>
+</ol></div></div></div>
+<h2 id="3-dns-reverse-mapping-ch3-index-md" class="reveal"><span class="l-en"><a href="ch3/index.html">3. DNS Reverse Mapping</a></span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><ol>
+<li><a href="ch3/index.html#overview">3.1 Reverse Mapping Overview</a></li>
+<li><a href="ch3/index.html#arpa">3.2 IN-ADDR.ARPA Files</a></li>
+<li><a href="ch3/index.html#reverse">3.3 Reverse Map Delegation</a><br>
+   - <a href="ch3/index.html#ipv6">3.4 IPv6 Reverse Mapping</a>
+   - <a href="ch3/index.html#ipv6-rev">3.5 IPv6 Reverse Mapping Notes</a>
+   - <a href="ch3/index.html#reverse-map-tool">3.6 IPv4 &amp; IPv6 Reverse Map Generator</a></li>
+</ol></div></div></div>
+<h2 id="4-dns-types-ch4-index-md" class="reveal"><span class="l-en"><a href="ch4/index.html">4. DNS Types</a></span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><ol>
+<li><a href="ch4/index.html#master">4.1 Master (a.k.a. Primary) DNS Server</a></li>
+<li><a href="ch4/index.html#slave">4.2 Slave (Secondary) DNS Server</a></li>
+<li><a href="ch4/index.html#cache">4.3 Caching (a.k.a. hint) DNS Server</a></li>
+<li><a href="ch4/index.html#forwarding">4.4 Forwarding (a.k.a. Proxy, Client, Remote) DNS Server</a></li>
+<li><a href="ch4/index.html#stealth">4.5 Stealth (a.k.a. DMZ or Split) DNS Server</a></li>
+<li><a href="ch4/index.html#authoritative">4.6 Authoritative Only DNS Server</a></li>
+</ol><h1>Section 2 - Get Something Running</h1></div></div></div>
+<h2 id="5-bind-berkeley-internet-name-daemon-ch5-index-md" class="reveal"><span class="l-en"><a href="ch5/index.html">5. BIND (Berkeley Internet Name Daemon)</a></span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><ol>
+<li><a href="ch5/index.html#fbsd">Installing on FreeBSD (4.x and 5.x+)</a></li>
+<li><a href="ch5/index.html#fc2">Installing on Linux (Fedora Core 2)</a></li>
+<li><a href="ch5/win2k.html">Installing on Windows (NT 4.0 and Windows 2000)</a></li>
+<li><a href="ch5/index.html#command">BIND Command Line</a></li>
+</ol></div></div></div>
+<h2 id="6-dns-sample-configurations-ch6-index-md" class="reveal"><span class="l-en"><a href="ch6/index.html">6. DNS Sample Configurations</a></span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><ol>
+<li><a href="ch6/index.html#overview">6.1 Sample Configuration Overview</a></li>
+<li><a href="ch6/index.html#convention">6.1.1 Zone File Naming Convention</a></li>
+<li><a href="ch6/index.html#master">6.2 Master (Primary) DNS</a></li>
+<li><a href="ch6/index.html#slave">6.3 Slave (Secondary) DNS</a></li>
+<li><a href="ch6/index.html#caching">6.4 Caching only DNS</a></li>
+<li><a href="ch6/index.html#forwarding">6.5 Forwarding (a.k.a. Proxy, Client, Remote) DNS</a></li>
+<li><a href="ch6/index.html#stealth">6.6 Stealth (a.k.a. Split or DMZ) DNS</a></li>
+<li><a href="ch6/index.html#authoritative">6.7 Authoritative Only DNS</a></li>
+<li><a href="ch6/index.html#view">6.8 Views based Authoritative Only DNS</a></li>
+</ol><h1>Section 3 Mind Numbing Details</h1></div></div></div>
+<h2 id="7-bind-named-conf-parameters-ch7-index-md" class="reveal"><span class="l-en"><a href="ch7/index.html">7. BIND named.conf Parameters</a></span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><ol>
+<li><a href="ch7/index.html#overview">named.conf format, structure and overview</a></li>
+<li><a href="ch7/statements.html">named.conf all statements</a></li>
+<li><a href="ch7/bind9_features.html">BIND9 Features by Release [9.7 to 9.10]</a></li>
+<li><a href="ch7/index.html#required">named.conf required zone files</a></li>
+<li><a href="ch7/acl.html">named.conf acl section (statements)</a></li>
+<li><a href="ch7/controls.html">named.conf controls section (statements)</a></li>
+<li><a href="ch7/include.html">named.conf include section (statements)</a></li>
+<li><a href="ch7/key.html">named.conf key section (statements)</a></li>
+<li><a href="ch7/logging.html">named.conf logging section (statements)</a></li>
+<li><a href="ch7/options.html">named.conf options section (statements)</a></li>
+<li><a href="ch7/server.html">named.conf server section (statements)</a></li>
+<li><a href="ch7/trusted_keys.html">named.conf trusted-keys section (statements)</a></li>
+<li><a href="ch7/view.html">named.conf views section (statements)</a></li>
+<li><a href="ch7/zone.html">named.conf zone section (statements)</a></li>
+<li><a href="ch7/rpz.html">named.conf Response Policy Zone (RPZ) Technology.</a></li>
+</ol></div></div></div>
+<h2 id="8-dns-resource-records-ch8-index-md" class="reveal"><span class="l-en"><a href="ch8/index.html">8. DNS Resource Records</a></span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><ol>
+<li><a href="ch8/index.html#zone">Zone File Format</a></li>
+<li><a href="ch8/index.html#intro">DNS Binary Record Formats</a></li>
+<li><a href="ch8/index.html#types">List of Record Types</a></li>
+<li><a href="ch8/include.html">$INCLUDE</a></li>
+<li><a href="ch8/origin.html">$ORIGIN</a></li>
+<li><a href="ch8/generate.html">$GENERATE</a></li>
+<li><a href="ch8/a.html">A - IPv4 Address Record</a></li>
+<li><a href="ch8/aaaa.html">AAAA - IPv6 Address Record</a></li>
+<li><a href="ch8/cname.html">CNAME - Host Alias Record</a></li>
+<li><a href="ch8/dname.html">DNAME - Delegated Name Record</a></li>
+<li><a href="ch8/hinfo.html">HINFO - System Information Record</a></li>
+<li><a href="ch8/key.html">KEY - Public Key Record</a></li>
+<li><a href="ch8/mx.html">MX - Mail Exchanger Record</a></li>
+<li><a href="ch8/naptr.html">NAPTR - DDDS Record (ENUM)</a>  <ul>
+<li><a href="ch8/ns.html">NS - Name Server Record</a></li>
+<li><a href="ch8/ptr.html">PTR - Pointer Record</a></li>
+<li><a href="ch8/sig.html">SIG(0) - Secure Signature</a></li>
+<li><a href="ch8/soa.html">SOA - Start of Authority Record</a></li>
+<li><a href="ch8/srv.html">SRV - Services Record</a></li>
+<li><a href="ch8/txt.html">TXT - Text Record</a></li>
+</ul>
+</li>
+</ol><h1>Section 4 DNS Operations</h1></div></div></div>
+<h2 id="chapter-9-dns-howtos-ch9-index-md" class="reveal"><span class="l-en"><a href="ch9/index.html">Chapter 9 DNS HowTos</a></span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><ol>
+<li><a href="ch9/rr.html">HOWTO Use DNS Round Robin for Load Balancing</a></li>
+<li><a href="ch9/suppress.html">HOWTO support http://mydomain.com</a></li>
+<li><a href="ch9/subdomain.html">HOWTO Configure Sub-domains</a></li>
+<li><a href="ch9/delegate.html">HOWTO Delegate a Sub-domain</a></li>
+<li><a href="ch9/mail.html">HOWTO Configure Mail Server Fail-over</a></li>
+<li><a href="ch9/serial.html">HOWTO Fix SOA RR serial numbers</a></li>
+<li><a href="ch3/index.html#reverse">HOWTO Delegate Reverse Maps</a></li>
+<li><a href="ch9/spf.html">HOWTO Define an SPF record</a></li>
+<li><a href="ch9/dkim.html">HOWTO Define a DKIM TXT record</a></li>
+<li><a href="ch9/dhcp.html">HOWTO Update IPv4 and IPv6 Forward and Reverse maps with DHCP</a></li>
+<li><a href="ch5/index.html#fbsd">HOWTO Install BIND 9 on FreeBSD</a></li>
+<li><a href="ch5/win2k.html">HOWTO Install BIND 9 on Windows</a></li>
+<li><a href="ch9/dnsbl.html">HOWTO Create a DNSBL (email black list)</a></li>
+<li><a href="close.html">HOWTO Close your DNS (to protect against DoS attacks and Cache Poisoning)</a></li>
+<li><a href="ch4/index.html#split">HOWTO Configure Split-Horizon Systems</a></li>
+<li><a href="ch8/dname.html">HOWTO use the DNAME RR in IPv4 and IPv6 reverse maps</a></li>
+<li><a href="ch8/naptr.html#enum">HOWTO configure ENUM</a></li>
+<li><a href="ch8/naptr.html#tester">HOWTO test NAPTR RRs for ENUM and other DDDS Applications</a></li>
+<li><a href="ch3/index.html#reverse-map-tool">HOWTO generate skeleton IPv6 and IPv4 reverse map zone files</a></li>
+<li><a href="ch9/redirect.html">HOWTO redirect zones</a></li>
+<li><a href="ch7/rpz.html">HOWTO use RPZ Technology</a></li>
+<li><a href="ch9/rpz.html">HOWTO build a simple zone blocker with RPZ</a></li>
+</ol></div></div></div>
+<h2 id="chapter-10-diagnostics-and-tools-ch10-index-md" class="reveal"><span class="l-en"><a href="ch10/index.html">Chapter 10 Diagnostics and Tools</a></span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><ol>
+<li><a href="ch10/index.html">10.1 Introduction</a></li>
+<li><a href="ch10/index.html#nslookup">10.2 nslookup</a></li>
+<li><a href="ch10/index.html#dig">10.3 dig</a></li>
+</ol></div></div></div>
+<h2 id="chapter-11-trouble-and-error-messages" class="reveal"><span class="l-en">Chapter 11 Trouble and Error Messages</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>Work in progress</p></div></div></div>
+<h2 id="chapter-12-bind-apis" class="reveal"><span class="l-en">Chapter 12 BIND APIs</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>Work in progress</p><h1>Section 5 DNS Security</h1></div></div></div>
+<h2 id="chapter-13-dns-security-ch13-index-md" class="reveal"><span class="l-en"><a href="ch13/index.html">Chapter 13 DNS Security</a></span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><ol>
+<li><a href="ch13/index.html#security">13.1 DNS Security Overview</a></li>
+<li><a href="ch13/index.html#security-threats">13.1.1 Security Threats</a></li>
+<li><a href="ch13/index.html#security-types">13.1.2 Security Types</a></li>
+<li><a href="ch13/index.html#security-local">13.1.3 Local Security</a></li>
+<li><a href="ch13/index.html#security-servers">13.1.4 Server-Server (TSIG Transactions)</a></li>
+<li><a href="ch13/index.html#security-clients">13.1.5 Server-Client (DNSSEC)</a></li>
+</ol><h1>Section 6 DNS Bits and Bytes</h1></div></div></div>
+<h2 id="chapter-15-dns-message-formats-ch15-index-md" class="reveal"><span class="l-en"><a href="ch15/index.html">Chapter 15 DNS Message Formats</a></span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><ol>
+<li><a href="ch15/index.html#overview">15.1 Overview Generic Format</a></li>
+<li><a href="ch15/index.html#header">15.2 The Message Header</a></li>
+<li><a href="ch15/index.html#question">15.3 The DNS Question</a></li>
+<li><a href="ch15/index.html#answer">15.4 The DNS Answer</a></li>
+<li><a href="ch15/index.html#authority">15.5 Domain Authority</a></li>
+<li><a href="ch15/index.html#additional">15.6 Additional Information</a></li>
+</ol><h1><a href="appendices.html">Appendices: Resources</a></h1><ol>
+<li><a href="apa/index.html">Appendix A: DNS &amp; BIND Notes and Explanations</a></li>
+<li><a href="apb.html">Appendix B: Domains and Registration</a></li>
+<li><a href="apc/index.html">Appendix C: DNS Alternate Software and Resources</a></li>
+<li><a href="apd/index.html">Appendix D: DNS and Relevant RFCs</a></li>
+</ol></div></div></div>
+<h2 id="maintenance-information" class="reveal"><span class="l-en">Maintenance Information</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><ol>
+<li><a href="changelog.html">Change log</a></li>
+<li><a href="todo.html">To do list</a> - Stuff that still needs to be done</li>
+</ol><hr></div></div></div>
+  </article>
+  <nav class="pn"><span></span><a class="next" href="todo.html"><small>下一篇 Next</small><span class="l-en">DNS for Rocket Scientists - To Do</span><span class="l-zh">DNS for Rocket Scientists - To Do</span></a></nav>
+  <footer class="foot">
+    <p>原著 © ZyTrax, Inc.《DNS for Rocket Scientists》，以 <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 授权；本站据 Internet Archive 2026-04-10 快照恢复，中文翻译与批注为衍生作品，同样以 CC BY-NC 4.0 发布，仅供非商业学习。</p>
+  </footer>
+</main>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" hidden><div class="sheet-grip"></div><div class="sheet-in" id="sheetIn"></div></div>
+<script src="./app.js" defer></script>
+</body>
+</html>

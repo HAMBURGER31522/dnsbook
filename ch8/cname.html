@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="bi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Canonical Name Record (CNAME) — DNS for Rocket Scientists</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script>
+(function(){try{var d=document.documentElement,l=localStorage.getItem('dnsbook-lang'),t=localStorage.getItem('dnsbook-theme');
+if(l)d.dataset.lang=l;if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;
+if(localStorage.getItem('dnsbook-side')==='closed')d.dataset.side='closed';}catch(e){}})();
+</script>
+</head>
+<body data-page="en-only">
+<a class="skip" href="#main">跳到正文</a>
+<header class="bar">
+  <button class="bracket" id="tocBtn" aria-controls="side" aria-expanded="false"><span>[</span> 目录 <span>]</span></button>
+  <a class="brand" href="../index.html">DNS for Rocket Scientists</a>
+  <div class="ctl">
+    <div class="seg" id="langSeg" role="radiogroup" aria-label="语言">
+      <i class="pill" aria-hidden="true"></i>
+      <button role="radio" data-v="bi">对照</button><button role="radio" data-v="zh">中</button><button role="radio" data-v="en">EN</button>
+    </div>
+    <button class="theme" id="themeBtn" aria-label="切换深浅色"><span data-v="light">Light</span> | <span data-v="dark">Dark</span></button>
+  </div>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<nav class="side" id="side" aria-label="目录">
+  <ol class="toc"><li class="d0"><a href="../index.html"><span class="l-en">DNS for Rocket Scientists</span></a></li><li class="d0"><a href="../todo.html"><span class="l-en">DNS for Rocket Scientists - To Do</span></a></li><li class="d0"><a href="../changelog.html"><span class="l-en">DNS for Rocket Scientists - Change Log</span></a></li><li class="d0"><a href="../ch1/index.html"><span class="l-en">Chapter 1 BoilerPlate &amp; Terminology</span></a></li><li class="d0"><a href="../ch2/index.html"><span class="l-en">2. DNS Concepts</span></a></li><li class="d0"><a href="../ch3/index.html"><span class="l-en">3. DNS Reverse Mapping</span></a></li><li class="d0"><a href="../ch4/index.html"><span class="l-en">4. DNS Configuration Types</span></a></li><li class="d0"><a href="../ch5/index.html"><span class="l-en">Chapter 5. BIND (Berkeley Internet Name Domain)</span></a></li><li class="d1"><a href="../ch5/win2k.html"><span class="l-en">Chapter 5. Bind on Windows</span></a></li><li class="d0"><a href="../ch6/index.html"><span class="l-en">6. DNS Sample BIND Configurations</span></a></li><li class="d0"><a href="../ch7/index.html"><span class="l-en">7. &#x27;named.conf&#x27; Configuration</span></a></li><li class="d1"><a href="../ch7/queries.html"><span class="l-en">DNS BIND9 Query Statements</span></a></li><li class="d1"><a href="../ch7/xfer.html"><span class="l-en">DNS BIND Zone Transfers and Updates</span></a></li><li class="d1"><a href="../ch7/statements.html"><span class="l-en">7. List of Statements</span></a></li><li class="d1"><a href="../ch7/bind9_features.html"><span class="l-en">BIND9 - Features by Version</span></a></li><li class="d1"><a href="../ch7/acl.html"><span class="l-en">DNS BIND acl clause</span></a></li><li class="d1"><a href="../ch7/controls.html"><span class="l-en">DNS BIND controls clause</span></a></li><li class="d1"><a href="../ch7/include.html"><span class="l-en">DNS BIND &#x27;named.conf&#x27; include statement</span></a></li><li class="d1"><a href="../ch7/key.html"><span class="l-en">DNS BIND key Clause</span></a></li><li class="d1"><a href="../ch7/logging.html"><span class="l-en">DNS BIND9 logging Clause</span></a></li><li class="d1"><a href="../ch7/options.html"><span class="l-en">7. Options Clause</span></a></li><li class="d1"><a href="../ch7/server.html"><span class="l-en">DNS BIND Server Clause</span></a></li><li class="d1"><a href="../ch7/trusted_keys.html"><span class="l-en">ch7/trusted-keys.md</span></a></li><li class="d1"><a href="../ch7/view.html"><span class="l-en">DNS BIND view Clause</span></a></li><li class="d1"><a href="../ch7/zone.html"><span class="l-en">DNS BIND zone clause</span></a></li><li class="d1"><a href="../ch7/rpz.html"><span class="l-en">BIND9 - Response Policy Zone Configuration</span></a></li><li class="d0"><a href="index.html"><span class="l-en">Chapter 8. DNS Resource Records (RRs)</span></a></li><li class="d1"><a href="include.html"><span class="l-en">$INCLUDE Directive</span></a></li><li class="d1"><a href="origin.html"><span class="l-en">Chapter 8 - $ORIGIN Directive</span></a></li><li class="d1"><a href="generate.html"><span class="l-en">$GENERATE Directive</span></a></li><li class="d1"><a href="a.html"><span class="l-en">IPv4 Address Record (A)</span></a></li><li class="d1"><a href="aaaa.html"><span class="l-en">IPv6 Address Record (AAAA)</span></a></li><li class="d1"><a href="cname.html" aria-current="page"><span class="l-en">Canonical Name Record (CNAME)</span></a></li><li class="d1"><a href="dname.html"><span class="l-en">DNAME - Redirection in the DNS</span></a></li><li class="d1"><a href="hinfo.html"><span class="l-en">System Information Record (HINFO)</span></a></li><li class="d1"><a href="key.html"><span class="l-en">Public Key Record (KEY)</span></a></li><li class="d1"><a href="mx.html"><span class="l-en">Mail Exchange Record (MX)</span></a></li><li class="d1"><a href="naptr.html"><span class="l-en">Name Authority Pointer (NAPTR) RR</span></a></li><li class="d1"><a href="ns.html"><span class="l-en">Name Server Record (NS)</span></a></li><li class="d1"><a href="ptr.html"><span class="l-en">Pointer Record (PTR)</span></a></li><li class="d1"><a href="sig.html"><span class="l-en">Signature Record (SIG)</span></a></li><li class="d1"><a href="soa.html"><span class="l-en">Start of Authority Resource Record (SOA RR)</span></a></li><li class="d1"><a href="srv.html"><span class="l-en">Services Record (SRV)</span></a></li><li class="d1"><a href="txt.html"><span class="l-en">Text Record (TXT)</span></a></li><li class="d0"><a href="../ch9/index.html"><span class="l-en">Chapter 9. HOWTOs</span></a></li><li class="d1"><a href="../ch9/rr.html"><span class="l-en">HOWTO - Configure Load Balancing</span></a></li><li class="d1"><a href="../ch9/suppress.html"><span class="l-en">HOWTO support http://example.com</span></a></li><li class="d1"><a href="../ch9/subdomain.html"><span class="l-en">HOWTO - Configure Sub-domains (a.k.a subzones)</span></a></li><li class="d1"><a href="../ch9/delegate.html"><span class="l-en">HOWTO - Delegate a Sub-domain (a.k.a. subzone)</span></a></li><li class="d1"><a href="../ch9/mail.html"><span class="l-en">HOWTO - Configure Mail Servers fail-over</span></a></li><li class="d1"><a href="../ch9/serial.html"><span class="l-en">HOWTO Fix SOA RR serial numbers</span></a></li><li class="d1"><a href="../ch9/spf.html"><span class="l-en">HOWTO - Define an SPF Record</span></a></li><li class="d1"><a href="../ch9/dkim.html"><span class="l-en">HOWTO define DKIM/ADSP RRs</span></a></li><li class="d1"><a href="../ch9/dhcp.html"><span class="l-en">DNS - DDNS with DHCPv4 and DHCPv6</span></a></li><li class="d1"><a href="../ch9/dnsbl.html"><span class="l-en">DNSBL (DNS Black List)</span></a></li><li class="d1"><a href="../ch9/redirect.html"><span class="l-en">Chapter 9. HOWTO redirect zones</span></a></li><li class="d1"><a href="../ch9/rpz.html"><span class="l-en">BIND9 - Configuring a DNS firewall with RPZ</span></a></li><li class="d0"><a href="../ch10/index.html"><span class="l-en">Chapter 10. DNS Diagnostics and Tools</span></a></li><li class="d0"><a href="../ch13/index.html"><span class="l-en">Chapter 13. Security</span></a></li><li class="d0"><a href="../ch15/index.html"><span class="l-en">Chapter 15 DNS Messages</span></a></li><li class="d0"><a href="../appendices.html"><span class="l-en">Appendices</span></a></li><li class="d0"><a href="../apa/index.html"><span class="l-en">Appendix A: Notes, Tips and Explanations</span></a></li><li class="d1"><a href="../apa/ttl.html"><span class="l-en">Time-to-Live (TTL) Values</span></a></li><li class="d1"><a href="../apa/origin.html"><span class="l-en">$ORIGIN, @ and blank Substitution</span></a></li><li class="d1"><a href="../apa/dot.html"><span class="l-en">The DOT in a Zone File</span></a></li><li class="d1"><a href="../apa/zones.html"><span class="l-en">Zones and Zone files</span></a></li><li class="d1"><a href="../apa/query.html"><span class="l-en">DNS Queries</span></a></li><li class="d1"><a href="../apa/resolver.html"><span class="l-en">Resolvers</span></a></li><li class="d1"><a href="../apa/referral.html"><span class="l-en">DNS Referrals</span></a></li><li class="d1"><a href="../apa/resource.html"><span class="l-en">Resource Records</span></a></li><li class="d1"><a href="../apa/conf.html"><span class="l-en">BIND: named.conf file</span></a></li><li class="d1"><a href="../apa/classless.html"><span class="l-en">Classless Routing Overview</span></a></li><li class="d0"><a href="../apb.html"><span class="l-en">Appendix B:</span></a></li><li class="d0"><a href="../apc/index.html"><span class="l-en">Appendix C: DNS Resources</span></a></li><li class="d0"><a href="../apd/index.html"><span class="l-en">Appendix D: DNS and Relevant RFCs</span></a></li><li class="d0"><a href="../apb/index.html"><span class="l-en">Appendix B: Domains and Registration</span></a></li><li class="d0"><a href="../ch12/index.html"><span class="l-en">Chapter 12. BIND API(s)</span></a></li><li class="d0"><a href="../info/index.html"><span class="l-en">DNS Articles and Information</span></a></li></ol>
+</nav>
+<main id="main" class="main">
+  <article class="doc">
+    <h1 class="title"><span class="l-en">Canonical Name Record (CNAME)</span></h1>
+    <div class="unit reveal"><div class="src"><div class="l-en"><p>A CNAME record maps a single alias or nickname to the real or Canonical name which may lie outside the current zone. Canonical simply means the expected or real name.</p></div></div></div>
+<h4 id="format" class="reveal"><span class="l-en">Format</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code>name  ttl  class   rr     canonical name 
+www        IN      CNAME  joe.example.com.
+</code></pre><p>The following fragment shows the use of CNAME RRs to map web and ftp services to a single host.</p><pre><code>; zone fragment for example.com
+$TTL 2d ; zone default = 2 days or 172800 seconds
+$ORIGIN example.com.
+....
+server1    IN      A      192.168.0.3
+www        IN      CNAME  server1
+ftp        IN      CNAME  server1
+</code></pre><p>CNAME RRs incur performance overheads. The most common DNS query is for an A RR, or an AAAA RR if IPv6 - the end system needs an address which is only defined with these RR types. In the above example if a query for the address of <em>www.example.com</em> is received, two look-up operations are performed on the master or slave server. The first finds <em>www.example.com</em> which finds a CNAME RR. This is followed by a query for <em>server1.example.com</em> to obtain the IP, that is, the CNAME chain is followed to attempt to resolve the request for an IP address. On low volume DNS servers the additional resources used are not significant but on high volume servers the additional load can become non-trivial. The user must make a choice to balance what many see as the convenience of using CNAME RRs against the possible performances degradation involved.</p><p>CNAME RRs cannot have any other RRs with the same name, for example, a <a href="txt.html">TXT</a> - well that was true until DNSSEC came along and in this case <a href="rrsig.html">RRSIG</a>, <a href="nsec.html">NSEC</a> and certain <a href="key.html">KEY</a> RRs can now occupy the same name.</p><p>While use of CNAME RRs with <a href="ns.html">NS</a> and <a href="mx.html">MX</a> records is widely implemented and generates a working configuration it is theoretically not permitted (RFC 1034 section 3.6.2) since it can result in lost names. The fragment below illustrates a widely used but technically invalid configuration.</p><pre><code>; zone fragment for example.com
+$TTL 2d ; zone default = 2 days or 172800 seconds
+$ORIGIN example.com.
+....
+           IN      MX  10  mail.example.com.
+mail       IN      CNAME   server1
+server1    IN      A      192.168.0.3
+</code></pre><p>In the above configuration when a query is issued for the A RR of <em>mail.example.com</em> the result will return both the <em>mail.example.com</em> CNAME RR and the <em>server1.example.com</em> A RR. When the A RR is used the name associated with the CNAME can be lost, that is, there is a valid MX record referencing the host <em>mail.example.com</em> and an A RR referencing <em>server1.example.com</em> but nothing joins the two records. The fragment below, by re-ordering the RRs, will achieve the same result and allow a valid mapping of the MX name to the A RR name.</p><pre><code>; zone fragment for example.com
+$TTL 2d ; zone default = 2 days or 172800 seconds
+$ORIGIN example.com.
+....
+           IN      MX  10  mail.example.com.
+server1    IN      CNAME   mail
+mail       IN      A      192.168.0.3
+</code></pre><p>For many users the above feels uncomfortable because the real host name is <em>server1.example.com</em> not <em>mail.example.com</em>. Bear in mind that the DNS system simply maps a name used externally to an IP address - irrespective of the host's name in its local configuration file or whatever it answers to a <strong>hostname</strong> command.</p><p>You can map CNAME records to another CNAME record but this is considered bad practice since queries will follow the CNAME chain and look for the A record which uses more DNS resources. CNAME loops can also inadvertently result from such a procedure.</p><p>You can redefine a single IP to have multiple names using standard A records which is functionally the same as a CNAME for entries within a zone.</p><pre><code>; zone fragment for example.com
+$TTL 2d ; zone default = 2 days or 172800 seconds
+$ORIGIN example.com.
+....
+server1    IN      A      192.168.0.3
+www        IN      CNAME  server1
+
+; following is functionally identical
+; but incurs no CNAME lookup overhead
+server1    IN      A      192.168.0.3
+www        IN      A      192.168.0.3
+</code></pre><p>In our view the only time that a CNAME is required (there is no alternative) is when you want to alias a name in the current domain to an external domain name (an out-of-zone name) as shown below:</p><pre><code>; zone fragment for example.com
+$TTL 2d ; zone default = 2 days or 172800 seconds
+$ORIGIN example.com.
+....
+; www service internal to domain
+www        IN      A      192.168.0.3
+; CNAME used to map ftp service to an external host
+ftp        IN      CNAME  ftp.example.net.
+....
+
+; zone fragment for example.net
+$TTL 2d ; zone default = 2 days or 172800 seconds
+$ORIGIN example.net.
+....
+
+ftp        IN      A  192.168.3.3
+....
+</code></pre><p>In the above example a query for the A RR of ftp.example.com will return the IP address 192.168.3.3, The name ftp.example.net is used by the resolution process simply as a temporary or transient mechanism to obtain the requested result, specifically the IP address of ftp.example.com. Subsequent protocol operations (in this case likely the ftp protocol) will appear under the example.com namespace and specifically not the example.net namespace. This CNAME technique is widely in, for example, mapping web sites that use CDN networks.</p><p><strong>Confusion Warning:</strong> In the above configuration example a query for the IP address of ftp.example.net will also return an IP address of 192.168.3.3 and all its subsequent protocol operations will appear under the namespace example.net. It is thus possible to share content between different domain names using a CNAME technique. We will stop there and lie down in a darkened room to recover.</p></div></div></div>
+<h4 id="examples-variations" class="reveal"><span class="l-en">Examples &amp; Variations</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code>; zone file fragment for example.com
+joe        IN      A      192.168.254.3   
+www        IN      CNAME  joe ;canonical name is joe.example.com.
+www        IN      CNAME  joe.example.com. ; exactly the same as above
+ftp        IN      CNAME  www.example.com. ; bad practice
+; better practice to achieve same result as ftp CNAME above
+; by re-defining the same physical host with 2 A records
+ftp        IN      A      192.168.254.3
+
+; next line redirects bill.example.com to fred.another.com
+bill       IN      CNAME  fred.another.com.
+
+; this is theoretically invalid - but widely implemented
+           IN      MX 10 mail.example.com.
+...
+mail       IN      CNAME  joe.example.com.
+
+; classic www.example.com and example.com access
+; resolves example.com to an IP
+           IN      A      192.168.254.8
+www        IN      CNAME  example.com.
+; could also be defined as 
+           IN      A      192.168.254.8
+www        IN      A      192.168.254.8
+</code></pre><p>If you are concerned about <a href="../apa/dot.html">when to use the dot and when not</a> at the end of a line.</p><hr></div></div></div>
+  </article>
+  <nav class="pn"><a class="prev" href="aaaa.html"><small>上一篇 Previous</small><span class="l-en">IPv6 Address Record (AAAA)</span><span class="l-zh">IPv6 Address Record (AAAA)</span></a><a class="next" href="dname.html"><small>下一篇 Next</small><span class="l-en">DNAME - Redirection in the DNS</span><span class="l-zh">DNAME - Redirection in the DNS</span></a></nav>
+  <footer class="foot">
+    <p>原著 © ZyTrax, Inc.《DNS for Rocket Scientists》，以 <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 授权；本站据 Internet Archive 2026-04-10 快照恢复，中文翻译与批注为衍生作品，同样以 CC BY-NC 4.0 发布，仅供非商业学习。</p>
+  </footer>
+</main>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" hidden><div class="sheet-grip"></div><div class="sheet-in" id="sheetIn"></div></div>
+<script src="../app.js" defer></script>
+</body>
+</html>

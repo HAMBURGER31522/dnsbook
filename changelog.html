@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="bi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DNS for Rocket Scientists - Change Log — DNS for Rocket Scientists</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="./fonts/fonts.css">
+<link rel="stylesheet" href="./style.css">
+<script>
+(function(){try{var d=document.documentElement,l=localStorage.getItem('dnsbook-lang'),t=localStorage.getItem('dnsbook-theme');
+if(l)d.dataset.lang=l;if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;
+if(localStorage.getItem('dnsbook-side')==='closed')d.dataset.side='closed';}catch(e){}})();
+</script>
+</head>
+<body data-page="en-only">
+<a class="skip" href="#main">跳到正文</a>
+<header class="bar">
+  <button class="bracket" id="tocBtn" aria-controls="side" aria-expanded="false"><span>[</span> 目录 <span>]</span></button>
+  <a class="brand" href="./index.html">DNS for Rocket Scientists</a>
+  <div class="ctl">
+    <div class="seg" id="langSeg" role="radiogroup" aria-label="语言">
+      <i class="pill" aria-hidden="true"></i>
+      <button role="radio" data-v="bi">对照</button><button role="radio" data-v="zh">中</button><button role="radio" data-v="en">EN</button>
+    </div>
+    <button class="theme" id="themeBtn" aria-label="切换深浅色"><span data-v="light">Light</span> | <span data-v="dark">Dark</span></button>
+  </div>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<nav class="side" id="side" aria-label="目录">
+  <ol class="toc"><li class="d0"><a href="index.html"><span class="l-en">DNS for Rocket Scientists</span></a></li><li class="d0"><a href="todo.html"><span class="l-en">DNS for Rocket Scientists - To Do</span></a></li><li class="d0"><a href="changelog.html" aria-current="page"><span class="l-en">DNS for Rocket Scientists - Change Log</span></a></li><li class="d0"><a href="ch1/index.html"><span class="l-en">Chapter 1 BoilerPlate &amp; Terminology</span></a></li><li class="d0"><a href="ch2/index.html"><span class="l-en">2. DNS Concepts</span></a></li><li class="d0"><a href="ch3/index.html"><span class="l-en">3. DNS Reverse Mapping</span></a></li><li class="d0"><a href="ch4/index.html"><span class="l-en">4. DNS Configuration Types</span></a></li><li class="d0"><a href="ch5/index.html"><span class="l-en">Chapter 5. BIND (Berkeley Internet Name Domain)</span></a></li><li class="d1"><a href="ch5/win2k.html"><span class="l-en">Chapter 5. Bind on Windows</span></a></li><li class="d0"><a href="ch6/index.html"><span class="l-en">6. DNS Sample BIND Configurations</span></a></li><li class="d0"><a href="ch7/index.html"><span class="l-en">7. &#x27;named.conf&#x27; Configuration</span></a></li><li class="d1"><a href="ch7/queries.html"><span class="l-en">DNS BIND9 Query Statements</span></a></li><li class="d1"><a href="ch7/xfer.html"><span class="l-en">DNS BIND Zone Transfers and Updates</span></a></li><li class="d1"><a href="ch7/statements.html"><span class="l-en">7. List of Statements</span></a></li><li class="d1"><a href="ch7/bind9_features.html"><span class="l-en">BIND9 - Features by Version</span></a></li><li class="d1"><a href="ch7/acl.html"><span class="l-en">DNS BIND acl clause</span></a></li><li class="d1"><a href="ch7/controls.html"><span class="l-en">DNS BIND controls clause</span></a></li><li class="d1"><a href="ch7/include.html"><span class="l-en">DNS BIND &#x27;named.conf&#x27; include statement</span></a></li><li class="d1"><a href="ch7/key.html"><span class="l-en">DNS BIND key Clause</span></a></li><li class="d1"><a href="ch7/logging.html"><span class="l-en">DNS BIND9 logging Clause</span></a></li><li class="d1"><a href="ch7/options.html"><span class="l-en">7. Options Clause</span></a></li><li class="d1"><a href="ch7/server.html"><span class="l-en">DNS BIND Server Clause</span></a></li><li class="d1"><a href="ch7/trusted_keys.html"><span class="l-en">ch7/trusted-keys.md</span></a></li><li class="d1"><a href="ch7/view.html"><span class="l-en">DNS BIND view Clause</span></a></li><li class="d1"><a href="ch7/zone.html"><span class="l-en">DNS BIND zone clause</span></a></li><li class="d1"><a href="ch7/rpz.html"><span class="l-en">BIND9 - Response Policy Zone Configuration</span></a></li><li class="d0"><a href="ch8/index.html"><span class="l-en">Chapter 8. DNS Resource Records (RRs)</span></a></li><li class="d1"><a href="ch8/include.html"><span class="l-en">$INCLUDE Directive</span></a></li><li class="d1"><a href="ch8/origin.html"><span class="l-en">Chapter 8 - $ORIGIN Directive</span></a></li><li class="d1"><a href="ch8/generate.html"><span class="l-en">$GENERATE Directive</span></a></li><li class="d1"><a href="ch8/a.html"><span class="l-en">IPv4 Address Record (A)</span></a></li><li class="d1"><a href="ch8/aaaa.html"><span class="l-en">IPv6 Address Record (AAAA)</span></a></li><li class="d1"><a href="ch8/cname.html"><span class="l-en">Canonical Name Record (CNAME)</span></a></li><li class="d1"><a href="ch8/dname.html"><span class="l-en">DNAME - Redirection in the DNS</span></a></li><li class="d1"><a href="ch8/hinfo.html"><span class="l-en">System Information Record (HINFO)</span></a></li><li class="d1"><a href="ch8/key.html"><span class="l-en">Public Key Record (KEY)</span></a></li><li class="d1"><a href="ch8/mx.html"><span class="l-en">Mail Exchange Record (MX)</span></a></li><li class="d1"><a href="ch8/naptr.html"><span class="l-en">Name Authority Pointer (NAPTR) RR</span></a></li><li class="d1"><a href="ch8/ns.html"><span class="l-en">Name Server Record (NS)</span></a></li><li class="d1"><a href="ch8/ptr.html"><span class="l-en">Pointer Record (PTR)</span></a></li><li class="d1"><a href="ch8/sig.html"><span class="l-en">Signature Record (SIG)</span></a></li><li class="d1"><a href="ch8/soa.html"><span class="l-en">Start of Authority Resource Record (SOA RR)</span></a></li><li class="d1"><a href="ch8/srv.html"><span class="l-en">Services Record (SRV)</span></a></li><li class="d1"><a href="ch8/txt.html"><span class="l-en">Text Record (TXT)</span></a></li><li class="d0"><a href="ch9/index.html"><span class="l-en">Chapter 9. HOWTOs</span></a></li><li class="d1"><a href="ch9/rr.html"><span class="l-en">HOWTO - Configure Load Balancing</span></a></li><li class="d1"><a href="ch9/suppress.html"><span class="l-en">HOWTO support http://example.com</span></a></li><li class="d1"><a href="ch9/subdomain.html"><span class="l-en">HOWTO - Configure Sub-domains (a.k.a subzones)</span></a></li><li class="d1"><a href="ch9/delegate.html"><span class="l-en">HOWTO - Delegate a Sub-domain (a.k.a. subzone)</span></a></li><li class="d1"><a href="ch9/mail.html"><span class="l-en">HOWTO - Configure Mail Servers fail-over</span></a></li><li class="d1"><a href="ch9/serial.html"><span class="l-en">HOWTO Fix SOA RR serial numbers</span></a></li><li class="d1"><a href="ch9/spf.html"><span class="l-en">HOWTO - Define an SPF Record</span></a></li><li class="d1"><a href="ch9/dkim.html"><span class="l-en">HOWTO define DKIM/ADSP RRs</span></a></li><li class="d1"><a href="ch9/dhcp.html"><span class="l-en">DNS - DDNS with DHCPv4 and DHCPv6</span></a></li><li class="d1"><a href="ch9/dnsbl.html"><span class="l-en">DNSBL (DNS Black List)</span></a></li><li class="d1"><a href="ch9/redirect.html"><span class="l-en">Chapter 9. HOWTO redirect zones</span></a></li><li class="d1"><a href="ch9/rpz.html"><span class="l-en">BIND9 - Configuring a DNS firewall with RPZ</span></a></li><li class="d0"><a href="ch10/index.html"><span class="l-en">Chapter 10. DNS Diagnostics and Tools</span></a></li><li class="d0"><a href="ch13/index.html"><span class="l-en">Chapter 13. Security</span></a></li><li class="d0"><a href="ch15/index.html"><span class="l-en">Chapter 15 DNS Messages</span></a></li><li class="d0"><a href="appendices.html"><span class="l-en">Appendices</span></a></li><li class="d0"><a href="apa/index.html"><span class="l-en">Appendix A: Notes, Tips and Explanations</span></a></li><li class="d1"><a href="apa/ttl.html"><span class="l-en">Time-to-Live (TTL) Values</span></a></li><li class="d1"><a href="apa/origin.html"><span class="l-en">$ORIGIN, @ and blank Substitution</span></a></li><li class="d1"><a href="apa/dot.html"><span class="l-en">The DOT in a Zone File</span></a></li><li class="d1"><a href="apa/zones.html"><span class="l-en">Zones and Zone files</span></a></li><li class="d1"><a href="apa/query.html"><span class="l-en">DNS Queries</span></a></li><li class="d1"><a href="apa/resolver.html"><span class="l-en">Resolvers</span></a></li><li class="d1"><a href="apa/referral.html"><span class="l-en">DNS Referrals</span></a></li><li class="d1"><a href="apa/resource.html"><span class="l-en">Resource Records</span></a></li><li class="d1"><a href="apa/conf.html"><span class="l-en">BIND: named.conf file</span></a></li><li class="d1"><a href="apa/classless.html"><span class="l-en">Classless Routing Overview</span></a></li><li class="d0"><a href="apb.html"><span class="l-en">Appendix B:</span></a></li><li class="d0"><a href="apc/index.html"><span class="l-en">Appendix C: DNS Resources</span></a></li><li class="d0"><a href="apd/index.html"><span class="l-en">Appendix D: DNS and Relevant RFCs</span></a></li><li class="d0"><a href="apb/index.html"><span class="l-en">Appendix B: Domains and Registration</span></a></li><li class="d0"><a href="ch12/index.html"><span class="l-en">Chapter 12. BIND API(s)</span></a></li><li class="d0"><a href="info/index.html"><span class="l-en">DNS Articles and Information</span></a></li></ol>
+</nav>
+<main id="main" class="main">
+  <article class="doc">
+    <h1 class="title"><span class="l-en">DNS for Rocket Scientists - Change Log</span></h1>
+    <div class="unit reveal"><div class="src"><div class="l-en"><p>The changes made since the previous version of this document. We constantly update and correct the on-line text and note the changes made in this log for the next version. When we publish - periodically - a new version the changes noted here will, in most cases, have been available on-line for some time.</p><p>Version 1.47 15th May 2018</p><ol>
+<li>General - progressive upgrade to reflect latest BIND 9.x</li>
+<li>General - progressive change to use owner-label for all left-hand names as being more descriptive and to avoid confusion with target-names (right-hand names).</li>
+<li>Chapter 4 - typo. Increased use of the term Resolver rather than caching/recursive name server.</li>
+<li>Chapter 6 - Split Horizon sample - current versions of BIND do not allow zones to be defined outside of views if any view clause present. Example corrected and note added.</li>
+<li>Chapter 7 - view clause. Incorrect syntax for match-recursive-only in summary statement list at top of page (detailed explanation was correct).</li>
+<li>Chapter 7 - views clause - current versions of BIND do not allow zones to be defined outside of views if any view clause present. Note added to clarify and confirm.</li>
+<li>Chapter 7 - queries clause. Typo in allow-recursion-on explanation.</li>
+<li>Chapter 8 - NAPTR minor corrections and updates to text.</li>
+<li>Chapter 9 - Delegate a subdomain. Minor text corrections.</li>
+<li>Appendix D - Updated RFCs.</li>
+</ol><p>Version 1.46 September 19th, 2017</p><ol>
+<li>General - progressive upgrade to reflect latest BIND 9.x</li>
+<li>General - progressive change to use owner-label for all left-hand names as being more descriptive and to avoid confusion with target-names (right-hand names).</li>
+<li>Chapter 5 - Updated text to reflect both Windows 10 and change of Bind install location.</li>
+<li>Chapter 6 - Confusing description of Open DNS improved - hopefully.</li>
+<li>Chapter 7 - invalid link to RPZ page.</li>
+<li>Chapter 7 - xfer - broken link to pre BIND 9.9 also-notify format fixed.</li>
+<li>Chapter 7 - zone - Added example to masters statement to show use of master-list format.</li>
+<li>Chapter 7 - minimal-responses - additional notes and some clarifications.</li>
+<li>Chapter 7 RPZ - Correction of typos and some text rewording.</li>
+<li>Chapter 7 RPZ - update response-policy syntax for 9.11 enhancements.</li>
+<li>Chapter 7 RPZ - Correction of IPv6 Trigger Name Format example.</li>
+<li>Chapter 7 masters clause - Corrected format and syntax of masters-list structure.</li>
+<li>Chapter 7 rate-limit statement - documentation updated to reflect current implementation.</li>
+<li>Chapter 8 NS - Minor text changes and clarifications.</li>
+<li>Chapter 8 NAPTR - Minor text changes and clarifications.</li>
+<li>Chapter 9 DMARC - Typos and link update. Spec reference changed to RFC 7489. RFC 7960 reference included. Fixed error in Example 1 (expanded version).</li>
+<li>Chapter 9 DKIM - Fixed error in Example Multiple Subdomain DKIM Signing (missing _ for domainkey).</li>
+<li>Chapter 15 Minor text changes and usage added to Authority and Additional sections.</li>
+<li>Appendix B - Fixed some desd links, updated HTML formatting and minor typos.</li>
+<li>Appendix C - Update details of Knot DNS entry, added unbound and updated NSD info. Removal of dead links. Addition of intodns.com resource.</li>
+<li>Appendix D - Update RFCs.</li>
+</ol><p>Version 1.45 18th November, 2016</p><ol>
+<li>General - progressive upgrade to reflect latest BIND 9.x</li>
+<li>General - progressive change to use owner-label for all left-hand names as being more descriptive and to avoid confusion with target-names (right-hand names).</li>
+<li>Chapter 2 - Updated diagram and text description for zone transfer.</li>
+<li>Chapter 2 Incorrect link to aection 2.2.7.</li>
+<li>Chapter 3 - Added 3.1.1 on IP Address Allocation and Delegation.</li>
+<li>Chapter 3 - IPv6 /8 indicated 256 hosts, corrected to /120, further correction from /16 to /112.</li>
+<li>Chapter 4 - Minor text revisions and formatting changes on Forwarding type.</li>
+<li>Chapter 5 - Major text revisions to install BIND to new Program Files\ISC BIND 9 location on Windows platforms.</li>
+<li>Chapter 6 - Authoritative views based configuration and Split horizon - added note on the use of Slave servers with views clause to ensure the correct zone is transferred.</li>
+<li>Chapter 7 - additional notes on the effect of the file statement in zone clauses on Slave behavior.</li>
+<li>Chapter 7 - invalid link to RPZ page.</li>
+<li>Chapter 7 - RPZ: in-page links missing. Various typos and rewording.</li>
+<li>Chapter 7 - RPZ: wrongly expanded as Request Policy Zone (it's Response Policy Zone).</li>
+<li>Chapter 7 - RPZ: example used opening brace not parenthesis in SOA RR.</li>
+<li>Chapter 7 - View clause - note added to cover use of Slave servers with view clause.</li>
+<li>Chapter 8 - DNAME: Minor textual correction to an almost imcomprehensible sentence. DNAME is incomprehensible enough without our added incomprehensible descriptions.</li>
+<li>Chapter 8 - SOA - typo correction and some clarification to the text over the effect of NOTIFY when using refresh, retry and expiry.</li>
+<li>Chapter 8 - NAPTR - typo correction in numeric range of <strong>order</strong> field.</li>
+<li>Chapter 8 - TXT - typo and formatting corrections. Updated SPF reference to RFC 7208.</li>
+<li>Chapter 8 - $ORIGIN - text clarifications and addition of example fragment to show scope and use of $ORIGIN.</li>
+<li>Chapter 9 - RPZ: wrongly expanded as Request Policy Zone (is Response Policy Zone).</li>
+<li>Chapter 9 - Subdomain definition. Wording changes and clarification (hopefully) of scope of $ORIGIN.</li>
+<li>Chapter 9 - DHCP Configuration. Minor spelling errors.</li>
+<li>Chapter 10 - Dig repeated time=secs parameter.</li>
+<li>Appendix A - $TTL - clarification of text.</li>
+<li>Appendix D - RFC Update.</li>
+<li>Articles - Failover Strategies - incorrectly labeled diagram replaced.</li>
+</ol><p>Version 1.44 15th October, 2015</p><ol>
+<li>General - progressive upgrade to reflect latest BIND 9.x</li>
+<li>General - progressive upgrade to HTML5.</li>
+<li>General - progressive change to use owner-label for all left-hand names as being more descriptive and to avoid confusion with target-names.</li>
+<li>Info/Notes - correction of minor spelling errors.</li>
+<li>Chapter 2 - Clarification about DNS cache use in Iterative Query description.</li>
+<li>Chapter 7 - RPZ page. Fixed several cases where policy-response was used instead of reponse-policy. Added some more text to clarify functionality. Error in examples to exclude an IP address. Added note that Bind 9.10 map feature not currently supported for RPZ zone files.</li>
+<li>Chapter 7 - Added masters clause page. Updated also-notify description to indicate it can be used in an options and view clause.</li>
+<li>Chapter 8 - MX RR minor text rework and clarifications to include use of NULL MX RR.</li>
+<li>Chapter 8 - Note about additional uses of PTR RR and clarification of wording when using PTR RRsets.</li>
+<li>Chapter 8 - addition of the URI RR with a link to a placeholder page.</li>
+<li>Chapter 8 - DNAME RR - correction to use ip6.arpa in examples (incorrectly defined as ipv6.arpa).</li>
+<li>Chapter 9 - Update to SPF definition to cover use of NULL MX RR.</li>
+<li>Appendix D - Updated RFCs.</li>
+</ol><p>Version 1.43 1st October 2014</p><ol>
+<li>General - progressive upgrade to reflect latest BIND 9.x</li>
+<li>General - progressive upgrade to HTML5.</li>
+<li>General - progressive change to use owner-label for all left-hand names as being more descriptive and to avoid confusion with target-names.</li>
+<li>Index - updated to reflect additions and changes. Converted to HTML5.</li>
+<li>Chapter 1 - Converted to HTML5.</li>
+<li>Chapter 2 - Updated text and diagrams. Changed Iterative Query description substantially. Converted to HTML5. Typo corrections.</li>
+<li>Chapter 3 - IPv4 and IPv6 Calculator and reverse zone generator, IPv4 reverse delegation generator added. Converted to HTML5.</li>
+<li>Chapter 3 - Additional text about reverse-mapping of RFC 1918 (and others).</li>
+<li>Chapter 3 - Correction to email address format in SOA statement in reverse zone generators.</li>
+<li>Chapter 3 - Correction to comment text in IPv4 reverse map zone files. Additional text on lack on A RRs for NS RR. Minor formatting chnage.</li>
+<li>Chapter 4 - Updated text and diagrams. Converted to HTML5. Typo corrections.</li>
+<li>Chapter 5 - Removed Linux install - out-of-date. Some clean-up of FBSD. Converted to HTML5.</li>
+<li>Chapter 6 - Converted to HTML5.</li>
+<li>Chapter 6 - Reverse-map.html missing NS RRs. Corrected errors on use of PTR RRs for CNAME. Converted to HTML5.</li>
+<li>Chapter 6 - Reverse-map-internal.html missing NS RRs. Corrected errors on use of PTR RRs for CNAME. Converted to HTML5.</li>
+<li>Chapter 7 - view (match-clients) and address_match_list enhanced to link to use of IP Prefix notation. Typo corrections.</li>
+<li>Chapter 7 - xfer - typos. Enhanced update-policy statement description to cover all 9.9+ options. Fix div format error.</li>
+<li>Chapter 7 - xfer - Enhanced also-notify statement description to cover new 9.9+ format. Fixed incorrect use of () instead of {} in example.</li>
+<li>Chapter 7 - xfer - allow-transfer. Fixed incorrect use of () instead of {} in example.</li>
+<li>Chapter 7 - zone - add masters, masterfile-format and in-view statements. Added static-stub and redirect to zone type definitions.</li>
+<li>Chapter 7 - added new page showing BIND 9 enhancements by release.</li>
+<li>Chapter 7 - updated list of statements to 9.10 release.</li>
+<li>Chapter 7 - logging clause updated to include RPZ channel.</li>
+<li>Chapter 7 - RPZ feature description page (reponse-policy and RPZ zone files).</li>
+<li>Chapter 7 - rate-limit statement in housekeeping page.</li>
+<li>Chapter 7 - Added rpz and rate-limit to logging categories.</li>
+<li>Chapter 7 - Changed default behavior for listen-on-v6.</li>
+<li>Chapter 7 - Added prefetch statement to queries page.</li>
+<li>Chapter 7 - Added deny-answer-addresses and deny-answer-aliases statements to query statements page.</li>
+<li>Chapter 7 - Added disable-algorithms and disable-ds-digests to security statements page.</li>
+<li>Chapter 7 - Added max-rsa-exponent-size to security statements page.</li>
+<li>Chapter 7 - Added resolver-query-timeout to query statements page.</li>
+<li>Chapter 7 - Added empty-contact, empty-server, empty-zones-enable and disable-empty-zone to query statements page. Typo corrections.</li>
+<li>Chapter 7 - Updated required zones section to include reference to empty-zones feature.</li>
+<li>Chapter 8 - HTML5 conversion complete.</li>
+<li>Chapter 8 - Index. Retructured page.</li>
+<li>Chapter 8 - MX. Fixed typo and added linking to ORIGIN substitution and blank substitution explanations.</li>
+<li>Chapter 8 - DNAME fixed errors Example 1 and in Example 3 IPv4 reverse /20 delegation.</li>
+<li>Chapter 8 - SOA missing comment marker in examples.</li>
+<li>Chapter 8 - $GENERATE missing /in step parameter, lhs and rhs inverted in syntax, text errors and missing format specifier element for rhs and lhs. Added links to IPv4 and IPv6 generators</li>
+<li>Chapter 8 - NS - added diagram.</li>
+<li>Chapter 8 - PTR added clarification to use of RRsets for PTR RRs.</li>
+<li>Chapter 9 - Added HOWTO for simple RPZ zone-blocker (firewall).</li>
+<li>Chapter 9 - DNS for load balancing. Added info on getaddrinfo (and /etc/gai.conf).</li>
+<li>Chapter 9 - updated contents list.</li>
+<li>Chapter 9 - Using DHCP DDNS for IPv4 IPv6 and TSIG.</li>
+<li>Chapter 9 - Virtual subdomain typo.</li>
+<li>Chapter 9 - Subdomain delegation removed unnecessary A RR which is rejected as out-of-zone in named-checkconf.</li>
+<li>Chapter 9 - DKIM - Added cross referencing to SPF and DMARC definition.</li>
+<li>Chapter 9 - SPF - Added cross referencing to DMARC definition, updated to reflect RFC 7208 (obsoletes RFC 4408) .</li>
+<li>Chapter 9 - Added DMARC TXT RR description.</li>
+<li>Chapter 13 - Updated text and links.</li>
+<li>Chapter 15 - Updated text and links. Converted to HTML5.</li>
+<li>Appendix A - Typos and changed wording for $ORIGIN substitution. Added additional notes and examples.</li>
+<li>Appendix D - Updated RFCs.</li>
+</ol><p>Version 1.42 20th November 2013</p><ol>
+<li>General - progressive upgrade to reflect latest BIND 9.x</li>
+<li>General - progressive upgrade of HTML in preparation for HTML5.</li>
+<li>Chapter 3 - Reverse Map delegation - added note and a link to a DNAME implementation.</li>
+<li>Chapter 5 - Minor re-order of content and typo corrections for windows 7 installations.</li>
+<li>Chapter 6 - Wording changes and addition of hyperlinking in some zone files.</li>
+<li>Chapter 7 - view clause. Additional clarifications and added cross references.</li>
+<li>Chapter 7 - listen-on-v6 - additional note on not starting bind with -4 argument.</li>
+<li>Chapter 8 - Index page - update of RFC reference for some RRs, minor wording clarifications.</li>
+<li>Chapter 8 - addition of EUI48 and EUI64 RR types to RR table.</li>
+<li>Chapter 8 - CNAME - clarification to be a single name.</li>
+<li>Chapter 8 - DNAME - update of RFC reference and addition of description and examples.</li>
+<li>Chapter 8 - A6 - to historical status.</li>
+<li>Chapter 8 - NS - clarifications and wording changes.</li>
+<li>Chapter 8 - $GENERATE - additional notes on how to save an expanded zone file which includes a $GENERATE directive.</li>
+<li>Chapter 8 - NAPTR - with worked examples using ENUM, NAPTR regexp tester.</li>
+<li>Chapter 9 - dnsbl - layout error correction.</li>
+<li>Chapter 9 - Reverse Map delegation - added note and a link to a DNAME implementation.</li>
+<li>Chapter 9 - Added placeholder for DHCP updating of forward and reverse map files for IPv4 and IPv6.</li>
+<li>Appendix D - Updated RFCs.</li>
+</ol><p>Version 1.41 21st May 2013</p><ol>
+<li>General - progressive upgrade to reflect BIND 9.9</li>
+<li>Chapter 3 - Corrected error on alternative IPv6 mapping</li>
+<li>Chapter 3 - Removed reference to mandatory IPv6 reverse mapping. Clarification to named.conf file at ISP in reverse subnet delegation.</li>
+<li>Chapter 4 - Reword Open/Close DNS to improve understanding</li>
+<li>Chapter 7 - zone clause missing ; in masters statement</li>
+<li>Chapter 7 - Serial number fix error.</li>
+<li>Chapter 7 - Queries - typo.</li>
+<li>Chapter 8 - SOA RR - clarifications to reflect the use of the min/nx field and a note on the use of a blank name/owner field.</li>
+<li>Chapter 9 - Subnet reverse mapping - clarification of changes to named.conf files at ISP and correction in subnet delegation IP address ranges.</li>
+<li>Chapter 9 - Load Balancing - minor corrections and clarifications.</li>
+<li>Chapter 9 - SPF ptr:domain was incorrectly shown as ptr/domain.</li>
+<li>Chapter 9 - SPF additional text for pre conditions, new result matrix, additional example for ptr type, expanded Example 2.</li>
+<li>Chapter 9 - SPF changed text to improve clarity and to note the location of the various types of SPF/TXT RRs. Correction of some errors.</li>
+<li>Appendix A - Minor corrections to ORIGIN Substitution rule page.</li>
+<li>Appendix C - Changes, deletions and updates to resources.</li>
+<li>Appendix D - Updates to RFC list.</li>
+</ol><p>Version 1.40 September 21st 2011</p><ol>
+<li>General - progressive upgrade to reflect BIND 9.7</li>
+<li>Chapter 3 - Addition of IPv6 Reverse Mapping.</li>
+<li>Chapter 4 - Wording chnages on split-horizon to include load-balancing.</li>
+<li>Chapter 5 - BIND 9 Installation on Windows 7.</li>
+<li>Chapter 6 - Wording chnages on split-horizon to include load-balancing.</li>
+<li>Chapter 7 - sortlist - correction of a comment field and minor wording changes.</li>
+<li>Chapter 7 - address_match_list - clarifications and minor wording changes.</li>
+<li>Chapter 7 - Add allow-query-cache, allow-query-cache-on, allow-recursion-on, allow-query-on, dnssec-enable, dnssec-validation.</li>
+<li>Chapter 9 - Corrections and clarifications to DKIM TXT RR HOWTO.</li>
+<li>Chapter 9 - Additions to Load-Balancing HOWTO to cover use of Split-Horizon and additional text on SRV-aware applications.</li>
+<li>Chapter 9 - Updates and clarifications to Closed vs Open DNS.</li>
+<li>Appendix D - Updates to RFC list.</li>
+</ol><p>Version 1.39 August 17th 2010</p><ol>
+<li>General - progressive upgrade to reflect BIND 9.7</li>
+<li>Info - Error in SPF link in note on TTLs</li>
+<li>Chapter 4 - New section 4.2.1 containing some notes on slaves acting as masters.</li>
+<li>Chapter 7 - xfer - Removal of also-notify limitation on use in master zone only. It can be used in a slave zone. Removal of master zone limitation for notify-source and notify-source-v6.</li>
+<li>Chapter 7 - xfer - Rework text on notify behavior.</li>
+<li>Chapter 7 - queries - Correction of error in sortlist (2nd Preference in 2nd block).</li>
+<li>Chapter 7 - acl clause - negative acl example.</li>
+<li>Chapter 8 - TXT - Additional notes and examples added.</li>
+<li>Chapter 8 - NS - Additional notes and minor corrections.</li>
+<li>Chapter 9 - Added DKIM TXT RR HOWTO.</li>
+<li>Chapter 9 - Load Balancing - spelling errors.</li>
+<li>Chapter 9 - SPF - minor wording changes for clarification.</li>
+<li>Appendix D - RFC update.</li>
+</ol><p>Version 1.38 28th January, 2010</p><ol>
+<li>General - progressive upgrade to reflect BIND 9.6.</li>
+<li>Chapter 2 - minor text errors.</li>
+<li>Chapter 3 - correction to zone files to replace # with ; as $TTL comment separator.</li>
+<li>Chapter 6 - Split Horizon - minor text clarifications and some rewording.</li>
+<li>Chapter 7 - xfer - Removal of also-notify limitation on use in master zone only. It can be used in a slave zone. Removal of master zone limitation for notify-source and notify-source-v6.</li>
+<li>Chapter 7 - queries - minor text changes.</li>
+<li>Chapter 7 - queries - warning note about use of ports with query-source[-v6].</li>
+<li>Chapter 7 - statement list - check-names incorrectly showed opt, server clauses - corrected to show opt, view clauses. Added use-v4-udp-ports and use-v6-udp-ports.</li>
+<li>Chapter 7 - Correction of error (extra brace) in the "badguys" view example.</li>
+<li>Chapter 8 - Minor clarifications and reworking of intro text and $ORIGIN description.</li>
+<li>Chapter 8 - Additional detail on use of MX RR.</li>
+<li>Chapter 8 - Minor changes to SRV RR.</li>
+<li>Chapter 9 - Load Balancing and Mail notes - some minor text changes and clarifications.</li>
+<li>Chapter 9 - Serial number fix when sum exceeds 4294967295.</li>
+<li>Chapter 9 - SPF - correction of spelling errors.</li>
+<li>Chapter 9 - Delegation of sub-domain missing priority in MX record from first example.</li>
+<li>Appendix D - RFC update.</li>
+</ol><p>Version 1.37 August 26th 2009</p><ol>
+<li>General - progressive upgrade to reflect BIND 9.6.</li>
+<li>Chapter 2 - minor update and rewording of text</li>
+<li>Chapter 3 - correction to a comment in the delegated reverse zone file refered to adresses 0 - 63 whereas the examples used 0 - 31. The file fragment was otherwise correct.</li>
+<li>Chapter 4 - Add Split Horizon DNS type</li>
+<li>Chapter 6 - Update to naming convention to cover windows locations</li>
+<li>Chapter 6 - Add Split Horizon DNS configuration</li>
+<li>Chapter 7 - View clause incorrect name (match-destination should be match-destinations) and corrected links for query-source[-V6], match-destinations and match-recursive-only</li>
+<li>Chapter 7 - Update list of statements to BIND 9.6</li>
+<li>Chapter 8 - SOA RR - Spelling errors, wording clarification.</li>
+<li>Chapter 9 - SPF - error in SPF MX/CIDR example (incorrectly used :). Addition of CIDR explanation link and correction of some minor spelling errors.</li>
+<li>Chapter 9 - SPF - error in SPF {%v} example (incorrectly used :)expansion to ip6 not ipv6.</li>
+<li>Chapter 9 - SPF - additional example of macro exapansion in example 5.</li>
+<li>Chapter 9 - Serial number fix - The algorithm was correct but the explanation was a little imprecise (read wrong)!</li>
+<li>Appendix A - Addition of Sensible TTL Values and Failover Strategy notes</li>
+<li>Appendix A - Additional notes,clarifications and examples on $ORIGIN substitution.</li>
+<li>Appendix D - Update to RFC references</li>
+</ol><p>Version 1.36 27th August 2008</p><ol>
+<li>Chapter 2 - Minor corrections to wording in order to, hopefully, improve the explanations. Update of DNSSEC specification references. Correction of minor typos.</li>
+<li>Chapter 5 - Updated to include BIND 9.4.x, FreeBSD 6.x and support of Windows XP/2003.</li>
+<li>Chapter 7 - server clause - correction or link errors, addition of keys statement</li>
+<li>Chapter 7 - controls clause - minor typos</li>
+<li>Chapter 7 - servers clause - minor typos</li>
+<li>Chapter 7 - zone clause - minor typos</li>
+<li>Chapter 7 - ixfr-from-differences - minor typos</li>
+<li>Chapter 8 - Correction of spelling errors.</li>
+<li>Chapter 8 - SOA incorrect RFC reference - corrected reference is RFC 2142 (was 2412).</li>
+<li>Chapter 8 - SRV RR. Correction ot minor typos and some rewording. Addition of a new example and some notes on its use in PKIX (RFC 4386 and 4210).</li>
+<li>Chapter 8 - NS RRs - minor corrections and clarification of two name servers for public domains, private domains may use less.</li>
+<li>Chapter 8 - A RRs - additional note on relationship between host name and A RRs.</li>
+<li>Chapter 8 - CNAME RRs - gramatical error.</li>
+<li>Chapter 9 - wwww.example.com and example.com - minor typos</li>
+<li>Chapter 9 - serial number fix - error in example serial number and incorrectly written formula.</li>
+<li>Chapter 9 - SPF - exp example used TXT twice rather than TXT and SPF RRs and incorrectly showed ext rather than exp as the keyword.</li>
+<li>Chapter 9 - subdomains - addition of explanatory material and linsk when using blank and @ substitution.</li>
+<li>Appendix A - Addition examples over blank substitution</li>
+<li>Appendix C - Updated reference to DNRD moved to http://dnrd.sourceforge.net/.</li>
+<li>Appendix D - Update to RFC references</li>
+</ol><p>Version 1.35 1st December 2007</p><ol>
+<li>Chapter 5 - correction of title to Berkeley Internet Name Domain</li>
+<li>Chapter 7 - correction of broken links</li>
+<li>Chapter 7 - addition of link from address_match_list to sortlist</li>
+<li>Chapter 8 - correction of RR type value for DS, SPF and NAPTR</li>
+<li>Chapter 8 - correction of broken links</li>
+<li>Chapter 8 - CNAME - additional examples</li>
+<li>Chapter 9 - Delegate subdomain - error in supposedly helpful comment renders it more confusing.</li>
+<li>Chapter 9 - SPF - incorrectly showed ipv4 in the ipv6/cidr example</li>
+<li>Chapter 10 - correction of broken links</li>
+<li>Appendix A - correction of broken links</li>
+<li>Appendix D - missing RFCs.</li>
+</ol><p>Version 1.34 July 5th 2007</p><ol>
+<li>Chapter 4 - Windows Installation - Bad news: BIND is no longer (post 9.3.2) supported on NT4.0. Good News: Windows XP/2003 is now supported.</li>
+<li>Chapter 6 - DNS Types - layout changes and additional notes on mixed configurations and authoritative only servers.</li>
+<li>Chapter 8 - Addition of the SPF RR type</li>
+<li>Chapter 8 - Addition of a placeholder comment for DKIM's use of the TXT RR.</li>
+<li>Chapter 9 - HOWTO Close DNS (and protect against DoS and Cache Poisoning)</li>
+<li>Chapter 9 - HOWTO Define an SPF Record - correction of one remaining {} error, and the addition of the SPF RR type supported by BIND 9.4.</li>
+<li>Chapter 10 - addition of short overview of tools and utilities provided. Minor formatting changes.</li>
+<li>Chapter 10 - dig - minor layout error corrections.</li>
+<li>Appendix D - update the reflect the latest DNS RFCs.</li>
+</ol><p>Version 1.33 9th May 2007</p><ol>
+<li>Chapter 3 - Reverse Map Delegation - addition of $TTL directives and explanation of character set usage. Change to example.com</li>
+<li>Chapter 7 - sortlist statement - error in example.</li>
+<li>Chapter 8 - $ORIGIN directive - minor corrections to text.</li>
+<li>Chapter 9 - Reverse Delegation HOWTO - addition of a cross reference to the BIND specific $GENERATE directive and minor corrections to text.</li>
+<li>Chapter 9 - HOWTO Configure Subdomain - missing dot on the $ORIGIN directive.</li>
+<li>Chapter 9 - HOWTO Define an SPF Record - incorrectly used parenthesis as a delimter - should be braces {}.</li>
+<li>Appendix A - 'When to use the DOT' - Minor reworking and clarifications. Use of example.com in fragments.</li>
+<li>Appendix A - 'How Resolvers work' - Minor reworking and clarifications.</li>
+<li>Appendix A - 'Referrals' - Minor text rework.</li>
+<li>Appendix A - 'The DOT in a zone file' - Minor text rework and expanded examples to clarify FQDN.</li>
+<li>Appendix A - $ORIGIN and @ substitution - Minor text rework and exanded examples to illustrate blank name (label) substitution. Typo in fragment example.</li>
+<li>Appendix A - BIND Statement layout variations. Change to example.com.</li>
+<li>Appendix C - Resources update.</li>
+</ol><p>Version 1.32 July 7th 2006</p><ol>
+<li>Chapter 1 - Terminology and Conventions. Correction of typos and some minor reworking for clarity. Addition of SLDs</li>
+<li>Chapter 2 - Second 2.3.2 reversed order or items (2) and (3).</li>
+<li>Chapter 6 - IPv6 reverse map - correction of reverse map domain to IP6.ARPA (incorrectly defined as IPV6.ARPA)</li>
+<li>Chapter 7 - query-source and query-source-v6 - incorrect link</li>
+<li>Chapter 7 - acl example - incorrect use of also-notify, replaced with allow-notify</li>
+<li>Chapter 7 - allow-transfer - change of text explanation to cover denial of service attacks</li>
+<li>Chapter 9 - reverse map delegation - correction to IN-ADDR.ARPA in first sample (incorrectly defined as IN_ADDR.ARPA)</li>
+<li>Chapter 9 - reverse map delegation - minor corrections, addition of PTR RR to the ISP file and change of wording.</li>
+<li>Chapter 10 - Addition of section on DNSBL's</li>
+</ol><p>Version 1.31 11th November 2005</p><ol>
+<li>Chapter 4 - removal of file statement in zone specific forward example (4.4) - not required</li>
+</ol><p>Version 1.30 November 4th 2005</p><ol>
+<li>Chapter 4 - Closing of Open DNS servers note</li>
+<li>Chapter 6 - Closing of Open DNS servers note and configuration changes</li>
+</ol><p>Version 1.29 15th October 2005</p><ol>
+<li>Chapter 8 - SOA additional examples and correction of link errors.</li>
+<li>Chapter 8 - Addition of placeholders for KEY, DNSKEY, DS, RRSIG and NSEC RRs with a brief description of functionality and purpose only.</li>
+<li>Chapter 9 - Additional of HOWTO Fix SOA RR serial numbers.</li>
+<li>Chapter 10 - separation of utilities into separate pages.</li>
+<li>Chapter 8 - Addition of placeholders for dnsssec-keygen and dnssec-signzone with a brief description of functionality and purpose only.</li>
+</ol><p>Version 1.28 10th August 2005</p><ol>
+<li>General - progressive change to use hostmaster.example.com. in SOA RRs as per RFC 1912</li>
+<li>General - progressive change to use use $TTL and $ORIGIN in all examples</li>
+<li>General - BIND 9.3.0 update.</li>
+<li>Chapter 5 - FreeBSD install change base install make parameter.</li>
+<li>Chapter 8 - CNAME update.</li>
+<li>Chapter 8 - $GENERATE directive added.</li>
+<li>Appendix A - Correction of error in CIDR.</li>
+<li>Appendix C - Update to resources.</li>
+<li>Appendix D - Add RFC 3425, RFC4033, RFC 4034 and RFC 4035</li>
+</ol><p>Version 1.27 March 16th 2005 (really twice in one day)</p><ol>
+<li>General - progressive change to use hostmaster.example.com. in SOA RRs as per RFC 1912</li>
+<li>General - progressive change to use use $TTL and $ORIGIN in all examples</li>
+<li>General - BIND 9.3.0 update.</li>
+<li>General - Addition of size value to logging statement to control file.</li>
+<li>Chapter 6 - change of file naming convention to use master and slave not pri and sec to minimise confusion.</li>
+<li>Chapter 6 - change master server named.conf to use allow-transfer {none;}; in global clause and explicitly allow-transfer to slave in master only as a more generally useful for multi-master configurations.</li>
+<li>Chapter 7 - allow-transfer - policy example</li>
+<li>Chapter 9 - domain delegations - add explicit use of allow-transfer.</li>
+</ol><p>Version 1.26 March 16th 2005</p><ol>
+<li>General - progressive change to use hostmaster.example.com. in SOA RRs as per RFC 1912</li>
+<li>General - progressive change to use use $TTL and $ORIGIN in all examples</li>
+<li>General - BIND 9.3.0 update</li>
+<li>Chapter 8 - Reformat Index Page</li>
+<li>Chapter 8 - A RR minor corrections</li>
+<li>Chapter 8 - AAAA RR (IPv6) description.</li>
+<li>Chapter 8 - PTR RR Add Ipv6 description and example.</li>
+<li>Chapter 8 - SVR RR corrections to second example.</li>
+<li>Chapter 15 - correction to text of Answer, Authoritative and Additional Section generic format.</li>
+<li>Chapter 15 - Update to responses for EDNS0.</li>
+<li>Appendix D - Add RFC 2230, RFC 2538, RFC 2539, RFC 2541, RFC 2931, RFC 3548, RFC 3655, RFC 3658, RFC 3757, RFC 3833, RFC 3845, RFC 3958, RFC 4025. DNSSEC.bis draft RFCs</li>
+</ol><p>Version 1.25 March 6th 2005</p><ol>
+<li>General - progressive change to use hostmaster.example.com. in SOA RRs as per RFC 1912</li>
+<li>General - progressive change to use use $TTL and $ORIGIN in all examples</li>
+<li>General - BIND 9.3.0 update</li>
+<li>Chapter 1 - Explanation of clause and statement terminology in named.conf.</li>
+<li>Chapter 5 - FC2 install - error in dependency - nscd not ncsd.</li>
+<li>Chapter 7 - change to use clause and statement terminology.</li>
+<li>Chapter 7 - ACL clause - error corrections to braces</li>
+<li>Chapter 7 - Logging clause - updates and rewrites</li>
+<li>Chapter 7 - Zone clause, type and masters statements updated for BIND 9.3.0</li>
+<li>Chapter 7 - Zone - add check-names statement</li>
+<li>Chapter 7 - Zone add delegation-only type and statement</li>
+<li>Chapter 7 - Options - status updated for BIND 9.3.0</li>
+<li>Chapter 7 - Classification of statements</li>
+<li>Chapter 7 - add avoid-v4-udp-ports and avoid-v6-udp-ports statements.</li>
+<li>Chapter 7 - add alt-transfer-source and alt-transfer-source-v6 statements.</li>
+<li>Chapter 7 - add dialup statement.</li>
+<li>Chapter 7 - correction to notify-source and notify-source-v6.</li>
+<li>Chapter 7 - Add use-alt-transfer-source statement.</li>
+<li>Chapter 7 - correction and updates to listen-on-v6, max-cache-size statements.</li>
+<li>Chapter 7 - add bogus statement.</li>
+<li>Chapter 7 - Queries Category - error in auth-nxdomain - wrong title.</li>
+<li>Chapter 7 - Transfers Category - allow-notify - correct wording.</li>
+<li>Appendix C - Addition of Constrict Python interface libraries.</li>
+<li>Appendix A - Update name and label rules.</li>
+</ol><p>Version 1.24 11th February 2005</p><ol>
+<li>General - progressive change to use hostmaster.example.com. in SOA RRs as per RFC 1912</li>
+<li>General - progressive change to use use $TTL and $ORIGIN in all examples</li>
+<li>Chapter 8 - Corrections to errors in $ORIGIN directive and change to use example.com.</li>
+<li>Chapter 8 - Corrections to errors in A RR and change to use example.com.</li>
+<li>Chapter 8 - Extended discussion of CNAME RR</li>
+<li>Chapter 8 - Minor changes to MX RR</li>
+<li>Chapter 8 - NS RR additional of glue record explanation and changed to use example.com.</li>
+<li>Chapter 8 - SOA RR minor clarifications to serial number field and changed to use example.com.</li>
+<li>Chapter 8 - SRV RR updated and changed to use example.com.</li>
+<li>Chapter 9 - Update to SPF information.</li>
+<li>Appendix A - Referral update.</li>
+<li>Appendix A - Addition of RFC2181 reference in TTL value.</li>
+</ol><p>Version 1.23 4th February 2005</p><ol>
+<li>General - change to use hostmaster.example.com. in SOA RRs as per RFC 1912</li>
+<li>Chapter 7 - rrset-order option available &gt; BIND 9.2.4. Example added.</li>
+<li>Chapter 8 - SRV RR missing dot in example.</li>
+<li>Chapter 9 - SPF minor corrections, update current SPF draft spec</li>
+<li>Chapter 9 - load-balancing significant upgrades and corrections following experimentation</li>
+<li>Chapter 9 - changes to correct minor errors in sub-domain delegation</li>
+<li>Chapter 9 - mail fail-over changed to use an external mail server (in an external domain)</li>
+<li>Appendix D - Addition of RFC 1794.</li>
+</ol><p>Version 1.22 January 23rd 2005</p><ol>
+<li>Chapter 5 - Addition of Fedora Core 2 (Linux) to installation</li>
+<li>Chapter 5 - Addition of Windows 2000 Server to installation and correction of some errors</li>
+<li>Chapter 5 - Addition of BIND Command Line Arguments</li>
+<li>Chapter 8 - Addition of IPv6 AAAA RR.</li>
+<li>Chapter 8 - Note to A6 and DNAME RRs to indicate current status (EXPERIMENTAL) and restore AAAA and PTR RRs to operational usage for IPv6.</li>
+<li>Chapter 8 - Addition of IPv6 data to PTR RR.</li>
+<li>Appendix D - Addition of RFC 2694.</li>
+<li>Appendix D - Addition of RFC 3363.</li>
+<li>Appendix D - Addition of RFC 3596.</li>
+<li>Appendix D - Addition of RFC 1886.</li>
+</ol><p>Version 1.21 January 12th 2005</p><ol>
+<li>Chapter 1 - Terminology - some corrections and clarifications to FQDN, host name and addition of unqualified domain name.</li>
+<li>Chapter 5 - Install on FreeBSD 4.x and 5.x</li>
+<li>Chapter 5 - Install BIND on Windows NT 4.0</li>
+<li>Chapter 6 - Updated root.servers file</li>
+<li>Chapter 6 - minor corrections to named.conf files</li>
+<li>Chapter 6 - mydomain.html updated to use example.com</li>
+<li>Chapter 6 - mydomain-internal.html updated to use example.com and corrected error with CNAME on an MX RR</li>
+<li>Chapter 6 - mydomain-external.html updated to use example.com</li>
+<li>Chapter 6 - reverse-map.html updated to use example.com and clarification of what records can appear in the reverse map file.</li>
+<li>Chapter 6 - reverse-map-reverse.html updated to use example.com and clarification of what records can appear in the reverse map file.</li>
+<li>Chapter 7 - pid-file options parameter requires a quoted string.</li>
+<li>Chapter 7 - directory options parameter requires a quoted string.</li>
+<li>Chapter 7 - zone type - clarification and correction of the use of expiry and refresh SOA values.</li>
+<li>Chapter 15 - Correction of error in definition of QR bit of message header.</li>
+<li>Appendix D - RFC 2874 change of status from PROPOSED STANDARD to EXPERIMENTAL.</li>
+</ol><p>Version 1.20 November 16th 2004</p><ol>
+<li>Chapter 8 - Correction to $TTL directive - standarized in RFC 2308)</li>
+<li>Chapter 8 - $ORIGIN directive updated to use example.com</li>
+<li>Chapter 8 - NS RR updated to use example.com</li>
+<li>Chapter 8 - CNAME RR updated to use example.com and some additional clarification.</li>
+<li>Chapter 8 - SOA RR - addition of class field description, clarification of use of some fields</li>
+<li>Chapter 9 - Updated suppress.html to remove CNAME and clarify a couple of points</li>
+<li>Appendix A - Correction to $TTL (defined in RFC 2308) updated to use example.com. Addition comments and alignment with RFC 1912 recommendations.</li>
+<li>Appendix D - Addition of RFC 2308</li>
+</ol><p>Version 1.19 November 6th 2004</p><ol>
+<li>Chapter 7 - Correction to transfers-out statement (was transfer-out)</li>
+<li>Chapter 8 - Error in SOA examples for min time</li>
+<li>Chapter 9 - Updated suppress.html to use Apache ServerAlias directive.</li>
+</ol><p>Version 1.18 November 1st 2004</p><ol>
+<li>Chapter 1 - Terminology - SLD</li>
+<li>Chapter 2 - introduction of SLD term and FQDN</li>
+<li>Chapter 2 - change mydomain to example in all examples!</li>
+<li>Chapter 2 - removal of references to root-servers and TLDs servers running concurrently - not true since late 2003.</li>
+<li>Chapter 2 - minor reformatting to Recursive and Iterative query sequences</li>
+<li>Chapter 4 - change mydomain to example in all examples!</li>
+<li>Chapter 4 - clarification of when a query response is Authoritative.</li>
+<li>Appendix A - clarification of resolver functionality and definition of 'stub' resolver</li>
+<li>Appendix A - definition of referral</li>
+</ol><p>Version 1.17 October 17th 2004</p><ol>
+<li>Chapter 6 - error in master named.conf incorrectly specified transfer-allow (corrected to allow-transfer)</li>
+<li>Chapter 7 - incorrect syntax in allow-transfer example (xfer.html)</li>
+<li>Chapter 10 - addition of nslookup and dig tools</li>
+</ol><p>Version 0.1.16 September 13th 2004</p><ol>
+<li>Chapter 8 - MX RR addition of subdomain configuration</li>
+<li>Chapter 8 - Addition of Zone file directives</li>
+<li>Chapter 9 - HOWTO Configure Virtual subdomains - addition of an MX record</li>
+<li>Chapter 9 - HOWTO Configure Delegated subdomains - addition of an MX record</li>
+</ol><p>Version 0.1.15 July 19th 2004</p><ol>
+<li>Contents section - chapter 15 - errors</li>
+<li>Chapter 9 - HOWTO Configure an SPF record</li>
+<li>Chapter 8 - Cross Reference in TXT record to SPF HOWTO</li>
+<li>Chapter 8 - A RR minor clarification if name field left BLANK</li>
+</ol><p>Version 0.1.14 June 2004</p><ol>
+<li>Chapter 8 - Removed reference to Binary format in resource records - changed to Generic</li>
+<li>Chapter 8 - changed SOA record examples to reflect values defined in RFC 1912</li>
+<li>Appendix A - Addition of CIDR Summary</li>
+<li>Appendix A - Addition of Name/Label valid character</li>
+<li>Appendix A - Clarified TTL value range per RFC 2181.</li>
+</ol><p>Version 0.1.13 June 2004</p><ol>
+<li>Chapter 15 - DNS Query/Response Network Message Formats</li>
+</ol><p>Version 0.1.12 15th May 2004</p><ol>
+<li>Chapter 2 - added section numbering.</li>
+<li>Chapter 2 - addition of Zone Update Section (2.2.7) (includes AXFR, IXFR, NOTIFY and Dynamic Updates.</li>
+<li>Chapter 2 - added DNS security overview.</li>
+<li>Chapter 3 - added section numbering and trivial corrections.</li>
+<li>Chapter 4 - corrected and added section numbering.</li>
+<li>Chapter 4 - explain term 'Primary master'.</li>
+<li>Chapter 5 - added section numbering</li>
+<li>Chapter 7 - addition of server statement</li>
+<li>Chapter 7 - addition of transfers clause</li>
+<li>Chapter 7 - correction of transfers-per-ns clause (was transfer-per-ns)</li>
+<li>Chapter 8 - SOA record addition of 'Primary Master' explanation.</li>
+<li>Chapter 13 - Added placemarker for DNS Security.</li>
+<li>Appendix D - addition of RFC 1995, 2336, 3445.</li>
+</ol><p>Version 0.1.11</p><ol>
+<li>Chapter 7 - deleted hostname option statement - no references available.</li>
+<li>Chapter 7 - allow-update-forwarding option statement correction.</li>
+<li>Chapter 7 - minimal-responses option statement added.</li>
+<li>Chapter 7 - provide-ixfr option statement added.</li>
+<li>Chapter 7 - request-ixfr option statement added.</li>
+<li>Chapter 7 - allow-update option statement added.</li>
+<li>Chapter 7 - tcp-clients option statement added.</li>
+<li>Chapter 7 - recursive-clients option statement added.</li>
+<li>Chapter 7 - Clarification of 'include' statement not same as $INCLUDE directive.</li>
+<li>Chapter 8 - Correction of error in first example file.</li>
+<li>Chapter 8 - $INCLUDE format definition.</li>
+</ol><p>Version 0.1.10</p><ol>
+<li>Chapter 8 - MX record examples incorrectly used NS not MX.</li>
+<li>Chapter 8 - NS clarified 'name' formats.</li>
+<li>Chapter 8 - SOA added more examples - missing dot in examples.</li>
+</ol><p>Version 0.1.9</p><ol>
+<li>Chapter 1 - minor typos.</li>
+<li>Chapter 4 - Minor typos.</li>
+<li>Chapter 6 - addition of allow-notify and allow-transfer options in most files to minimise cache poisoning, maximise performance or maintain privacy.</li>
+<li>Chapter 7 - addition of version, pid-file and port options.</li>
+</ol><p>Version 0.1.8</p><ol>
+<li>Chapter 7 - view.html minor typo</li>
+<li>Chapter 9 - round robin - update of section and correction of links.</li>
+<li>Appendix C - Minor updates to alternate software section.</li>
+</ol><p>Version 0.1.7</p><ol>
+<li>Chapter 6 - example configurations added</li>
+<li>Chapter 4 - minor corrections</li>
+</ol><p>Version 0.1.6</p><ol>
+<li>Change of title to DNS for Rocket Scientists</li>
+<li>ch8 - changed intro section to cover zone file general layout first.</li>
+<li>updated Chapter 1 - objectives.</li>
+<li>Chapter 7 (named.conf) - acl statement</li>
+<li>Chapter 7 (named.conf) - options statements</li>
+<li>Chapter 7 (named.conf) - include statement</li>
+<li>Chapter 7 (named.conf) - logging statement</li>
+<li>Chapter 7 (named.conf) - required zone files</li>
+<li>Chapter 7 (named.conf) - view statement</li>
+<li>Chapter 7 (named.conf) - zone statement</li>
+<li>Chapter 10 placeholder for troubleshooting</li>
+<li>Chapter 11 placeholder for error messages</li>
+<li>Chapter 12 placeholder for APIs</li>
+<li>APP A: - resolver description</li>
+<li>APP A: - BIND named.conf layouts</li>
+<li>APP D: - updated RFC list</li>
+</ol><p>Version 0.1.5</p><ol>
+<li>ch2 - added notes on reverse mapping named.conf changes.</li>
+<li>ch8 - added PTR record description</li>
+<li>ch8 - $ORIGIN Definition</li>
+<li>ch8 - $TTL Definition</li>
+<li>APP C: - updated resource sites</li>
+<li>APP D: - updated RFC list</li>
+</ol><hr></div></div></div>
+  </article>
+  <nav class="pn"><a class="prev" href="todo.html"><small>上一篇 Previous</small><span class="l-en">DNS for Rocket Scientists - To Do</span><span class="l-zh">DNS for Rocket Scientists - To Do</span></a><a class="next" href="ch1/index.html"><small>下一篇 Next</small><span class="l-en">Chapter 1 BoilerPlate &amp; Terminology</span><span class="l-zh">Chapter 1 BoilerPlate &amp; Terminology</span></a></nav>
+  <footer class="foot">
+    <p>原著 © ZyTrax, Inc.《DNS for Rocket Scientists》，以 <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 授权；本站据 Internet Archive 2026-04-10 快照恢复，中文翻译与批注为衍生作品，同样以 CC BY-NC 4.0 发布，仅供非商业学习。</p>
+  </footer>
+</main>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" hidden><div class="sheet-grip"></div><div class="sheet-in" id="sheetIn"></div></div>
+<script src="./app.js" defer></script>
+</body>
+</html>

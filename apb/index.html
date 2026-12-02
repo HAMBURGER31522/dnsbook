@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="bi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Appendix B: Domains and Registration — DNS for Rocket Scientists</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script>
+(function(){try{var d=document.documentElement,l=localStorage.getItem('dnsbook-lang'),t=localStorage.getItem('dnsbook-theme');
+if(l)d.dataset.lang=l;if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;
+if(localStorage.getItem('dnsbook-side')==='closed')d.dataset.side='closed';}catch(e){}})();
+</script>
+</head>
+<body data-page="en-only">
+<a class="skip" href="#main">跳到正文</a>
+<header class="bar">
+  <button class="bracket" id="tocBtn" aria-controls="side" aria-expanded="false"><span>[</span> 目录 <span>]</span></button>
+  <a class="brand" href="../index.html">DNS for Rocket Scientists</a>
+  <div class="ctl">
+    <div class="seg" id="langSeg" role="radiogroup" aria-label="语言">
+      <i class="pill" aria-hidden="true"></i>
+      <button role="radio" data-v="bi">对照</button><button role="radio" data-v="zh">中</button><button role="radio" data-v="en">EN</button>
+    </div>
+    <button class="theme" id="themeBtn" aria-label="切换深浅色"><span data-v="light">Light</span> | <span data-v="dark">Dark</span></button>
+  </div>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<nav class="side" id="side" aria-label="目录">
+  <ol class="toc"><li class="d0"><a href="../index.html"><span class="l-en">DNS for Rocket Scientists</span></a></li><li class="d0"><a href="../todo.html"><span class="l-en">DNS for Rocket Scientists - To Do</span></a></li><li class="d0"><a href="../changelog.html"><span class="l-en">DNS for Rocket Scientists - Change Log</span></a></li><li class="d0"><a href="../ch1/index.html"><span class="l-en">Chapter 1 BoilerPlate &amp; Terminology</span></a></li><li class="d0"><a href="../ch2/index.html"><span class="l-en">2. DNS Concepts</span></a></li><li class="d0"><a href="../ch3/index.html"><span class="l-en">3. DNS Reverse Mapping</span></a></li><li class="d0"><a href="../ch4/index.html"><span class="l-en">4. DNS Configuration Types</span></a></li><li class="d0"><a href="../ch5/index.html"><span class="l-en">Chapter 5. BIND (Berkeley Internet Name Domain)</span></a></li><li class="d1"><a href="../ch5/win2k.html"><span class="l-en">Chapter 5. Bind on Windows</span></a></li><li class="d0"><a href="../ch6/index.html"><span class="l-en">6. DNS Sample BIND Configurations</span></a></li><li class="d0"><a href="../ch7/index.html"><span class="l-en">7. &#x27;named.conf&#x27; Configuration</span></a></li><li class="d1"><a href="../ch7/queries.html"><span class="l-en">DNS BIND9 Query Statements</span></a></li><li class="d1"><a href="../ch7/xfer.html"><span class="l-en">DNS BIND Zone Transfers and Updates</span></a></li><li class="d1"><a href="../ch7/statements.html"><span class="l-en">7. List of Statements</span></a></li><li class="d1"><a href="../ch7/bind9_features.html"><span class="l-en">BIND9 - Features by Version</span></a></li><li class="d1"><a href="../ch7/acl.html"><span class="l-en">DNS BIND acl clause</span></a></li><li class="d1"><a href="../ch7/controls.html"><span class="l-en">DNS BIND controls clause</span></a></li><li class="d1"><a href="../ch7/include.html"><span class="l-en">DNS BIND &#x27;named.conf&#x27; include statement</span></a></li><li class="d1"><a href="../ch7/key.html"><span class="l-en">DNS BIND key Clause</span></a></li><li class="d1"><a href="../ch7/logging.html"><span class="l-en">DNS BIND9 logging Clause</span></a></li><li class="d1"><a href="../ch7/options.html"><span class="l-en">7. Options Clause</span></a></li><li class="d1"><a href="../ch7/server.html"><span class="l-en">DNS BIND Server Clause</span></a></li><li class="d1"><a href="../ch7/trusted_keys.html"><span class="l-en">ch7/trusted-keys.md</span></a></li><li class="d1"><a href="../ch7/view.html"><span class="l-en">DNS BIND view Clause</span></a></li><li class="d1"><a href="../ch7/zone.html"><span class="l-en">DNS BIND zone clause</span></a></li><li class="d1"><a href="../ch7/rpz.html"><span class="l-en">BIND9 - Response Policy Zone Configuration</span></a></li><li class="d0"><a href="../ch8/index.html"><span class="l-en">Chapter 8. DNS Resource Records (RRs)</span></a></li><li class="d1"><a href="../ch8/include.html"><span class="l-en">$INCLUDE Directive</span></a></li><li class="d1"><a href="../ch8/origin.html"><span class="l-en">Chapter 8 - $ORIGIN Directive</span></a></li><li class="d1"><a href="../ch8/generate.html"><span class="l-en">$GENERATE Directive</span></a></li><li class="d1"><a href="../ch8/a.html"><span class="l-en">IPv4 Address Record (A)</span></a></li><li class="d1"><a href="../ch8/aaaa.html"><span class="l-en">IPv6 Address Record (AAAA)</span></a></li><li class="d1"><a href="../ch8/cname.html"><span class="l-en">Canonical Name Record (CNAME)</span></a></li><li class="d1"><a href="../ch8/dname.html"><span class="l-en">DNAME - Redirection in the DNS</span></a></li><li class="d1"><a href="../ch8/hinfo.html"><span class="l-en">System Information Record (HINFO)</span></a></li><li class="d1"><a href="../ch8/key.html"><span class="l-en">Public Key Record (KEY)</span></a></li><li class="d1"><a href="../ch8/mx.html"><span class="l-en">Mail Exchange Record (MX)</span></a></li><li class="d1"><a href="../ch8/naptr.html"><span class="l-en">Name Authority Pointer (NAPTR) RR</span></a></li><li class="d1"><a href="../ch8/ns.html"><span class="l-en">Name Server Record (NS)</span></a></li><li class="d1"><a href="../ch8/ptr.html"><span class="l-en">Pointer Record (PTR)</span></a></li><li class="d1"><a href="../ch8/sig.html"><span class="l-en">Signature Record (SIG)</span></a></li><li class="d1"><a href="../ch8/soa.html"><span class="l-en">Start of Authority Resource Record (SOA RR)</span></a></li><li class="d1"><a href="../ch8/srv.html"><span class="l-en">Services Record (SRV)</span></a></li><li class="d1"><a href="../ch8/txt.html"><span class="l-en">Text Record (TXT)</span></a></li><li class="d0"><a href="../ch9/index.html"><span class="l-en">Chapter 9. HOWTOs</span></a></li><li class="d1"><a href="../ch9/rr.html"><span class="l-en">HOWTO - Configure Load Balancing</span></a></li><li class="d1"><a href="../ch9/suppress.html"><span class="l-en">HOWTO support http://example.com</span></a></li><li class="d1"><a href="../ch9/subdomain.html"><span class="l-en">HOWTO - Configure Sub-domains (a.k.a subzones)</span></a></li><li class="d1"><a href="../ch9/delegate.html"><span class="l-en">HOWTO - Delegate a Sub-domain (a.k.a. subzone)</span></a></li><li class="d1"><a href="../ch9/mail.html"><span class="l-en">HOWTO - Configure Mail Servers fail-over</span></a></li><li class="d1"><a href="../ch9/serial.html"><span class="l-en">HOWTO Fix SOA RR serial numbers</span></a></li><li class="d1"><a href="../ch9/spf.html"><span class="l-en">HOWTO - Define an SPF Record</span></a></li><li class="d1"><a href="../ch9/dkim.html"><span class="l-en">HOWTO define DKIM/ADSP RRs</span></a></li><li class="d1"><a href="../ch9/dhcp.html"><span class="l-en">DNS - DDNS with DHCPv4 and DHCPv6</span></a></li><li class="d1"><a href="../ch9/dnsbl.html"><span class="l-en">DNSBL (DNS Black List)</span></a></li><li class="d1"><a href="../ch9/redirect.html"><span class="l-en">Chapter 9. HOWTO redirect zones</span></a></li><li class="d1"><a href="../ch9/rpz.html"><span class="l-en">BIND9 - Configuring a DNS firewall with RPZ</span></a></li><li class="d0"><a href="../ch10/index.html"><span class="l-en">Chapter 10. DNS Diagnostics and Tools</span></a></li><li class="d0"><a href="../ch13/index.html"><span class="l-en">Chapter 13. Security</span></a></li><li class="d0"><a href="../ch15/index.html"><span class="l-en">Chapter 15 DNS Messages</span></a></li><li class="d0"><a href="../appendices.html"><span class="l-en">Appendices</span></a></li><li class="d0"><a href="../apa/index.html"><span class="l-en">Appendix A: Notes, Tips and Explanations</span></a></li><li class="d1"><a href="../apa/ttl.html"><span class="l-en">Time-to-Live (TTL) Values</span></a></li><li class="d1"><a href="../apa/origin.html"><span class="l-en">$ORIGIN, @ and blank Substitution</span></a></li><li class="d1"><a href="../apa/dot.html"><span class="l-en">The DOT in a Zone File</span></a></li><li class="d1"><a href="../apa/zones.html"><span class="l-en">Zones and Zone files</span></a></li><li class="d1"><a href="../apa/query.html"><span class="l-en">DNS Queries</span></a></li><li class="d1"><a href="../apa/resolver.html"><span class="l-en">Resolvers</span></a></li><li class="d1"><a href="../apa/referral.html"><span class="l-en">DNS Referrals</span></a></li><li class="d1"><a href="../apa/resource.html"><span class="l-en">Resource Records</span></a></li><li class="d1"><a href="../apa/conf.html"><span class="l-en">BIND: named.conf file</span></a></li><li class="d1"><a href="../apa/classless.html"><span class="l-en">Classless Routing Overview</span></a></li><li class="d0"><a href="../apb.html"><span class="l-en">Appendix B:</span></a></li><li class="d0"><a href="../apc/index.html"><span class="l-en">Appendix C: DNS Resources</span></a></li><li class="d0"><a href="../apd/index.html"><span class="l-en">Appendix D: DNS and Relevant RFCs</span></a></li><li class="d0"><a href="index.html" aria-current="page"><span class="l-en">Appendix B: Domains and Registration</span></a></li><li class="d0"><a href="../ch12/index.html"><span class="l-en">Chapter 12. BIND API(s)</span></a></li><li class="d0"><a href="../info/index.html"><span class="l-en">DNS Articles and Information</span></a></li></ol>
+</nav>
+<main id="main" class="main">
+  <article class="doc">
+    <h1 class="title"><span class="l-en">Appendix B: Domains and Registration</span></h1>
+    <div class="unit reveal"><div class="src"><div class="l-en"><p>The following notes provide information about Domain registrations.</p><h1>Registration and Domains</h1><p>In order to use a Domain Name it must be registered.
+Where it is registered depends on the Top Level Domain or TLD (in mydomain.com
+the 'com' is the TLD). The following information is designed to help you
+understand Domain Names, Registration procedures and the mysterious world of DNS
+servers.</p><ol>
+<li><a href="#q1">How do I register a .com or .org or .net domain name?</a></li>
+<li><a href="#q2">How do I register a Canadian (.ca) or Provincial (e.g. bc.ca) domain name?</a></li>
+<li><a href="#q3">What is a domain name?</a></li>
+<li><a href="#q4">What about registering .dog, .cat, .pro, or .budapest domain names?</a></li>
+<li><a href="#q5">Can I register my domain name in any country?</a></li>
+<li><a href="#q6">If I register a .com do I automatically register in every country?</a></li>
+<li><a href="#q7">What is a TLD (or gTLD or ccTLD) domain name?</a></li>
+<li><a href="#q8">What happens when I register a domain name?</a></li>
+<li><a href="#q9">What do the DNS server names do when I register a domain name (are they necessary)?</a></li>
+<li><a href="#q10">How do I change my domain name information?</a></li>
+<li><a href="#q11">What must I do to change my web site (or e-mail) provider?</a></li>
+<li><a href="#q12">How do I register a domain in Malaysia (or any other country)?</a></li>
+<li><a href="#q13">Who is responsible for Domain Names?</a></li>
+<li><a href="#q14">How do I register a .edu (or .mil or .gov or .int) name?</a></li>
+<li><a href="#q15">How do I check my (or some else's) registration information?</a></li>
+<li><a href="#q16">Is there any relationship between Internet Access and my mail or web site?</a></li>
+<li><a href="#q17">Can I have my e-mail with one supplier (ISP) and my web site with another?</a></li>
+<li><a href="#q18">What are the names of all the gTLDs?</a></li>
+<li><a href="#q19">I thought www.example.com was my domain name.</a></li>
+<li><a href="#q20">What is a URL (or URI)?</a></li>
+</ol><h1>Answers</h1></div></div></div>
+<h4 id="how-do-i-register-a-com-or-org-or-net-domain-name" class="reveal"><span class="l-en">How do I register a .com or .org or .net domain name?</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The authority for all Top Level Domains (TLDs) lies with
+<a href="http://www.icann.org">ICANN</a> (The Internet Corporation for Assigned
+Names and Numbers) and responsibility for generic Top Level Domains (<a href="#q7">gTLDs</a>)
+has been subcontracted to accredited registrars. For a <a href="http://www.icann.org/registrars/accredited-list.html">full
+list of ICANN accredited registrars see this list</a>.</p><p><a href="#contents"><img alt="Up Arrow" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h4 id="how-do-i-register-a-canadian-ca-or-provincial-xx-ca-domain-name" class="reveal"><span class="l-en">How do I register a Canadian (.ca) or Provincial (xx.ca) domain name?</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>Since 1st November 2000 the Canadian Internet
+Registration Authority (cira) has moved to a distributed model (like ICANN) in
+which the process of registration is handled by 'certified' Registrars who deal
+with customer requests and changes and in turn
+update the cira database. To find a list of certified registrars go to <a href="http://www.cira.ca">www.cira.ca</a> then click your language preference then click the 'certified Registrar list'. This process is used for both Canadian National registrations (.ca) and Provincial
+registrations (xx.ca).</p><p><a href="#contents"><img alt="Up Arrow" src="../../images/go_up.gif"></a></p></div></div></div>
+<h4 id="what-is-a-domain-name" class="reveal"><span class="l-en">What is a domain name?</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>A domain name is a unique identifier registered by an individual or organisation, for instance, if a web site is located at the URL http://www.example.com (or http://example.com) then <strong>example</strong> is the domain name part, <strong>com</strong> is the Top Level Domain (<a href="#q7">TLD</a>) and the 'www' is a
+server or service name. Once you register the domain name it is <strong>delegated</strong> to you
+via a Domain Name Service (DNS) entry and the domain owner CONTROLS all naming to the left of
+<strong>example</strong>. So depending on your company you could create (and give public or
+private access to) systems with names like myhost.example.com or
+uk.example.com or plant1.ca.example.com or anything you choose - and have
+valid DNS entries for. By convention (but only convention) the most commonly
+used entries are www.example.com (world wide web) and mail.example.com (or
+pop.example.com or smtp.example.com).</p><p><a href="#contents"><img alt="Up Arrow" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h4 id="4-what-about-registering-dog-cat-pro-or-budapest-domain-names" class="reveal"><span class="l-en"><ol start="4">
+<li>What about registering .dog, .cat, .pro, or .budapest domain names?</li>
+</ol></span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The <a href="http://www.iana.org/domains/root/db">ICANN list of Top Level Domains (TLDs)</a> classifies each Top Level Domain (TLD) as <strong>generic</strong> (theoretically anyone can register them), <strong>generic-restricted</strong> (limitations on registration apply), <strong>country-code</strong> (rules for registration delegated to individual countries) and <strong>sponsored</strong> (registration limited to published rules for the TLD). Follow the link above, select the domain name in which you are interested.</p><p>ICANN's current policy is currently (2017), in essence, that if you pay enough money you can register any Top Level Domain (TLD) level domain name (it's a tad more complicated than that) and indeed you will see a lot of brand names.</p><p><a href="#contents"><img alt="Up Arrow" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h4 id="can-i-register-my-domain-name-in-any-country" class="reveal"><span class="l-en">Can I register my domain name in any country?</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>In certain countries restrictions do apply, for example, Canada
+limits .ca domains names to one per company or individual and companies must have
+registered offices in Canada, individuals must be Canadian citizens to qualify. See the <a href="http://www.iana.org/domains/root/db">appropriate
+national (country-code) registrar via this list</a> for country specific rules.</p><p><a href="#contents"><img alt="Up Arrow" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h4 id="if-i-register-a-com-do-i-automatically-register-in-every-country" class="reveal"><span class="l-en">If I register a .com do I automatically register in every country?</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>Your .com domain name is accessible from every country
+in the world (as is every other Top Level Domain (TLD) name) but registering a .com domain name does not grant you any rights for any other TLD, for example, if you register example.com
+then someone else can register example.ca (Canada) or example.tv (Tuvala) or
+example.net or example.microsoft.</p><p><a href="#contents"><img alt="Up Arrow" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h4 id="what-is-a-tld-or-gtld-or-cctld-domain-name" class="reveal"><span class="l-en">What is a TLD (or gTLD or ccTLD) domain name?</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>A TLD is a Top Level Domain, for instance, in www.example.com,
+'com' is the TLD. gTLD is used to describe the generic Top Level Domains (
+.com, .net. edu etc), ccTLD is used to denote the country code Top Level Domains, for instance, .ca is Canada and .tv is Tuvala.</p><p><a href="#contents"><img alt="Up Arrow" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h4 id="what-happens-when-i-register-a-domain-name" class="reveal"><span class="l-en">What happens when I register a domain name?</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>When you register a domain name 4 types of information
+are requested:</p><blockquote>
+<p><strong>Administration Contact Details:</strong></p>
+<p>Typically the domain owner. This section requires the
+full name, address, telephone number, fax number and e-mail address. The
+Administration contact controls (and approves) any changes to the rest of the
+domain name details. When you have a domain name registered IT IS VITAL that the
+e-mail address in particular is correct, accessable by you and preferably NOT in your own domain name.</p>
+<p><strong>Technical Contact Details:</strong></p>
+<p>Generally the Technical contact also supplies the DNS
+service for convenience (but this is NOT essential). This section requires the
+full name, address, telephone number, fax number and e-mail address of the
+technical or DNS delegation authority.</p>
+<p><strong>Billing Contact Details:</strong></p>
+<p>The location where registration fee invoices are sent.
+This section requires the full name, address, telephone number, fax number and
+e-mail address. Certain registration organizations will send regular mail
+invoices and reminders so having correct information here is vital.</p>
+<p><strong>Name Servers (DNS)</strong></p>
+<p>At least two Name Servers are required. This section usually requires both the name and IP
+address of the name servers that will be <a href="#q9">authoritative</a> for
+your domain. Generally but not always these will be the responsibility of the
+Technical contact.</p>
+</blockquote><p>During the registration process you may be asked for an authentication method
+- typically you have a choice of MAIL-FROM (which uses an e-mail address) or an
+ENCRYPTION process (using PGP or other format). Most people choose MAIL-FROM.
+Whenever a change is made to the registration record the registrar
+will send you an e-mail to the address specified in the MAIL-FROM entry and
+request confirmation of the change (changes can be initiated by anyone). It is
+VITAL that the e-mail address you specify is valid and is accessible to you
+under all conditions because this is how you maintain control over your domain
+name. It is good practice that any e-mail address is NOT in the domain name you are registering, for example, use a free email account. This ensures that in the even of problems with your domain notification messages can still reach you.</p><p>Do not leave all this stuff to an ISP - keep control of the process,
+understand what is going on. <strong>IT IS YOUR ASSET MAKE SURE YOU CONTROL IT.</strong></p><p><a href="#contents"><img alt="Up Arrow" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h4 id="what-do-the-dns-server-names-do-and-why-are-they-necessary" class="reveal"><span class="l-en">What do the DNS server names do and why are they necessary?</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>When you register a <a href="#q3">domain name</a> the authority for
+management of that domain is delegated to you. The DNS identifiers are defined in
+the registration record for your domain (DNS names and IP addresses - usually two
+but can be more) and are maintained in one of a number of centralised DNS that every
+DNS is the world uses. When your local DNS looks for a name, say,
+www.example.com and cannot find it locally, it will ask one of these
+centralised DNS for the information. The centralised DNS will supply back the
+name and IP address of the DNS which contains the 'authoritative' information
+for your domain. The local DNS will then interrogate the 'authoritative' DNS for
+the domain ('example.com') for the specific service or server, for instance, www.example.com and get
+back the IP address of the requested service or server. The reason for
+having more than one DNS is for redundancy purposes. A single DNS may become overloaded or even break down, so if
+the first DNS is not available the second is tried then the third (if present) and so on.</p><p><a href="#contents"><img alt="Up Arrow" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h4 id="how-do-i-change-my-domain-name-information" class="reveal"><span class="l-en">How do I change my domain name information?</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>To change your domain information you must go to the Registrar with whom you
+registered the domain name and follow their procedure for Change or Modification.
+Remember that before any change is effective the Administration contact will
+have to <a href="#q8">authorize it via e-mail or the AUTHENTICATION
+scheme</a> selected when the domain name was originally registered.</p><p><a href="#contents"><img alt="Up Arrow" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h4 id="what-must-i-do-to-change-my-web-site-or-e-mail-provider" class="reveal"><span class="l-en">What must I do to change my web site (or e-mail) provider?</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>You must change your domain name record to point to the DNS servers of your
+new ISP, or service provider or an in-house DNS. Generally your ISP will carry out the changes but you as
+the <a href="#q8">administrator contact must authorize them.</a> See <a href="#q10">here</a>
+for domain name changes and <a href="#q17">here</a> for additional information
+if you are thinking about using different suppliers for e-mail and web.</p><p><a href="#contents"><img alt="Up Arrow" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h4 id="how-do-i-register-a-domain-in-malaysia-or-any-other-country" class="reveal"><span class="l-en">How do I register a domain in Malaysia (or any other country)?</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><p><a href="http://www.icann.org">ICANN</a> (The Internet Corporation for Assigned Names and
+Numbers) maintains a list of current ccTLD (country code Top Level Domains) <a href="http://www.iana.org/domains/root/db">registration
+authorities</a> for all participating countries including .tv!</p><p><a href="#contents"><img alt="Up Arrow" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h4 id="who-is-responsible-for-domain-names" class="reveal"><span class="l-en">Who is responsible for Domain Names?</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The organization responsible for all Top Level Domains
+is <a href="http://www.icann.org">ICANN</a> (The Internet Corporation for
+Assigned Names and Numbers), now an independent non-profit corporation. ICANN
+sets the rules for domain name disputes, authorizes new gTLDs and delegates (or
+subcontracts) the registration process to 'accredited' Registrars for <a href="#q7">gTLDs</a>
+and to specific country agencies for <a href="#q7">ccTLDs</a>.</p><p><a href="#contents"><img alt="Up Arrow" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h4 id="how-do-i-register-a-edu-gov-or-mil-or-int-name" class="reveal"><span class="l-en">How do I register a .edu (.gov or .mil or .int) name?</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The .edu gTLD is
+available only for educational institutions in the United States granting four
+year degrees and is handled exclusively via <a href="http://www.educause.edu/edudomain">EDUCAUSE, Inc</a>.</p><p>The .gov gTLD is
+reserved exclusively for the United States Government.</p><p>The .mil gTLD is
+reserved exclusively for use by the United States Military.</p><p>The .int gTLD is
+reserved exclusively for organisations created by international treaties and may
+be registered <a href="http://www.iana.org/int-dom/int.htm">here</a>.</p><p><a href="#contents"><img alt="Up Arrow" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h4 id="how-do-i-check-my-or-some-else-s-registration-information" class="reveal"><span class="l-en">How do I check my (or some else's) registration information?</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>Most registrarsoperate a search facility that will let you know if a specific domain name is a vailable
+or not (use this <a href="http://www.icann.org/registrars/accredited-list.html">list
+of registrars for gTLDs</a> (.com etc) and <a href="http://www.cira.ca">this for
+Canadian registrars</a>. The alternative method especially if you will be
+checking frequently is to use a 'whois' utility. These are widely available for download
+either as freeware or shareware from many locations on the web. Whois databases are available across the net and will supply the definitive
+registration information about any valid domain name. The Internet is no longer the friendly place it once was. Whois access services increasingly place restrictions on generic searches to limit abuse. Some limits are so draconian as to make the services essentiaally unusable.</p><p>NOTE: Be VERY
+cautious before downloading and installing software on your PC, ensure that it
+does the job that you want and satisfy yourself of its fitness for purpose.</p><p><a href="#contents"><img alt="Up Arrow" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h4 id="is-there-any-relationship-between-internet-access-and-my-mail-or-web-site" class="reveal"><span class="l-en">Is there any relationship between Internet Access and my mail or web site?</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>None. You can have your e-mail and web site with one ISP or service provider and get your Internet access via
+another. Remember you control this process! Check <a href="#q17">here</a> if you
+are considering having your e-mail with one supplier and your web site with
+another.</p><p><a href="#contents"><img alt="Up Arrow" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h4 id="can-i-have-my-e-mail-with-one-supplier-isp-and-my-web-site-with-another" class="reveal"><span class="l-en">Can I have my e-mail with one supplier (ISP) and my web site with another?</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>This a little tricky and its depends upon your ISP. Your domain name information is
+'delegated' to an '<a href="#q9">authoritative</a>' DNS. This DNS contains
+pointers (DNS A records for your web site and MX records for your Mail service)
+if your web and e-mail are with different suppliers then one of them must have
+the 'authoritative' DNS and must be prepared to add a record pointing to another
+ISPs site. Not all ISPs will do this (remember the DNS gets traffic - resolution
+requests -
+which someone has to pay for).</p><p><a href="#contents"><img alt="Up Arrow" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h4 id="what-are-the-names-of-all-the-gtlds" class="reveal"><span class="l-en">What are the names of all the gTLDs?</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>Until 16th November, 2000 the
+following was the complete list of gTLDs.</p><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>.com</strong></td>
+<td>No restrictions. Conventionally used by commercial enterprises.</td>
+</tr>
+<tr>
+<td><strong>.net</strong></td>
+<td>No restrictions. Conventionally used by network providers (e.g. ISPs)</td>
+</tr>
+<tr>
+<td><strong>.mil</strong></td>
+<td><a href="#q14">Restricted to US Military only</a>.</td>
+</tr>
+<tr>
+<td><strong>.gov</strong></td>
+<td><a href="#q14">Restricted to US Government only.</a></td>
+</tr>
+<tr>
+<td><strong>.arpa</strong></td>
+<td>Special domain used for reserve mapping (Names to numbers) not available for registration.</td>
+</tr>
+<tr>
+<td><strong>.int</strong></td>
+<td><a href="#q14">Restricted to organisations created by International treaty.</a></td>
+</tr>
+<tr>
+<td><strong>.edu</strong></td>
+<td><a href="#q14">Restricted to certain US colleges.</a></td>
+</tr>
+<tr>
+<td><strong>.org</strong></td>
+<td>Restricted to non-profit organisations but may be otherwise freely registered through any registrar.</td>
+</tr>
+</tbody>
+</table><p>The full list of Top Level Domains (TLDs) is available from <a href="https://www.iana.org/domains/root/db">ICANN/IANA</a>.</p><p><a href="#contents"><img alt="Up Arrow" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h4 id="i-thought-www-example-com-was-my-domain-name" class="reveal"><span class="l-en">I thought www.example.com was my domain name.</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The URL
+http://www.example.com is simply the name of a service (or resource). The www is the
+type of service (in this case www = world wide web), 'example' is the domain name part (that you register), the .com is the Top Level Domain (<a href="#q7">TLD</a>). Once you own the domain name it is 'delegated' to you
+via a Domain Name Service (DNS) entry and the domain owner CONTROLS all
+naming to the left of 'example'. So depending on your company you could create resources (and provide public or private access) with names like myhost.example.com or
+uk.example.com or plant1.ca.example.com or anything you choose - and have
+valid DNS entries for. By convention (but only convention) the most commonly
+used entries are www.example.com (world wide web) and mail.example.com.</p><p><a href="#contents"><img alt="Up Arrow" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h4 id="what-is-a-url-or-uri" class="reveal"><span class="l-en">What is a URL (or URI)?</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>A Uniform Resource Locator (URL) is
+the string of letters that define the 'location' of a resource and how to get to
+it, for instance, http://www.example.com is conventionally a web service for example.com
+using the HTTP protocol (will contain HTML). The URL is used (resolved) by a DNS
+and an IP address returned from an authoritative DNS for the domain <strong>example</strong>. A Uniform
+Resource Identifier (URI) is subtly different and is a string of letters that
+defines the identity of a resource and which also, usually, includes its
+location, for instance, in a URI of http://www.zytrax.com/isp/index.htm, the URL part is
+http://www.zytrax.com/isp/. A URL is always a subset of a URI.</p><p><a href="#contents"><img alt="Up Arrow" src="../../../images/go_up.gif"></a></p><hr></div></div></div>
+  </article>
+  <nav class="pn"><a class="prev" href="../apd/index.html"><small>上一篇 Previous</small><span class="l-en">Appendix D: DNS and Relevant RFCs</span><span class="l-zh">Appendix D: DNS and Relevant RFCs</span></a><a class="next" href="../ch12/index.html"><small>下一篇 Next</small><span class="l-en">Chapter 12. BIND API(s)</span><span class="l-zh">Chapter 12. BIND API(s)</span></a></nav>
+  <footer class="foot">
+    <p>原著 © ZyTrax, Inc.《DNS for Rocket Scientists》，以 <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 授权；本站据 Internet Archive 2026-04-10 快照恢复，中文翻译与批注为衍生作品，同样以 CC BY-NC 4.0 发布，仅供非商业学习。</p>
+  </footer>
+</main>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" hidden><div class="sheet-grip"></div><div class="sheet-in" id="sheetIn"></div></div>
+<script src="../app.js" defer></script>
+</body>
+</html>

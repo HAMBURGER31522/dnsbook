@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="bi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>7. &#x27;named.conf&#x27; Configuration — DNS for Rocket Scientists</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script>
+(function(){try{var d=document.documentElement,l=localStorage.getItem('dnsbook-lang'),t=localStorage.getItem('dnsbook-theme');
+if(l)d.dataset.lang=l;if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;
+if(localStorage.getItem('dnsbook-side')==='closed')d.dataset.side='closed';}catch(e){}})();
+</script>
+</head>
+<body data-page="en-only">
+<a class="skip" href="#main">跳到正文</a>
+<header class="bar">
+  <button class="bracket" id="tocBtn" aria-controls="side" aria-expanded="false"><span>[</span> 目录 <span>]</span></button>
+  <a class="brand" href="../index.html">DNS for Rocket Scientists</a>
+  <div class="ctl">
+    <div class="seg" id="langSeg" role="radiogroup" aria-label="语言">
+      <i class="pill" aria-hidden="true"></i>
+      <button role="radio" data-v="bi">对照</button><button role="radio" data-v="zh">中</button><button role="radio" data-v="en">EN</button>
+    </div>
+    <button class="theme" id="themeBtn" aria-label="切换深浅色"><span data-v="light">Light</span> | <span data-v="dark">Dark</span></button>
+  </div>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<nav class="side" id="side" aria-label="目录">
+  <ol class="toc"><li class="d0"><a href="../index.html"><span class="l-en">DNS for Rocket Scientists</span></a></li><li class="d0"><a href="../todo.html"><span class="l-en">DNS for Rocket Scientists - To Do</span></a></li><li class="d0"><a href="../changelog.html"><span class="l-en">DNS for Rocket Scientists - Change Log</span></a></li><li class="d0"><a href="../ch1/index.html"><span class="l-en">Chapter 1 BoilerPlate &amp; Terminology</span></a></li><li class="d0"><a href="../ch2/index.html"><span class="l-en">2. DNS Concepts</span></a></li><li class="d0"><a href="../ch3/index.html"><span class="l-en">3. DNS Reverse Mapping</span></a></li><li class="d0"><a href="../ch4/index.html"><span class="l-en">4. DNS Configuration Types</span></a></li><li class="d0"><a href="../ch5/index.html"><span class="l-en">Chapter 5. BIND (Berkeley Internet Name Domain)</span></a></li><li class="d1"><a href="../ch5/win2k.html"><span class="l-en">Chapter 5. Bind on Windows</span></a></li><li class="d0"><a href="../ch6/index.html"><span class="l-en">6. DNS Sample BIND Configurations</span></a></li><li class="d0"><a href="index.html" aria-current="page"><span class="l-en">7. &#x27;named.conf&#x27; Configuration</span></a></li><li class="d1"><a href="queries.html"><span class="l-en">DNS BIND9 Query Statements</span></a></li><li class="d1"><a href="xfer.html"><span class="l-en">DNS BIND Zone Transfers and Updates</span></a></li><li class="d1"><a href="statements.html"><span class="l-en">7. List of Statements</span></a></li><li class="d1"><a href="bind9_features.html"><span class="l-en">BIND9 - Features by Version</span></a></li><li class="d1"><a href="acl.html"><span class="l-en">DNS BIND acl clause</span></a></li><li class="d1"><a href="controls.html"><span class="l-en">DNS BIND controls clause</span></a></li><li class="d1"><a href="include.html"><span class="l-en">DNS BIND &#x27;named.conf&#x27; include statement</span></a></li><li class="d1"><a href="key.html"><span class="l-en">DNS BIND key Clause</span></a></li><li class="d1"><a href="logging.html"><span class="l-en">DNS BIND9 logging Clause</span></a></li><li class="d1"><a href="options.html"><span class="l-en">7. Options Clause</span></a></li><li class="d1"><a href="server.html"><span class="l-en">DNS BIND Server Clause</span></a></li><li class="d1"><a href="trusted_keys.html"><span class="l-en">ch7/trusted-keys.md</span></a></li><li class="d1"><a href="view.html"><span class="l-en">DNS BIND view Clause</span></a></li><li class="d1"><a href="zone.html"><span class="l-en">DNS BIND zone clause</span></a></li><li class="d1"><a href="rpz.html"><span class="l-en">BIND9 - Response Policy Zone Configuration</span></a></li><li class="d0"><a href="../ch8/index.html"><span class="l-en">Chapter 8. DNS Resource Records (RRs)</span></a></li><li class="d1"><a href="../ch8/include.html"><span class="l-en">$INCLUDE Directive</span></a></li><li class="d1"><a href="../ch8/origin.html"><span class="l-en">Chapter 8 - $ORIGIN Directive</span></a></li><li class="d1"><a href="../ch8/generate.html"><span class="l-en">$GENERATE Directive</span></a></li><li class="d1"><a href="../ch8/a.html"><span class="l-en">IPv4 Address Record (A)</span></a></li><li class="d1"><a href="../ch8/aaaa.html"><span class="l-en">IPv6 Address Record (AAAA)</span></a></li><li class="d1"><a href="../ch8/cname.html"><span class="l-en">Canonical Name Record (CNAME)</span></a></li><li class="d1"><a href="../ch8/dname.html"><span class="l-en">DNAME - Redirection in the DNS</span></a></li><li class="d1"><a href="../ch8/hinfo.html"><span class="l-en">System Information Record (HINFO)</span></a></li><li class="d1"><a href="../ch8/key.html"><span class="l-en">Public Key Record (KEY)</span></a></li><li class="d1"><a href="../ch8/mx.html"><span class="l-en">Mail Exchange Record (MX)</span></a></li><li class="d1"><a href="../ch8/naptr.html"><span class="l-en">Name Authority Pointer (NAPTR) RR</span></a></li><li class="d1"><a href="../ch8/ns.html"><span class="l-en">Name Server Record (NS)</span></a></li><li class="d1"><a href="../ch8/ptr.html"><span class="l-en">Pointer Record (PTR)</span></a></li><li class="d1"><a href="../ch8/sig.html"><span class="l-en">Signature Record (SIG)</span></a></li><li class="d1"><a href="../ch8/soa.html"><span class="l-en">Start of Authority Resource Record (SOA RR)</span></a></li><li class="d1"><a href="../ch8/srv.html"><span class="l-en">Services Record (SRV)</span></a></li><li class="d1"><a href="../ch8/txt.html"><span class="l-en">Text Record (TXT)</span></a></li><li class="d0"><a href="../ch9/index.html"><span class="l-en">Chapter 9. HOWTOs</span></a></li><li class="d1"><a href="../ch9/rr.html"><span class="l-en">HOWTO - Configure Load Balancing</span></a></li><li class="d1"><a href="../ch9/suppress.html"><span class="l-en">HOWTO support http://example.com</span></a></li><li class="d1"><a href="../ch9/subdomain.html"><span class="l-en">HOWTO - Configure Sub-domains (a.k.a subzones)</span></a></li><li class="d1"><a href="../ch9/delegate.html"><span class="l-en">HOWTO - Delegate a Sub-domain (a.k.a. subzone)</span></a></li><li class="d1"><a href="../ch9/mail.html"><span class="l-en">HOWTO - Configure Mail Servers fail-over</span></a></li><li class="d1"><a href="../ch9/serial.html"><span class="l-en">HOWTO Fix SOA RR serial numbers</span></a></li><li class="d1"><a href="../ch9/spf.html"><span class="l-en">HOWTO - Define an SPF Record</span></a></li><li class="d1"><a href="../ch9/dkim.html"><span class="l-en">HOWTO define DKIM/ADSP RRs</span></a></li><li class="d1"><a href="../ch9/dhcp.html"><span class="l-en">DNS - DDNS with DHCPv4 and DHCPv6</span></a></li><li class="d1"><a href="../ch9/dnsbl.html"><span class="l-en">DNSBL (DNS Black List)</span></a></li><li class="d1"><a href="../ch9/redirect.html"><span class="l-en">Chapter 9. HOWTO redirect zones</span></a></li><li class="d1"><a href="../ch9/rpz.html"><span class="l-en">BIND9 - Configuring a DNS firewall with RPZ</span></a></li><li class="d0"><a href="../ch10/index.html"><span class="l-en">Chapter 10. DNS Diagnostics and Tools</span></a></li><li class="d0"><a href="../ch13/index.html"><span class="l-en">Chapter 13. Security</span></a></li><li class="d0"><a href="../ch15/index.html"><span class="l-en">Chapter 15 DNS Messages</span></a></li><li class="d0"><a href="../appendices.html"><span class="l-en">Appendices</span></a></li><li class="d0"><a href="../apa/index.html"><span class="l-en">Appendix A: Notes, Tips and Explanations</span></a></li><li class="d1"><a href="../apa/ttl.html"><span class="l-en">Time-to-Live (TTL) Values</span></a></li><li class="d1"><a href="../apa/origin.html"><span class="l-en">$ORIGIN, @ and blank Substitution</span></a></li><li class="d1"><a href="../apa/dot.html"><span class="l-en">The DOT in a Zone File</span></a></li><li class="d1"><a href="../apa/zones.html"><span class="l-en">Zones and Zone files</span></a></li><li class="d1"><a href="../apa/query.html"><span class="l-en">DNS Queries</span></a></li><li class="d1"><a href="../apa/resolver.html"><span class="l-en">Resolvers</span></a></li><li class="d1"><a href="../apa/referral.html"><span class="l-en">DNS Referrals</span></a></li><li class="d1"><a href="../apa/resource.html"><span class="l-en">Resource Records</span></a></li><li class="d1"><a href="../apa/conf.html"><span class="l-en">BIND: named.conf file</span></a></li><li class="d1"><a href="../apa/classless.html"><span class="l-en">Classless Routing Overview</span></a></li><li class="d0"><a href="../apb.html"><span class="l-en">Appendix B:</span></a></li><li class="d0"><a href="../apc/index.html"><span class="l-en">Appendix C: DNS Resources</span></a></li><li class="d0"><a href="../apd/index.html"><span class="l-en">Appendix D: DNS and Relevant RFCs</span></a></li><li class="d0"><a href="../apb/index.html"><span class="l-en">Appendix B: Domains and Registration</span></a></li><li class="d0"><a href="../ch12/index.html"><span class="l-en">Chapter 12. BIND API(s)</span></a></li><li class="d0"><a href="../info/index.html"><span class="l-en">DNS Articles and Information</span></a></li></ol>
+</nav>
+<main id="main" class="main">
+  <article class="doc">
+    <h1 class="title"><span class="l-en"><ol start="7">
+<li>'named.conf' Configuration</li>
+</ol></span></h1>
+    <div class="unit reveal"><div class="src"><div class="l-en"><p>This chapter describes the BIND 9 <strong>named.conf</strong> file which controls the behaviour and functionality of BIND. <strong>named.conf</strong> is the only file which is used by BIND - confusingly there are still many references to <strong>boot.conf</strong> which was used by BIND 4 - ignore 'em.</p><p>The <strong>named.conf</strong> file can exist is a confusing number of places depending on your OS. For FreeBSD it's typically in /etc/namedb (or for a non-base install /usr/local/etc), for the *nixes it's typically in /etc and for Windows it's in \Program Files\ISC BIND 9\etc (ancient version installed to \Windows/Winnt\system32\dns\etc).</p><p>BIND releases include a list of the latest statements and options supported. This list is available in /usr/share/docs/bind-version/misc/options (FC) or /usr/src/contrib/bind9/doc/misc/options (FreeBSD) and if you are using the Windows version it ain't there!.</p><p>BIND allows a daunting list of configuration entities. Panic not: you only need a small subset to get operational. Read the first two sections (<a href="#overview">named.conf format, structure and overview</a> and <a href="#required">named.conf required zone files</a>) to get a feel for the things you need, it identifies the MINIMAL values (depending on your requirement). Check the <a href="../ch6/index.html">samples section</a> for configuration specific examples.</p><p><strong>Note:</strong> We got fed-up with inconsistent terminology so we use the term <strong>clause</strong> to describe the structure that group together a set of related <strong>statements</strong>. We don't call 'em options or substatements(!) or phrases - just <strong>clauses</strong> and <strong>statements</strong>. Period.  <a href="../ch1/index.html#terminology">If you want to read more about our reasons.</a></p><ol>
+<li><a href="#overview">named.conf format, structure and overview</a></li>
+<li><a href="#required">named.conf required zone files</a></li>
+<li><a href="#clauses">Full list of clauses.</a></li>
+<li><a href="statements.html">Full list of statements</a>.</li>
+<li><a href="queries.html">Statements controlling Queries</a></li>
+<li><a href="xfer.html">Statements controlling Zone Transfers &amp; Notify</a></li>
+<li><a href="periodic.html">Statements controlling Periodic Operations</a></li>
+<li><a href="hkpng.html">Statements controlling BIND Operational Behavior</a></li>
+<li><a href="security.html">Statements controlling Security Behavior</a></li>
+<li><a href="zone.html">Statements in zone clauses</a></li>
+<li><a href="bind9_features.html">Features by Release</a>. [BIND9.10]</li>
+<li><a href="rpz.html">Response Policy Zone (RPZ) Technology</a>.</li>
+</ol><p><strong>clauses</strong> supported by BIND are:</p><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="acl.html">acl</a></td>
+<td>Access Control Lists. Defines one of more access control lists, groups of hosts or users identified by keys, that may be referenced in <a href="view.html">view</a> and other clauses or statements.</td>
+</tr>
+<tr>
+<td><a href="controls.html">controls</a></td>
+<td>Describes and controls access to the control channel used by the remote administrator when using the rndc utility.</td>
+</tr>
+<tr>
+<td>dlz</td>
+<td>Defines Dynamically Loaded Zones. Beta (9.7) feature.</td>
+</tr>
+<tr>
+<td><a href="include.html">include</a></td>
+<td>Neither a statement nor a clause. Included here for no particularly good reason. <strong>include</strong> can appear anywhere in a named.conf file either inside or outside a clause. Allows inclusion of external files into named.conf for administrative convenience or security reasons.</td>
+</tr>
+<tr>
+<td><a href="key.html">key</a></td>
+<td>Defines shared keys used to control and authenticate operations such as Dynamic DNS (DDNS) and the remote control channel (the controls clause). May be nested in a view clause.</td>
+</tr>
+<tr>
+<td><a href="logging.html">logging</a></td>
+<td>Configures the location, level and type of logging that BIND performs. Unless you are using <strong>syslog</strong> you need a logging statement for BIND.</td>
+</tr>
+<tr>
+<td><a href="lwres.html">lwres</a></td>
+<td>Defines the properties of BIND when running as a lightweight resolver.</td>
+</tr>
+<tr>
+<td>managed-keys</td>
+<td>Defines DNSSEC trusted-anchors that are dynamically managed by RFC 5011 compliant procedures.</td>
+</tr>
+<tr>
+<td><a href="masters.html">masters</a></td>
+<td>Defines a list of one or more masters that may be referenced from a <a href="zone.html#masters">masters</a> statement in a <a href="zone.html">zone</a> clause of type <strong>slave</strong> or an <a href="xfer.html#also-notify">also-notify</a> statement in a <a href="zone.html">zone</a> clause of type <strong>master</strong>. <strong>Note:</strong> Somewhat confusing because the name, <strong>masters</strong>, is used for both the free-standing clause and a statement within a zone clause.</td>
+</tr>
+<tr>
+<td><a href="options.html">options</a></td>
+<td>Groups statements that control generic or global behavior and that have scope for all <a href="zone.html">zones</a> and <a href="view.html">views</a> unless overridden within a zone, views or other clause.</td>
+</tr>
+<tr>
+<td><a href="server.html">server</a></td>
+<td>Defines the properties or behavior this server will use when accessing or responding to a defined remote server. May be nested in a view clause.</td>
+</tr>
+<tr>
+<td>statistics-channels</td>
+<td>Defines access to XML (browser) statistics.</td>
+</tr>
+<tr>
+<td><a href="trusted_keys.html">trusted-keys</a></td>
+<td>Statically managed trusted-anchors for DNSSEC. May be nested in a view clause.</td>
+</tr>
+<tr>
+<td><a href="view.html">view</a></td>
+<td>Controls BIND functionality and behaviour based on the host address(es).</td>
+</tr>
+<tr>
+<td><a href="zone.html">zone</a></td>
+<td>Defines the specific zones that your name server will support. In addition there are a number of <a href="#required">special zones</a> that you may need to include. May be nested in a view clause.</td>
+</tr>
+</tbody>
+</table></div></div></div>
+<h3 id="statements-classification" class="reveal"><span class="l-en">Statements Classification</span></h3>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>We have also classified all the statements into the following groups:</p><ol>
+<li><a href="queries.html">Queries</a> - statements controlling query behavior</li>
+<li><a href="xfer.html">Transfer</a> - statements controlling zone transfer and DDNS behavior</li>
+<li><a href="hkpng.html">Operations</a> - statements controlling operational behavior</li>
+<li><a href="security.html">Security</a> - statements controlling security behavior</li>
+<li><a href="statistics.html">Statistics</a> - statements controlling statistical logging behavior</li>
+</ol><p>A full list of all <a href="statements.html">statements</a> is here.</p></div></div></div>
+<h2 id="named-conf-format-structure-and-overview" class="reveal"><span class="l-en">named.conf format, structure and overview</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>A <strong>named.conf</strong> file can contain comments and will contain a number of <strong>clauses</strong> which group together related <strong>statements</strong> which control the functionality and security of the BIND server.</p><p>BIND provides a number of comment formats as follows:</p><pre><code>/* C style comment format needs opening and closing markers
+** but allows multiple lines or */
+/* single lines */
+// C++ style comments single line format no closing required
+# PERL/SHELL style comments single lines no closing required
+</code></pre><p>The whole <strong>named.conf</strong> file is parsed for completeness and correctness before use - this is a major change from previous releases of BIND. Prior to the availability of (or in the absence of) a valid <a href="logging.html">logging</a> clause failures use <strong>syslogd</strong> and are (depending on your syslog.conf file) typically written to /var/log/messages thereafter failures are written to any file(s) defined in your <strong>logging</strong> clause. There are some rules defined for the clause order for BIND 9. The general clause layout of a named.conf file is usually:</p><pre><code> // acl clause if required 
+ // defining first avoids forward name references
+ acl &quot;name&quot; {...}; 
+ logging {...};
+ // usually requires at least a file statement
+ // unless you are using the system log
+ options {...};
+ // other clauses/statements (as required)
+ // zones clauses including 'required' zones
+ zone {...};
+ ....
+ zone {...};
+</code></pre><p>If you are using <a href="view.html">view</a> clause the order changes significantly:</p><pre><code>// key clauses if required 
+ // defined first to avoid forward name references from acls
+ key &quot;name&quot; {
+  ...
+ }; 
+ // acl clauses if required 
+ // defined before use avoids forward name references
+ acl &quot;name&quot; {
+  ...
+ }; 
+ logging {...}
+ // usually requires at least a file statement
+ // unless you are using the system log
+ options {...};
+ // other clauses/statements (as required)
+ view &quot;first&quot; {
+  options{...};
+    // zones clauses including 'required' zones
+  zone {...};
+  .....
+  zone {...};
+ };
+ view &quot;second&quot; {
+  options {...};
+  // zones clauses including 'required' zones
+  zone {...};
+  .....
+  zone {...};
+ };
+</code></pre><p>BIND is very picky about opening and closing brackets/braces, semicolons and all the other separators defined in the formal <strong>grammars</strong> below, you will see in the literature <a href="../apa/layout.html">various ways to layout statements</a>. These variations are simply attempts to minimise the chance of errors, they have no other significance. Use the method you feel most comfortable with.</p></div></div></div>
+<h2 id="named-conf-required-zone-files" class="reveal"><span class="l-en">named.conf required zone files</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>Depending on your requirements BIND needs a number of <a href="zone.html">zone files</a> to allow it to function properly - these are in addition to any zones files that explicitly describe master or slave zones:</p><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>root.servers</td>
+<td>Only applicable if the name server supports recursive queries. This file (called named.ca or named.root in most distributions but renamed root.servers in this guide) defines a list of name servers (a.root-servers.net - m.root-servers.net) where BIND can get a list of TLD servers for the particular TLD, for instance, .com - perhaps that's why its called hint. When a name server wich supports recursive queries (a full function resolver) cannot resolve a query it uses the name server list obtained to provide a referral (if it's an <a href="../ch2/index.html#iterative">Iterative</a> query) or to find an answer (if it's a <a href="../ch2/index.html#recursive">Recursive</a> query). The root server file is defined using a normal <a href="zone.html">zone clause</a> with <strong>type hint</strong> as in the fragment below:  <code>zone "." in{   type hint;   file "root.servers"; };</code>   The 'zone "."' is short for the <em>root</em> zone and means any zone for which there is no locally defined zone (slave or master) or cached answer.  By convention this file is usually included as the first zone statement but there is no good reason for this - it may be placed anywhere suitable. If you are running an authoritative only server or an internal name service on a closed network you do not need the root.servers file or 'hint' zone. Even if the hint zone file is not defined BIND 9 has an internal list which it uses.  The root servers file (whatever its name) supplied with any DNS distribution will get out of date and can be updated from a number of locations including <a href="ftp://ftp.internic.net/domain/index.html">ICANN</a>. Numerous commentators advise that this file be updated periodically. This is not essential - root server IP addresses change rarely. The first thing that BIND does when loaded with a <strong>hint</strong> zone is to update the root-server list from one of the locations in the root.server file. It will log any discrepancies from the supplied file but carry on using its retrieved list. Other than extra log messages there seems little advantage in updating the root.server file unless BIND load time is vital. If you are curious <a href="../ch6/root_servers.html">to see a sample root.server file</a>.</td>
+</tr>
+<tr>
+<td>localhost</td>
+<td>This zone allows resolution of the name <strong>localhost</strong> to the loopback address 127.0.0.1 when using the DNS server. Any query for 'localhost' from any host using the name server will return 127.0.0.1. <strong>localhost</strong> is used by many applications in both the Windows and *nix worlds. On its face this may all seem a little strange and exotic and you can either continue to treat the process as magic or get some understanding of <a href="../apa/resolver.html">how resolvers work</a>. Failure to include a <strong>localhost</strong> zone has two consequences. It can slow up local applications since the query, instead of being answered locally, will go to the DNS hierarchy where it will take much longer to get a response. Second, it sends an unnecessay query to the root thus slowing up responses to everybody's genuine queries - including yours. Other than for hardened authoritative servers, not including a localhost zone file is the ultimate failure of enlightened self-interest as well as being plain stupid. The localhost zone is defined as shown below  <code>zone "localhost" in{   type master;   file "master.localhost"; };</code>   In many examples and even the files supplied with BIND 9 a zone specific option <a href="zone.html#allow-update">allow-update</a> statement is shown as <strong>allow-update (none;);</strong>. Since this is BIND 9's default mode it is not required and has been omitted though its inclusion is generally good practice.  An example <a href="../ch6/localhost.html">master.localhost</a>.</td>
+</tr>
+<tr>
+<td>reverse-map</td>
+<td>Reverse mapping describes the process of translating an IP address to a host name. This process uses a special domain called IN-ADDR.ARPA and, if it is to be supported, requires a corresponding zone file. <a href="../ch3/index.html">Reverse Mapping and the required zone files are described in detail</a>. Reverse-mapping, especially when using RFC1918 style private addresses of the form 192.168.x.x, 10.x.x.x or some addresses in the 172.x.x.x range, is the cause of much DNS/BIND mis-configuration and results in pointless queries being directed at the DNS hierarchy thus increasing the already extensive unnecessary query pollution. The <a href="queries.html#empty-zones-enable">empty-zones-enable</a> statement (defaults to yes) was introduced in an attempt to reduce this problem. However, failing to understand how the entire process works and how to correctly configure your DNS may lead to other more heinous mis-configuration errors which will likely, sooner rather than later, cause discomfort, performance loss and in extreme cases the sun to fall out of the sky. It will, as your mother used to say, all end in tears.</td>
+</tr>
+<tr>
+<td>0.0.127.IN-ADDR.ARPA</td>
+<td>This special zone allows <a href="../ch3/index.html">reverse mapping</a> of the loopback address 127.0.0.1 to satisfy applications which do reverse or double lookups. Any request for the address 127.0.0.1 using this name server will return the name <strong>localhost</strong>. On its face this may seem a little strange and you can either continue to treat the process as magic or get some understanding of <a href="../apa/resolver.html">how resolvers work</a> and the unpleasant issue of <a href="../ch3/index.html">reverse mapping</a>. The 0.0.127.IN-ADDR.ARPA zone is defined as shown below  <code>zone "0.0.127.in-addr.arpa" in{   type master;   file "localhost.rev"; };</code>   In many examples and even the files supplied with BIND 9 a zone specific option <a href="zone.html#allow-update">allow-update</a> statement is shown as <strong>allow-update (none;);</strong>. Since this is BIND 9's default mode it is not required and has been omitted.  An example <a href="../ch6/localhost_rev.html">localhost.rev</a>.</td>
+</tr>
+</tbody>
+</table><hr></div></div></div>
+  </article>
+  <nav class="pn"><a class="prev" href="../ch6/index.html"><small>上一篇 Previous</small><span class="l-en">6. DNS Sample BIND Configurations</span><span class="l-zh">6. DNS Sample BIND Configurations</span></a><a class="next" href="queries.html"><small>下一篇 Next</small><span class="l-en">DNS BIND9 Query Statements</span><span class="l-zh">DNS BIND9 Query Statements</span></a></nav>
+  <footer class="foot">
+    <p>原著 © ZyTrax, Inc.《DNS for Rocket Scientists》，以 <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 授权；本站据 Internet Archive 2026-04-10 快照恢复，中文翻译与批注为衍生作品，同样以 CC BY-NC 4.0 发布，仅供非商业学习。</p>
+  </footer>
+</main>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" hidden><div class="sheet-grip"></div><div class="sheet-in" id="sheetIn"></div></div>
+<script src="../app.js" defer></script>
+</body>
+</html>

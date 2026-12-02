@@ -1,0 +1,630 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="bi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>6. DNS Sample BIND Configurations — DNS for Rocket Scientists</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script>
+(function(){try{var d=document.documentElement,l=localStorage.getItem('dnsbook-lang'),t=localStorage.getItem('dnsbook-theme');
+if(l)d.dataset.lang=l;if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;
+if(localStorage.getItem('dnsbook-side')==='closed')d.dataset.side='closed';}catch(e){}})();
+</script>
+</head>
+<body data-page="en-only">
+<a class="skip" href="#main">跳到正文</a>
+<header class="bar">
+  <button class="bracket" id="tocBtn" aria-controls="side" aria-expanded="false"><span>[</span> 目录 <span>]</span></button>
+  <a class="brand" href="../index.html">DNS for Rocket Scientists</a>
+  <div class="ctl">
+    <div class="seg" id="langSeg" role="radiogroup" aria-label="语言">
+      <i class="pill" aria-hidden="true"></i>
+      <button role="radio" data-v="bi">对照</button><button role="radio" data-v="zh">中</button><button role="radio" data-v="en">EN</button>
+    </div>
+    <button class="theme" id="themeBtn" aria-label="切换深浅色"><span data-v="light">Light</span> | <span data-v="dark">Dark</span></button>
+  </div>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<nav class="side" id="side" aria-label="目录">
+  <ol class="toc"><li class="d0"><a href="../index.html"><span class="l-en">DNS for Rocket Scientists</span></a></li><li class="d0"><a href="../todo.html"><span class="l-en">DNS for Rocket Scientists - To Do</span></a></li><li class="d0"><a href="../changelog.html"><span class="l-en">DNS for Rocket Scientists - Change Log</span></a></li><li class="d0"><a href="../ch1/index.html"><span class="l-en">Chapter 1 BoilerPlate &amp; Terminology</span></a></li><li class="d0"><a href="../ch2/index.html"><span class="l-en">2. DNS Concepts</span></a></li><li class="d0"><a href="../ch3/index.html"><span class="l-en">3. DNS Reverse Mapping</span></a></li><li class="d0"><a href="../ch4/index.html"><span class="l-en">4. DNS Configuration Types</span></a></li><li class="d0"><a href="../ch5/index.html"><span class="l-en">Chapter 5. BIND (Berkeley Internet Name Domain)</span></a></li><li class="d1"><a href="../ch5/win2k.html"><span class="l-en">Chapter 5. Bind on Windows</span></a></li><li class="d0"><a href="index.html" aria-current="page"><span class="l-en">6. DNS Sample BIND Configurations</span></a></li><li class="d0"><a href="../ch7/index.html"><span class="l-en">7. &#x27;named.conf&#x27; Configuration</span></a></li><li class="d1"><a href="../ch7/queries.html"><span class="l-en">DNS BIND9 Query Statements</span></a></li><li class="d1"><a href="../ch7/xfer.html"><span class="l-en">DNS BIND Zone Transfers and Updates</span></a></li><li class="d1"><a href="../ch7/statements.html"><span class="l-en">7. List of Statements</span></a></li><li class="d1"><a href="../ch7/bind9_features.html"><span class="l-en">BIND9 - Features by Version</span></a></li><li class="d1"><a href="../ch7/acl.html"><span class="l-en">DNS BIND acl clause</span></a></li><li class="d1"><a href="../ch7/controls.html"><span class="l-en">DNS BIND controls clause</span></a></li><li class="d1"><a href="../ch7/include.html"><span class="l-en">DNS BIND &#x27;named.conf&#x27; include statement</span></a></li><li class="d1"><a href="../ch7/key.html"><span class="l-en">DNS BIND key Clause</span></a></li><li class="d1"><a href="../ch7/logging.html"><span class="l-en">DNS BIND9 logging Clause</span></a></li><li class="d1"><a href="../ch7/options.html"><span class="l-en">7. Options Clause</span></a></li><li class="d1"><a href="../ch7/server.html"><span class="l-en">DNS BIND Server Clause</span></a></li><li class="d1"><a href="../ch7/trusted_keys.html"><span class="l-en">ch7/trusted-keys.md</span></a></li><li class="d1"><a href="../ch7/view.html"><span class="l-en">DNS BIND view Clause</span></a></li><li class="d1"><a href="../ch7/zone.html"><span class="l-en">DNS BIND zone clause</span></a></li><li class="d1"><a href="../ch7/rpz.html"><span class="l-en">BIND9 - Response Policy Zone Configuration</span></a></li><li class="d0"><a href="../ch8/index.html"><span class="l-en">Chapter 8. DNS Resource Records (RRs)</span></a></li><li class="d1"><a href="../ch8/include.html"><span class="l-en">$INCLUDE Directive</span></a></li><li class="d1"><a href="../ch8/origin.html"><span class="l-en">Chapter 8 - $ORIGIN Directive</span></a></li><li class="d1"><a href="../ch8/generate.html"><span class="l-en">$GENERATE Directive</span></a></li><li class="d1"><a href="../ch8/a.html"><span class="l-en">IPv4 Address Record (A)</span></a></li><li class="d1"><a href="../ch8/aaaa.html"><span class="l-en">IPv6 Address Record (AAAA)</span></a></li><li class="d1"><a href="../ch8/cname.html"><span class="l-en">Canonical Name Record (CNAME)</span></a></li><li class="d1"><a href="../ch8/dname.html"><span class="l-en">DNAME - Redirection in the DNS</span></a></li><li class="d1"><a href="../ch8/hinfo.html"><span class="l-en">System Information Record (HINFO)</span></a></li><li class="d1"><a href="../ch8/key.html"><span class="l-en">Public Key Record (KEY)</span></a></li><li class="d1"><a href="../ch8/mx.html"><span class="l-en">Mail Exchange Record (MX)</span></a></li><li class="d1"><a href="../ch8/naptr.html"><span class="l-en">Name Authority Pointer (NAPTR) RR</span></a></li><li class="d1"><a href="../ch8/ns.html"><span class="l-en">Name Server Record (NS)</span></a></li><li class="d1"><a href="../ch8/ptr.html"><span class="l-en">Pointer Record (PTR)</span></a></li><li class="d1"><a href="../ch8/sig.html"><span class="l-en">Signature Record (SIG)</span></a></li><li class="d1"><a href="../ch8/soa.html"><span class="l-en">Start of Authority Resource Record (SOA RR)</span></a></li><li class="d1"><a href="../ch8/srv.html"><span class="l-en">Services Record (SRV)</span></a></li><li class="d1"><a href="../ch8/txt.html"><span class="l-en">Text Record (TXT)</span></a></li><li class="d0"><a href="../ch9/index.html"><span class="l-en">Chapter 9. HOWTOs</span></a></li><li class="d1"><a href="../ch9/rr.html"><span class="l-en">HOWTO - Configure Load Balancing</span></a></li><li class="d1"><a href="../ch9/suppress.html"><span class="l-en">HOWTO support http://example.com</span></a></li><li class="d1"><a href="../ch9/subdomain.html"><span class="l-en">HOWTO - Configure Sub-domains (a.k.a subzones)</span></a></li><li class="d1"><a href="../ch9/delegate.html"><span class="l-en">HOWTO - Delegate a Sub-domain (a.k.a. subzone)</span></a></li><li class="d1"><a href="../ch9/mail.html"><span class="l-en">HOWTO - Configure Mail Servers fail-over</span></a></li><li class="d1"><a href="../ch9/serial.html"><span class="l-en">HOWTO Fix SOA RR serial numbers</span></a></li><li class="d1"><a href="../ch9/spf.html"><span class="l-en">HOWTO - Define an SPF Record</span></a></li><li class="d1"><a href="../ch9/dkim.html"><span class="l-en">HOWTO define DKIM/ADSP RRs</span></a></li><li class="d1"><a href="../ch9/dhcp.html"><span class="l-en">DNS - DDNS with DHCPv4 and DHCPv6</span></a></li><li class="d1"><a href="../ch9/dnsbl.html"><span class="l-en">DNSBL (DNS Black List)</span></a></li><li class="d1"><a href="../ch9/redirect.html"><span class="l-en">Chapter 9. HOWTO redirect zones</span></a></li><li class="d1"><a href="../ch9/rpz.html"><span class="l-en">BIND9 - Configuring a DNS firewall with RPZ</span></a></li><li class="d0"><a href="../ch10/index.html"><span class="l-en">Chapter 10. DNS Diagnostics and Tools</span></a></li><li class="d0"><a href="../ch13/index.html"><span class="l-en">Chapter 13. Security</span></a></li><li class="d0"><a href="../ch15/index.html"><span class="l-en">Chapter 15 DNS Messages</span></a></li><li class="d0"><a href="../appendices.html"><span class="l-en">Appendices</span></a></li><li class="d0"><a href="../apa/index.html"><span class="l-en">Appendix A: Notes, Tips and Explanations</span></a></li><li class="d1"><a href="../apa/ttl.html"><span class="l-en">Time-to-Live (TTL) Values</span></a></li><li class="d1"><a href="../apa/origin.html"><span class="l-en">$ORIGIN, @ and blank Substitution</span></a></li><li class="d1"><a href="../apa/dot.html"><span class="l-en">The DOT in a Zone File</span></a></li><li class="d1"><a href="../apa/zones.html"><span class="l-en">Zones and Zone files</span></a></li><li class="d1"><a href="../apa/query.html"><span class="l-en">DNS Queries</span></a></li><li class="d1"><a href="../apa/resolver.html"><span class="l-en">Resolvers</span></a></li><li class="d1"><a href="../apa/referral.html"><span class="l-en">DNS Referrals</span></a></li><li class="d1"><a href="../apa/resource.html"><span class="l-en">Resource Records</span></a></li><li class="d1"><a href="../apa/conf.html"><span class="l-en">BIND: named.conf file</span></a></li><li class="d1"><a href="../apa/classless.html"><span class="l-en">Classless Routing Overview</span></a></li><li class="d0"><a href="../apb.html"><span class="l-en">Appendix B:</span></a></li><li class="d0"><a href="../apc/index.html"><span class="l-en">Appendix C: DNS Resources</span></a></li><li class="d0"><a href="../apd/index.html"><span class="l-en">Appendix D: DNS and Relevant RFCs</span></a></li><li class="d0"><a href="../apb/index.html"><span class="l-en">Appendix B: Domains and Registration</span></a></li><li class="d0"><a href="../ch12/index.html"><span class="l-en">Chapter 12. BIND API(s)</span></a></li><li class="d0"><a href="../info/index.html"><span class="l-en">DNS Articles and Information</span></a></li></ol>
+</nav>
+<main id="main" class="main">
+  <article class="doc">
+    <h1 class="title"><span class="l-en"><ol start="6">
+<li>DNS Sample BIND Configurations</li>
+</ol></span></h1>
+    <div class="unit reveal"><div class="src"><div class="l-en"><p>This chapter provides a number of BIND configuration samples.</p><p>Running any DNS server that supports recursive queries for external users (an Open DNS) is a bad idea. While it may look like a friendly and neighbourly thing to do it carries with it a possible threat from DDoS attacks and an increased risk of cache poisoning. The various configurations have been modified to reflect this.</p><ol>
+<li><a href="#overview">6.1 Sample Configuration Overview</a></li>
+<li><a href="#convention">6.1.1 Zone File Naming Convention</a></li>
+<li><a href="#master">6.2 Master (Primary) DNS</a></li>
+<li><a href="#slave">6.3 Slave (Secondary) DNS</a></li>
+<li><a href="#caching">6.4 Caching only DNS</a></li>
+<li><a href="#forwarding">6.5 Forwarding (a.k.a. Proxy, Client, Remote) DNS</a></li>
+<li><a href="#stealth">6.6 Stealth (a.k.a. Split or DMZ) DNS</a></li>
+<li><a href="#authoritative">6.7 Authoritative Only DNS</a></li>
+<li><a href="#view">6.8 Views based Authoritative Only DNS</a></li>
+<li><a href="#split-view">6.9 Split Horizon using views</a></li>
+</ol></div></div></div>
+<h2 id="6-1-sample-bind-configuration-overview" class="reveal"><span class="l-en">6.1 Sample BIND Configuration Overview</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>This chapter provides sample configurations and descriptions for each of the <a href="../ch4/index.html">DNS types previously described</a>. A BIND systems consists of the following parts:</p><ol>
+<li>A named.conf file describing the functionality of the BIND system. The entries in this <a href="../ch7/index.html">file are fully described</a>.</li>
+<li>Depending on the configuration one or more zone files describing the domains being managed. The entries in zone <a href="../ch7/zone.html">files are fully described</a>. Zone files contain <a href="../ch8/index.html">Resource Records which are fully described</a>.</li>
+<li>Depending on the configuration one or more <a href="../ch7/index.html#required">required zone files</a> describing the 'localhost' and root name servers.</li>
+</ol><p>Many BIND/DNS configurations are schizophrenic in nature - they may be 'masters' for some zones, 'slaves' for others, forward others and provide caching services for all comers. Where possible we cover alternate configurations or at least note the alternate configurations.</p><p>There are many in the DNS world who say that mixing DNS functionality in a single instance of BIND is a Very Bad Idea™ and leads to increased security risks. Such folks tend to get especially vocal about mixing ANY master or slave zones with caching (recursive) services. Such blanket advice overlooks pragmatic considerations. In a high volume DNS scenario it is both crazy and dangerous to run anything other than an authoritative only server (with no caching/recursive support). When small or modest volume DNS servers are used, and provided that the DNS is CLOSED, the modest increase in security threat is usually more than offset by operational benefits.</p><p>All the configuration files are deliberately kept simple - links are provided to the various sections that will describe more <em>advanced</em> parameters as appropriate. Comments are included in the files to describe functionality. The configuration used throughout is:</p><ol>
+<li>Two name servers are used one internal (ns1) and one external (ns2) to the domain</li>
+<li>The mail service is external to the domain (provided by a third party)</li>
+<li>FTP and WWW services are provided by the same host</li>
+<li>There are two hosts named bill and fred</li>
+<li>The host address are all in the class C private (<a href="rfc1918.txt">RFC 1918</a>) address range 192.168.0.0 (a slightly artificial case)</li>
+</ol><p><a href="#contents"><img alt="up icon" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h2 id="6-1-1-zone-file-naming-convention" class="reveal"><span class="l-en">6.1.1 Zone File Naming Convention</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>Everyone has their own ideas on a good naming convention and thus something that is supposed to be useful becomes contentious.</p><p>Here is a convention that is in daily use. Its sole merits are; it is a convention; it makes sense to its authors.</p><ol>
+<li>All zone files are placed in /var/named/ (for Windows users this would be %systemroot%\system32\drivers\etc). The base directory contains all the housekeeping zone files (e.g. localhost, reverse-mapping, root.servers etc.) with a subdirectory structure used as follows:</li>
+</ol><ol>
+<li>/var/named/master - master zone files</li>
+<li>/var/named/slave - slave zones files</li>
+<li>/var/named/views - where views are used</li>
+<li>master files are named master.example.com (or master.example.net etc.) if its a sub-domain it will be master.sub-domain.example.com etc.</li>
+<li>slave zone files are named slave.example.com (or slave.example.ca etc.) if its a sub-domain it will be
+   slave.sub-domain.example.com etc.</li>
+<li>The root server zone file is called root.servers (typically called named.ca or named.root in BIND distributions).</li>
+<li>The reverse mapping file name uses the subnet number and .rev, that is, if the zone is '23.168.192.IN-ADDR.ARPA' the file is called 192.168.23.rev to save having to reverse the digits at 3AM in a blind panic.</li>
+<li>The 'localhost' zone file is called master.localhost (typically called localhost.zone on BIND distributions). The reverse mapping file is called localhost.rev (typically called named.local in BIND distributions).</li>
+</ol><p><strong>Note</strong>: For most Linux distributions you have a small overhead at the beginning to rename the supplied files but the author considers it worthwhile in the long run to avoid confusion.</p><p>Final point on this topic: Whatever your convention be rigorous in its application and don't get hung up on standard distribution file names, make them useful to you. The names were not handed down on tablets of stone.</p><p><a href="#contents"><img alt="up icon" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h2 id="6-2-master-primary-dns-server" class="reveal"><span class="l-en">6.2 Master (Primary) DNS Server</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The functionality of the <a href="../ch4/index.html#master">master name server was previously described</a>.</p></div></div></div>
+<h4 id="master-name-server-configuration" class="reveal"><span class="l-en">Master Name Server Configuration</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The BIND DNS configuration provides the following functionality:</p><ol>
+<li>'master' DNS for example.com</li>
+<li>provides 'caching' services for all other domains</li>
+<li>provides recursive query services to local resolvers only (a closed DNS - note in configuration file shows how to Open the server if required though this should only be done after careful consideration of all consequences)</li>
+</ol><p>The BIND 'named.conf' is as follows (click to look at any file):</p><pre><code>// MASTER &amp; CACHING NAME SERVER for EXAMPLE, INC.
+// maintained by: me myself alone
+// CHANGELOG:
+// 1. 9 july 2003 - did something
+// 2. 16 july 2003 - did something else
+// 3. 23 july 2003 - did something more
+//
+options {
+  directory &quot;/var/named&quot;;
+  // version statement - inhibited for security
+  // (avoids hacking any known weaknesses)  
+  version &quot;get lost&quot;;
+  // optional - disables all transfers 
+  // slaves allowed in zone clauses
+  allow-transfer {&quot;none&quot;;};
+  // Closed DNS - permits only local IPs to issue recursive queries 
+  // remove if an Open DNS required to support all users 
+  // or add additional ranges 
+  allow-recursion {192.168.3.0/24;};
+};
+//
+// log to /var/log/named/example.log all events from 
+// info UP in severity (no debug)
+// defaults to use 3 files in rotation
+// BIND 8.x logging MUST COME FIRST in this file
+// BIND 9.x parses the whole file before using the log
+// failure messages up to this point are in (syslog) 
+// typically /var/log/messages
+//
+  logging{
+  channel example_log{
+   file &quot;/var/log/named/example.log&quot; versions 3 size 2m;
+   severity info;
+   print-severity yes;
+   print-time yes;
+   print-category yes;
+ };
+ category default{
+  example_log;
+ };
+};
+// required zone for recursive queries
+zone &quot;.&quot; {
+  type hint;
+  file &quot;root.servers&quot;;
+};
+zone &quot;example.com&quot; in{
+  type master;
+  file &quot;master/master.example.com&quot;;
+  // enable slaves only
+  allow-transfer {192.168.23.1;192.168.23.2;};
+};
+// required local host domain
+zone &quot;localhost&quot; in{
+  type master;
+  file &quot;master.localhost&quot;;
+  allow-update{none;};
+};
+// localhost reverse map
+zone &quot;0.0.127.in-addr.arpa&quot; in{
+  type master;
+  file &quot;localhost.rev&quot;;
+  allow-update{none;};
+};
+// reverse map for class C 192.168.0.0
+zone &quot;0.168.192.IN-ADDR.ARPA&quot; in{
+  type master;
+  file &quot;192.168.0.rev&quot;;
+};
+</code></pre><p>A Master server without the caching service is shown under <a href="#authoritative">Authoritative Only</a>.</p><p><a href="#contents"><img alt="up icon" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h2 id="6-3-slave-secondary-dns-server" class="reveal"><span class="l-en">6.3 Slave (Secondary) DNS Server</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The functionality of the <a href="../ch4/index.html#slave">slave name server was previously described</a>.</p></div></div></div>
+<h4 id="slave-name-server-configuration" class="reveal"><span class="l-en">Slave Name Server Configuration</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The BIND DNS configuration provides the following functionality:</p><ol>
+<li>'slave' DNS for example.com</li>
+<li>provides 'caching' services for all other domains</li>
+<li>provides recursive query services to local resolvers only (a closed DNS - note in configuration file shows how to Open the server if required)</li>
+</ol><p><strong>Note:</strong> Since we are defining the slave the alternate sample file is used throughout this example configuration with all servers being internal to the domain.</p><p>The BIND 'named.conf' is as follows (click to look at any file):</p><pre><code>// SLAVE &amp; CACHING NAME SERVER for EXAMPLE, INC.
+// maintained by: me myself alone
+// CHANGELOG:
+// 1. 9 july 2003 - did something
+// 2. 16 july 2003 - did something else
+// 3. 23 july 2003 - did something more
+//
+options {
+  directory &quot;/var/named&quot;;
+  // version statement - inhibited for security
+  // (avoids hacking any known weaknesses)  
+  version &quot;not currently available&quot;;
+  // allows notifies only from master
+  allow-notify {192.168.0.1};
+  // disables all zone transfer requests
+  allow-transfer{&quot;none&quot;};
+  // Closed DNS - permits only local IPs to issue recursive queries 
+  // remove if an Open DNS required to support all users 
+  // or add additional ranges 
+  allow-recursion {192.168.3.0/24;};
+};
+//
+// log to /var/log//named/example.log all events 
+// from info UP in severity (no debug)
+// defaults to use 3 files in rotation
+// BIND 8.x logging MUST COME FIRST in this file
+// BIND 9.x parses the whole file before using the log
+// failure messages up to this point are in (syslog)
+// typically /var/log/messages
+//
+  logging{
+  channel example_log{
+  file &quot;/var/log/named/example.log&quot; versions 3 size 2m;
+  severity info;
+  print-severity yes;
+  print-time yes;
+  print-category yes;
+ };
+ category default{
+  example_log;
+ };
+};
+// required zone for recursive queries
+zone &quot;.&quot; {
+  type hint;
+  file &quot;root.servers&quot;;
+};
+// see notes below
+zone &quot;example.com&quot; in{
+  type slave;
+  file &quot;slave/slave.example.com&quot;;
+  masters {192.168.0.1;};
+};
+// required local host domain
+zone &quot;localhost&quot; in{
+  type master;
+  file &quot;pri.localhost&quot;;
+  allow-update{none;};
+};
+// localhost reverse map
+zone &quot;0.0.127.in-addr.arpa&quot; in{
+  type master;
+  file &quot;localhost.rev&quot;;
+  allow-update{none;};
+};
+// reverse map for class C 192.168.0.0 (see notes)
+zone &quot;0.168.192.IN-ADDR.ARPA&quot; IN {
+  type slave;
+  file &quot;sec.192.168.0.rev&quot;;
+  masters {192.168.0.1;};
+};
+</code></pre><p><strong>Notes:</strong></p><ol>
+<li>The slave zone file 'slave/slave.example.com' is optional and allows storage of the current records - minimising load when named is restarted. To create this file initially just open and save an empty file. BIND will complain the first time it loads but not thereafter.</li>
+<li>The reverse map for the network (zone 0.168.192.IN-ADDR.ARPA) is defined as a slave for administrative convenience - you need to maintain only one copy - but it could be defined as a 'master' with a standard reverse map format.</li>
+<li>A single 'masters' IP address is used specifying ns1.example.com.</li>
+</ol><p><a href="#contents"><img alt="up icon" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h2 id="6-4-caching-only-dns-server" class="reveal"><span class="l-en">6.4 Caching Only DNS Server</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The functionality of the <a href="../ch4/index.html#caching">Caching Only name server was previously described</a>.</p></div></div></div>
+<h4 id="caching-only-name-server-configuration" class="reveal"><span class="l-en">Caching Only Name Server Configuration</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The BIND DNS configuration provides the following functionality:</p><ol>
+<li>The name server is not a 'master' or 'slave' for any domain</li>
+<li>provides 'caching' services for all domains</li>
+<li>provides query services to local resolvers only (a closed DNS - note in configuration file shows how to Open the server if required)</li>
+</ol><p>The BIND 'named.conf' is as follows (click to look at any file):</p><pre><code>// CACHING NAME SERVER for EXAMPLE, INC.
+// maintained by: me myself alone
+// CHANGELOG:
+// 1. 9 july 2003 - did something
+// 2. 16 july 2003 - did something else
+// 3. 23 july 2003 - did something more
+//
+options {
+  directory &quot;/var/named&quot;;
+  // version statement - inhibited for security
+  // (avoids hacking any known weaknesses)  
+  version &quot;not currently available&quot;;
+  // disables all zone transfer requests
+  allow-transfer{&quot;none&quot;;};
+  // Closed DNS - permits only local IPs to issue queries 
+  // remove if an Open DNS required to support all users 
+  // or add additional IP ranges 
+  // in this case either allow-query or allow-recursion can be used
+  allow-query {192.168.3.0/24;};
+};
+//
+// log to /var/log/example.log all events 
+// from info UP in severity (no debug)
+// defaults to use 3 files in rotation
+// BIND 8.x logging MUST COME FIRST in this file
+// BIND 9.x parses the whole file before using the log
+// failure messages up to this point are in (syslog)
+// typically /var/log/messages
+//
+  logging{
+  channel example_log{
+   file &quot;/var/log/named/example.log&quot; versions 3 size 2m;
+   severity info;
+   print-severity yes;
+   print-time yes;
+   print-category yes;
+ };
+ category default{
+  example_log;
+ };
+};
+// required zone for recursive queries
+zone &quot;.&quot; {
+  type hint;
+  file &quot;root.servers&quot;;
+};
+// required local host domain
+zone &quot;localhost&quot; in{
+  type master;
+  file &quot;master.localhost&quot;;
+  allow-update{none;};
+};
+// localhost reverse map
+zone &quot;0.0.127.in-addr.arpa&quot; in{
+  type master;
+  file &quot;localhost.rev&quot;;
+  allow-update{none;};
+};
+</code></pre><p><strong>Notes:</strong></p><ol>
+<li>The Caching only name server contains no zones (other than 'localhost') with 'master' or 'slave' types.</li>
+<li>The reverse map zone has been omitted since it assumed that an external body (ISP etc) has the master domain DNS and is therefore also responsible for the reverse map. It could be added if required for local operational reasons.</li>
+</ol><p><a href="#contents"><img alt="up icon" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h2 id="6-5-forwarding-a-k-a-proxy-client-remote-dns-server" class="reveal"><span class="l-en">6.5 Forwarding (a.k.a. Proxy, Client, Remote) DNS Server</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The functionality of the <a href="../ch4/index.html#forwarding">Forwarding name server was previously described</a>.</p></div></div></div>
+<h4 id="forwarding-name-server-configuration" class="reveal"><span class="l-en">Forwarding Name Server Configuration</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The BIND DNS configuration provides the following functionality:</p><ol>
+<li>The name server is not a 'master' or 'slave' for any domain</li>
+<li>provides 'caching' services for all domains</li>
+<li>forwards all queries to a remote DNS from all local resolvers (Global forwarding)</li>
+<li>limits query services to local resolvers only - this statement is designed to limit forwarding which both negates the effect of the forwarding server by increasing traffic loads and passes the bogus requests to the remote DNS potentially causing a DoS/DDos attack.</li>
+</ol><p>The BIND 'named.conf' is as follows (click to look at any file):</p><pre><code>// FORWARDING &amp; CACHING NAME SERVER for EXAMPLE, INC.
+// maintained by: me myself alone
+// CHANGELOG:
+// 1. 9 july 2003 - did something
+// 2. 16 july 2003 - did something else
+// 3. 23 july 2003 - did something more
+//
+options {
+  directory &quot;/var/named&quot;;
+  // version statement - inhibited for security
+  // (avoids hacking any known weaknesses)  
+  version &quot;not currently available&quot;;
+  forwarders {10.0.0.1; 10.0.0.2;};
+  forward only;
+  // disables all zone transfer requests
+  allow-transfer{&quot;none&quot;;};
+  // Closed DNS - permits only local IPs to issue queries 
+  // remove if an Open DNS required to support all users 
+  // or add additional IP ranges 
+  // in this case either allow-query or allow-recursion can be used
+  allow-query {192.168.3.0/24;};
+};
+// log to /var/log/example.log all events from
+// info UP in severity (no debug)
+// defaults to use 3 files in rotation
+// BIND 8.x logging MUST COME FIRST in this file
+// BIND 9.x parses the whole file before using the log
+// failure messages up to this point are in (syslog)
+// typically /var/log/messages
+logging{
+  channel example_log{
+   file &quot;/var/log/named/example.log&quot; versions 3;
+   severity info;
+   print-severity yes;
+   print-time yes;
+   print-category yes;
+ };
+ category default{
+  example_log;
+ };
+};
+// required local host domain
+zone &quot;localhost&quot; in{
+  type master;
+  file &quot;pri.localhost&quot;;
+  allow-update{none;};
+};
+// localhost reverse map
+zone &quot;0.0.127.in-addr.arpa&quot; in{
+  type master;
+  file &quot;localhost.rev&quot;;
+  allow-update{none;};
+};
+</code></pre><p><strong>Notes:</strong></p><ol>
+<li>The Forwarding name server typically contains no zones (other than 'localhost') with 'master' or 'slave' types.</li>
+<li>The reverse map zone has been omitted since it assumed that an external body (ISP etc) has the master domain DNS and is therefore also responsible for the reverse map. It could be added if required for local operational reasons.</li>
+<li>The <a href="../ch7/queries.html#forward">forward option</a> must be used in conjunction with a <a href="../ch7/queries.html#forwarders">forwarders option</a>. The value 'only' will override 'recursive query' behaviour.</li>
+<li>Since all queries are forwarded the root servers zone ('type hint') can be omitted.</li>
+<li>Forwarding can be done on a zone basis in which case the values defined override the global options.</li>
+</ol><p><a href="#contents"><img alt="up icon" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h2 id="6-6-stealth-a-k-a-split-or-dmz-dns-server" class="reveal"><span class="l-en">6.6 Stealth (a.k.a. Split or DMZ) DNS Server</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The functionality of the <a href="../ch4/index.html#stealth">Stealth name server was previously described</a>. The following diagram illustrates the conceptual view of a Stealth (a.k.a. Split) DNS server system.</p><p><img alt="Split (Stealth) Server configuration" src="../ch4/stealth_typical.png"></p><p><strong>Figure 6.1 Split/Stealth Server configuration</strong></p><p>The key issue in a 'Stealth' (a.k.a. Split) DNS system is that there is a clear line of demarcation between the 'Internal' Stealth server(s) and the 'External' or Public DNS servers(s). The primary difference in configuration is the 'Stealth' Servers will provide a comprehensive set of services to internal users to include caching and recursive queries and would be configured <a href="#master">as a typical Master</a> DNS, while the External server may provide limited services and would typically be <a href="#authoritative">configured as an Authoritative Only</a> DNS server.</p><p>There are two critical points:</p><ol>
+<li>The zone file for the 'Stealth' server <a href="mydomain.html">will contain both public and private hosts</a>, whereas the 'Public' server's master zone file <a href="mydomain_external.html">will contain only public hosts</a>.</li>
+<li>To preserve the 'Stealth' nature it is vital that the PUBLIC DNS configuration does not include options such as 'master', 'allow-notify','allow-transfer', etc. with references to the IP of the 'Stealth' server. If the Stealth servers IP where to appear in the Public DNS server and its file system were to be compromised the attacker could gain more knowledge about the organisation - they can penetrated the 'veil of privacy' by simply inspecting the 'named.conf file.</li>
+</ol><p>There are a number of articles which suggest that the <a href="../ch7/view.html">view statement</a> may be used to provide similar functionality using a single server. This does not address the problem of the DNS host system being compromised and by simple 'named.conf' file inspection additional data about the organisation being discovered. In a secure environment 'view' does not provide a 'Stealth DNS' solution if there is any possibility that a filesystem compromise can happen.</p><p><a href="#contents"><img alt="up icon" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h2 id="6-7-authoritative-only-dns-server" class="reveal"><span class="l-en">6.7 Authoritative Only DNS Server</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The functionality of the <a href="../ch4/index.html#authoritative">Authoritative name server was previously described</a>. If security is not the primary requirement then the <a href="../ch7/view.html">view statement</a> may be used to provide 'Authoritative only' services to external users and more comprehensive services to internal users.</p><p>The configuration examples shown for <strong>authoritative only</strong> DNS servers all show the zones as being <em>type master;</em>. Thus if two (or more) DNS servers are being used the master zone files would have to be made available separately to all the servers by an out-of-band process (using, say, SFTP). In general this is the safest configuration. In situations where the zone files are highly dynamic, practical considerations may require that one or all of the zones be slaved from a single source. Zone transfer operations use TCP and are thus vulnerable to a new set of security and DoS threats. Avoid this configuration if possible, if not, as minimum secure the transfers with <em>allow-transfer</em> statements in the master zone clause and it may be worth considering use of TSIG to authenticate zone transfers.</p><p>An example configuration <a href="#view">is shown below</a>.</p></div></div></div>
+<h4 id="authoritative-only-name-server-configuration" class="reveal"><span class="l-en">Authoritative Only Name Server Configuration</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The BIND DNS configuration provides the following functionality:</p><ol>
+<li>'master' DNS for example.com</li>
+<li>does NOT provide 'caching' services for any other domains</li>
+<li>does NOT provide recursive query services for all resolvers (Iterative only)</li>
+<li>optimised for maximum performance</li>
+</ol><p>The BIND 'named.conf' is as follows (click to look at any file):</p><pre><code>// AUTHORITATIVE ONLY NAME SERVER for EXAMPLE, INC.
+// maintained by: me myself alone
+// CHANGELOG:
+// 1. 9 july 2003 - did something
+// 2. 16 july 2003 - did something else
+// 3. 23 july 2003 - did something more
+//
+options {
+  directory &quot;/var/named&quot;;
+  // version statement - inhibited for security
+  // (avoids hacking any known weaknesses)  
+  version &quot;not currently available&quot;;
+  // disable all recursion - authoritative only
+    recursion no;
+  // disables all zone transfer requests in this case 
+  // for performance not security reasons
+  allow-transfer{none;};
+};
+//
+// log to /var/log/example.log all events
+// from info UP in severity (no debug)
+// defaults to use 3 files in rotation
+// BIND 8.x logging MUST COME FIRST in this file
+// BIND 9.x parses the whole file before using the log
+// failure messages up to this point are in (syslog)
+// typically /var/log/messages
+//
+  logging{
+  channel example_log{
+   file &quot;/var/log/named/example.log&quot; versions 3 size 2m;
+   severity info;
+   print-severity yes;
+   print-time yes;
+   print-category yes;
+ };
+ category default{
+  example_log;
+ };
+};
+zone &quot;example.com&quot; in{
+  type master;
+  file &quot;master/master.example.com&quot;;
+};
+// reverse map for class C 192.168.0.0
+zone &quot;0.168.192.IN-ADDR.ARPA&quot; in{
+  type master;
+  file &quot;192.168.0.rev&quot;;
+};
+// required local host domain
+zone &quot;localhost&quot; in{
+  type master;
+  file &quot;master.localhost&quot;;
+  allow-update{none;};
+};
+// localhost reverse map
+zone &quot;0.0.127.in-addr.arpa&quot; in{
+  type master;
+  file &quot;localhost.rev&quot;;
+  allow-update{none;};
+};
+</code></pre><p><strong>Notes:</strong></p><ol>
+<li>The reverse mapping zone (zone "0.168.192.IN-ADDR.ARPA" ) was originally omitted from this server - given the use of reverse look-up by anti-spam systems we have restored the reverse look-up zone. It would - in a perfect world without spam - typically not be present on a performance oriented server.</li>
+</ol><p>BIND provides three more parameters to control caching, <a href="../ch7/queries.html#max-cache-size">max-cache-size</a> and <a href="../ch7/queries.html#max-cache-ttl">max-cache-ttl</a> neither of which will have much effect on performance in the above case and <a href="../ch7/queries.html#allow-recursion">allow-recursion</a> which uses a list of hosts that are permitted to use recursion (all others are not) - a kind of poor man's 'view'.</p><p><a href="#contents"><img alt="up icon" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h2 id="6-8-view-based-authoritative-only-dns-server" class="reveal"><span class="l-en">6.8 View based Authoritative Only DNS Server</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The functionality of the <a href="../ch4/index.html#authoritative">Authoritative name server was previously described</a>. If security is not the primary requirement then the <a href="../ch7/view.html">view clause</a> may be used to provide 'Authoritative only' services to external users and more comprehensive services to internal users.</p></div></div></div>
+<h4 id="view-based-authoritative-only-name-server-configuration" class="reveal"><span class="l-en">View based Authoritative Only Name Server Configuration</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The BIND DNS configuration provides the following functionality:</p><ol>
+<li>'master' DNS for example.com</li>
+<li>does NOT provide 'caching' services for any external users</li>
+<li>does NOT provide recursive query services for any external resolvers (Iterative only)</li>
+<li>provides 'caching' services for internal users</li>
+<li>provides recursive query services for internal users</li>
+</ol><p>The BIND 'named.conf' is as follows (click to look at any file):</p><pre><code>// VIEW BASED AUTHORITATIVE ONLY NAME SERVER for EXAMPLE, INC.
+// maintained by: me myself alone
+// CHANGELOG:
+// 1. 9 july 2003 - did something
+// 2. 16 july 2003 - did something else
+// 3. 23 july 2003 - did something more
+//
+// global options
+options {
+  directory &quot;/var/named&quot;;
+  // version statement - inhibited for security
+  // (avoids hacking any known weaknesses)  
+  version &quot;not currently available&quot;;
+};
+//
+// log to /var/log/example.log all events
+// from info UP in severity (no debug)
+// defaults to use 3 files in rotation
+// BIND 8.x logging MUST COME FIRST in this file
+// BIND 9.x parses the whole file before using the log
+// failure messages up to this point are in (syslog)
+// typically /var/log/messages
+//
+  logging{
+  channel example_log{
+   file &quot;/var/log/named/example.log&quot; versions 3 size 2m;
+   severity info;
+   print-severity yes;
+   print-time yes;
+   print-category yes;
+ };
+ category default{
+  example_log;
+ };
+};
+// provide recursive queries and caching for internal users
+view &quot;goodguys&quot; {
+ match-clients { 192.168.0.0/24; }; // our network
+  recursion yes;
+  // required zone for recursive queries
+  zone &quot;.&quot; {
+   type hint;
+   file &quot;root.servers&quot;;
+  };
+  zone &quot;example.com&quot; {
+   type master;
+   // private zone file including local hosts
+   file &quot;view/master.example.com.internal&quot;;
+  };
+  // required local host domain
+  zone &quot;localhost&quot; in{
+   type master;
+   file &quot;master.localhost&quot;;
+   allow-update{none;};
+  };
+  // localhost reverse map
+  zone &quot;0.0.127.in-addr.arpa&quot; in{
+   type master;
+   file &quot;localhost.rev&quot;;
+   allow-update{none;};
+  };
+}; // end view
+
+// external hosts view
+view &quot;badguys&quot; {
+ match-clients {&quot;any&quot;; }; // all other hosts
+  // recursion not supported
+  recursion no;
+ zone &quot;example.com&quot; {
+   type master;
+     // only public hosts
+   file &quot;view/master.example.com.external&quot;;
+  };
+}; // end view
+</code></pre><p><strong>Notes:</strong></p><ol>
+<li>All the required zones must be declared in each view.</li>
+<li>The 'goodguys' view contains the root.servers, 'localhost' and reverse mapping file.</li>
+<li>The 'badguys' view contains only the required zone files for which we will answer authoritatively.</li>
+<li>The 'badguys' view may contain an edited version of the reverse map file.</li>
+</ol><p><strong>Slave DNS Servers with View Clause</strong> When using Slave servers with view clauses it is important to recall that, even when NOTIFY is used, the Slave always initiates the zone tranfer operation using an INCOMING DNS operation (TCP on Port 53 normally). To ensure the correct domain is transferred the match-clients and/or match-destinations statements associated with the views must ensure that the requesting Slave server's IP is directed to the view containing the zone file that should be tranferred.</p><p><a href="#contents"><img alt="up icon" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h2 id="6-9-split-horizon-using-view-clause" class="reveal"><span class="l-en">6.9 Split Horizon using view clause</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The functionality of the <a href="../ch4/index.html#split">Split Horizon DNS was previously described</a>. The <a href="../ch7/view.html">view clause</a> may be used to return different IP addresses to provide, say, geographically dispersed users with minimum access latency or even a level of load-balancing if you understand the service source-ip access profile (in this case the source-ip ranges in the example would be based on some analysis of incoming traffic not just geographic location).</p></div></div></div>
+<h4 id="view-based-split-horizon" class="reveal"><span class="l-en">View based Split Horizon</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The BIND DNS configuration provides the following functionality:</p><ol>
+<li>Assume we want geographic users to get the lowest possible latency from a web service with a name of www.example.com</li>
+<li>Assume we have a single worldwide email server called mail.example.com</li>
+<li>Assume addresses 172.16.x.x originate in Mordor and we want them to be serviced by a local web server (172.16.1.1) we have installed in that land.</li>
+<li>Assume addresses 172.15.x.x and 172.14.x.x originate in Gondor and we want them to be serviced by a local web server (17.15.1.1) we have installed in that land.</li>
+<li>All other IP originations will default to a www.example.com at 192.168.1.2 (essentially the else condition)</li>
+<li>For simplicity we assume an authoritative only server is being configured.</li>
+</ol><p>The BIND 'named.conf' is as follows (click to look at any file):</p><pre><code>// VIEW BASED GEOGRAPHIC DNS SERVER for EXAMPLE, INC.
+// maintained by: me myself alone
+// CHANGELOG:
+// 1. 9 july 2009 - did something
+// 2. 16 july 2009 - did something else
+// 3. 23 july 2009 - did something more
+//
+// global options
+options {
+  directory &quot;/var/named&quot;;
+  // version statement - inhibited for security
+  // (avoids hacking any known weaknesses)  
+  version &quot;Name is Bind, James Bind&quot;;
+  // authors note: No idea who came up with the clever text but if you email 
+  // we'd be more than happy to credit it you - you deserve it
+  allow-update{none;};  // defaulted if not present
+  recursion no;         // authoritative only
+};
+//
+// log to /var/log/example.log all events
+// from info UP in severity (no debug)
+// defaults to use 3 files in rotation
+// BIND 9.x parses the whole file before using the log
+// failure messages up to this point are in (syslog)
+// typically /var/log/messages
+//
+  logging{
+  channel example_log{
+   file &quot;/var/log/named/example.log&quot; versions 3 size 2m;
+   severity info;
+   print-severity yes;
+   print-time yes;
+   print-category yes;
+ };
+ category default{
+  example_log;
+ };
+};
+// map service to geographic origination
+view &quot;gondor&quot; {
+ match-clients { 172.15/16; 172.14/16; }; // originate in gondor
+  zone &quot;example.com&quot; {
+   type master;
+   // zone file will return www.example.com = 172.15.1.1
+   file &quot;view/master.example.com.gondor&quot;;
+  };
+}; // end view
+
+view &quot;mordor&quot; {
+ match-clients { 172.16/16; }; // originate in mordor
+  zone &quot;example.com&quot; {
+   type master;
+   // zone file will return www.example.com = 172.16.1.1
+   file &quot;view/master.example.com.mordor&quot;;
+  };
+}; // end view
+
+// default for everything else lies in a default view
+view &quot;default&quot;
+ match-clients { &quot;any&quot;; }; // must be in the last block
+ zone &quot;example.com&quot; {
+   type master;
+   // zone file will return www.example.com with default (worldwide) IP
+   file &quot;view/master.example.com.default&quot;;
+  };
+};
+</code></pre><p><strong>Notes:</strong></p><ol>
+<li>All the required zones must be declared in each view.</li>
+<li>For simplicity of configuration an authoritative only server is assumed and therefore contains no root.servers, 'localhost' or reverse mapping files.</li>
+<li>The 'mordor' and 'gondor' view zone files map to a geographically local server in this case but this need not be true.</li>
+<li>The 'default' view must be the last one. It is essentially an 'else condition' since it will accept <strong>any</strong> IP address not accepted by the previous views.</li>
+<li>The configuration uses the only the <a href="../ch7/view.html#match-clients">match-clients</a> statement. Two other statements, <a href="../ch7/view.html#match-destination">match-destination</a> and <a href="../ch7/view.html#match-recursive-only">match-recursive-only</a>, neither of which is applicable in the example, may also be used to select which view is used.</li>
+</ol><p><strong><groveling apology></strong> Previous versions of this sample showed the default zones outside the <strong>view</strong> clauses which worked successfully in the original tests. At some point BIND, in its infinite wisdom, removed this feature. The rule, since at least BIND 9.5, is - if there is any view clause then all zones must be in view clauses.<strong></groveling apology></strong></p><p><strong>Slave DNS Servers with View Clause</strong> When using a Slave server with view clauses it is important to recall that, even when NOTIFY is used, the Slave always initiates the zone tranfer operation using an INCOMING DNS operation (TCP on Port 53 normally). To ensure the correct domain is transferred the match-clients and/or match-destinations statements associated with the views must ensure that the requesting Slave server's IP is directed to the view containing the zone file that should be tranferred.</p><p><a href="#contents"><img alt="up icon" src="../../../images/go_up.gif"></a></p><hr></div></div></div>
+  </article>
+  <nav class="pn"><a class="prev" href="../ch5/win2k.html"><small>上一篇 Previous</small><span class="l-en">Chapter 5. Bind on Windows</span><span class="l-zh">Chapter 5. Bind on Windows</span></a><a class="next" href="../ch7/index.html"><small>下一篇 Next</small><span class="l-en">7. &#x27;named.conf&#x27; Configuration</span><span class="l-zh">7. &#x27;named.conf&#x27; Configuration</span></a></nav>
+  <footer class="foot">
+    <p>原著 © ZyTrax, Inc.《DNS for Rocket Scientists》，以 <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 授权；本站据 Internet Archive 2026-04-10 快照恢复，中文翻译与批注为衍生作品，同样以 CC BY-NC 4.0 发布，仅供非商业学习。</p>
+  </footer>
+</main>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" hidden><div class="sheet-grip"></div><div class="sheet-in" id="sheetIn"></div></div>
+<script src="../app.js" defer></script>
+</body>
+</html>

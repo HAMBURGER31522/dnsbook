@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="bi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 8. DNS Resource Records (RRs) — DNS for Rocket Scientists</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script>
+(function(){try{var d=document.documentElement,l=localStorage.getItem('dnsbook-lang'),t=localStorage.getItem('dnsbook-theme');
+if(l)d.dataset.lang=l;if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;
+if(localStorage.getItem('dnsbook-side')==='closed')d.dataset.side='closed';}catch(e){}})();
+</script>
+</head>
+<body data-page="en-only">
+<a class="skip" href="#main">跳到正文</a>
+<header class="bar">
+  <button class="bracket" id="tocBtn" aria-controls="side" aria-expanded="false"><span>[</span> 目录 <span>]</span></button>
+  <a class="brand" href="../index.html">DNS for Rocket Scientists</a>
+  <div class="ctl">
+    <div class="seg" id="langSeg" role="radiogroup" aria-label="语言">
+      <i class="pill" aria-hidden="true"></i>
+      <button role="radio" data-v="bi">对照</button><button role="radio" data-v="zh">中</button><button role="radio" data-v="en">EN</button>
+    </div>
+    <button class="theme" id="themeBtn" aria-label="切换深浅色"><span data-v="light">Light</span> | <span data-v="dark">Dark</span></button>
+  </div>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<nav class="side" id="side" aria-label="目录">
+  <ol class="toc"><li class="d0"><a href="../index.html"><span class="l-en">DNS for Rocket Scientists</span></a></li><li class="d0"><a href="../todo.html"><span class="l-en">DNS for Rocket Scientists - To Do</span></a></li><li class="d0"><a href="../changelog.html"><span class="l-en">DNS for Rocket Scientists - Change Log</span></a></li><li class="d0"><a href="../ch1/index.html"><span class="l-en">Chapter 1 BoilerPlate &amp; Terminology</span></a></li><li class="d0"><a href="../ch2/index.html"><span class="l-en">2. DNS Concepts</span></a></li><li class="d0"><a href="../ch3/index.html"><span class="l-en">3. DNS Reverse Mapping</span></a></li><li class="d0"><a href="../ch4/index.html"><span class="l-en">4. DNS Configuration Types</span></a></li><li class="d0"><a href="../ch5/index.html"><span class="l-en">Chapter 5. BIND (Berkeley Internet Name Domain)</span></a></li><li class="d1"><a href="../ch5/win2k.html"><span class="l-en">Chapter 5. Bind on Windows</span></a></li><li class="d0"><a href="../ch6/index.html"><span class="l-en">6. DNS Sample BIND Configurations</span></a></li><li class="d0"><a href="../ch7/index.html"><span class="l-en">7. &#x27;named.conf&#x27; Configuration</span></a></li><li class="d1"><a href="../ch7/queries.html"><span class="l-en">DNS BIND9 Query Statements</span></a></li><li class="d1"><a href="../ch7/xfer.html"><span class="l-en">DNS BIND Zone Transfers and Updates</span></a></li><li class="d1"><a href="../ch7/statements.html"><span class="l-en">7. List of Statements</span></a></li><li class="d1"><a href="../ch7/bind9_features.html"><span class="l-en">BIND9 - Features by Version</span></a></li><li class="d1"><a href="../ch7/acl.html"><span class="l-en">DNS BIND acl clause</span></a></li><li class="d1"><a href="../ch7/controls.html"><span class="l-en">DNS BIND controls clause</span></a></li><li class="d1"><a href="../ch7/include.html"><span class="l-en">DNS BIND &#x27;named.conf&#x27; include statement</span></a></li><li class="d1"><a href="../ch7/key.html"><span class="l-en">DNS BIND key Clause</span></a></li><li class="d1"><a href="../ch7/logging.html"><span class="l-en">DNS BIND9 logging Clause</span></a></li><li class="d1"><a href="../ch7/options.html"><span class="l-en">7. Options Clause</span></a></li><li class="d1"><a href="../ch7/server.html"><span class="l-en">DNS BIND Server Clause</span></a></li><li class="d1"><a href="../ch7/trusted_keys.html"><span class="l-en">ch7/trusted-keys.md</span></a></li><li class="d1"><a href="../ch7/view.html"><span class="l-en">DNS BIND view Clause</span></a></li><li class="d1"><a href="../ch7/zone.html"><span class="l-en">DNS BIND zone clause</span></a></li><li class="d1"><a href="../ch7/rpz.html"><span class="l-en">BIND9 - Response Policy Zone Configuration</span></a></li><li class="d0"><a href="index.html" aria-current="page"><span class="l-en">Chapter 8. DNS Resource Records (RRs)</span></a></li><li class="d1"><a href="include.html"><span class="l-en">$INCLUDE Directive</span></a></li><li class="d1"><a href="origin.html"><span class="l-en">Chapter 8 - $ORIGIN Directive</span></a></li><li class="d1"><a href="generate.html"><span class="l-en">$GENERATE Directive</span></a></li><li class="d1"><a href="a.html"><span class="l-en">IPv4 Address Record (A)</span></a></li><li class="d1"><a href="aaaa.html"><span class="l-en">IPv6 Address Record (AAAA)</span></a></li><li class="d1"><a href="cname.html"><span class="l-en">Canonical Name Record (CNAME)</span></a></li><li class="d1"><a href="dname.html"><span class="l-en">DNAME - Redirection in the DNS</span></a></li><li class="d1"><a href="hinfo.html"><span class="l-en">System Information Record (HINFO)</span></a></li><li class="d1"><a href="key.html"><span class="l-en">Public Key Record (KEY)</span></a></li><li class="d1"><a href="mx.html"><span class="l-en">Mail Exchange Record (MX)</span></a></li><li class="d1"><a href="naptr.html"><span class="l-en">Name Authority Pointer (NAPTR) RR</span></a></li><li class="d1"><a href="ns.html"><span class="l-en">Name Server Record (NS)</span></a></li><li class="d1"><a href="ptr.html"><span class="l-en">Pointer Record (PTR)</span></a></li><li class="d1"><a href="sig.html"><span class="l-en">Signature Record (SIG)</span></a></li><li class="d1"><a href="soa.html"><span class="l-en">Start of Authority Resource Record (SOA RR)</span></a></li><li class="d1"><a href="srv.html"><span class="l-en">Services Record (SRV)</span></a></li><li class="d1"><a href="txt.html"><span class="l-en">Text Record (TXT)</span></a></li><li class="d0"><a href="../ch9/index.html"><span class="l-en">Chapter 9. HOWTOs</span></a></li><li class="d1"><a href="../ch9/rr.html"><span class="l-en">HOWTO - Configure Load Balancing</span></a></li><li class="d1"><a href="../ch9/suppress.html"><span class="l-en">HOWTO support http://example.com</span></a></li><li class="d1"><a href="../ch9/subdomain.html"><span class="l-en">HOWTO - Configure Sub-domains (a.k.a subzones)</span></a></li><li class="d1"><a href="../ch9/delegate.html"><span class="l-en">HOWTO - Delegate a Sub-domain (a.k.a. subzone)</span></a></li><li class="d1"><a href="../ch9/mail.html"><span class="l-en">HOWTO - Configure Mail Servers fail-over</span></a></li><li class="d1"><a href="../ch9/serial.html"><span class="l-en">HOWTO Fix SOA RR serial numbers</span></a></li><li class="d1"><a href="../ch9/spf.html"><span class="l-en">HOWTO - Define an SPF Record</span></a></li><li class="d1"><a href="../ch9/dkim.html"><span class="l-en">HOWTO define DKIM/ADSP RRs</span></a></li><li class="d1"><a href="../ch9/dhcp.html"><span class="l-en">DNS - DDNS with DHCPv4 and DHCPv6</span></a></li><li class="d1"><a href="../ch9/dnsbl.html"><span class="l-en">DNSBL (DNS Black List)</span></a></li><li class="d1"><a href="../ch9/redirect.html"><span class="l-en">Chapter 9. HOWTO redirect zones</span></a></li><li class="d1"><a href="../ch9/rpz.html"><span class="l-en">BIND9 - Configuring a DNS firewall with RPZ</span></a></li><li class="d0"><a href="../ch10/index.html"><span class="l-en">Chapter 10. DNS Diagnostics and Tools</span></a></li><li class="d0"><a href="../ch13/index.html"><span class="l-en">Chapter 13. Security</span></a></li><li class="d0"><a href="../ch15/index.html"><span class="l-en">Chapter 15 DNS Messages</span></a></li><li class="d0"><a href="../appendices.html"><span class="l-en">Appendices</span></a></li><li class="d0"><a href="../apa/index.html"><span class="l-en">Appendix A: Notes, Tips and Explanations</span></a></li><li class="d1"><a href="../apa/ttl.html"><span class="l-en">Time-to-Live (TTL) Values</span></a></li><li class="d1"><a href="../apa/origin.html"><span class="l-en">$ORIGIN, @ and blank Substitution</span></a></li><li class="d1"><a href="../apa/dot.html"><span class="l-en">The DOT in a Zone File</span></a></li><li class="d1"><a href="../apa/zones.html"><span class="l-en">Zones and Zone files</span></a></li><li class="d1"><a href="../apa/query.html"><span class="l-en">DNS Queries</span></a></li><li class="d1"><a href="../apa/resolver.html"><span class="l-en">Resolvers</span></a></li><li class="d1"><a href="../apa/referral.html"><span class="l-en">DNS Referrals</span></a></li><li class="d1"><a href="../apa/resource.html"><span class="l-en">Resource Records</span></a></li><li class="d1"><a href="../apa/conf.html"><span class="l-en">BIND: named.conf file</span></a></li><li class="d1"><a href="../apa/classless.html"><span class="l-en">Classless Routing Overview</span></a></li><li class="d0"><a href="../apb.html"><span class="l-en">Appendix B:</span></a></li><li class="d0"><a href="../apc/index.html"><span class="l-en">Appendix C: DNS Resources</span></a></li><li class="d0"><a href="../apd/index.html"><span class="l-en">Appendix D: DNS and Relevant RFCs</span></a></li><li class="d0"><a href="../apb/index.html"><span class="l-en">Appendix B: Domains and Registration</span></a></li><li class="d0"><a href="../ch12/index.html"><span class="l-en">Chapter 12. BIND API(s)</span></a></li><li class="d0"><a href="../info/index.html"><span class="l-en">DNS Articles and Information</span></a></li></ol>
+</nav>
+<main id="main" class="main">
+  <article class="doc">
+    <h1 class="title"><span class="l-en">Chapter 8. DNS Resource Records (RRs)</span></h1>
+    <div class="unit reveal"><div class="src"><div class="l-en"><p>DNS resource records (RRs) describe the characteristics of a zone (or domain) and have a <a href="../ch15/index.html#rr-format">binary or wire-format</a>, which is used in queries and responses, and a text format used in zone files and which is described in this chapter.</p></div></div></div>
+<h2 id="contents" class="reveal"><span class="l-en">Contents</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><ol>
+<li><a href="#zone">Zone File Format</a></li>
+<li><a href="#directives">Zone File Directives ($ORIGIN, $TTL, $GENERATE)</a></li>
+<li><a href="#generic">DNS Generic Record Formats</a></li>
+<li><a href="#types">Resource Record (RR) Types</a></li>
+</ol></div></div></div>
+<h2 id="zone-file-format" class="reveal"><span class="l-en">Zone File Format</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>A DNS zone file is constructed using <a href="#types">Resource Records (RRs)</a> and <a href="#directives">Directives</a>. The text representation of these records are stored in zone files.</p></div></div></div>
+<h4 id="zone-file-example" class="reveal"><span class="l-en">Zone file example</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code>; zone file for example.com
+$TTL 2d    ; 172800 secs default TTL for zone
+$ORIGIN example.com.
+@             IN      SOA   ns1.example.com. hostmaster.example.com. (
+                        2003080800 ; se = serial number
+                        12h        ; ref = refresh
+                        15m        ; ret = update retry
+                        3w         ; ex = expiry
+                        3h         ; min = minimum
+                        )
+              IN      NS      ns1.example.com.
+              IN      MX  10  mail.example.net.
+joe           IN      A       192.168.254.3
+www           IN      CNAME   joe 
+</code></pre><p>The above example shows a very simple but fairly normal zone file. The following notes apply to zone files:</p><ol>
+<li>Zone files consist of Comments, Directives and Resource Records</li>
+<li>Comments start with ';' (semicolon) and are assumed to continue to the end of the line. Comments can occupy a whole line or part of a line as shown in the above example.</li>
+<li>Directives start with '$' and are standardized - <a href="origin.html">$ORIGIN</a> and <a href="include.html">$INCLUDE</a> (defined in RFC 1035) and <a href="../apa/ttl.html">$TTL</a> (defined in RFC 2308). BIND additionally provides the non-standard <a href="generate.html">$GENERATE</a> directive.</li>
+<li>There are a number of Resource Record (RR) types defined in RFC 1035 and augmented by subsequent RFCs.</li>
+<li>The $TTL directive should be present and appear before the first RR (RFC 2308 implemented in BIND 9).</li>
+<li>The first Resource Record must be the SOA (Start of Authority) record. The generic format is described below.</li>
+</ol><p><a href="#contents"><img alt="up icon" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h3 id="dns-generic-record-format" class="reveal"><span class="l-en">DNS Generic Record Format</span></h3>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>Resource Records have two representations. A textual format described in this chapter and a binary or <em>wire-format</em> described in <a href="../ch15/index.html">Chapter 15</a>.</p><p>The textual format has the following generic form:</p><pre><code>owner-name  ttl  class  type  type-specific-data
+</code></pre><p>Where:</p><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>owner-name</td>
+<td>The owner-name (or label) of the node in the zone file to which this record belongs. Sometimes referred to as the left-hand name to differentiate it from any name that may appear in the type-specific-data (such as for NS or MX RRs) which is sometimes, surprisingly, called the right-hand name or the target-name. The owner-name field may also take one of the following values:  <code>@ ; replace with the current value of $ORIGIN   ; blank/space or tab in which case the last ; owner-name used or the value of $ORIGIN  ; (or its default value) is substituted</code></td>
+</tr>
+<tr>
+<td>ttl</td>
+<td>32 bit value. The Time to Live in seconds (range is 1 to 2147483647) and indicates how long the RR may be cached. The value zero indicates the data should not be cached.</td>
+</tr>
+<tr>
+<td>class</td>
+<td>A 16 bit value which defines the protocol family or an instance of the protocol. The normal value is IN = Internet protocol (other values are HS and CH both historic MIT protocols).</td>
+</tr>
+<tr>
+<td><a href="#types">types</a></td>
+<td>The resource record type which determines the value(s) of the <em>type-specific-data</em> field. Type takes one of the values below.</td>
+</tr>
+<tr>
+<td>type-specific-data</td>
+<td>Data content of each record is defined by the <em>type</em> and <em>class</em> values.</td>
+</tr>
+</tbody>
+</table><p>The generic binary or wire-format is:</p><pre><code>name  ttl class type rdlen rdata
+</code></pre><p>The binary format is described in <a href="../ch15/index.html#answer">chapter 15 RR format</a></p><p><a href="#contents"><img alt="up icon" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h2 id="dns-resource-record-rr-types" class="reveal"><span class="l-en">DNS Resource Record (RR) Types</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>This is an incomplete list but does consist of the main RR types used in forward and reverse map zone together with links to other RR types that are useful, fun, complex or have interesting names. A full list of DNS Resource Record (RR) types may be obtained from <a href="http://www.iana.org/assignments/dns-parameters">IANA DNS Parameters</a>.</p><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>RR</strong></td>
+<td><strong>Value</strong></td>
+<td><strong>RFC</strong></td>
+<td><strong>Description</strong></td>
+</tr>
+<tr>
+<td><a href="a.html">A</a></td>
+<td>1</td>
+<td><a href="../apd/rfc1035.txt">RFC 1035</a></td>
+<td>IPv4 Address record. An IPv4 address for a host.</td>
+</tr>
+<tr>
+<td><a href="aaaa.html">AAAA</a></td>
+<td>28</td>
+<td><a href="../apd/rfc3596.txt">RFC 3596</a></td>
+<td>IPv6 Address record. An IPv6 address for a host. Current IETF recommendation for IPv6 forward-mapped zones.</td>
+</tr>
+<tr>
+<td>A6</td>
+<td>38</td>
+<td><a href="../apd/rfc6563.txt">RFC 6563</a></td>
+<td>Obsolete. AAAA is the recommended IPv6 address record. Historical status.</td>
+</tr>
+<tr>
+<td>AFSDB</td>
+<td>18</td>
+<td><a href="../apd/rfc1183.txt">RFC 1183</a></td>
+<td>Location of AFS servers. Experimental - special apps only.</td>
+</tr>
+<tr>
+<td><a href="cname.html">CNAME</a></td>
+<td>5</td>
+<td><a href="../apd/rfc1035.txt">RFC 1035</a></td>
+<td>Canonical Name. An alias name for a host. Causes redirection for a single RR at the owner-name.</td>
+</tr>
+<tr>
+<td><a href="dname.html">DNAME</a></td>
+<td>39</td>
+<td><a href="../apd/rfc6672.txt">RFC 6672</a></td>
+<td>Redirection in DNS. Like CNAME but affects all RRs below the address space of owner-name.</td>
+</tr>
+<tr>
+<td><a href="dnskey.html">DNSKEY</a></td>
+<td>48</td>
+<td><a href="../apd/rfc4034.txt">RFC 4034</a></td>
+<td>DNSSEC. DNS public key RR.</td>
+</tr>
+<tr>
+<td><a href="ds.html">DS</a></td>
+<td>43</td>
+<td><a href="../apd/rfc4034.txt">RFC 4034</a></td>
+<td>DNSSEC. Delegated Signer RR.</td>
+</tr>
+<tr>
+<td><a href="eui.html">EUI48</a></td>
+<td>108</td>
+<td><a href="../apd/rfc7043.txt">RFC 7043</a></td>
+<td>Method of storing EUI (Extended Unique Identifier) 48-bit addresses in the DNS. EUI-48 addresses are used by IEEE defined networks such as Ethernet, Bluetooth and many others. Due to security concerns (discovery of local configuration details that may be used to mount DDoS attacks) it is recommended that EUI48 address are stored only in private namespace DNS. Supported from BIND 9.10+.</td>
+</tr>
+<tr>
+<td><a href="eui.html">EUI64</a></td>
+<td>109</td>
+<td><a href="../apd/rfc7043.txt">RFC 7043</a></td>
+<td>Method of storing EUI (Extended Unique Identifier) 64-bit addresses in the DNS. EUI-64 addresses are used by IEEE defined networks such as Firewire, 802.15 (WPAN) and others. It is also used by IPv6 as the low order 64 bits of the address in stateless configurations. Due to security concerns (discovery of local configuration details that may be used to mount DDoS attacks) it is recommended that EUI64 address are stored only in private namespace DNS. Supported from BIND 9.10+.</td>
+</tr>
+<tr>
+<td><a href="hinfo.html">HINFO</a></td>
+<td>13</td>
+<td><a href="../apd/rfc1035.txt">RFC 1035</a></td>
+<td>Host Information - optional text data about a host.</td>
+</tr>
+<tr>
+<td>ISDN</td>
+<td>20</td>
+<td><a href="../apd/rfc1183.txt">RFC 1183</a></td>
+<td>ISDN address. Experimental = special applications only.</td>
+</tr>
+<tr>
+<td><a href="key.html">KEY</a></td>
+<td>25</td>
+<td><a href="../apd/rfc2535.txt">RFC 2535</a></td>
+<td>Public key associated with a DNS name.</td>
+</tr>
+<tr>
+<td>LOC</td>
+<td>29</td>
+<td><a href="../apd/rfc1876.txt">RFC 1876</a></td>
+<td>Stores GPS data. Experimental - security considerations have mitigated usage.</td>
+</tr>
+<tr>
+<td><a href="mx.html">MX</a></td>
+<td>15</td>
+<td><a href="../apd/rfc1035.txt">RFC 1035</a></td>
+<td>Mail Exchanger. A preference value and the host name for a mail server/exchanger that will service this zone. RFC 974 defines valid names.</td>
+</tr>
+<tr>
+<td><a href="naptr.html">NAPTR</a></td>
+<td>35</td>
+<td><a href="../apd/rfc3403.txt">RFC 3403</a></td>
+<td>Naming Authority Pointer Record. Gross misnomer. General purpose definition of rule set to be used by applications for Dynamic Delegation Discovery System (DDDS), for example, VoIP or ENUM. Complex but interesting RR.</td>
+</tr>
+<tr>
+<td><a href="ns.html">NS</a></td>
+<td>2</td>
+<td><a href="../apd/rfc1035.txt">RFC 1035</a></td>
+<td>Name Server. Defines the authoritative name server(s) for the domain (defined by the SOA record) or the subdomain.</td>
+</tr>
+<tr>
+<td><a href="nsec.html">NSEC</a></td>
+<td>47</td>
+<td><a href="../apd/rfc4034.txt">RFC 4034</a></td>
+<td>DNSSEC. Next Secure record. Ssed to provide proof of non-existence of a name.</td>
+</tr>
+<tr>
+<td>NXT</td>
+<td>30</td>
+<td></td>
+<td>DNSSEC Next Domain record type. Obsolete use NSEC.</td>
+</tr>
+<tr>
+<td><a href="ptr.html">PTR</a></td>
+<td>12</td>
+<td><a href="../apd/rfc1035.txt">RFC 1035</a></td>
+<td>IP address (IPv4 or IPv6) to host. Used in <a href="../ch3/index.html">reverse maps</a>.</td>
+</tr>
+<tr>
+<td>RP</td>
+<td>17</td>
+<td><a href="../apd/rfc1183.txt">RFC 1183</a></td>
+<td>Information about responsible person. Experimental - special apps only.</td>
+</tr>
+<tr>
+<td><a href="rrsig.html">RRSIG</a></td>
+<td>46</td>
+<td><a href="../apd/rfc4034.txt">RFC 4034</a></td>
+<td>DNSSEC. Signed RRset.</td>
+</tr>
+<tr>
+<td>RT</td>
+<td>21</td>
+<td><a href="../apd/rfc1183.txt">RFC 1183</a></td>
+<td>Through-route binding. Experimental - special apps only.</td>
+</tr>
+<tr>
+<td>SIG</td>
+<td>24</td>
+<td><a href="../apd/rfc2535.txt">RFC 2535</a></td>
+<td>DNSSEC. Obsolete use RRSIG. SIG(0) is synthesised as a special meta RR in DDNS and zone transfer security.</td>
+</tr>
+<tr>
+<td><a href="soa.html">SOA</a></td>
+<td>6</td>
+<td><a href="../apd/rfc1035.txt">RFC 1035</a></td>
+<td>Start of Authority. Defines the zone name, an e-mail contact and various time and refresh values applicable to the zone.</td>
+</tr>
+<tr>
+<td><a href="../ch9/spf.html">SPF</a></td>
+<td>99</td>
+<td><a href="../apd/rfc4408.txt">RFC 4408</a></td>
+<td>The Sender Policy Framework (v1). <a href="../apd/rfc7208.txt">RFC 7208</a> deprecated the use of the SPF RR. The <a href="txt.html">TXT RR</a> is now the only method used to define an <a href="../ch9/spf.html">SPF</a> configuration.</td>
+</tr>
+<tr>
+<td><a href="srv.html">SRV</a></td>
+<td>33</td>
+<td><a href="../apd/rfc2782.txt">RFC 2872</a></td>
+<td>Defines services available in the zone, for example, ldap, http, sip etc.. Allows for discovery of domain servers providing specific services.</td>
+</tr>
+<tr>
+<td><a href="txt.html">TXT</a></td>
+<td>16</td>
+<td><a href="../apd/rfc1035.txt">RFC 1035</a></td>
+<td>Text information associated with a name. An <a href="../ch9/spf.html">SPF record should be defined using a TXT record</a>. DKIM (<a href="../apd/rfc4871.txt">RFC 4871</a> also makes use of the TXT RR for authenticaing email. Related: <a href="../ch9/dkim.html">How to define DKIM/ADSP RRs</a>.</td>
+</tr>
+<tr>
+<td><a href="uri.html">URI</a></td>
+<td>256</td>
+<td><a href="../apd/rfc7553.txt">RFC 7553</a></td>
+<td>An alternative to the SRV record whereby the full URI string is returned for the required service. Unlike the <a href="srv.html">SRV</a> RR where the final URI string must be assembled from a mixture of search and result strings.</td>
+</tr>
+<tr>
+<td>WKS</td>
+<td>11</td>
+<td><a href="../apd/rfc1035.txt">RFC 1035</a></td>
+<td>Well Known Services. Deprecated in favour of <a href="srv.html">SRV</a>.</td>
+</tr>
+<tr>
+<td>X25</td>
+<td>19</td>
+<td><a href="../apd/rfc1183.txt">RFC 1183</a></td>
+<td>X.25 address. Experimental - special apps only.</td>
+</tr>
+</tbody>
+</table><p><strong>Value</strong> is the decimal value of the RR type in binary or wire-format.</p></div></div></div>
+<h2 id="dns-zone-file-directives" class="reveal"><span class="l-en">DNS Zone File Directives</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>Directives start with '$' and are standardized - <a href="origin.html">$ORIGIN</a> and <a href="include.html">$INCLUDE</a> (defined in RFC 1035) and <a href="../apa/ttl.html">$TTL</a> (defined in RFC 2308). BIND additionally provides the non-standard <a href="generate.html">$GENERATE</a> directive.</p><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Directive</strong></td>
+<td><strong>Description</strong></td>
+</tr>
+<tr>
+<td><a href="include.html">$INCLUDE</a></td>
+<td>Includes the defined file in-line.</td>
+</tr>
+<tr>
+<td><a href="origin.html">$ORIGIN</a></td>
+<td>Defines the base name (aka label) to be used for 'unqualified' name substitution.</td>
+</tr>
+<tr>
+<td><a href="../apa/ttl.html">$TTL</a></td>
+<td>Defines the default Resource Record TTL value, used if no TTL is defined in a resource record.</td>
+</tr>
+</tbody>
+</table><p><a href="#contents"><img alt="up icon" src="../../../images/go_up.gif"></a></p><hr></div></div></div>
+  </article>
+  <nav class="pn"><a class="prev" href="../ch7/rpz.html"><small>上一篇 Previous</small><span class="l-en">BIND9 - Response Policy Zone Configuration</span><span class="l-zh">BIND9 - Response Policy Zone Configuration</span></a><a class="next" href="include.html"><small>下一篇 Next</small><span class="l-en">$INCLUDE Directive</span><span class="l-zh">$INCLUDE Directive</span></a></nav>
+  <footer class="foot">
+    <p>原著 © ZyTrax, Inc.《DNS for Rocket Scientists》，以 <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 授权；本站据 Internet Archive 2026-04-10 快照恢复，中文翻译与批注为衍生作品，同样以 CC BY-NC 4.0 发布，仅供非商业学习。</p>
+  </footer>
+</main>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" hidden><div class="sheet-grip"></div><div class="sheet-in" id="sheetIn"></div></div>
+<script src="../app.js" defer></script>
+</body>
+</html>

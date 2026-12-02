@@ -1,0 +1,331 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="bi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DNS BIND Zone Transfers and Updates — DNS for Rocket Scientists</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script>
+(function(){try{var d=document.documentElement,l=localStorage.getItem('dnsbook-lang'),t=localStorage.getItem('dnsbook-theme');
+if(l)d.dataset.lang=l;if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;
+if(localStorage.getItem('dnsbook-side')==='closed')d.dataset.side='closed';}catch(e){}})();
+</script>
+</head>
+<body data-page="en-only">
+<a class="skip" href="#main">跳到正文</a>
+<header class="bar">
+  <button class="bracket" id="tocBtn" aria-controls="side" aria-expanded="false"><span>[</span> 目录 <span>]</span></button>
+  <a class="brand" href="../index.html">DNS for Rocket Scientists</a>
+  <div class="ctl">
+    <div class="seg" id="langSeg" role="radiogroup" aria-label="语言">
+      <i class="pill" aria-hidden="true"></i>
+      <button role="radio" data-v="bi">对照</button><button role="radio" data-v="zh">中</button><button role="radio" data-v="en">EN</button>
+    </div>
+    <button class="theme" id="themeBtn" aria-label="切换深浅色"><span data-v="light">Light</span> | <span data-v="dark">Dark</span></button>
+  </div>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<nav class="side" id="side" aria-label="目录">
+  <ol class="toc"><li class="d0"><a href="../index.html"><span class="l-en">DNS for Rocket Scientists</span></a></li><li class="d0"><a href="../todo.html"><span class="l-en">DNS for Rocket Scientists - To Do</span></a></li><li class="d0"><a href="../changelog.html"><span class="l-en">DNS for Rocket Scientists - Change Log</span></a></li><li class="d0"><a href="../ch1/index.html"><span class="l-en">Chapter 1 BoilerPlate &amp; Terminology</span></a></li><li class="d0"><a href="../ch2/index.html"><span class="l-en">2. DNS Concepts</span></a></li><li class="d0"><a href="../ch3/index.html"><span class="l-en">3. DNS Reverse Mapping</span></a></li><li class="d0"><a href="../ch4/index.html"><span class="l-en">4. DNS Configuration Types</span></a></li><li class="d0"><a href="../ch5/index.html"><span class="l-en">Chapter 5. BIND (Berkeley Internet Name Domain)</span></a></li><li class="d1"><a href="../ch5/win2k.html"><span class="l-en">Chapter 5. Bind on Windows</span></a></li><li class="d0"><a href="../ch6/index.html"><span class="l-en">6. DNS Sample BIND Configurations</span></a></li><li class="d0"><a href="index.html"><span class="l-en">7. &#x27;named.conf&#x27; Configuration</span></a></li><li class="d1"><a href="queries.html"><span class="l-en">DNS BIND9 Query Statements</span></a></li><li class="d1"><a href="xfer.html" aria-current="page"><span class="l-en">DNS BIND Zone Transfers and Updates</span></a></li><li class="d1"><a href="statements.html"><span class="l-en">7. List of Statements</span></a></li><li class="d1"><a href="bind9_features.html"><span class="l-en">BIND9 - Features by Version</span></a></li><li class="d1"><a href="acl.html"><span class="l-en">DNS BIND acl clause</span></a></li><li class="d1"><a href="controls.html"><span class="l-en">DNS BIND controls clause</span></a></li><li class="d1"><a href="include.html"><span class="l-en">DNS BIND &#x27;named.conf&#x27; include statement</span></a></li><li class="d1"><a href="key.html"><span class="l-en">DNS BIND key Clause</span></a></li><li class="d1"><a href="logging.html"><span class="l-en">DNS BIND9 logging Clause</span></a></li><li class="d1"><a href="options.html"><span class="l-en">7. Options Clause</span></a></li><li class="d1"><a href="server.html"><span class="l-en">DNS BIND Server Clause</span></a></li><li class="d1"><a href="trusted_keys.html"><span class="l-en">ch7/trusted-keys.md</span></a></li><li class="d1"><a href="view.html"><span class="l-en">DNS BIND view Clause</span></a></li><li class="d1"><a href="zone.html"><span class="l-en">DNS BIND zone clause</span></a></li><li class="d1"><a href="rpz.html"><span class="l-en">BIND9 - Response Policy Zone Configuration</span></a></li><li class="d0"><a href="../ch8/index.html"><span class="l-en">Chapter 8. DNS Resource Records (RRs)</span></a></li><li class="d1"><a href="../ch8/include.html"><span class="l-en">$INCLUDE Directive</span></a></li><li class="d1"><a href="../ch8/origin.html"><span class="l-en">Chapter 8 - $ORIGIN Directive</span></a></li><li class="d1"><a href="../ch8/generate.html"><span class="l-en">$GENERATE Directive</span></a></li><li class="d1"><a href="../ch8/a.html"><span class="l-en">IPv4 Address Record (A)</span></a></li><li class="d1"><a href="../ch8/aaaa.html"><span class="l-en">IPv6 Address Record (AAAA)</span></a></li><li class="d1"><a href="../ch8/cname.html"><span class="l-en">Canonical Name Record (CNAME)</span></a></li><li class="d1"><a href="../ch8/dname.html"><span class="l-en">DNAME - Redirection in the DNS</span></a></li><li class="d1"><a href="../ch8/hinfo.html"><span class="l-en">System Information Record (HINFO)</span></a></li><li class="d1"><a href="../ch8/key.html"><span class="l-en">Public Key Record (KEY)</span></a></li><li class="d1"><a href="../ch8/mx.html"><span class="l-en">Mail Exchange Record (MX)</span></a></li><li class="d1"><a href="../ch8/naptr.html"><span class="l-en">Name Authority Pointer (NAPTR) RR</span></a></li><li class="d1"><a href="../ch8/ns.html"><span class="l-en">Name Server Record (NS)</span></a></li><li class="d1"><a href="../ch8/ptr.html"><span class="l-en">Pointer Record (PTR)</span></a></li><li class="d1"><a href="../ch8/sig.html"><span class="l-en">Signature Record (SIG)</span></a></li><li class="d1"><a href="../ch8/soa.html"><span class="l-en">Start of Authority Resource Record (SOA RR)</span></a></li><li class="d1"><a href="../ch8/srv.html"><span class="l-en">Services Record (SRV)</span></a></li><li class="d1"><a href="../ch8/txt.html"><span class="l-en">Text Record (TXT)</span></a></li><li class="d0"><a href="../ch9/index.html"><span class="l-en">Chapter 9. HOWTOs</span></a></li><li class="d1"><a href="../ch9/rr.html"><span class="l-en">HOWTO - Configure Load Balancing</span></a></li><li class="d1"><a href="../ch9/suppress.html"><span class="l-en">HOWTO support http://example.com</span></a></li><li class="d1"><a href="../ch9/subdomain.html"><span class="l-en">HOWTO - Configure Sub-domains (a.k.a subzones)</span></a></li><li class="d1"><a href="../ch9/delegate.html"><span class="l-en">HOWTO - Delegate a Sub-domain (a.k.a. subzone)</span></a></li><li class="d1"><a href="../ch9/mail.html"><span class="l-en">HOWTO - Configure Mail Servers fail-over</span></a></li><li class="d1"><a href="../ch9/serial.html"><span class="l-en">HOWTO Fix SOA RR serial numbers</span></a></li><li class="d1"><a href="../ch9/spf.html"><span class="l-en">HOWTO - Define an SPF Record</span></a></li><li class="d1"><a href="../ch9/dkim.html"><span class="l-en">HOWTO define DKIM/ADSP RRs</span></a></li><li class="d1"><a href="../ch9/dhcp.html"><span class="l-en">DNS - DDNS with DHCPv4 and DHCPv6</span></a></li><li class="d1"><a href="../ch9/dnsbl.html"><span class="l-en">DNSBL (DNS Black List)</span></a></li><li class="d1"><a href="../ch9/redirect.html"><span class="l-en">Chapter 9. HOWTO redirect zones</span></a></li><li class="d1"><a href="../ch9/rpz.html"><span class="l-en">BIND9 - Configuring a DNS firewall with RPZ</span></a></li><li class="d0"><a href="../ch10/index.html"><span class="l-en">Chapter 10. DNS Diagnostics and Tools</span></a></li><li class="d0"><a href="../ch13/index.html"><span class="l-en">Chapter 13. Security</span></a></li><li class="d0"><a href="../ch15/index.html"><span class="l-en">Chapter 15 DNS Messages</span></a></li><li class="d0"><a href="../appendices.html"><span class="l-en">Appendices</span></a></li><li class="d0"><a href="../apa/index.html"><span class="l-en">Appendix A: Notes, Tips and Explanations</span></a></li><li class="d1"><a href="../apa/ttl.html"><span class="l-en">Time-to-Live (TTL) Values</span></a></li><li class="d1"><a href="../apa/origin.html"><span class="l-en">$ORIGIN, @ and blank Substitution</span></a></li><li class="d1"><a href="../apa/dot.html"><span class="l-en">The DOT in a Zone File</span></a></li><li class="d1"><a href="../apa/zones.html"><span class="l-en">Zones and Zone files</span></a></li><li class="d1"><a href="../apa/query.html"><span class="l-en">DNS Queries</span></a></li><li class="d1"><a href="../apa/resolver.html"><span class="l-en">Resolvers</span></a></li><li class="d1"><a href="../apa/referral.html"><span class="l-en">DNS Referrals</span></a></li><li class="d1"><a href="../apa/resource.html"><span class="l-en">Resource Records</span></a></li><li class="d1"><a href="../apa/conf.html"><span class="l-en">BIND: named.conf file</span></a></li><li class="d1"><a href="../apa/classless.html"><span class="l-en">Classless Routing Overview</span></a></li><li class="d0"><a href="../apb.html"><span class="l-en">Appendix B:</span></a></li><li class="d0"><a href="../apc/index.html"><span class="l-en">Appendix C: DNS Resources</span></a></li><li class="d0"><a href="../apd/index.html"><span class="l-en">Appendix D: DNS and Relevant RFCs</span></a></li><li class="d0"><a href="../apb/index.html"><span class="l-en">Appendix B: Domains and Registration</span></a></li><li class="d0"><a href="../ch12/index.html"><span class="l-en">Chapter 12. BIND API(s)</span></a></li><li class="d0"><a href="../info/index.html"><span class="l-en">DNS Articles and Information</span></a></li></ol>
+</nav>
+<main id="main" class="main">
+  <article class="doc">
+    <h1 class="title"><span class="l-en">DNS BIND Zone Transfers and Updates</span></h1>
+    <div class="unit reveal"><div class="src"><div class="l-en"><p>This chapter describes all the statements available in BIND 9.x relating to zone transfers and Updates. <a href="statements.html">Full list of statements</a>.</p><ol>
+<li><a href="#allow-notify">allow-notify</a></li>
+<li><a href="#allow-transfer">allow-transfer</a></li>
+<li><a href="#allow-update">allow-update</a></li>
+<li><a href="#allow-update-forwarding">allow-update-forwarding</a></li>
+<li><a href="#also-notify">also-notify</a></li>
+<li><a href="#alt-transfer-source">alt-transfer-source[-v6]</a></li>
+<li><a href="#ixfr-from-differences">ixfr-from-differences</a></li>
+<li><a href="#max-journal-size">max-journal-size</a></li>
+<li><a href="#max-refresh-time">max-refresh-time, min-refresh-time</a></li>
+<li><a href="#max-retry-time">max-retry-time, min-retry-time</a></li>
+<li><a href="#max-transfer-idle-in">max-transfer-idle-in</a></li>
+<li><a href="#max-transfer-idle-out">max-transfer-idle-out</a></li>
+<li><a href="#max-transfer-time-in">max-transfer-time-in</a></li>
+<li><a href="#max-transfer-time-out">max-transfer-time-out</a></li>
+<li><a href="#max-transfer-idle-in">max-transfer-idle-in</a></li>
+<li><a href="#multi-master">multi-master</a></li>
+<li><a href="#max-transfer-idle-in">max-transfer-idle-in</a></li>
+<li><a href="#notify">notify</a></li>
+<li><a href="#notify-source">notify-source</a></li>
+<li><a href="#notify-source-v6">notify-source-v6</a></li>
+<li><a href="#provide-ixfr">provide-ixfr</a></li>
+<li><a href="#request-ixfr">request-ixfr</a></li>
+<li><a href="#serial-query-rate">serial-query-rate</a></li>
+<li><a href="#transfer-format">transfer-format</a></li>
+<li><a href="#transfer-source">transfer-source</a></li>
+<li><a href="#transfer-source-v6">transfer-source-v6</a></li>
+<li><a href="#transfers-in">transfers-in</a></li>
+<li><a href="#transfers-out">transfers-out</a></li>
+<li><a href="#transfer-per-ns">transfer-per-ns</a></li>
+<li><a href="#update-policy">update-policy</a></li>
+<li><a href="#use-alt-transfer-source">use-alt-transfer-source</a></li>
+</ol></div></div></div>
+<h2 id="allow-notify" class="reveal"><span class="l-en">allow-notify</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> allow-notify { address_match_list };
+</code></pre><p><strong>allow-notify</strong> applies to slave zones only and defines a <a href="address_match_list.html">match list</a>, for example, IP address(es) that are allowed to NOTIFY this server and implicitly update the zone in addition to those hosts defined in the <a href="zone.html#masters">masters</a> option for the zone. The default behaviour is to allow zone updates only from the <a href="zone.html#masters">masters</a> IP(s). This statement may be used in a <a href="zone.html">zone</a>, <a href="view.html">view</a> or global <a href="options.html">options</a> clause.</p><pre><code>// allows notify from the defined IPs 
+ allow-notify {192.168.0.15; 192.168.0.16; 10.0.0.1;};
+ // allows no notifies 
+ allow-notify {none;};
+</code></pre></div></div></div>
+<h2 id="allow-transfer" class="reveal"><span class="l-en">allow-transfer</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> allow-transfer { address_match_list };
+ allow-transfer {192.168.0.3;};
+</code></pre><p><strong>allow-transfer</strong> defines a <a href="address_match_list.html">match list</a> e.g. IP address(es) that are allowed to transfer (copy) the zone information from the server (master or slave for the zone). The default behaviour is to allow zone transfers to any host. While on its face this may seem an excessively friendly default, DNS data is essentially public (that's why its there) and the bad guys can get all of it anyway. However if the thought of anyone being able to transfer your precious zone file is repugnant, or (and this is far more significant) you are concerned about possible DoS attack initiated by XFER requests, then use the following policy.</p><pre><code>options {
+   ....
+   // ban everyone by default
+   allow-transfer {&quot;none&quot;;};
+};
+...
+zone &quot;example.com&quot; in{
+  ....
+  // explicity allow the slave(s) in each zone
+  allow-transfer {192.168.0.3;};
+};
+</code></pre><p>This statement may be used in a <a href="zone.html">zone</a>, <a href="view.html">view</a> or global <a href="options.html">options</a> clause.</p></div></div></div>
+<h2 id="allow-update" class="reveal"><span class="l-en">allow-update</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code>allow-update { address_match_list };
+allow-update { !172.22.0.0/16;};
+</code></pre><p><strong>allow-update</strong> defines an <a href="address_match_list.html">address_match_list</a> of hosts that are allowed to submit dynamic updates for master zones, and thus this statement enables Dynamic DNS. The default in BIND 9 is to disallow updates from all hosts, that is, DDNS is disabled by default. This statement is mutually exclusive with <a href="#update-policy">update-policy</a> and applies to master zones only. The example shows DDNS for three zones: the first disables DDNS explicitly, the second uses an IP-based list, and the third references a key clause. The allow-update in the first zone clause could have been omitted since it is the default behavior. Many people like to be cautious in case the default mode changes.</p><pre><code>// named.conf fragment
+// key clause is shown only for illustration and would
+// normally be included in the named.conf file
+key &quot;update-key&quot; {
+    ....
+};
+....
+zone &quot;example.net&quot; in{
+    type master;
+    allow-update {none;}; // no DDNS by default
+    ....
+};
+....
+zone &quot;example.com&quot; in{
+....type master;
+    allow-update {10.0.1.2;}; // DDNS this host only
+    ....
+};
+zone &quot;example.org&quot; in{
+    type master;
+    allow-update {key &quot;update-key&quot;;};
+    ....
+};
+</code></pre><p>In the example.org zone, the reference to the key clause "update-key" implies that the application that performs the update, say nsupdate, is using TSIG and must also have the same shared secret with the same key-name. This statement may be used in a <a href="zone.html">zone</a>, <a href="view.html">view</a> or an <a href="options.html">options</a> clause.</p></div></div></div>
+<h2 id="allow-update-forwarding" class="reveal"><span class="l-en">allow-update-forwarding</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> allow-update-forwarding { address_match_list };
+</code></pre><p><strong>allow-update-forwarding</strong> defines a <a href="address_match_list.html">match list</a>, for instance, IP address(es) that are allowed to submit dynamic updates to a 'slave' sever for onward transmission to a 'master'. This statement may be used in <a href="zone.html">zone</a>, <a href="view.html">view</a> or an <a href="options.html">options</a> clause.</p></div></div></div>
+<h2 id="also-notify" class="reveal"><span class="l-en">also-notify</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The format of <strong>also-notify</strong> changed in BIND9.9 to that shown below. <a href="#also-notify-old">BIND9.8 (and all prior versions) format</a>.</p><pre><code>also-notify [port gp-num] [dscp gd-num] { (masters-list|IP-address )[port p-num] [dscp d-num] 
+              [key key-name] ; [... ;] };
+</code></pre><p>The <strong>also-notify</strong> statement is relevant only with master zones and defines one or more IP addresses, and optional port numbers, of servers that will be sent a NOTIFY when the master zone file is reloaded. The receiving slave controls which port number and which addresses it will accept NOTIFY messages from using the <a href="#allow-notify">allow-notify statement</a> or the <a href="zone.html#masters">masters statement</a>. By default BIND9 will send NOTIFY messages to all the target names (right-hand names) that appear in NS RRs for the zone (this behaviour can be modified by the <a href="#notify">notify statement</a>.</p><p><strong>Note:</strong> The <strong>also-notify</strong> statement can appear in a zone file, in which case its scope is the single zone, or in an <strong>options</strong> clause, in which case its scope is all zones, or in a <strong>view</strong> clause, in which case it applies to all zones in the <strong>view</strong>.</p><p>The gp-num parameter changes the port number used for NOTIFY for all the listed servers (the default is port 53). The p-num parameter changes the port number for the specific IP address only. <strong>masters-list</strong> may be used to reference a list of servers (slaves) defined in a <a href="masters.html">masters clause</a> each of which will be sent a NOTIFY. The <strong>key-name</strong> field defines the key to be used to authenticate the NOTIFY when using TSIG and references the name of a <a href="key.html">key clause</a>; a corresponding key clause with the same <strong>key-name</strong> must be present in the slave server(s) for the zone. From BIND9.10 the statement also allows the use of a <strong>DiffServ</strong> Differentiated Service Code Point (DSCP) number (range 0 - 95, where supported by the OS) to be used to identify the traffic classification. The following example shows an IPv4 name server which will be sent NOTIFY on port 53 (default) and the second refers to a list of servers defined in a masters clause each of which will use port 2034:</p><pre><code>options {
+...
+};
+masters &quot;notify-them&quot; {
+...
+};
+...
+zone &quot;example.com&quot; in{
+  type master;
+  ...
+  also-notify {10.0.1.2; &quot;notify-them&quot; port 2034;};
+  ...
+};
+</code></pre></div></div></div>
+<h4 id="also-notify-statement-pre-bind9-9" class="reveal"><span class="l-en">also-notify Statement (Pre BIND9.9)</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> also-notify { ip_addr [port ip_port] ; [... ;  ] };
+</code></pre><p><strong>also-notify</strong> defines a list of IP address(es) (and optional port numbers) that will be sent a NOTIFY when a zone changes (or the specific zone if the statement is specified in a <strong>zone</strong> clause). These IP(s)s are in addition to those listed in the <a href="../ch8/ns.html">NS records</a> for the zone. The <em>also-notify</em> in a zone is not cumulative with any global <em>also-notify</em> statements. If a global <a href="xfer.html#notify">notify</a> statement is 'no' this statement may be used to override it for a specific zone and, conversely, if the global <strong>options</strong> contain a <strong>also-notify</strong> list, setting <strong>notify</strong> 'no' in the zone will override the global option. This statement may be used in normal <a href="zone.html">zone</a>, <a href="view.html">view</a> or a global <a href="options.html">options</a> clause. While this statement would normally be used in a zone of type 'master' there is nothing to prevent its use in a 'slave' zone - in which case the NOTIFY would be triggered following a zone transfer to the slave.</p><pre><code>options {
+....
+    also-notify {10.1.0.15; 172.28.32.7;}; // all zones
+....
+};
+....
+zone &quot;example.com&quot; in{
+....
+    also-notify {10.0.1.2;}; // only this host
+....
+};
+zone &quot;example.net&quot; in{
+....
+    notify no; // no NOTIFY for zone
+....
+};
+</code></pre></div></div></div>
+<h2 id="alt-transfer-source-v6" class="reveal"><span class="l-en">alt-transfer-source[-v6]</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> alt-transfer-source, alt-transfer-source-v6
+ alt-transfer-source ( ipv4_address | * ) [ port ( integer | * )];
+</code></pre><p>Applies to slave zones only. Defines an alternative local IP address to be used for inbound zone transfers by the server if that defined by <a href="#transfer-source">transfer-source</a> (<a href="#transfer-source-v6">transfer-source-v6</a>) fails and <a href="#use-alt-transfer-source">use-alt-transfer-source</a> is enabled. This address must appear in the remote end's <a href="#allow-transfer">allow-transfer</a> statement for the zone being transferred. This statement may be used in a <a href="zone.html">zone</a>, <a href="view.html">view</a> or global <a href="options.html">options</a> clause.</p></div></div></div>
+<h2 id="ixfr-from-differences" class="reveal"><span class="l-en">ixfr-from-differences</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> ixfr-from-differences (yes | no);
+ ixfr-from-differences yes;
+</code></pre><p>Defines how the server calculates incremental zone changes. Normally incremental zone transfers are only possible when used in conjunction with Dynamic DNS (DDNS). <strong>ixfr-from-diffrences</strong> allows the slave server to create incremental zone transfers for non-dynamic zones. If set to <strong>yes</strong> when the server receives a new version of a slave file by a non-incremental zone transfer it will compare the new version to the previous one and calculate a set of differences. The differences are then logged in the zone's journal file (.jnl appended to zone file name) such that the changes can be transmitted to downstream slaves as an incremental zone transfer. This statement saves bandwidth at the expense of increased CPU and memory consumption. This statement may be used in a <a href="zone.html">zone</a>, <a href="view.html">view</a> or global <a href="options.html">options</a> clause.</p></div></div></div>
+<h2 id="max-journal-size" class="reveal"><span class="l-en">max-journal-size</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> max-journal-size size_in_bytes;
+ max-journal-size 50k;
+</code></pre><p>Sets a maximum size in bytes (may take the case insensitive k or m shortforms) for each journal file. When the journal file approaches the specified size, some of the oldest transactions in the journal will be automatically removed. The default is unlimited. Journal files are used by Dynamic DNS (DDNS) when modifying the master and when receiving IXFR changes on slave zones. The journal file is in binary format and its name is formed by appending the extension .jnl to the name of the corresponding zone file.</p><p>All changes made to a zone using dynamic update are written to the zone's journal file. The server will periodically flush the complete contents of the updated zone to its zone file this happens approximately every 15 minutes. When a server is restarted after a shutdown or crash, it will replay the journal file to incorporate into the zone any updates that took place after the last zone file update.</p><p>If changes have to be made manually to a dynamic zone then use the following sequence:</p><ol>
+<li>Disable dynamic updates to the zone using <em>rndc freeze zone</em> which causes the zone file to be updated.</li>
+<li>Edit the zone file</li>
+<li>Run <em>rndc unfreeze zone</em> to reload the changed zone and re-enable dynamic updates</li>
+</ol><p>This statement may be specified in a <a href="zone.html">zone</a>, <a href="view.html">view</a> or global <a href="options.html">options</a> clause.</p></div></div></div>
+<h2 id="max-refresh-time-min-refresh-time" class="reveal"><span class="l-en">max-refresh-time, min-refresh-time</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> max-refresh-time seconds ;
+ min-refresh-time seconds ;
+</code></pre><p>Only valid for slave or stub zones. The refresh time is normally defined by the <a href="../ch8/soa.html">SOA RR <em>refresh</em> parameter</a>. This allows the slave server administrator to override the definition and substitute the values defined. The values may take the normal <a href="../apa/time.html">time short-cuts</a>. This statement may be specified in a <a href="zone.html">zone</a>, <a href="view.html">view</a> or global <a href="options.html">options</a> clause.</p></div></div></div>
+<h2 id="max-retry-time-min-retry-time" class="reveal"><span class="l-en">max-retry-time, min-retry-time</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> max-retry-time seconds ;
+ min-retry-time seconds ;
+</code></pre><p>Only valid for slave and stub zones. The retry time is normally defined by the <a href="../ch8/soa.html">SOA RR <em>retry</em> parameter</a>. This allows the slave server administrator to override the definition and substitute the values defined. The values may take the normal <a href="../apa/time.html">time short-cuts</a>. This statement may be specified in normal <a href="zone.html">zone</a> or <a href="view.html">view</a> clauses or in a global <a href="options.html">options</a> clause.</p></div></div></div>
+<h2 id="max-transfer-idle-in" class="reveal"><span class="l-en">max-transfer-idle-in</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> max-transfer-idle-in minutes ;
+</code></pre><p>Only valid for slave zones. Inbound zone transfers making no progress in this many <strong>minutes</strong> will be terminated. The default is 60 minutes (1 hour). The maximum value is 28 days (40320 minutes). This statement may be specified in normal <a href="zone.html">zone</a> or <a href="view.html">view</a> clauses or in a global <a href="options.html">options</a> clause.</p></div></div></div>
+<h2 id="max-transfer-idle-out" class="reveal"><span class="l-en">max-transfer-idle-out</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> max-transfer-idle-out minutes ;
+</code></pre><p>Only valid for master zones. Outbound zone transfers running longer than this many <strong>minutes</strong> will be terminated. The default is 120 minutes (2 hours). The maximum value is 28 days (40320 minutes). This statement may be specified in normal <a href="zone.html">zone</a> or <a href="view.html">view</a> clauses or in a global <a href="options.html">options</a> clause.</p></div></div></div>
+<h2 id="max-transfer-time-in" class="reveal"><span class="l-en">max-transfer-time-in</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> max-transfer-time-in minutes ;
+</code></pre><p>Only valid for slave zones. Inbound zone transfers running longer than this many <strong>minutes</strong> will be terminated. The default is 120 minutes (2 hours). The maximum value is 28 days (40320 minutes). This statement may be specified in normal <a href="zone.html">zone</a> or <a href="view.html">view</a> clauses or in a global <a href="options.html">options</a> clause.</p></div></div></div>
+<h2 id="max-transfer-time-out" class="reveal"><span class="l-en">max-transfer-time-out</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> max-transfer-time-out minutes ;
+</code></pre><p>Only valid for 'type master' zones. Outbound zone transfers running longer than this many <strong>minutes</strong> will be terminated. The default is 120 minutes (2 hours). The maximum value is 28 days (40320 minutes). This statement may be specified in normal <a href="zone.html">zone</a> or <a href="view.html">view</a> clauses or in a global <a href="options.html">options</a> clause.</p></div></div></div>
+<h2 id="multi-master" class="reveal"><span class="l-en">multi-master</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> multi-master yes | no ;
+</code></pre><p>Relevant only when multiple masters are defined for a slave zone. Controls whether a log entry will be generated each time the serial number is <em>less</em> than that currently maintained by the slave (no) or not (yes). This situation can occur when the zone masters are out of sync with each other. Default is no. This statement may be specified in normal <a href="zone.html">zone</a> or <a href="view.html">view</a> clauses or in a global <a href="options.html">options</a> clause.</p></div></div></div>
+<h2 id="notify" class="reveal"><span class="l-en">notify</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> notify yes | no | explicit;
+</code></pre><p><strong>notify</strong> behaviour is applicable to both <a href="zone.html">master zones</a> (with 'type master;') and <a href="zone.html">slave zones</a> (with 'type slave;') and if set to 'yes' (the default) then, when a zone is loaded or changed, for example, after a zone transfer, NOTIFY messages are sent to the name servers defined in the <a href="../ch8/ns.html">NS records</a> for the zone (except itself and the 'Primary Master' name server defined in the <a href="../ch8/soa.html">SOA record</a>) and to any IPs listed in any <a href="#also-notify">also-notify</a> statement.</p><p>If set to 'no' NOTIFY messages are not sent.</p><p>If set to 'explicit' NOTIFY is only sent to those IP(s) listed in an <a href="#also-notify"><strong>also-notify</strong></a> statement.</p><p>If a global <strong>notify</strong> statement is 'no' an <a href="#also-notify"><strong>also-notify</strong></a> statement may be used to override it for a specific zone, and conversely if the global <strong>options</strong> contain an <a href="#also-notify"><strong>also-notify</strong></a> list, setting <strong>notify</strong> 'no' in the zone will override the global option. This statement may be specified in <a href="zone.html">zone</a>, <a href="view.html">view</a> clauses or in a global <a href="options.html">options</a> clause.</p><pre><code>options {
+....
+    also-notify {10.1.0.15; 172.28.32.7;}; // all zones
+....
+};
+....
+zone &quot;example.com in{
+....
+    // NS RRs and global also-notify
+    notify yes; 
+....
+};
+zone &quot;example.net in{
+....
+    // no NOTIFY to NS RRs
+    // NOTIFY to also-notify IPs above
+    notify explicit; 
+....
+};
+</code></pre><p><strong>Notes:</strong></p><ol>
+<li>NOTIFY does not indicate that the zone data has changed, but rather that the zone data may have changed. The receiver of the NOTIFY message should query the zone SOA directly from the IP(s) defined in the zone's <a href="zone.html#masters">masters</a> statement.</li>
+<li>Even if the implementation includes the zone's SOA in the NOTIFY message (allowed for in the standards) the receiver is mandated NOT to use this data (by <a href="../apd/rfc1996.txt">RFC 1996</a>). Instead the receiving server must query the zone's SOA from the IP(s) defined in the <a href="zone.html#masters">masters</a> statement.</li>
+<li>By default, after a slave has transferred a zone it will also send out NOTIFY messages to all the zone's NS RRs (except itself obviously). This behavior can be inhibited by using a 'notify no;' statement in the slave's zone clause.</li>
+</ol></div></div></div>
+<h2 id="notify-source" class="reveal"><span class="l-en">notify-source</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> notify-source (ip4_addr | *) [port ip_port] ;
+</code></pre><p><strong>notify-source</strong> defines the IPv4 address (and optionally port) to be used for outgoing NOTIFY operations. The value '*' means the IP of this server (default). This IPv4 address must appear in the <a href="zone.html#masters">masters</a> or <a href="#allow-notify">allow-notify</a> statement for the receiving slave name servers. Since neither the masters nor allow-notify statements take a port parameter if the optional port value is used a <a href="location.html#listen-on">listen-on</a> or <a href="location.html#listen-on-v6">listen-on-v6</a> statement would be required on the slave. Typically only used on multi-homed servers. This statement may be specified in normal <a href="zone.html">zone</a> or <a href="view.html">view</a> clauses or in a global <a href="options.html">options</a> clause.</p></div></div></div>
+<h2 id="notify-source-v6" class="reveal"><span class="l-en">notify-source-v6</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> notify-source-v6 (ip6_addr | *) [port ip_port] ;
+</code></pre><p><strong>notify-source-v6</strong> defines the IPv6 address (and optionally port) to be used for outgoing NOTIFY operations. The value '*' means the IP of this server (default). This IPv6 address must appear in the <a href="zone.html#masters">masters</a> or <a href="#allow-notify">allow-notify</a> option for the receiving slave name servers. Typically only used on multi-homed servers. This statement may be specified in normal <a href="zone.html">zone</a> or <a href="view.html">view</a> clauses or in a global <a href="options.html">options</a> clause.</p></div></div></div>
+<h2 id="provide-ixfr" class="reveal"><span class="l-en">provide-ixfr</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> provide-ixfr yes|no ;
+</code></pre><p>The <strong>provide-ixfr</strong> option defines whether a master will respond to an incremental zone transfer request(IXFR) (option = yes) or will respond with a full zone transfer (AXFR) (option = no). The default is <strong>yes</strong>. This statement may be specified in normal <a href="server.html">server</a> or <a href="view.html">view</a> clauses or in a global <a href="options.html">options</a> clause.</p></div></div></div>
+<h2 id="request-ixfr" class="reveal"><span class="l-en">request-ixfr</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> request-ixfr yes|no ;
+</code></pre><p>Applies to slave zones only. The <strong>request-ixfr</strong> option defines whether a server will request an incremental zone transfer (IXFR) (option = yes) or will request a full zone transfer (AXFR) (option = no). The default is <strong>yes</strong>. This statement may be specified in normal <a href="server.html">server</a> or <a href="view.html">view</a> clauses or in a global <a href="options.html">options</a> clause.</p></div></div></div>
+<h2 id="serial-query-rate" class="reveal"><span class="l-en">serial-query-rate</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> serial-query-rate number;
+ serial-query-rate 5;
+</code></pre><p>Applies to slave zones only and limits the number of simultaneous SOA queries to the <strong>number</strong> per second. The default is 20. This statement may only be used in a global <a href="options.html">options</a> clause.</p></div></div></div>
+<h2 id="transfer-format" class="reveal"><span class="l-en">transfer-format</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> transfer-format ( one-answer | many-answers );
+</code></pre><p>Only used by master zones. <strong>transfer-format</strong> determines the format the server uses to transfer zones. 'one-answer' places a single record in each message, 'many-answers' packs as many records as possible into a maximum sized message. The default is 'many-answers' which is ONLY KNOWN TO BE SUPPORTED BY BIND 9, BIND 8 and later BIND 4 releases so if tranferring to other servers e.g. Windows this statement may be required. This statement may be specified in <a href="server.html">server</a>, <a href="zone.html">zone</a> or <a href="view.html">view</a> clauses or in a global <a href="options.html">options</a> clause.</p></div></div></div>
+<h2 id="transfer-source" class="reveal"><span class="l-en">transfer-source</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> transfer-source (ip4_addr | *) [port ip_port] ; ]
+</code></pre><p>Only valid for 'type slave' zones. <strong>transfer-source</strong> determines which local IPv4 address will be bound to TCP connections used to fetch zones transferred inbound by the server. It also determines the source IPv4 address, and optionally the UDP port, used for the refresh queries and forwarded dynamic updates. If not set, it defaults to a BIND controlled value which will usually be the address of the interface "closest to" the remote end. This address must appear in the remote end's <a href="#allow-transfer"><strong>allow-transfer</strong></a> option for the zone being transferred, if one is specified. This statement may be specified in normal <a href="zone.html">zone</a> or <a href="view.html">view</a> clauses or in a global <a href="options.html">options</a> clause.</p></div></div></div>
+<h2 id="transfer-source-v6" class="reveal"><span class="l-en">transfer-source-v6</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> transfer-source-v6 (ip6_addr | *) [port ip_port] ; ]
+</code></pre><p>Only valid for 'type slave' zones. <strong>transfer-source</strong> determines which local IPv6 address will be bound to TCP connections used to fetch zones transferred inbound by the server. It also determines the source IPv4 address, and optionally the UDP port, used for the refresh queries and forwarded dynamic updates. If not set, it defaults to a BIND controlled value which will usually be the address of the interface "closest to" the remote end. This address must appear in the remote end's <a href="#allow-transfer"><strong>allow-transfer</strong></a> option for the zone being transferred, if one is specified. This statement may be specified in normal <a href="zone.html">zone</a> or <a href="view.html">view</a> clauses or in a global <a href="options.html">options</a> clause.</p></div></div></div>
+<h2 id="transfers-in" class="reveal"><span class="l-en">transfers-in</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> transfers-in number ;
+</code></pre><p>Only used by slave zones. <strong>transfer-in</strong> determines the number of concurrent inbound zone transfers. Default is 10. This statement may only be defined in a global <a href="options.html">options</a> clause.</p></div></div></div>
+<h2 id="transfers-out" class="reveal"><span class="l-en">transfers-out</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> transfers-out number ;
+</code></pre><p>Only used by master zones. <strong>transfers-out</strong> determines the number of concurrent outbound zone transfers. Default is 10. Zone transfer requests in excess of this limit will be REFUSED. This statement may only be defined in a global <a href="options.html">options</a> clause.</p></div></div></div>
+<h2 id="transfers-per-ns" class="reveal"><span class="l-en">transfers-per-ns</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> transfers-per-ns number ;
+</code></pre><p>Only used by slave zones. <strong>transfer-per-ns</strong> determines the number of concurrent inbound zone transfers for any zone. Default is 2. This statement may only be defined in a global <a href="options.html">options</a> clause.</p></div></div></div>
+<h2 id="update-policy" class="reveal"><span class="l-en">update-policy</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code>update-policy ( local | { update-policy-rule; } );
+update-policy { grant fred.example.net name example.net MX;};
+</code></pre><p><strong>update-policy</strong> only applies to, and may only appear in, <a href="zone.html">zone</a> clauses. This statement defines the rules by which DDNS updates may be carried. It may only be used with a key (TSIG or SIG(0)) which is used to cryptographically sign each update request. It is mutually exclusive with  <a href="#allow-update">allow-update</a> in any single zone clause. The statement may take the keyword <strong>local</strong> or an <strong>update-policy-rule</strong> structure. The keyword <strong>local</strong> is designed to simplify configuration of secure updates using a TSIG key and limits the update source only to localhost (loopback address, 127.0.0.1 or ::1), thus both <a href="../ch10/nsupdate.html">nsupdate</a> (or any other application using DDNS) and the name server being updated must reside on the same host.</p><p>When BIND encounters an <strong>update-policy local;</strong> statement it generates a TSIG key (with the algorithm HMAC-SHA256) and a private key file only in /var/run/named/session.key (location may be modified using the <strong>session-keyfile</strong> statement) and with a key-name of "local-ddns". (<strong>Note:</strong> The use of the HMAC-SHA256 algorithm means that DHCP cannot use this key.) This session key is also used by <strong>nsupdate</strong> when the -l argument is supplied. The <strong>local</strong> keyword is expanded to an equivalent update-policy-rule as shown:</p><pre><code>update-policy local;
+// expanded by BIND to
+update-policy {grant local-ddns zonesub any;};
+</code></pre><p>The effect of this statement is to allow any DDNS update signed with the key-name "local-ddns" to update any RRs with the name of the zone file or a subzone (any name to the left) of the zone name (as it appears in the zone clause) in which the <strong>update-policy local;</strong> statement appears. Thus, if <strong>update-policy local;</strong> appears in the example.com zone clause then any update from <strong>localhost</strong> is allowed to update RRs with a name of example.com, www.example.com, joe.example.com, and so on. The <strong>update-policy local;</strong> statement may be used in one or more zone clauses, while other zone clauses may use the <strong>update-policy update-policy-rule;</strong> format. See the following section for a full explanation of all the fields in the expanded <strong>update-policy local;</strong> statement.</p><p><strong>update-policy-rule</strong> takes the following format:</p><pre><code>update-policy-rule permission identity matchtype [tname] [rr]
+</code></pre><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Parameter</td>
+<td>Description</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>permission</td>
+<td>May be either grant or deny.</td>
+</tr>
+<tr>
+<td>identity</td>
+<td>A key-name as it appears in a key clause for TSIG or the name of a KEY RR for SIG(0). Can also take the DNS wildcard value * which is expanded to mean anything matches.</td>
+</tr>
+<tr>
+<td>matchtype</td>
+<td>Can take any of the following values:  <strong>6to4-self:</strong> Only applicable to reverse mapped zones updates. The RR name to be updated must match the 6to4 (48 bits only) reverse mapped name of the IPv4 address that intiated this update session. Thus, if the source of the update session is 192.168.2.3 this added to the IPv6 6to4 prefix (always 2002::/16) to create the address 2002:C0A8:0203::/48 (C0A80203 is the hex value of 192.168.2.3) which when reversed will yield an RR name of 3.0.2.0.8.A.0.C.2.0.0.2.IP6.ARPA and thus allow any RR names at this zone apex, such as NS or DNAME, to be modified or added.  <strong>external:</strong> Indicates that bind will call an external application using a UNIXdomain socket address defined in <strong>identity</strong>. The format of the <strong>identity</strong> field in this case is <strong>local:path</strong> where <strong>local</strong> is a keyword indicating a local socket and <strong>path</strong> is the socket address.  <strong>krb5-self:</strong> This rule takes a Kerberos machine principal (host/QDN@REALM) and allows it to update the DNS entry which corresponds to the QDN part of the Principal. The REALM to be matched must exactly match that specified in <strong>identity</strong>. See <a href="#kerberos-ad-note">Kerberos/AD note</a>.  <strong>krb5-subdomain:</strong> This rule takes a Kerberos machine principal (host/QDN@REALM) and allows it to update the QDN part of the Principal. The REALM to be matched must match that specified in <strong>identity</strong> or any subdomain (labels to the left) of <strong>identity</strong>. See <a href="#kerberos-ad-note">Kerberos/AD note</a>.  <strong>ms-self:</strong> This rule takes an AD format principal (machinename$@REALM) and allows it to update machinename.realm in the DNS. The REALM to be matched must exactly match that specified in <strong>identity</strong>. See <a href="#kerberos-ad-note">Kerberos/AD note</a>.  <strong>ms-subdomain:</strong> This rule takes an AD format principal (machinename$@REALM) and allows it to update machinename.realm. The REALM to be matched must match that specified in <strong>identity</strong> or any subdomain (labels to the left) of <strong>identity</strong>. See <a href="#kerberos-ad-note">Kerberos/AD note</a>.  <strong>name:</strong> The RR name being updated must match the <strong>tname</strong> field exactly. That is, if <strong>tname</strong> is joe.example.com., then this update-policy can only update an RR with the name joe.example.com.  <strong>self:</strong> The RR name being updated must match the <strong>identity</strong> field exactly including the DNS wildcard value(*). Thus, if <strong>identity</strong> is * this update-policy will update an RR with any name, if <strong>identity</strong> is example.com then only an RR with the name example.com may be updated The optional <strong>tname</strong> field should be present with the same as <strong>identity</strong>.  <strong>selfsub:</strong> The RR name being updated must match the <strong>identity</strong> field or a subdomain (including any label to the left) of <strong>identity</strong>. Thus, if <strong>identity</strong> is example.com then this update-policy will update any RR with the name example.com or joe.example.com and so on. The optional <strong>tname</strong> field should be present with the same name as <strong>identity</strong>.  <strong>selfwildcard:</strong> The RR name being updated can only match a subdomain of the <strong>identity</strong> field Thus, if <strong>identity</strong> is example.com this update-policy can only update RRs with a name of joe.example.com or sheila.example.com, and so on, but not RRs with a name of example.com. The optional <strong>tname</strong> field is ignored but should be the same as <strong>identity</strong>.  <strong>subdomain:</strong> The RR name being updated matches anything containing (is a subdomain of or has labels to the left of) the <strong>tname</strong> field. Thus, if <strong>tname</strong> is example.com., this update-policy will match any RRs with a name of bill.example.com, sheila.example.com and so on, as well as example.com.  <strong>tcp-self:</strong> Only applicable to reverse mapped zones updates. The RR name to be updated must match the reverse mapped name of the IP address (IPv4 or IPv6) that intiated this update session. Thus, if the source of the update session is 192.168.2.27 and the update-policy appears in a zone 2.168.192.IN-ADDR.ARPA then the RR name must match 27 which when fully expanded (using ORIGIN substitution) becomes 27.2.168.192.IN-ADDR.ARPA. If the source address is IPv6 then the reverse mapping occurs in the IP6.ARPA reverse map domain.  <strong>wildcard:</strong> The RR name being updated will match the <strong>tname</strong> field after any DNS wildcard expansion has been applied. The <strong>tname</strong> field must contain at least one wildcard (*) and may be a single * in which case this update can apply to any RR name.  <strong>zonesub:</strong> The RR name being updated must match anything containing the zone name (as it appears in the zone clause containing this update-policy), including subdomains (any labels on the left) of this zone name. The optional <strong>tname</strong> field must be omitted when using this form.</td>
+</tr>
+<tr>
+<td>tname</td>
+<td>Optional. The name of the target or part of the target RR name (depending on the value of matchtype) that will be allowed by this update-poilicy. Can take the value * which means any RR name.</td>
+</tr>
+<tr>
+<td>rr</td>
+<td>Optional. Defines the Resource Record types that may be updated including ANY (all RR types except NSEC/NSEC3). If omitted, the default allows all RR types except RRSIG, NSEC, NSEC3, SOA, and NS. Multiple entries may be defined using space-separated entries, for instance, A MX PTR.</td>
+</tr>
+</tbody>
+</table><p><strong>Note about Kerberos/AD Formats:</strong> <a href="../../../tech/survival/kerberos.html">Kerberos V5</a> (Microsoft's AD DS is based on Kerberos V5 so this note applies also). The Principal name formats accepted by <strong>matchtype</strong> are restricted for <strong>krb5-</strong> and <strong>ms-</strong> types.</p><p>When using either <strong>ms-</strong> type the format expected is machinename$@REALM (where REALM is assumed to be in domain name format). The REALM part is compared with the <strong>identity</strong> field (or any valid subdomain if <strong>ms-subdomain</strong>). If they match (case sensitive compare) then the transaction is allowed to update a DNS name of machinename.realm (case insesitive). This is illustrated by the following example:</p><pre><code>update-policy {grant EXAMPLE.COM ms-self EXAMPLE.COM A AAAA;}; 
+</code></pre><p>This will allow an incoming transaction with the principal name of joe$@EXAMPLE.COM to update (in this case) the A or AAAA RRs with a name of joe.example.com (case insensitive).</p><p>When using either <strong>krb5-</strong> type the format expected is host/QDN@REALM (where REALM is assumed to be in domain name format, and QDN is assumed to be a qualified domain name - without the terminating dot). The REALM part is compared with the <strong>identity</strong> field (or any valid subdomain if <strong>ms-subdomain</strong>). If they match (case sensitive compare) and the keyword <strong>host</strong> appears in the Principal name then the transaction is allowed to update a DNS name of QDN (case insesitive). This is illustrated by the following example:</p><pre><code>update-policy {grant EXAMPLE.COM krb5-self EXAMPLE.COM A AAAA;}; 
+</code></pre><p>This will allow an incoming transaction with the principal name of host/joe.example.com@EXAMPLE.COM to update (in this case) the A or AAAA RRs with a name of joe.example.com (case insensitive). RFC 4120 Section 6.2.1 suggests that only a subset of any server Principal names should use the keyword <strong>host</strong> which suggests this format may be excessively restrictive for non-MS Kerberos.</p><p>The following example shows the use of update-policy whereby each host can update its own A RR but no others:</p><pre><code>zone &quot;example.com&quot; in {
+    type master;
+     ....
+    update-policy { grant * self * A;};
+};
+</code></pre><p>The policy says that any KEY RR name, or key-name as it appears in a key clause, (the first *) with the same name (self) as the A RR it is trying to update (the second *) will be allowed (grant) to do so.</p><p>The next example shows mixed use of the local and update-policy-rule formats:</p><pre><code>zone &quot;example.com&quot; in {
+    type master;
+     ....
+    update-policy local;  // allow updates to any RR but only from localhost
+};
+zone &quot;example.net&quot; in {
+    type master;
+     ....
+    update-policy { grant &quot;remote-key&quot; name example.com MX;};
+
+};
+</code></pre><p>The first zone clause allows DDNS updates to any RR in the zone but only from localhost. The second (example.net) zone allows updates from any TSIG signed transaction with the key-name of "remote-key" (there must be a key clause with the name "remote-key" in this named.conf) but only to the MX RR at the zone apex.</p></div></div></div>
+<h2 id="use-alt-transfer-source" class="reveal"><span class="l-en">use-alt-transfer-source</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> use-alt-transfer-source yes | no;
+</code></pre><p>Use <a href="#alt-transfer-source">alt-transfer-source[-v6]</a> (yes) statements or not (no). If views are specified this defaults to <strong>no</strong> otherwise it defaults to <strong>yes</strong> (for BIND 8 compatibility). This statement may be specified in normal <a href="zone.html">zone</a> or <a href="view.html">view</a> clauses or in a global <a href="options.html">options</a> clause.</p><hr></div></div></div>
+  </article>
+  <nav class="pn"><a class="prev" href="queries.html"><small>上一篇 Previous</small><span class="l-en">DNS BIND9 Query Statements</span><span class="l-zh">DNS BIND9 Query Statements</span></a><a class="next" href="statements.html"><small>下一篇 Next</small><span class="l-en">7. List of Statements</span><span class="l-zh">7. List of Statements</span></a></nav>
+  <footer class="foot">
+    <p>原著 © ZyTrax, Inc.《DNS for Rocket Scientists》，以 <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 授权；本站据 Internet Archive 2026-04-10 快照恢复，中文翻译与批注为衍生作品，同样以 CC BY-NC 4.0 发布，仅供非商业学习。</p>
+  </footer>
+</main>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" hidden><div class="sheet-grip"></div><div class="sheet-in" id="sheetIn"></div></div>
+<script src="../app.js" defer></script>
+</body>
+</html>

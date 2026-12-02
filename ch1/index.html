@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="bi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 1 BoilerPlate &amp; Terminology — DNS for Rocket Scientists</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script>
+(function(){try{var d=document.documentElement,l=localStorage.getItem('dnsbook-lang'),t=localStorage.getItem('dnsbook-theme');
+if(l)d.dataset.lang=l;if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;
+if(localStorage.getItem('dnsbook-side')==='closed')d.dataset.side='closed';}catch(e){}})();
+</script>
+</head>
+<body data-page="en-only">
+<a class="skip" href="#main">跳到正文</a>
+<header class="bar">
+  <button class="bracket" id="tocBtn" aria-controls="side" aria-expanded="false"><span>[</span> 目录 <span>]</span></button>
+  <a class="brand" href="../index.html">DNS for Rocket Scientists</a>
+  <div class="ctl">
+    <div class="seg" id="langSeg" role="radiogroup" aria-label="语言">
+      <i class="pill" aria-hidden="true"></i>
+      <button role="radio" data-v="bi">对照</button><button role="radio" data-v="zh">中</button><button role="radio" data-v="en">EN</button>
+    </div>
+    <button class="theme" id="themeBtn" aria-label="切换深浅色"><span data-v="light">Light</span> | <span data-v="dark">Dark</span></button>
+  </div>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<nav class="side" id="side" aria-label="目录">
+  <ol class="toc"><li class="d0"><a href="../index.html"><span class="l-en">DNS for Rocket Scientists</span></a></li><li class="d0"><a href="../todo.html"><span class="l-en">DNS for Rocket Scientists - To Do</span></a></li><li class="d0"><a href="../changelog.html"><span class="l-en">DNS for Rocket Scientists - Change Log</span></a></li><li class="d0"><a href="index.html" aria-current="page"><span class="l-en">Chapter 1 BoilerPlate &amp; Terminology</span></a></li><li class="d0"><a href="../ch2/index.html"><span class="l-en">2. DNS Concepts</span></a></li><li class="d0"><a href="../ch3/index.html"><span class="l-en">3. DNS Reverse Mapping</span></a></li><li class="d0"><a href="../ch4/index.html"><span class="l-en">4. DNS Configuration Types</span></a></li><li class="d0"><a href="../ch5/index.html"><span class="l-en">Chapter 5. BIND (Berkeley Internet Name Domain)</span></a></li><li class="d1"><a href="../ch5/win2k.html"><span class="l-en">Chapter 5. Bind on Windows</span></a></li><li class="d0"><a href="../ch6/index.html"><span class="l-en">6. DNS Sample BIND Configurations</span></a></li><li class="d0"><a href="../ch7/index.html"><span class="l-en">7. &#x27;named.conf&#x27; Configuration</span></a></li><li class="d1"><a href="../ch7/queries.html"><span class="l-en">DNS BIND9 Query Statements</span></a></li><li class="d1"><a href="../ch7/xfer.html"><span class="l-en">DNS BIND Zone Transfers and Updates</span></a></li><li class="d1"><a href="../ch7/statements.html"><span class="l-en">7. List of Statements</span></a></li><li class="d1"><a href="../ch7/bind9_features.html"><span class="l-en">BIND9 - Features by Version</span></a></li><li class="d1"><a href="../ch7/acl.html"><span class="l-en">DNS BIND acl clause</span></a></li><li class="d1"><a href="../ch7/controls.html"><span class="l-en">DNS BIND controls clause</span></a></li><li class="d1"><a href="../ch7/include.html"><span class="l-en">DNS BIND &#x27;named.conf&#x27; include statement</span></a></li><li class="d1"><a href="../ch7/key.html"><span class="l-en">DNS BIND key Clause</span></a></li><li class="d1"><a href="../ch7/logging.html"><span class="l-en">DNS BIND9 logging Clause</span></a></li><li class="d1"><a href="../ch7/options.html"><span class="l-en">7. Options Clause</span></a></li><li class="d1"><a href="../ch7/server.html"><span class="l-en">DNS BIND Server Clause</span></a></li><li class="d1"><a href="../ch7/trusted_keys.html"><span class="l-en">ch7/trusted-keys.md</span></a></li><li class="d1"><a href="../ch7/view.html"><span class="l-en">DNS BIND view Clause</span></a></li><li class="d1"><a href="../ch7/zone.html"><span class="l-en">DNS BIND zone clause</span></a></li><li class="d1"><a href="../ch7/rpz.html"><span class="l-en">BIND9 - Response Policy Zone Configuration</span></a></li><li class="d0"><a href="../ch8/index.html"><span class="l-en">Chapter 8. DNS Resource Records (RRs)</span></a></li><li class="d1"><a href="../ch8/include.html"><span class="l-en">$INCLUDE Directive</span></a></li><li class="d1"><a href="../ch8/origin.html"><span class="l-en">Chapter 8 - $ORIGIN Directive</span></a></li><li class="d1"><a href="../ch8/generate.html"><span class="l-en">$GENERATE Directive</span></a></li><li class="d1"><a href="../ch8/a.html"><span class="l-en">IPv4 Address Record (A)</span></a></li><li class="d1"><a href="../ch8/aaaa.html"><span class="l-en">IPv6 Address Record (AAAA)</span></a></li><li class="d1"><a href="../ch8/cname.html"><span class="l-en">Canonical Name Record (CNAME)</span></a></li><li class="d1"><a href="../ch8/dname.html"><span class="l-en">DNAME - Redirection in the DNS</span></a></li><li class="d1"><a href="../ch8/hinfo.html"><span class="l-en">System Information Record (HINFO)</span></a></li><li class="d1"><a href="../ch8/key.html"><span class="l-en">Public Key Record (KEY)</span></a></li><li class="d1"><a href="../ch8/mx.html"><span class="l-en">Mail Exchange Record (MX)</span></a></li><li class="d1"><a href="../ch8/naptr.html"><span class="l-en">Name Authority Pointer (NAPTR) RR</span></a></li><li class="d1"><a href="../ch8/ns.html"><span class="l-en">Name Server Record (NS)</span></a></li><li class="d1"><a href="../ch8/ptr.html"><span class="l-en">Pointer Record (PTR)</span></a></li><li class="d1"><a href="../ch8/sig.html"><span class="l-en">Signature Record (SIG)</span></a></li><li class="d1"><a href="../ch8/soa.html"><span class="l-en">Start of Authority Resource Record (SOA RR)</span></a></li><li class="d1"><a href="../ch8/srv.html"><span class="l-en">Services Record (SRV)</span></a></li><li class="d1"><a href="../ch8/txt.html"><span class="l-en">Text Record (TXT)</span></a></li><li class="d0"><a href="../ch9/index.html"><span class="l-en">Chapter 9. HOWTOs</span></a></li><li class="d1"><a href="../ch9/rr.html"><span class="l-en">HOWTO - Configure Load Balancing</span></a></li><li class="d1"><a href="../ch9/suppress.html"><span class="l-en">HOWTO support http://example.com</span></a></li><li class="d1"><a href="../ch9/subdomain.html"><span class="l-en">HOWTO - Configure Sub-domains (a.k.a subzones)</span></a></li><li class="d1"><a href="../ch9/delegate.html"><span class="l-en">HOWTO - Delegate a Sub-domain (a.k.a. subzone)</span></a></li><li class="d1"><a href="../ch9/mail.html"><span class="l-en">HOWTO - Configure Mail Servers fail-over</span></a></li><li class="d1"><a href="../ch9/serial.html"><span class="l-en">HOWTO Fix SOA RR serial numbers</span></a></li><li class="d1"><a href="../ch9/spf.html"><span class="l-en">HOWTO - Define an SPF Record</span></a></li><li class="d1"><a href="../ch9/dkim.html"><span class="l-en">HOWTO define DKIM/ADSP RRs</span></a></li><li class="d1"><a href="../ch9/dhcp.html"><span class="l-en">DNS - DDNS with DHCPv4 and DHCPv6</span></a></li><li class="d1"><a href="../ch9/dnsbl.html"><span class="l-en">DNSBL (DNS Black List)</span></a></li><li class="d1"><a href="../ch9/redirect.html"><span class="l-en">Chapter 9. HOWTO redirect zones</span></a></li><li class="d1"><a href="../ch9/rpz.html"><span class="l-en">BIND9 - Configuring a DNS firewall with RPZ</span></a></li><li class="d0"><a href="../ch10/index.html"><span class="l-en">Chapter 10. DNS Diagnostics and Tools</span></a></li><li class="d0"><a href="../ch13/index.html"><span class="l-en">Chapter 13. Security</span></a></li><li class="d0"><a href="../ch15/index.html"><span class="l-en">Chapter 15 DNS Messages</span></a></li><li class="d0"><a href="../appendices.html"><span class="l-en">Appendices</span></a></li><li class="d0"><a href="../apa/index.html"><span class="l-en">Appendix A: Notes, Tips and Explanations</span></a></li><li class="d1"><a href="../apa/ttl.html"><span class="l-en">Time-to-Live (TTL) Values</span></a></li><li class="d1"><a href="../apa/origin.html"><span class="l-en">$ORIGIN, @ and blank Substitution</span></a></li><li class="d1"><a href="../apa/dot.html"><span class="l-en">The DOT in a Zone File</span></a></li><li class="d1"><a href="../apa/zones.html"><span class="l-en">Zones and Zone files</span></a></li><li class="d1"><a href="../apa/query.html"><span class="l-en">DNS Queries</span></a></li><li class="d1"><a href="../apa/resolver.html"><span class="l-en">Resolvers</span></a></li><li class="d1"><a href="../apa/referral.html"><span class="l-en">DNS Referrals</span></a></li><li class="d1"><a href="../apa/resource.html"><span class="l-en">Resource Records</span></a></li><li class="d1"><a href="../apa/conf.html"><span class="l-en">BIND: named.conf file</span></a></li><li class="d1"><a href="../apa/classless.html"><span class="l-en">Classless Routing Overview</span></a></li><li class="d0"><a href="../apb.html"><span class="l-en">Appendix B:</span></a></li><li class="d0"><a href="../apc/index.html"><span class="l-en">Appendix C: DNS Resources</span></a></li><li class="d0"><a href="../apd/index.html"><span class="l-en">Appendix D: DNS and Relevant RFCs</span></a></li><li class="d0"><a href="../apb/index.html"><span class="l-en">Appendix B: Domains and Registration</span></a></li><li class="d0"><a href="../ch12/index.html"><span class="l-en">Chapter 12. BIND API(s)</span></a></li><li class="d0"><a href="../info/index.html"><span class="l-en">DNS Articles and Information</span></a></li></ol>
+</nav>
+<main id="main" class="main">
+  <article class="doc">
+    <h1 class="title"><span class="l-en">Chapter 1 BoilerPlate &amp; Terminology</span></h1>
+    <div class="unit reveal"><div class="src"><div class="l-en"><ol>
+<li><a href="#objectives">1.1 Objectives</a></li>
+<li><a href="#how">1.2 How to read this Guide</a></li>
+<li><a href="#terminology">1.3 Terminology and Conventions</a></li>
+<li><a href="#ack">1.4 Acknowledgements</a></li>
+<li><a href="#license">1.5 License and Copyright</a></li>
+<li><a href="#disclaimer">1.6 Disclaimer</a></li>
+</ol></div></div></div>
+<h2 id="1-1-objectives" class="reveal"><span class="l-en">1.1 Objectives</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>This Open Guide is intended to:</p><ol>
+<li>Provide all the material necessary to deploy an appropriate DNS software solution in a organisation.</li>
+<li>Provide a single dynamic source of material</li>
+<li>Provide background material on the Internet's Domain Name system architecture and its relationship to domain Registration.</li>
+<li>To act as a reference source for DNS information with links to definitive documentation.</li>
+<li>Provide HOWTO Guides for commonly required configurations.</li>
+<li>Provide a Quickstart guide for BIND 9 in various configurations.</li>
+<li>Other DNS Solution guides as appropriate.</li>
+<li>Define DNS attacks and threats.</li>
+<li>Securing DNS - BIND ACL, Zone Transfer authentication, Chroot Jails and DNSSEC</li>
+<li>BIND (and other) Error messages and trouble shooting</li>
+<li>DNS Tools and Utilities</li>
+<li>BIND 9 (and other) API's.</li>
+<li>DNS ZONE files in Databases and LDAP.</li>
+<li>Provide Links and overviews for Alternate Open Source DNS solutions</li>
+<li>Provide DNS Links and resources</li>
+<li>On-line (HTML) and Printable formats (OpenOffice and PDF)</li>
+</ol><p>The current version of this Guide achieves only some of the above objectives.</p></div></div></div>
+<h2 id="1-2-how-to-read-this-guide" class="reveal"><span class="l-en">1.2 How to Read this Guide</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>This is not a book nor is it intended to be, the following summarises who should read what and when:</p><ol>
+<li><a href="../ch2/index.html">Section 1:</a> Overview: General background and concept level material. Read if you want an overview of Name Servers and DNS concepts, DNS types, reverse mapping, Delegation and Security.</li>
+<li><a href="../ch4/index.html">Section 2:</a> BIND Quick start - various common configurations are shown. If you need to get BIND (DNS) up quickly without necessarily knowing too much about DNS use this section.</li>
+<li><a href="../ch7/index.html">Section 3:</a> BIND and Resource Records Reference section. Defines the BIND named.conf parameters with examples. Shows most Resource Record with examples. Links are provided to definitive references or specifications.</li>
+<li><a href="../ch9/index.html">Section 4:</a> HOWTO for Common Configurations and Requirements. If you need to configure Load Balancing or Sub-Domain Delegation among others use this section.</li>
+<li><a href="../ch13/index.html">Section 5:</a> DNS Security. If you want to know about TSIG (Server-Server) and DNSSEC (Client-Server) use this section.</li>
+<li><a href="../ch15/index.html">Section 6:</a> DNS Messages. If you want to know about DNS message formats (queries and responses) use this section.</li>
+<li><a href="../apa/index.html">Appendix A:</a> If you want explanations, tips or some background notes on BIND and DNS use this Appendix.</li>
+<li><a href="../apb/index.html">Appendix B:</a> If you want to know how to register gTLD or ccTLD domains use this Appendix.</li>
+<li><a href="../apc/index.html">Appendix C:</a> If you want to find alternative (to BIND) Open Source DNS software, tools or links use this Appendix.</li>
+<li><a href="../apd/index.html">Appendix D:</a> If you want or need the real stuff - specifically all the relevant RFC's - use this Appendix.</li>
+</ol></div></div></div>
+<h2 id="1-3-terminology-and-conventions" class="reveal"><span class="l-en">1.3 Terminology and Conventions</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>One of the reasons we found the whole DNS world so confusing at the outset was that terminology was not consistent nor consistently applied. The 'high-priests' of the DNS/BIND world may be comfortable in this environment, we were not. Further, we contend that the reason there are so many repeat question on the news group or so many lame-servers out there is not because users are inherently stupid but just plain confused.</p><p>We define the following terms below. They are not always the same ones as commonly used. There are some new ones we invented to try and clarify points. They may not be right. If they are not by all means point out - politely - the error of our ways BUT provide an alternative. We always respond in the same spirit that you write to us.</p></div></div></div>
+<h3 id="terminology" class="reveal"><span class="l-en">Terminology</span></h3>
+<div class="unit reveal"><div class="src"><div class="l-en"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Term</td>
+<td>Definition and Usage</td>
+</tr>
+<tr>
+<td><strong>domain</strong></td>
+<td>Common usage. Technically, a domain is the area covered by an arc from any node in the DNS hierarchical structure (a directed graph). Each domain will have an associated Domain Name and may in turn have 'subdomains' each node of which is also a domain and will have a Domain Name. Frequently used as a shortform for Domain Name as in 'my domain' which more correctly would be 'my Domain Name'.</td>
+</tr>
+<tr>
+<td><strong>Domain Name</strong></td>
+<td>Common usage. Always shown in bold as two proper nouns (Capitalised). Defines that part of a domain name that is delegated by ICANN, one of its accredited registrars, a delegated country code authority or one of its appointed registrars or agents as defined by the country code authority policy. A <strong>Domain Name</strong> has a registered owner and the owner is both Authoritative and Responsible for DNS information. example.com, example.de, example.ny.us, example.co.uk and example.montreal.qc.ca are all examples of <strong>Domain Names</strong>.</td>
+</tr>
+<tr>
+<td>domain name</td>
+<td>Always shown as two simple nouns. Defines any part of a domain which fully includes the <strong>Domain Name</strong> e.g. www.example.com is a domain name.</td>
+</tr>
+<tr>
+<td>Fully Qualified Domain Name (FQDN)</td>
+<td>Common Usage. Unambiguously defines a domain name to the root. A FQDN MUST therefore include the root which in turn means it must have a final DOT on the extreme right of the domain name, for instance, www.example.com. is a fully qualified domain name whereas www.example.com is not (it does not terminate with a DOT). Because of the arbitrary starting point of any domain name this term does not specify or mandate any starting point only that it must end with the root. There is no commonly used term that describes a host-to-root domain name.</td>
+</tr>
+<tr>
+<td>host name</td>
+<td>Fully defines a host within a domain, for example, fred.example.com is a host name. <strong>Note:</strong> <em>fred</em> in this context is only a host name because we know it to be a host or have discovered it to be a host via interrogation of a DNS, that is, it has an A or AAAA RR. At its face value it could equally well be a subdomain name.</td>
+</tr>
+<tr>
+<td>qualified domain name</td>
+<td>Fairly meaningless term. Defines a part of a domain name to the root. A qualified domain name should ALWAYS include the root which in turn means it must have a final DOT on the extreme right of the domain name, for instance, example.com. is a qualified domain name whereas example.com is not (it does not terminate with a DOT).</td>
+</tr>
+<tr>
+<td>Second Level Domain (SLD)</td>
+<td>Common usage in conjunction with gTLDs to describe that part of the Domain Name uniquely registered by the Domain owner. Defines that part of the Domain Name below the TLD in the domain hierarchy, for instance, in example.com, <strong>example</strong> is the Second Level Domain. Term much less useful with ccTLDs since the registered domain name may in fact be the Third Level domain Name, for instance, example.co.uk.</td>
+</tr>
+<tr>
+<td>sub-domain name</td>
+<td>An arbitrary name that is allocated by the owner of the <strong>Domain Name</strong>. A sub-domain name will fully include the <strong>Domain Name</strong>. us.example.com is a valid sub-domain name of example.com. Technically, the name of a subdomain is also a Domain Name.</td>
+</tr>
+<tr>
+<td>Top Level Domain (TLD)</td>
+<td>Common usage. Defines the TLD part of a <strong>Domain Name</strong> (q.v.) Top Level Domains are split into Generic Top Levels Domains (gTLDs), for example, .com, .int etc. and Country Code Top Level Domains (ccTLDs), for example, .us, .ca, .de etc. and Sponsored Top Level Domains (sTLDs), for example, .aero, .travel etc..</td>
+</tr>
+<tr>
+<td>unqualified domain name</td>
+<td>Imprecise term. Common usage to describe something that is not a Fully Qualified Domain Name (FQDN), that is, it does not end with a dot. Frequently used to mean what this book calls a 'domain name'.</td>
+</tr>
+<tr>
+<td>Zone Name</td>
+<td>Any part of a domain that is configured in a DNS server and which fully contains the <strong>Domain Name</strong> for which the owner is authoritative, for instance, example.com, us.example.com (a delegated sub-domain) are Zone Names. A zone is an operational convenience for DNS software and not part of the domain naming hierarchy. <strong>RFC 1034</strong> describes sub-domains zones as subzones rather than re-use the term zone and to the process of creating sub-domains as 'cuts' in the name space. The term subzone appears to have been lost in history.</td>
+</tr>
+<tr>
+<td>clause</td>
+<td>In an attempt to be consistent we use the term <strong>clause</strong> to describe the top level organization in the named.conf file, for example, the zone clause. A clause groups together related <strong>statements</strong>. What we call a clause is variously called a section, a clause, a statement or an option in other documents. Webster defines a clause to be "a separate section of a discourse or writing; specifically : a distinct article in a formal document" which is good enough for us.</td>
+</tr>
+<tr>
+<td>statement</td>
+<td>We use the term <strong>statement</strong> to describe an item in a clause of a named.conf file, for example, the <strong>allow-transfer</strong> statement may be used in a view, options or zone clause. What we call a statement is variously called a clause, a statement, an option, a substatement and a phrase in other documents. Webster defines a statement to be "a single declaration or remark" which is good enough for us.</td>
+</tr>
+</tbody>
+</table></div></div></div>
+<h3 id="conventions" class="reveal"><span class="l-en">Conventions</span></h3>
+<div class="unit reveal"><div class="src"><div class="l-en"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Convention</td>
+<td>Explanation and Usage</td>
+</tr>
+<tr>
+<td>...</td>
+<td>The dots appear in fragments of zone and other files and indicate that additional lines may or may not be present but have been omitted for brevity. The dots should not be present in the real file.</td>
+</tr>
+<tr>
+<td>#</td>
+<td>Used to indicate a comment in, say, a sequence of command lines. Lines beginning with this symbol should not be typed or present. In the case of comments in a file we will always use the appropriate comment convention if one exists.</td>
+</tr>
+<tr>
+<td>a.k.a.</td>
+<td>Also Known As. Used to indicate that a particular term has alternate forms which may be widely used or have been used in the literature.</td>
+</tr>
+</tbody>
+</table></div></div></div>
+<h2 id="1-4-acknowledgements" class="reveal"><span class="l-en">1.4 Acknowledgements</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>This Guide acknowledges and is dedicated to the programmers, documenters, testers and administrators who laboured long and hard in the trenches to turn visionary concepts into reality.</p></div></div></div>
+<h2 id="1-5-license-and-copyright" class="reveal"><span class="l-en">1.5 License and Copyright</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p><a href="http://creativecommons.org/licenses/by-nc/4.0/"><img alt="Creative Commons License" src="../../../images/somerights.gif"></a>  
+This work is licensed under a
+<a href="http://creativecommons.org/licenses/by-nc/4.0/">Creative Commons License</a>.</p></div></div></div>
+<h2 id="1-6-disclaimer" class="reveal"><span class="l-en">1.6 Disclaimer</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The author and publisher have made every effort in the preparation of this guide to ensure the accuracy of the information. However, the information contained in this guide is offered without warranty, either express or implied. Neither the author nor the publisher will be held liable for any damages caused or alleged to be caused either directly or indirectly by this guide.</p><p>The logos, trademarks and symbols used in this document are the properties of their respective owners.</p><hr></div></div></div>
+  </article>
+  <nav class="pn"><a class="prev" href="../changelog.html"><small>上一篇 Previous</small><span class="l-en">DNS for Rocket Scientists - Change Log</span><span class="l-zh">DNS for Rocket Scientists - Change Log</span></a><a class="next" href="../ch2/index.html"><small>下一篇 Next</small><span class="l-en">2. DNS Concepts</span><span class="l-zh">2. DNS Concepts</span></a></nav>
+  <footer class="foot">
+    <p>原著 © ZyTrax, Inc.《DNS for Rocket Scientists》，以 <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 授权；本站据 Internet Archive 2026-04-10 快照恢复，中文翻译与批注为衍生作品，同样以 CC BY-NC 4.0 发布，仅供非商业学习。</p>
+  </footer>
+</main>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" hidden><div class="sheet-grip"></div><div class="sheet-in" id="sheetIn"></div></div>
+<script src="../app.js" defer></script>
+</body>
+</html>

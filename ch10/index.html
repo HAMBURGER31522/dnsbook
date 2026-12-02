@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="bi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 10. DNS Diagnostics and Tools — DNS for Rocket Scientists</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script>
+(function(){try{var d=document.documentElement,l=localStorage.getItem('dnsbook-lang'),t=localStorage.getItem('dnsbook-theme');
+if(l)d.dataset.lang=l;if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;
+if(localStorage.getItem('dnsbook-side')==='closed')d.dataset.side='closed';}catch(e){}})();
+</script>
+</head>
+<body data-page="en-only">
+<a class="skip" href="#main">跳到正文</a>
+<header class="bar">
+  <button class="bracket" id="tocBtn" aria-controls="side" aria-expanded="false"><span>[</span> 目录 <span>]</span></button>
+  <a class="brand" href="../index.html">DNS for Rocket Scientists</a>
+  <div class="ctl">
+    <div class="seg" id="langSeg" role="radiogroup" aria-label="语言">
+      <i class="pill" aria-hidden="true"></i>
+      <button role="radio" data-v="bi">对照</button><button role="radio" data-v="zh">中</button><button role="radio" data-v="en">EN</button>
+    </div>
+    <button class="theme" id="themeBtn" aria-label="切换深浅色"><span data-v="light">Light</span> | <span data-v="dark">Dark</span></button>
+  </div>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<nav class="side" id="side" aria-label="目录">
+  <ol class="toc"><li class="d0"><a href="../index.html"><span class="l-en">DNS for Rocket Scientists</span></a></li><li class="d0"><a href="../todo.html"><span class="l-en">DNS for Rocket Scientists - To Do</span></a></li><li class="d0"><a href="../changelog.html"><span class="l-en">DNS for Rocket Scientists - Change Log</span></a></li><li class="d0"><a href="../ch1/index.html"><span class="l-en">Chapter 1 BoilerPlate &amp; Terminology</span></a></li><li class="d0"><a href="../ch2/index.html"><span class="l-en">2. DNS Concepts</span></a></li><li class="d0"><a href="../ch3/index.html"><span class="l-en">3. DNS Reverse Mapping</span></a></li><li class="d0"><a href="../ch4/index.html"><span class="l-en">4. DNS Configuration Types</span></a></li><li class="d0"><a href="../ch5/index.html"><span class="l-en">Chapter 5. BIND (Berkeley Internet Name Domain)</span></a></li><li class="d1"><a href="../ch5/win2k.html"><span class="l-en">Chapter 5. Bind on Windows</span></a></li><li class="d0"><a href="../ch6/index.html"><span class="l-en">6. DNS Sample BIND Configurations</span></a></li><li class="d0"><a href="../ch7/index.html"><span class="l-en">7. &#x27;named.conf&#x27; Configuration</span></a></li><li class="d1"><a href="../ch7/queries.html"><span class="l-en">DNS BIND9 Query Statements</span></a></li><li class="d1"><a href="../ch7/xfer.html"><span class="l-en">DNS BIND Zone Transfers and Updates</span></a></li><li class="d1"><a href="../ch7/statements.html"><span class="l-en">7. List of Statements</span></a></li><li class="d1"><a href="../ch7/bind9_features.html"><span class="l-en">BIND9 - Features by Version</span></a></li><li class="d1"><a href="../ch7/acl.html"><span class="l-en">DNS BIND acl clause</span></a></li><li class="d1"><a href="../ch7/controls.html"><span class="l-en">DNS BIND controls clause</span></a></li><li class="d1"><a href="../ch7/include.html"><span class="l-en">DNS BIND &#x27;named.conf&#x27; include statement</span></a></li><li class="d1"><a href="../ch7/key.html"><span class="l-en">DNS BIND key Clause</span></a></li><li class="d1"><a href="../ch7/logging.html"><span class="l-en">DNS BIND9 logging Clause</span></a></li><li class="d1"><a href="../ch7/options.html"><span class="l-en">7. Options Clause</span></a></li><li class="d1"><a href="../ch7/server.html"><span class="l-en">DNS BIND Server Clause</span></a></li><li class="d1"><a href="../ch7/trusted_keys.html"><span class="l-en">ch7/trusted-keys.md</span></a></li><li class="d1"><a href="../ch7/view.html"><span class="l-en">DNS BIND view Clause</span></a></li><li class="d1"><a href="../ch7/zone.html"><span class="l-en">DNS BIND zone clause</span></a></li><li class="d1"><a href="../ch7/rpz.html"><span class="l-en">BIND9 - Response Policy Zone Configuration</span></a></li><li class="d0"><a href="../ch8/index.html"><span class="l-en">Chapter 8. DNS Resource Records (RRs)</span></a></li><li class="d1"><a href="../ch8/include.html"><span class="l-en">$INCLUDE Directive</span></a></li><li class="d1"><a href="../ch8/origin.html"><span class="l-en">Chapter 8 - $ORIGIN Directive</span></a></li><li class="d1"><a href="../ch8/generate.html"><span class="l-en">$GENERATE Directive</span></a></li><li class="d1"><a href="../ch8/a.html"><span class="l-en">IPv4 Address Record (A)</span></a></li><li class="d1"><a href="../ch8/aaaa.html"><span class="l-en">IPv6 Address Record (AAAA)</span></a></li><li class="d1"><a href="../ch8/cname.html"><span class="l-en">Canonical Name Record (CNAME)</span></a></li><li class="d1"><a href="../ch8/dname.html"><span class="l-en">DNAME - Redirection in the DNS</span></a></li><li class="d1"><a href="../ch8/hinfo.html"><span class="l-en">System Information Record (HINFO)</span></a></li><li class="d1"><a href="../ch8/key.html"><span class="l-en">Public Key Record (KEY)</span></a></li><li class="d1"><a href="../ch8/mx.html"><span class="l-en">Mail Exchange Record (MX)</span></a></li><li class="d1"><a href="../ch8/naptr.html"><span class="l-en">Name Authority Pointer (NAPTR) RR</span></a></li><li class="d1"><a href="../ch8/ns.html"><span class="l-en">Name Server Record (NS)</span></a></li><li class="d1"><a href="../ch8/ptr.html"><span class="l-en">Pointer Record (PTR)</span></a></li><li class="d1"><a href="../ch8/sig.html"><span class="l-en">Signature Record (SIG)</span></a></li><li class="d1"><a href="../ch8/soa.html"><span class="l-en">Start of Authority Resource Record (SOA RR)</span></a></li><li class="d1"><a href="../ch8/srv.html"><span class="l-en">Services Record (SRV)</span></a></li><li class="d1"><a href="../ch8/txt.html"><span class="l-en">Text Record (TXT)</span></a></li><li class="d0"><a href="../ch9/index.html"><span class="l-en">Chapter 9. HOWTOs</span></a></li><li class="d1"><a href="../ch9/rr.html"><span class="l-en">HOWTO - Configure Load Balancing</span></a></li><li class="d1"><a href="../ch9/suppress.html"><span class="l-en">HOWTO support http://example.com</span></a></li><li class="d1"><a href="../ch9/subdomain.html"><span class="l-en">HOWTO - Configure Sub-domains (a.k.a subzones)</span></a></li><li class="d1"><a href="../ch9/delegate.html"><span class="l-en">HOWTO - Delegate a Sub-domain (a.k.a. subzone)</span></a></li><li class="d1"><a href="../ch9/mail.html"><span class="l-en">HOWTO - Configure Mail Servers fail-over</span></a></li><li class="d1"><a href="../ch9/serial.html"><span class="l-en">HOWTO Fix SOA RR serial numbers</span></a></li><li class="d1"><a href="../ch9/spf.html"><span class="l-en">HOWTO - Define an SPF Record</span></a></li><li class="d1"><a href="../ch9/dkim.html"><span class="l-en">HOWTO define DKIM/ADSP RRs</span></a></li><li class="d1"><a href="../ch9/dhcp.html"><span class="l-en">DNS - DDNS with DHCPv4 and DHCPv6</span></a></li><li class="d1"><a href="../ch9/dnsbl.html"><span class="l-en">DNSBL (DNS Black List)</span></a></li><li class="d1"><a href="../ch9/redirect.html"><span class="l-en">Chapter 9. HOWTO redirect zones</span></a></li><li class="d1"><a href="../ch9/rpz.html"><span class="l-en">BIND9 - Configuring a DNS firewall with RPZ</span></a></li><li class="d0"><a href="index.html" aria-current="page"><span class="l-en">Chapter 10. DNS Diagnostics and Tools</span></a></li><li class="d0"><a href="../ch13/index.html"><span class="l-en">Chapter 13. Security</span></a></li><li class="d0"><a href="../ch15/index.html"><span class="l-en">Chapter 15 DNS Messages</span></a></li><li class="d0"><a href="../appendices.html"><span class="l-en">Appendices</span></a></li><li class="d0"><a href="../apa/index.html"><span class="l-en">Appendix A: Notes, Tips and Explanations</span></a></li><li class="d1"><a href="../apa/ttl.html"><span class="l-en">Time-to-Live (TTL) Values</span></a></li><li class="d1"><a href="../apa/origin.html"><span class="l-en">$ORIGIN, @ and blank Substitution</span></a></li><li class="d1"><a href="../apa/dot.html"><span class="l-en">The DOT in a Zone File</span></a></li><li class="d1"><a href="../apa/zones.html"><span class="l-en">Zones and Zone files</span></a></li><li class="d1"><a href="../apa/query.html"><span class="l-en">DNS Queries</span></a></li><li class="d1"><a href="../apa/resolver.html"><span class="l-en">Resolvers</span></a></li><li class="d1"><a href="../apa/referral.html"><span class="l-en">DNS Referrals</span></a></li><li class="d1"><a href="../apa/resource.html"><span class="l-en">Resource Records</span></a></li><li class="d1"><a href="../apa/conf.html"><span class="l-en">BIND: named.conf file</span></a></li><li class="d1"><a href="../apa/classless.html"><span class="l-en">Classless Routing Overview</span></a></li><li class="d0"><a href="../apb.html"><span class="l-en">Appendix B:</span></a></li><li class="d0"><a href="../apc/index.html"><span class="l-en">Appendix C: DNS Resources</span></a></li><li class="d0"><a href="../apd/index.html"><span class="l-en">Appendix D: DNS and Relevant RFCs</span></a></li><li class="d0"><a href="../apb/index.html"><span class="l-en">Appendix B: Domains and Registration</span></a></li><li class="d0"><a href="../ch12/index.html"><span class="l-en">Chapter 12. BIND API(s)</span></a></li><li class="d0"><a href="../info/index.html"><span class="l-en">DNS Articles and Information</span></a></li></ol>
+</nav>
+<main id="main" class="main">
+  <article class="doc">
+    <h1 class="title"><span class="l-en">Chapter 10. DNS Diagnostics and Tools</span></h1>
+    <div class="unit reveal"><div class="src"><div class="l-en"><p>This chapter defines tools that may be provided with BIND releases, are generally available or just jolly useful! The tools described either provide specific services or may help in diagnosing problems.</p></div></div></div>
+<h2 id="contents" class="reveal"><span class="l-en">Contents</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><ol>
+<li><a href="#intro">10.1 Introduction and Overview</a></li>
+<li><a href="#nslookup">10.2 NSLOOKUP</a></li>
+<li><a href="dig.html">10.3 DIG</a></li>
+<li><a href="dnssec_keygen.html">10.4 dnssec-keygen</a></li>
+<li><a href="dnssec_signzone.html">10.5 dnssec-signzone</a></li>
+<li><a href="rndc.html">10.6 rndc</a></li>
+</ol></div></div></div>
+<h2 id="10-1-overview-and-introduction" class="reveal"><span class="l-en">10.1 Overview and Introduction</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>BIND provides a number of tools that are invaluable when testing or diagnosing problems. Of these <strong>named-checkzone</strong> (validates zone files for correctness) and <strong>named-checkconf</strong> (checks the named.conf file) are invaluable for finding those stupid problems that we can all introduce when editing files. They have the additional property that they may prolong life by removing the blind panic that ensues after making a trivial edit and reloading BIND only to find that the live system is no longer functional due a parameter error and which always seems to take longer to find when we know that hundred of queries are being rejected because the name server is off-the-air.</p><p><a href="rndc.html">rndc</a> is the remote access tool that allows selective reload of zones and to which many dns administrators are addicted. It has serious security implications if not properly installed and configured.</p><p><strong>nsupdate</strong> is a tool that allows dynamic updating (DDNS) of zone files. Extreme care must be taken when configuring BIND to enable DDNS since you may inadvertently open up your DNS zone files to the world - while this is an extremely friendly, neighborly, thing to do it may not always be wise.</p><p>Finally, the Really Big Issue™ is whether to use <a href="#nslookup">nslookup</a> or <a href="dig.html">dig</a>. With the macho guys generally regarding nslookup users as wimps. There is no doubt that <strong>dig</strong> provides more useful information than <strong>nslookup</strong> for those that understand the detailed information that is displayed, however if you work with multiple platforms, especially windows, you have no choice but to be familiar with <strong>nslookup</strong> since this is the only tool provided with the standard release. One of the happy side-effects of <a href="../ch5/win2k.html">installing BIND on Windows</a> is that you get all its diagnostic tools including <strong>dig</strong>.</p><p><a href="#contents"><img alt="up icon" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h2 id="10-2-nslookup" class="reveal"><span class="l-en">10.2 NSLOOKUP</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p><strong>nslookup</strong> is officially deprecated in favour of <a href="#dig">dig</a> (though we note that current versions no longer ouput that deprectated warning message which may indicate a change of heart). <strong>nslookup</strong> is however almost universally available - even when <strong>dig</strong> is not - this especially true on windows systems where <strong>dig</strong> is still pretty exotic. Old utilities do not die they just slowly fade away!</p></div></div></div>
+<h3 id="command-format" class="reveal"><span class="l-en">Command Format</span></h3>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>nslookup in general returns <a href="../ch8/a.html">A</a> or <a href="../ch8/ptr.html">PTR</a> records but specific options can be used to override the default. There are both command line and interactive formats available.</p><p><strong>nslookup</strong> maintains a set of configuration parameters (that may be modified) to add power to the command line. These parameters can be displayed using the <strong>-all</strong> (or set all in interactive mode) argument.</p></div></div></div>
+<h3 id="quick-usage-examples" class="reveal"><span class="l-en">Quick Usage examples</span></h3>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The following are quick examples of common usage - all the options are explained below in mind numbing detail:</p><pre><code># lookup a specific host
+nslookup www.example.com
+# get MX and NS records for the domain
+nslookup -type=ANY example.com
+# get SOA record and display all nslookup default parameters
+nslookup -all -type=SOA example.com
+</code></pre><p>The generic command format is:</p><pre><code># format 1 lookup target using default DNS server
+nslookup [-opt] target
+# format 2 lookup target using the specific dns
+nslookup [-opt] target dns
+# format 3 enter interactive mode using default DNS server
+nslookup [-opt]
+# format 4 enter interactive mode using the specific dns
+nslookup [-opt] - dns
+</code></pre></div></div></div>
+<h3 id="simple-examples" class="reveal"><span class="l-en">Simple examples</span></h3>
+<h4 id="format-1-host-lookup" class="reveal"><span class="l-en">Format 1 - Host lookup</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code>nslookup www.example.com
+# will return
+Server: ns1.example.com
+Address: 192.168.2.53
+
+Name: www.example.com
+Address: 192.168.2.80
+</code></pre><p>Returns the A record for www.example.com using the default DNS server - in this case ns1.example.com (defined in Windows Network Properties or /etc/resolv.conf in *nix systems).</p></div></div></div>
+<h4 id="format-1-reverse-map-ip-lookup" class="reveal"><span class="l-en">Format 1 - Reverse MAP IP lookup</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code>nslookup 192.168.2.80
+# will return
+Server: ns1.example.com
+Address: 192.168.2.53
+
+Name: www.example.com
+Address: 192.168.2.80
+</code></pre><p>Returns the PTR record for 192.168.2.80 using the <a href="../ch3/index.html#arpa">IN-ADDR.ARPA</a> domain hierarchy.</p></div></div></div>
+<h4 id="format-2-host-lookup" class="reveal"><span class="l-en">Format 2 - Host lookup</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code>nslookup www.example.com 192.168.255.53
+# will return
+Server: another.domain.com
+Address: 192.168.255.53
+
+Name: www.example.com
+Address: 192.168.2.80
+</code></pre><p>Returns the A record for www.example.com using the DNS server at 192.168.255.53. The command format allows either an IP or a name so the above command could have been written as:</p><pre><code>nslookup www.example.com another.domain.com
+</code></pre></div></div></div>
+<h3 id="interactive-format" class="reveal"><span class="l-en">Interactive Format</span></h3>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>Interactive format (format 3 and 4 above) provides a single prompt (&gt;) and allows any command line option to be entered. To terminate interactive mode you can use CTRL-C (Windows and *nix) or CTRL-D (*nix only) or <strong>exit</strong> (Windows and *nix).</p></div></div></div>
+<h3 id="options" class="reveal"><span class="l-en">Options</span></h3>
+<div class="unit reveal"><div class="src"><div class="l-en"><p><strong>nslookup</strong> provides a dizzy number of options that vary its processing. Some of these options are only available in interactive mode. The Windows version adds a couple of commands. In each case <strong>Mode</strong> defines B = Interactive and command line format, I = Interactive only, C = command line only, W = Windows only. Multiple options can be specified with a single command.</p><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>option</td>
+<td>params</td>
+<td>mode</td>
+<td>processing</td>
+</tr>
+<tr>
+<td>d</td>
+<td>-</td>
+<td>C</td>
+<td>Lists information for the domain. Gives SOA record and NS record details.</td>
+</tr>
+<tr>
+<td>ls</td>
+<td>[opt] domain</td>
+<td>I</td>
+<td>list all the information for the target domain. Takes the optional extensions &gt; or &gt;&gt; filename to output to a file for subsequent processing. The options supported are:</td>
+</tr>
+<tr>
+<td>lserver</td>
+<td>dns</td>
+<td>I</td>
+<td>sets the dns for subsequent commands. May be either a name or an IP. The name or IP is looked up using the original default dns (before any server or lserver commands were issued).</td>
+</tr>
+<tr>
+<td>root</td>
+<td>root-dns</td>
+<td>B</td>
+<td>changes to root server used in various commands.</td>
+</tr>
+<tr>
+<td>server</td>
+<td>dns</td>
+<td>I</td>
+<td>sets the dns for subsequent commands. May be either a name or an IP. The name or IP is looked up using the current default dns. The default server is defined in /etc/resolv.conf for *nix systems and network properties for Windows systems.</td>
+</tr>
+<tr>
+<td>options which work with 'set' in interactive mode</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>In interactive mode these options are preceded with <strong>set</strong> and operate until changed with another set directive. In command line mode they are preceded with <strong>-</strong> and operate on a single command. In a number of cases a short form is also provided.</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>all</td>
+<td>-</td>
+<td>B</td>
+<td>displays a list of the default values used by nslookup, including the DNS server. Typical ouput  <code>Set options:   nodebug   defname   search   recurse   nod2   novc   noignoretc   port=53   type=A   class=IN   timeout=2   retry=1   root=A.ROOT-SERVERS.NET.   domain=example.com   MSxfr    [note: Windows only MS fast zone xfer]   IXFRversion=1    [note: Windows only incremental zone xfer]   srchlist=example.com Default Server:  ns1.example.com Address:  192.168.2.53</code></td>
+</tr>
+<tr>
+<td>class=</td>
+<td>IN  ANY  CHAOS  HESIOD</td>
+<td>B</td>
+<td>allows the class value to be set for all subsequent commands</td>
+</tr>
+<tr>
+<td>domain=</td>
+<td>domain-name</td>
+<td>B</td>
+<td>allows a base to be set for all subsequent searches e.g.  <code># assume default domain = example.com &gt; set domain=example.org &gt; www # returns results for www.example.org # but will handle full format &gt; mail.example.org # returns correct result for mail.example.org</code>   The default domain is defined in /etc/resolv.conf for *nix systems and network properties for Windows systems. Setting domain= will reset any previously defined <strong>srchlist</strong>.</td>
+</tr>
+<tr>
+<td>[no]debug  [no]deb</td>
+<td>-</td>
+<td>I</td>
+<td>allows control over the debugging information - <strong>debug</strong> (short form <strong>deb</strong>) turns it on, <strong>nodebug</strong> (or <strong>nodeb</strong>) turns it off. The default is <strong>nodebug</strong></td>
+</tr>
+<tr>
+<td>[no]d2</td>
+<td>-</td>
+<td>I</td>
+<td>enables/disable voluminous debugging information - <strong>d2</strong> turns it on, <strong>nod2</strong> turns it off. Default is <strong>nod2</strong></td>
+</tr>
+<tr>
+<td>[no]defname  [no]def</td>
+<td>-</td>
+<td>I</td>
+<td>controls whether a domain name (in either domain or srchlist) is added to a target which does not end with a dot i.e. is NOT a FQDN. See also search below for full behaviour description.</td>
+</tr>
+<tr>
+<td>[no]ignoretc</td>
+<td>-</td>
+<td>I</td>
+<td>controls if packet truncation errors are ignored (<strong>ignoretc</strong>) or whether they cause termination (<strong>noignoretc</strong> - default).</td>
+</tr>
+<tr>
+<td>[no]msxfer</td>
+<td>-</td>
+<td>W</td>
+<td>Controls use of MS Fast zone transfer. <strong>msxfer</strong> turns it on, <strong>nomsxfer</strong> (default) turns it off.</td>
+</tr>
+<tr>
+<td>[no]recurse  [no[rec]</td>
+<td>-</td>
+<td>B</td>
+<td>Controls recursive behaviour. <strong>recurse</strong> (default) turns it on <strong>norecurse</strong> turns it off.</td>
+</tr>
+<tr>
+<td>[no]vc</td>
+<td>-</td>
+<td>I</td>
+<td>controls whether to use TCP (<strong>vc</strong>) or UDP (<strong>novc</strong>) - default is <strong>novc</strong>.</td>
+</tr>
+<tr>
+<td>[no]search  [no]sea</td>
+<td>-</td>
+<td>I</td>
+<td>This parameter controls how the srchlist= value is used. <strong>search</strong> and <strong>defname</strong> are interrelated based on the following matrix for targets which are not FQDNs:</td>
+</tr>
+<tr>
+<td>port=</td>
+<td>port no.</td>
+<td>B</td>
+<td>changes the default port from the normal (53) to that specified by <strong>port no.</strong>.</td>
+</tr>
+<tr>
+<td>type=  querytype=</td>
+<td>ANY  A  CNAME  HINFO  MINFO  MX  NS  PTR  SOA  TXT  UINFO  WKS</td>
+<td>B</td>
+<td>When using type= anything except A the following commands will only work on the domain root e.g.:  <code># enter interactive mode nslookup  &gt; set type=MX &gt; www.example.com # fails with 'domain non-existent' &gt; example.com # provides correct answers</code>  ANY with a domain root name will return any DNS RR with a blank name (label) entry - these include NS and MX records and thus it provides a quick way to get useful domain info.</td>
+</tr>
+<tr>
+<td>retry=</td>
+<td>number</td>
+<td>B</td>
+<td>controls the number of retries that will be attempted. Default is 4.</td>
+</tr>
+<tr>
+<td>root=</td>
+<td>dns</td>
+<td>B</td>
+<td>controls the dns used in the <a href="#root">root</a> command. Default is typically f.root-server.net. (on *nix) and a.root-servers.net.) on windows.</td>
+</tr>
+<tr>
+<td>srchlist=</td>
+<td>dom1/dom2</td>
+<td>I</td>
+<td>allows setting of a searchlist (up to six names are allowed separated by forward slash).</td>
+</tr>
+</tbody>
+</table></div></div></div>
+<h4 id="examples-command-line" class="reveal"><span class="l-en">Examples - command line</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code># get mail records for a domain
+nslookup -type=MX example.com
+# list all the options being used and get host address
+nslookup -all mail.example.com
+# get SOA record using a specific DNS 
+nslookup -type=SOA example.com 192.168.23.53
+</code></pre></div></div></div>
+<h4 id="examples-interactive-mode" class="reveal"><span class="l-en">Examples - interactive mode</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code># enter interactive mode and list default options
+nslookup -all
+&gt; 
+# list all records in the domain
+&gt; ls example.com
+# list all text records in domain
+&gt; ls -t TXT example.com
+# set the base domain to be used for subsequent commands
+&gt; set domain=example.org
+# find host
+&gt; mail
+# returns mail.example.org 
+# exit interactive mode
+&gt; exit
+</code></pre><p><a href="#contents"><img alt="up icon" src="../../../images/go_up.gif"></a></p><hr></div></div></div>
+  </article>
+  <nav class="pn"><a class="prev" href="../ch9/rpz.html"><small>上一篇 Previous</small><span class="l-en">BIND9 - Configuring a DNS firewall with RPZ</span><span class="l-zh">BIND9 - Configuring a DNS firewall with RPZ</span></a><a class="next" href="../ch13/index.html"><small>下一篇 Next</small><span class="l-en">Chapter 13. Security</span><span class="l-zh">Chapter 13. Security</span></a></nav>
+  <footer class="foot">
+    <p>原著 © ZyTrax, Inc.《DNS for Rocket Scientists》，以 <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 授权；本站据 Internet Archive 2026-04-10 快照恢复，中文翻译与批注为衍生作品，同样以 CC BY-NC 4.0 发布，仅供非商业学习。</p>
+  </footer>
+</main>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" hidden><div class="sheet-grip"></div><div class="sheet-in" id="sheetIn"></div></div>
+<script src="../app.js" defer></script>
+</body>
+</html>

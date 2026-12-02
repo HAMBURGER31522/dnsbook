@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="bi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>3. DNS Reverse Mapping — DNS for Rocket Scientists</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script>
+(function(){try{var d=document.documentElement,l=localStorage.getItem('dnsbook-lang'),t=localStorage.getItem('dnsbook-theme');
+if(l)d.dataset.lang=l;if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;
+if(localStorage.getItem('dnsbook-side')==='closed')d.dataset.side='closed';}catch(e){}})();
+</script>
+</head>
+<body data-page="en-only">
+<a class="skip" href="#main">跳到正文</a>
+<header class="bar">
+  <button class="bracket" id="tocBtn" aria-controls="side" aria-expanded="false"><span>[</span> 目录 <span>]</span></button>
+  <a class="brand" href="../index.html">DNS for Rocket Scientists</a>
+  <div class="ctl">
+    <div class="seg" id="langSeg" role="radiogroup" aria-label="语言">
+      <i class="pill" aria-hidden="true"></i>
+      <button role="radio" data-v="bi">对照</button><button role="radio" data-v="zh">中</button><button role="radio" data-v="en">EN</button>
+    </div>
+    <button class="theme" id="themeBtn" aria-label="切换深浅色"><span data-v="light">Light</span> | <span data-v="dark">Dark</span></button>
+  </div>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<nav class="side" id="side" aria-label="目录">
+  <ol class="toc"><li class="d0"><a href="../index.html"><span class="l-en">DNS for Rocket Scientists</span></a></li><li class="d0"><a href="../todo.html"><span class="l-en">DNS for Rocket Scientists - To Do</span></a></li><li class="d0"><a href="../changelog.html"><span class="l-en">DNS for Rocket Scientists - Change Log</span></a></li><li class="d0"><a href="../ch1/index.html"><span class="l-en">Chapter 1 BoilerPlate &amp; Terminology</span></a></li><li class="d0"><a href="../ch2/index.html"><span class="l-en">2. DNS Concepts</span></a></li><li class="d0"><a href="index.html" aria-current="page"><span class="l-en">3. DNS Reverse Mapping</span></a></li><li class="d0"><a href="../ch4/index.html"><span class="l-en">4. DNS Configuration Types</span></a></li><li class="d0"><a href="../ch5/index.html"><span class="l-en">Chapter 5. BIND (Berkeley Internet Name Domain)</span></a></li><li class="d1"><a href="../ch5/win2k.html"><span class="l-en">Chapter 5. Bind on Windows</span></a></li><li class="d0"><a href="../ch6/index.html"><span class="l-en">6. DNS Sample BIND Configurations</span></a></li><li class="d0"><a href="../ch7/index.html"><span class="l-en">7. &#x27;named.conf&#x27; Configuration</span></a></li><li class="d1"><a href="../ch7/queries.html"><span class="l-en">DNS BIND9 Query Statements</span></a></li><li class="d1"><a href="../ch7/xfer.html"><span class="l-en">DNS BIND Zone Transfers and Updates</span></a></li><li class="d1"><a href="../ch7/statements.html"><span class="l-en">7. List of Statements</span></a></li><li class="d1"><a href="../ch7/bind9_features.html"><span class="l-en">BIND9 - Features by Version</span></a></li><li class="d1"><a href="../ch7/acl.html"><span class="l-en">DNS BIND acl clause</span></a></li><li class="d1"><a href="../ch7/controls.html"><span class="l-en">DNS BIND controls clause</span></a></li><li class="d1"><a href="../ch7/include.html"><span class="l-en">DNS BIND &#x27;named.conf&#x27; include statement</span></a></li><li class="d1"><a href="../ch7/key.html"><span class="l-en">DNS BIND key Clause</span></a></li><li class="d1"><a href="../ch7/logging.html"><span class="l-en">DNS BIND9 logging Clause</span></a></li><li class="d1"><a href="../ch7/options.html"><span class="l-en">7. Options Clause</span></a></li><li class="d1"><a href="../ch7/server.html"><span class="l-en">DNS BIND Server Clause</span></a></li><li class="d1"><a href="../ch7/trusted_keys.html"><span class="l-en">ch7/trusted-keys.md</span></a></li><li class="d1"><a href="../ch7/view.html"><span class="l-en">DNS BIND view Clause</span></a></li><li class="d1"><a href="../ch7/zone.html"><span class="l-en">DNS BIND zone clause</span></a></li><li class="d1"><a href="../ch7/rpz.html"><span class="l-en">BIND9 - Response Policy Zone Configuration</span></a></li><li class="d0"><a href="../ch8/index.html"><span class="l-en">Chapter 8. DNS Resource Records (RRs)</span></a></li><li class="d1"><a href="../ch8/include.html"><span class="l-en">$INCLUDE Directive</span></a></li><li class="d1"><a href="../ch8/origin.html"><span class="l-en">Chapter 8 - $ORIGIN Directive</span></a></li><li class="d1"><a href="../ch8/generate.html"><span class="l-en">$GENERATE Directive</span></a></li><li class="d1"><a href="../ch8/a.html"><span class="l-en">IPv4 Address Record (A)</span></a></li><li class="d1"><a href="../ch8/aaaa.html"><span class="l-en">IPv6 Address Record (AAAA)</span></a></li><li class="d1"><a href="../ch8/cname.html"><span class="l-en">Canonical Name Record (CNAME)</span></a></li><li class="d1"><a href="../ch8/dname.html"><span class="l-en">DNAME - Redirection in the DNS</span></a></li><li class="d1"><a href="../ch8/hinfo.html"><span class="l-en">System Information Record (HINFO)</span></a></li><li class="d1"><a href="../ch8/key.html"><span class="l-en">Public Key Record (KEY)</span></a></li><li class="d1"><a href="../ch8/mx.html"><span class="l-en">Mail Exchange Record (MX)</span></a></li><li class="d1"><a href="../ch8/naptr.html"><span class="l-en">Name Authority Pointer (NAPTR) RR</span></a></li><li class="d1"><a href="../ch8/ns.html"><span class="l-en">Name Server Record (NS)</span></a></li><li class="d1"><a href="../ch8/ptr.html"><span class="l-en">Pointer Record (PTR)</span></a></li><li class="d1"><a href="../ch8/sig.html"><span class="l-en">Signature Record (SIG)</span></a></li><li class="d1"><a href="../ch8/soa.html"><span class="l-en">Start of Authority Resource Record (SOA RR)</span></a></li><li class="d1"><a href="../ch8/srv.html"><span class="l-en">Services Record (SRV)</span></a></li><li class="d1"><a href="../ch8/txt.html"><span class="l-en">Text Record (TXT)</span></a></li><li class="d0"><a href="../ch9/index.html"><span class="l-en">Chapter 9. HOWTOs</span></a></li><li class="d1"><a href="../ch9/rr.html"><span class="l-en">HOWTO - Configure Load Balancing</span></a></li><li class="d1"><a href="../ch9/suppress.html"><span class="l-en">HOWTO support http://example.com</span></a></li><li class="d1"><a href="../ch9/subdomain.html"><span class="l-en">HOWTO - Configure Sub-domains (a.k.a subzones)</span></a></li><li class="d1"><a href="../ch9/delegate.html"><span class="l-en">HOWTO - Delegate a Sub-domain (a.k.a. subzone)</span></a></li><li class="d1"><a href="../ch9/mail.html"><span class="l-en">HOWTO - Configure Mail Servers fail-over</span></a></li><li class="d1"><a href="../ch9/serial.html"><span class="l-en">HOWTO Fix SOA RR serial numbers</span></a></li><li class="d1"><a href="../ch9/spf.html"><span class="l-en">HOWTO - Define an SPF Record</span></a></li><li class="d1"><a href="../ch9/dkim.html"><span class="l-en">HOWTO define DKIM/ADSP RRs</span></a></li><li class="d1"><a href="../ch9/dhcp.html"><span class="l-en">DNS - DDNS with DHCPv4 and DHCPv6</span></a></li><li class="d1"><a href="../ch9/dnsbl.html"><span class="l-en">DNSBL (DNS Black List)</span></a></li><li class="d1"><a href="../ch9/redirect.html"><span class="l-en">Chapter 9. HOWTO redirect zones</span></a></li><li class="d1"><a href="../ch9/rpz.html"><span class="l-en">BIND9 - Configuring a DNS firewall with RPZ</span></a></li><li class="d0"><a href="../ch10/index.html"><span class="l-en">Chapter 10. DNS Diagnostics and Tools</span></a></li><li class="d0"><a href="../ch13/index.html"><span class="l-en">Chapter 13. Security</span></a></li><li class="d0"><a href="../ch15/index.html"><span class="l-en">Chapter 15 DNS Messages</span></a></li><li class="d0"><a href="../appendices.html"><span class="l-en">Appendices</span></a></li><li class="d0"><a href="../apa/index.html"><span class="l-en">Appendix A: Notes, Tips and Explanations</span></a></li><li class="d1"><a href="../apa/ttl.html"><span class="l-en">Time-to-Live (TTL) Values</span></a></li><li class="d1"><a href="../apa/origin.html"><span class="l-en">$ORIGIN, @ and blank Substitution</span></a></li><li class="d1"><a href="../apa/dot.html"><span class="l-en">The DOT in a Zone File</span></a></li><li class="d1"><a href="../apa/zones.html"><span class="l-en">Zones and Zone files</span></a></li><li class="d1"><a href="../apa/query.html"><span class="l-en">DNS Queries</span></a></li><li class="d1"><a href="../apa/resolver.html"><span class="l-en">Resolvers</span></a></li><li class="d1"><a href="../apa/referral.html"><span class="l-en">DNS Referrals</span></a></li><li class="d1"><a href="../apa/resource.html"><span class="l-en">Resource Records</span></a></li><li class="d1"><a href="../apa/conf.html"><span class="l-en">BIND: named.conf file</span></a></li><li class="d1"><a href="../apa/classless.html"><span class="l-en">Classless Routing Overview</span></a></li><li class="d0"><a href="../apb.html"><span class="l-en">Appendix B:</span></a></li><li class="d0"><a href="../apc/index.html"><span class="l-en">Appendix C: DNS Resources</span></a></li><li class="d0"><a href="../apd/index.html"><span class="l-en">Appendix D: DNS and Relevant RFCs</span></a></li><li class="d0"><a href="../apb/index.html"><span class="l-en">Appendix B: Domains and Registration</span></a></li><li class="d0"><a href="../ch12/index.html"><span class="l-en">Chapter 12. BIND API(s)</span></a></li><li class="d0"><a href="../info/index.html"><span class="l-en">DNS Articles and Information</span></a></li></ol>
+</nav>
+<main id="main" class="main">
+  <article class="doc">
+    <h1 class="title"><span class="l-en"><ol start="3">
+<li>DNS Reverse Mapping</li>
+</ol></span></h1>
+    <div class="unit reveal"><div class="src"><div class="l-en"><ul>
+<li><a href="#overview">3.1 Reverse Mapping Overview</a></li>
+<li><a href="#ip-delegation">3.1.1 IP Address Delegation</a></li>
+<li><a href="#arpa">3.2 The IN-ADDR.ARPA Reverse Mapping Domain</a></li>
+<li><a href="#reverse">3.3 Reverse Map Delegation</a></li>
+<li><a href="#ipv6">3.4 IPv6 Reverse Mapping</a></li>
+<li><a href="#ipv6-rev">3.5 IPv6 Reverse Mapping Considerations</a></li>
+<li><a href="#reverse-map-tool">3.6 IPv4 and IPv6 Reverse Map Tools</a></li>
+<li><a href="#ipv4-tool">3.6.1 IPv4 Calculator and Reverse Map Generator</a><ul>
+<li><a href="#ipv4-calculator">IPv4 Calculator</a></li>
+<li><a href="#ipv4-tool-rev">IPv4 Reverse Map Generator</a></li>
+<li><a href="#ipv4-tool-rev-del">IPv4 Reverse Map Delegation Generator</a></li>
+</ul>
+</li>
+<li><a href="#ipv6-tool">3.6.2 IPv6 Calculator and Reverse Map Generator</a><ul>
+<li><a href="#ipv6-calculator">IPv6 Calculator</a></li>
+<li><a href="#ipv6-tool-rev">IPv6 Reverse Map Generator</a></li>
+</ul>
+</li>
+</ul></div></div></div>
+<h2 id="3-1-reverse-mapping-overview" class="reveal"><span class="l-en">3.1 Reverse Mapping Overview</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>A normal DNS query would be of the form 'what is the IP of host=www in domain=mydomain.com'. There are times however when we want to be able to find out the name of the host whose IP address = x.x.x.x (or x:x:x:x:x for IPv6). Sometimes this is required for diagnostic purposes, more frequently these days it is used for security purposes to trace a hacker or spammer. Indeed, most modern mailing systems use reverse mapping to provide simple, first-cut, authentication using a dual look-up process - IP to name and name to IP. IPv4 reverse mapping is not mandatory though, as indicated by the mail example, it is essential for hosts that send mail, using either a Mail Transfer Agent (MTA) or a Mail User Agent (MUA). In the case of IPv6 reverse-mapping was originally mandatory but as part of the seemingly relentless move to relax the goals of the original specifications (doubtless for good operational reasons) it is no longer a mandatory requirement. It seems to have fallen into the Jolly Useful ™ category.</p><p>In order to perform Reverse Mapping using normal recursive and Iterative (non-recursive) queries the DNS designers defined the special (reserved) <strong>Domain Name</strong> of IN-ADDR.ARPA for IPv4 addresses and IP6.ARPA for IPv6 addresses.</p><p><a href="#contents"><img alt="up icon" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h2 id="3-1-1-ip-address-allocation-and-delegation" class="reveal"><span class="l-en">3.1.1 IP Address Allocation and Delegation</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>IP Addresses are allocated in blocks from IANA (currently managed by ICAAN) through five Regional Internet Registries (RIRs - ARIN (North America), RIPE (Europe, Middle East and parts of Central Asia), AFRNIC (Africa), APNIC (Asia Pacific), LACNIC (South America)), which in turn may allocate them to National Internet Registries (NIRs - though this national level is not always present) and so down to what are called Local Internet Registries (LIRs) which are typically ISPs/SPs. These LIRs are responsible for allocating blocks of addresses to customers. Historically, IPv4 address were allocated in /8 blocks to RIRs but due to IPv4 address depletion this is no longer possible. IPv6 addresses are typically allocated to the RIRs in /12 to /23 blocks depending on demand and cicumstances. The allocation of IP address is essentially a delegation of the authority to reverse map these addresses. Thus, as an RIR is allocated a block if IP addresses it picks up the authoritative responsibility to delegate the revesre map as well (and operate the reverse map DNS infrastructure at its level). Similarly the LIR (and/or NIR) continues the delegation until it reaches the end customer. Figure 3.0 shows this relationship.</p><p><img alt="arpa organization" src="ip_address_delegation.png"></p><p><strong>Figure 3.0 IP Address Allocation and Delegation</strong></p><p><a href="#contents"><img alt="up icon" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h2 id="3-2-ipv4-in-addr-arpa-reverse-mapping-domain" class="reveal"><span class="l-en">3.2 IPv4 IN-ADDR.ARPA Reverse Mapping Domain</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>Reverse Mapping looks horribly complicated. It is not. As with all things when we understand what is being done and why - all becomes as clear as mud.</p><p>We defined the normal <a href="../ch2/index.html#domains">domain name structure as a tree</a> starting from the root. We write a normal domain name LEFT to RIGHT but the hierarchical structure is RIGHT to LEFT.</p><p>domain name = www.example.com<br>
+highest node in tree is = .com
+(technically the normally silent . for root is the highest but...)<br>
+next (lower) = .example<br>
+next (lower) = www</p><p>An IPv4 address is written as:</p><p>192.168.23.17</p><p>This IPv4 address defines a host (17) which happens to be in a <a href="../../../tech/protocols/ip_classes.html">Class C</a> address range (192.168.23.x). In this case the most important part (the highest node in the address hierarchy) is on the LEFT (192) not the RIGHT. This is a tad awkward and would make it impossible to construct a sensible tree structure that could be searched in a single lifetime.</p><p>The solution is to reverse the order of the address and place the result under the special domain IN-ADDR.ARPA (you will see this also written as in-addr.arpa which is perfectly legitimate since domain names are case insensitive but the case should be preserved between query and response - you can elect to use whatever format you wish including IN-addr.Arpa if that is your preference).</p><p>The last part of the IPv4 Address (17) is the host address and hosts, from our previous reading, are typically defined inside a <a href="../apa/zones.html">zone file</a> so we will ignore it and only use the Class C address base. The result of our manipulations are:</p><p>IP address =192.168.23.17<br>
+Class C base = 192.168.23 ; omits the host address = 17<br>
+Reversed Class C base = 23.168.192<br>
+Added to IN-ADDR.ARPA domain = 23.168.192.IN-ADDR.ARPA</p><p>This is shown in figure 3.1 below.</p><p><img alt="arpa organization" src="rev_delegation.png"></p><p><strong>Figure 3.1 IN-ADDR.ARPA Reverse Mapping</strong></p><p>Finally, we construct a zone file to describe all the hosts (nodes) in the Reverse Mapped zone using <a href="../ch8/ptr.html">PTR Records</a>. The resulting file will look something like this:</p><pre><code>$TTL 2d  ; 172800 seconds
+$ORIGIN 23.168.192.IN-ADDR.ARPA.
+@             IN      SOA   ns1.example.com. hostmaster.example.com. (
+                              2003080800 ; serial number
+                              3h         ; refresh
+                              15m        ; update retry
+                              3w         ; expiry
+                              3h         ; nx = nxdomain ttl
+                              )
+              IN      NS      ns1.example.com.
+              IN      NS      ns2.example.com.
+1             IN      PTR     www.example.com. ; qualified name
+2             IN      PTR     joe.example.com.
+.....
+17            IN      PTR     bill.example.com.
+.....
+74            IN      PTR     fred.example.com.
+.... 
+</code></pre><p><strong>Notes:</strong></p><ol>
+<li>We must use <a href="../apa/dot.html">qualified names ending with a dot</a> (in fact they are Fully Qualified Domain Names - FQDNs) with the PTR target (left-hand) name in reverse mapped zone files because if we did not our <a href="../apa/origin.html">$ORIGIN</a> directive would lead to some strange results. For example, if we wrote an unqualified name such as:</li>
+</ol><p><code>74             IN      PTR fred</code></p><p>Using the $ORIGIN substitution rule the above would expand to fred.23.168.192.IN-ADDR.ARPA. which is probably not what we intended.
+2. If a reverse-map zone file for local IP addresses is not included in our DNS configuration then, as normal, the query will pass to the DNS hierarchy. In the case where local IP addreses are globally routable (increasingly rare) an ISP or service provider may be responsible for maintaining the reverse map in which case such reverse-map queries must access the DNS hierarchy.</p><p>Most frequently, private IP addresses are used, such as 192.168.x.x, 10.x.x.x or some IP ranges in 172.x.x.x, in local networks (and exclusively with home networks) with a NAT configuration translating to a global address before being routed to the public network. In such configurations it is imperative that a reverse-map covering the range of private IP addresses be included in the local DNS configuration. Failure to do so may cause local applications to fail or give strange results (none of them good) because the reverse-map request will be responded to by the DNS hierarchy where such requests are meaningless and pollute the root servers with useless traffic. (one of the most significant sources of DNS traffic pollution is forward and reverse mapping of the loopback IP address (127.0.0.1) - again poorly configured DNS services).</p><p>In order to limit the negative effect of such mis-configuration BIND introduced the <a href="../ch7/queries.html#empty-zones-enable">empty-zones-enable</a> statement which defaults to a state that will minimise damage to the DNS hierarchy. However, BIND's default option does not solve the problem for local applications which may depend upon correct local results from a reverse-map query. It is, and remains, a serious mis-configuration of DNS to not include a reverse-map for all local (RFC 1918) addresses.
+3. There are no A RRs in the reverse map zone file for the NS names (respectively ns1.example.com and ns2.example.com) since both are <strong>out-of-zone</strong> names. Any lookup is done via the forward zone file for example.com in which suitable A RRs for these names must exist.</p><p>Skeleton files may be generated using the <a href="#ipv4-tool-rev">IPv4 reverse map zone file tool</a>.</p><p><a href="#contents"><img alt="up icon" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h2 id="3-3-reverse-map-delegation" class="reveal"><span class="l-en">3.3 Reverse Map Delegation</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>Classless Reverse Map Delegation is defined by RFC 2317 which has Best Current Practice status and should be regarded as a definitive reference. <a href="../apa/classless.html">Classless routing allows allocation of sub-nets on non-octet boundaries, that is, less that 256 addresses from a Class C (/24) address may be allocated and routed</a>. The technique defined in the RFC is attributed to Glen A. Herrmannsfeldt (a.k.a. one smart cookie).</p><p>Normal domain name mapping as we have seen maps the domain name to an IP address. This process is independent of the ISP or other authority that allocated the IP addresses (or IP name space). If the assigned IP addresses were to change then the owner of the domain that maps these IP addresses would be able to make the necessary changes directly with either the relevant registrar, that is, change the IP address of DNS's for the domain or change the zone file(s) that describe the domain.</p><p>The rule is that entities can be delegated only once in the domain name tree this includes IN-ADDR.ARPA. When a Class C (/24) subnet is assigned by an ISP or other authority, for example, 192.168.23.64/27 (a 32 IP address subnet) the responsibility for reverse mapping for the whole Class C (192.168.23/24) address has already been assigned (delegated) to the ISP or Authority. If you want to change the host names in the assigned subnet they must be notified to the authority for that Class C address. Generally, this is unacceptable since such requests may encounter indifference, cost or questions. It is most desirable that responsibility for reverse mapping be delegated when the IP address subnet is assigned though this does require support and co-operation with the currently delegated reverse map authority (ISP or other organization).</p><p>The technique defined in RFC 2317 provides for such delegation to take place using <a href="../ch8/cname.html">CNAME Resource Records</a> (rather than the more normal <a href="../ch8/ptr.html">PTR Resource Records</a>) in an expanded IN-ADDR.ARPA name space.</p><p>The <a href="#ipv4-tool-rev-del">IPv4 Reverse Map Generator</a> can be used to generate all the necessary RRs or even just let you experiment with various delegation scenarios.</p><p><strong>Note:</strong> RFC 2317 uses the CNAME RR to implement the solution as shown in the following zone file fragments. For reverse delegations of &gt;= /24 (for example /24 or /26 - essentially a sub Class C block) the CNAME solution is the most efficient and understandable. For reverse map delegations of &lt; /24 (for example /20 or /18 - essentially a sub Class B or Class A block) the <a href="../ch8/dname.html#reverse">DNAME RR</a> may also be used to provide the same functionality while creating a significantly smaller and more flexible configuration.</p><p>The following fragment shows our 192.168.23.64/27 subnet as a fragment of the reverse mapping zone file located at the ISP or other Authority that assigned the subnet:</p><pre><code>$TTL 2d ; 172800 seconds
+$ORIGIN 23.168.192.IN-ADDR.ARPA.
+@            IN  SOA   ns1.isp.com. hostmaster.isp.com. (
+                              2003080800 ; serial number
+                              3h         ; refresh
+                              15m        ; update retry
+                              3w         ; expiry
+                              3h         ; nx = nxdomain ttl
+                              )
+              IN  NS      ns1.isp.com.
+              IN  NS      ns2.isp.com.
+; definition of other IP address 0 - 63
+....
+
+; definition of our target 192.168.23.64/27 subnet 
+; name servers for subnet reverse map
+64/27         IN  NS  ns1.example.com.
+64/27         IN  NS  ns2.example.com.
+; IPs addresses in the subnet - all need to be defined
+; except 64 and 95 since they are the subnets
+; network and broadcast addresses not hosts/nodes
+65            IN  CNAME   65.64/27.23.168.192.IN-ADDR.ARPA. ;qualified
+66            IN  CNAME   66.64/27 ;unqualified name
+67            IN  CNAME   67.64/27 
+....
+93            IN  CNAME   93.64/27 
+94            IN  CNAME   94.64/27 
+; end of 192.168.23.64/27 subnet
+.....
+; other subnet definitions
+; which may be delegated or local
+....
+; local IP definitions
+; CNAME and PTR RRs may be mixed in the same file
+129           IN  PTR bill.isp.com.
+....
+</code></pre><p>The 64/27 construct is an artificial (but legitimate) way of constructing the additional space to allow delegation. Prior to <a href="../apd/rfc2181.txt">RFC 2181</a> '/' was not a legal character for a domain name or label so an alternate construct using '-' could be used instead, for example:</p><pre><code>...
+64-27         IN  NS  ns1.example.com.
+...
+94            IN  CNAME   94.64-27 
+</code></pre><p><strong>Notes:</strong></p><ol>
+<li>Only the zone file at the ISP/Delegation Authority is changed. No change is required to the named.conf file. Reason: If, say, the CNAME 65.64/27.23.168.192.IN-ADDR.ARPA is obtained during the search of the zone file 23.168.192.IN-ADDR.ARPA, DNS software will, as normal, attempt to follow the <a href="../ch8/cname.html">CNAME</a> since the domain name part is within the current zone. In this case the NS RRs for 64/27 are encountered resulting in a referral to the name servers ns1.example.com and ns2.example.com being returned but with a CNAME (essentially a new query name) of, for instance, of 65.64/27.23.168.192.IN-ADDR.ARPA..</li>
+<li>The extended name space ,say, 64/27.23.168.192.IN-ADDR.ARPA (as in the example above) is only 'visible' from the parent zone (which contains the CNAME RRs) to the sibling reverse delegation map zones which implement the extended addresses. The DNS hierarchy continues to see a normal IP address reverse lookup and delegates normally through the IN-ADDR.ARPA domain chain. Thus, to do a reverse lookup in the example above for 192.168.23.66 a normal query is issued to the DNS hierachy for a PRT RR at 66.23.168.192.IN-ADDR.ARPA..</li>
+</ol><p>The zone file at the DNS serving the Reverse Map (ns1.example.com in the above example) looks like this:</p><pre><code>$TTL 2d ; 172800
+$ORIGIN 64/27.23.168.192.IN-ADDR.ARPA.
+@            IN  SOA   ns1.example.com. hostmaster.example.com. (
+                              2003080800 ; serial number
+                              3h         ; refresh
+                              15m        ; update retry
+                              3w         ; expiry
+                              3h      ; nx = nxdomain ttl
+                              )
+              IN  NS      ns1.example.com.
+              IN  NS      ns2.example.com.
+; IPs addresses in the subnet - all need to be defined
+; except 64 and 95 since they are the subnets
+; network and broadcast addresses not hosts/nodes
+65            IN  PTR   fred.example.com. ;qualified
+66            IN  PTR   joe.example.com.
+67            IN  PTR   bill.example.com.
+....
+93            IN  PTR   web.example.com.
+94            IN  PTR   ftp.example.com.
+; end of 192.168.23.64/27 subnet
+</code></pre><p>If the alternate construct using '-' is used the $ORIGIN directive above would look as shown below:</p><pre><code>$ORIGIN 64-27.23.168.192.IN-ADDR.ARPA.
+</code></pre><p>Now you have to change your reverse map zone names in the named.conf file to reflect the above change. The following examples shows the reverse map declaration before and after the change to reflect the configuration above:</p><pre><code>//  before change the reverse map zone declaration would look
+// something like this
+zone &quot;23.168.192.in-addr.arpa&quot; in{
+  type master;
+  file &quot;192.168.23.rev&quot;;
+};
+</code></pre><p>The above - normal - reverse map declaration resolves reverse lookups for 192.168.23.x locally and without the need for access to any other zone or DNS.</p><p>Change to reflect the delegated zone name.</p><pre><code>//  after change the reverse map zone declaration would look
+// something like this
+zone &quot;64/27.23.168.192.in-addr.arpa&quot; in{
+// or zone &quot;64-27.23.168.192.in-addr.arpa in {
+  type master;
+  file &quot;192.169.23.rev&quot;;
+};
+</code></pre><p><strong>Notes:</strong></p><ol>
+<li>The above configuration will only resolve by querying the master zone for 23.168.192.IN-ADDR.ARPA and following down the delegation route to itself. If changes are not made at the ISP or issuing Authority, or have not yet propagated, then this configuration will generate 'nslookup' and 'dig' errors or incorrect results.</li>
+<li>To test the local extended reverse map, the following command must be used to force access to the local domain:</li>
+</ol><p><code>dig 66.64/27.23.168.192.IN-ADDR.ARPA</code></p><p>Once the extended ISP delegation has been actioned then the normal dig command will work:</p><p><code>dig -x 192.168.23.66</code></p><p><a href="#contents"><img alt="up icon" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h2 id="3-4-ipv6-reverse-mapping" class="reveal"><span class="l-en">3.4 IPv6 Reverse Mapping</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>IPv6 addresses are forward-mapped using <a href="../ch8/aaaa.html">AAAA</a> RRs and reverse mapped using normal <a href="../ch8/ptr.html">PTR</a> RRs. There is an <a href="../../../tech/protocols/ipv6.html">description of IPv6 Address formats here</a>.</p><p>Unlike IPv4, where reverse mapping is frequently not delegated to the end user, IPv6 allows and encourages delegated reverse mapping. The end user can therefore be responsible for creation of reverse-mapping zone files using the IP6.ARPA domain for the address range they have been assigned, depending on the policies of the IPv6 address assignor - RIR/LIR(ISP/SP) (Regional Internet Registry/Local Internet Registry (Internet Service Provider/Service Provider)). The IP6.ARPA domain is similar to the IN-ADDR.ARPA domain used for reverse mapping of IPv4 addresses and is shown in Figure 3.2 below.</p><p><img alt="arpa ipv6 organization" src="rev_del_ipv6.png"></p><p><strong>Figure 3.2 IP6.ARPA Reverse Mapping</strong></p><p>Assume the user has been allocated from a RIR (Regional Internet Registry) or an LIR(ISP/SP) a fairly typical IPv6 range:</p><pre><code>2001:db8:0::/48
+</code></pre><p><strong>Note</strong> IPv6 block allocations, like many other issues in IPv6, are still relatively fluid but are typically /48 or /56 - exceptionally /64.</p><p>Assume also, that the user has been delegated, by the RIR/LIR(ISP/SP), the responsibility for reverse mapping the 80-bit addresses in this range (128 - 48 = 80 = user part). (As previously noted IPv6 has removed the original mandatory reverse map requirement. It is enough to focus only on essential reverse map entries such as mail servers.) IPv6 reverse mapping uses the normal principle of reversing the address and placing the result, in the case of IPv6, under the domain IP6.ARPA. The key difference from the IPv4 IN-ADDR.ARPA domain (described previously) is that a nibble is the unit of delegation. A nibble is one of those hilarious terms that have survived to enter the jargon. Each byte (or octet) is comprised of 8 bits; a nibble is part of a byte and consists of 4 bits. So a nibble is a small byte! (It might not appear so hilarious to non-native users of English - just trust us, it's, at least in this author's opinion, hilarious.) In the context of reverse mapping, each hexadecimal character in the IPv6 address string constitutes a nibble. To illustrate how this works, we must write each character - with no zero elimination - of the assigned addresses range:</p><pre><code>2001:0db8:0000::/48
+</code></pre><p>Use the <a href="#ipv6-calculator">IPv6 Calculator</a> to expand IPv6 addresses and automatically generate the reverse zone name.</p><p>Each character is reversed and separated with the normal dot notation to give a reverse-map domain name as shown here:</p><pre><code>0.0.0.0.8.b.d.0.1.0.0.2.IP6.ARPA
+</code></pre><p>Experiment using the <a href="#ipv6-tool">IPv6 Address Calculator</a>.</p><p>Now assume, purely for the sake of simplicity, that only 256 active host addresses are used:</p><pre><code>2001:db8:0::/120 # 256 hosts
+# range 2001:db8:0::0 to 2001:db8:0::FF
+</code></pre><p>Based on this we can construct a zone file to contain the definitions as shown here:</p><pre><code>; reverse IPV6 zone file for example.com
+$TTL 2d    ; default TTL for zone
+$ORIGIN 0.0.0.0.8.b.d.0.1.0.0.2.IP6.ARPA.
+; Start of Authority RR defining the key characteristics of the zone (domain)
+@         IN      SOA   ns1.example.com. hostmaster.example.com. (
+                        2010121500 ; sn = serial number
+                        12h        ; refresh = refresh
+                        15m        ; retry = refresh retry
+                        3w         ; expiry = expiry
+                        2h         ; nx = nxdomain ttl
+                        )
+; name server RRs for the domain
+          IN      NS      ns1.example.com.
+; the second name server is
+; external to this zone (domain).
+          IN      NS      ns2.example.net.
+; PTR RR maps a IPv6 address to a host name
+
+1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0         IN      PTR     ns1.example.com.
+2.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0         IN      PTR     mail.example.com.
+....
+F.F.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0         IN      PTR     fred.example.com.
+</code></pre><p>IPv6 reverse zone names (and skeleton reverse zone files) may be generated using the <a href="#ipv6-tool">IPv6 address tool</a>.</p><p>The individual PTR address labels can become brutally long. The constructed domain name, however, does not have to reflect the address segmentation between the global routing prefix and the end-user part of the address as shown in the preceding example. If we assume that we will only ever have a maximum of 65,535 hosts (uses only the right-most 16 bits of the Interface ID or 2001:db8::/112), then we can move some more of the end-user address into the zone domain name, which is written once, to reduce the address part in each PTR line, which may be written many hundreds of times. Thus, the IPv6 address splits in the table below achieve the same result.</p><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Zone Name</td>
+<td>PTR Part</td>
+<td>Note</td>
+</tr>
+<tr>
+<td>0.0.0.0.8.b.d.0.1.0.0.2.IP6.ARPA.</td>
+<td>1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0</td>
+<td>Uses a split based on the global routing prefix.</td>
+</tr>
+<tr>
+<td>0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.IP6.ARPA.</td>
+<td>1.0.0.0</td>
+<td>Uses a split based on user convenience to reduce the size of each PTR RR.</td>
+</tr>
+</tbody>
+</table><p>The zone file to implement this alternate structure is shown next:</p><pre><code>; reverse IPV6 zone file for example.com 
+$TTL 2d    ; default TTL for zone
+$ORIGIN 0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.IP6.ARPA.
+; Start of Authority RR defining the key characteristics of the zone (domain)
+@         IN      SOA   ns1.example.com. hostmaster.example.com. (
+                        2010121500 ; sn = serial number
+                        12h        ; refresh = refresh
+                        15m        ; retry = refresh retry
+                        3w         ; expiry = expiry
+                        2h         ; nx =  = nxdomain ttl
+                        )
+; name server RRs for the domain
+          IN      NS      ns1.example.com.
+; the second name server is
+; external to this zone (domain).
+          IN      NS      ns2.example.net.
+; PTR RR maps a IPv6 address to the hostnames 
+
+; PTR RR maps a IPv6 address to the hostnames 
+1.0.0.0.            IN      PTR     joe.example.com.
+2.0.0.0             IN      PTR     www.example.com.
+....
+F.F.0.0             IN      PTR     fred.example.com.
+</code></pre><p>Experiment using the <a href="#ipv6-tool">IPv6 Address Calculator and reverse map file generator</a>.</p><p>The <a href="../ch8/dname.html#dname-ipv6">DNAME RR</a> may have a limited role to play in reducing files sizes in IPv6 reverse name mapping.</p><p><strong>Note:</strong> Any address not defined in either of the above zone files will, as normal, generate an NXDOMAIN (name error) response. In the case of IPv6 reverse-mapping (and forward-mapping) may not be a simple process as discussed in the next section.</p><p><a href="#contents"><img alt="up icon" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h2 id="3-5-ipv6-reverse-mapping-considerations" class="reveal"><span class="l-en">3.5 IPv6 Reverse Mapping Considerations</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>End-user delegation of IPv6 addresses is typically either a /48 (80 bits of user addresses), a /56 (72 bits of user addresses) or a /64. In the case of an end-user connection to a DSL or Cable Service Provider any address mapping would typically be handled either in the DSL/Cable modem or further upstream in the Service Provider's network.</p><p>In the case of an IPv6 end-user delegation, the normal expectation of IPv6 is that any address that is forward mapped using an <a href="../ch8/aaaa.html">AAAA (colloquially a Quad A)</a> RR is also reverse mapped using a <a href="../ch8/ptr.html">PTR</a> RR. Specifically, RFC 1912 (an INFORMATIONAL RFC) says "PTR records must point back to a valid A record" and that administrators should "Make sure your PTR and A records match." For the following reasons this may not be as simple as it sounds when using IPv6:</p><ol>
+<li>In many cases IPv6 addresses are configured using SLAAC (StateLess Address Auto Configuration) or DHCPv6 and therefore may not be known other than by manual inspection. Methods involving <a href="../ch9/dhcp.html">DHCPv6 may be configured to provide Dynamic DNS (DDNS) updates</a> to the forward and reverse-mapped zones though in the case of very large networks even this can be problematic due to the potentially large number of hosts involved.</li>
+<li>Some modern OSes (notably the Windows family) can generate essentially random IPv6 addresses for each session to provide some level of end-user/host privacy (defined by RFC 4941). These changes can only be mapped using DDNS since they are by nature both dynamic and transient. However, RFC 4941 also notes that a DNS entry defeats the object of privacy and instead recommends to either not register in the forward or reverse map, or to use some randomized host name if forced to do so by operational needs (some security systems do a reverse DNS lookup and reject failures).</li>
+</ol><p>This topic is currently the subject of considerable discussion (Dec 2010). It is worth noting however, that as with the equivalent IPv4 addresses, the only current applications which are known to use reverse mapping consistently are mail systems. Thus, steps should be taken to ensure that, at least, these hosts have a valid IPv6 reverse-map.</p><p><strong>Note:</strong> While it is possible to use a DNS wildcard to at least provide some generic answer to the reverse-mapping problem the equivalent wildcard forward-mapping possibility does not exist. At best it is a kludge, at worst, positively confusing.</p><p><a href="#contents"><img alt="up icon" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h2 id="3-6-ipv4-and-ipv6-address-tool" class="reveal"><span class="l-en">3.6 IPv4 and IPv6 Address Tool</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>This tool uses local javascript to perform some simple manipulation of <a href="#ipv4-tool">IPv4</a> and <a href="#ipv6-tool">IPv6</a> prefix (or slash) notation addresses, reverse addresses, skeleton reverse map zone file generation, and a reverse map delegation zone file (<a href="#reverse">as described here</a>). If it's useful, joy will reign unbounded throughout the land. And if it's not useful, well, that's just plain sad.</p><p><strong><grovel></strong> The reverse map file generator for IPv4 and IPv6 incorrectly generated a email address of the form hostmster@domain in the SOA RR. This should obviously have used the form hostmaster.domain and has been corrected. We have decided in future to read our own documentation before starting to code. Many thanks to Dmitriy Bogdanov for taking the time to point out this error. <strong></grovel></strong></p></div></div></div>
+<h2 id="3-6-1-ipv4-address-tool" class="reveal"><span class="l-en">3.6.1 IPv4 Address Tool</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The tool has two parts that are interrelated but are invoked separately. The first part is essentially a simple IPv4 calculator and is invoked using the <strong>IPv4 Info</strong> button. The second part will generate a skeleton IPv4 reverse mapping file using the data supplied in the first part. This part is invoked with the <strong>Generate IPv4 Reverse File</strong> button.</p><p><strong>IPv4 Calculator:</strong> Enter an IPv4 address with its /Prefix (or slash) notation in the <strong>IPv4/Prefix:</strong> box and click <strong>IPv4 Info</strong>. The calculator will populate <strong>No. of IPs</strong> (covered by the /Prefix or slash value), <strong>IPv4 Netmask</strong> in dotted decimal format (a dotted hex format is also shown enclosed in []) represented by the /Prefix, <strong>IPv4 Range</strong> lists the start and end IPv4 addresses covered by the /prefix (a dotted hex format is also shown enclosed in []). Finally, the reverse map zone name of the IPv4 address is calculated based on the /Prefix value and is shown in FQDN format in <strong>Reverse Zone</strong> (IPv4 addresses below - to the left of - this name will be defined in the reverse zone file).</p><p>Alternatively, enter a single IPv4 address (that lies anywhere in the desired range) without the /prefix in <strong>IPv4/Prefix</strong> and the number of desired IP addresses (if it is not a power of 2 it will be rounded up to the nearest power of 2) in <strong>No. of IPs</strong> then click <strong>IPv4 Info</strong>. The calculator will populate <strong>IPv4/Prefix</strong> (with the calculated /Prefix to cover the required or calculated number of IP addresses), <strong>No. of IPs</strong> will be updated if needed (due to any power of 2 rounding required) and <strong>IPv4 Netmask</strong>, <strong>IPv4 Range</strong> and <strong>Reverse Zone</strong> will be populated normally.</p><p>The <strong>Clear</strong> button zaps ALL entries in the IPv4 Calculator only.</p><p><strong>Notes:</strong></p><ol>
+<li>Validation and other errors are shown in the <strong>IPv4 Netmask</strong> box for no very good reason.</li>
+<li>When entering a /prefix IPv4 address you only need to enter as many dotted elements as are required by the /prefix (more is not a problem), if you enter less than the required number the calculator silently pads with zeros on the right.</li>
+</ol><p><strong>IPv4 Reverse Zone Generator:</strong> This part generates a skeleton reverse zone which can be copy/pasted/edited to create a suitable reverse zone file. It uses data supplied in the <strong>IPv4/Prefix:</strong> box to calculate the entries and adds $TTL, $ORIGIN, SOA and one or more NS RRs (which you can always edit manually if required). Each PTR entry added will be of the form X[.X.X.X] PTR <strong>host</strong>Y.<strong>domain.name.</strong>. The IPv4 address part that appears inside the zone file (X[.X.X.X]) is calculated from the /prefix value of <strong>IPv4/Prefix:</strong>, <strong>host</strong> is the string that appears in <strong>Host Label:</strong> (always without a dot), Y is a sequential number starting from 0 to the number calculated in <strong>No. of IPs:</strong>, <strong>domain.name.</strong> is the value entered in <strong>Domain Label:</strong> and should terminate with a dot.</p><p>Enter an IPv4 address with its /Prefix (or slash) notation in the <strong>IPv4/Prefix:</strong> box (there is no need to click the <strong>IPv4 Info</strong> button if not required - but it does no harm to do so - since the generator will always invoke it automatically). Enter the <strong>Host Label:</strong> and <strong>Domain Label:</strong> as explained above. Enter the name of the first NS server for this zone in <strong>NS 1:</strong> (this value must be present) and should either be an FQDN or if an name is entered without the trailing dot then the value of <strong>Domain Label:</strong> will be appended. Enter the name of the second NS server (a unqualified name or a FQDN) for this zone in <strong>NS 2:</strong> (for externally visible domains this is required, for private domains this is not essential, but is usually present through habit or for resilience). Since, by definition, the NS servers for this zone lie in an out-of-zone domain no A/AAAA (glue) RRs are required. By default the generator appends the <strong>Domain Label:</strong> to each PTR RR, entering an alternative label in the <strong>PTR Label:</strong> box allows you control the reversed map names. Thus, if the zone example.com maintains the reverse file for the IPv4 addresses delegated to example.net placing <strong>example.net</strong> in the <strong>PTR Label:</strong> box will generate the desired result. Click the <strong>Generate IPv4 Reverse Zone</strong> to activate and the results will appear in <strong>Reverse Zone</strong>.</p><p>The <strong>IPv4 Reverse Zone Generator</strong> can also be used to generate a <a href="#reverse">delegated reverse map zone file</a> and the corresponding <a href="../ch8/cname.html">CNAME</a> or <a href="../ch8/dname.html">DNAME</a> RRs for the delegater's reverse file (the reverse file at the ISP or whatever organization is delegating the reverse map). Checking the <strong>Delegate:</strong> box will generate a reverse map zone file in the <strong>Reverse File:</strong> box as normal. In addition, the Delegation RRs (CNAME or DNAME) that should be added to the ISP's (or delegater's) reverse map file, as described in <a href="#reverse">IPv4 Reverse Map Delegation</a>, are generated in <strong>Delegation RRs:</strong>. These RRs can be copied and pasted directly into the appropriate place in the reverse zone file and do not include any ancilliary RRs (such as SOA, NS etc.). By default if the /Prefix is &gt; 24 the generator will use CNAME RRs, if the /Prefix is &lt; 24 the delegation will use DNAME RRs. When the /Prefix is &lt; /24 there may be a number of delegated reverse zone files (depending on architecture) each of which can be very big. To these avoid problems the generator does not generate the <strong>Reverse Files:</strong> in these cases. See the notes section below for methods by which the reverse zone files may be generated. The calculator will use the X/Y format defined in <a href="#reverse">IPv4 Reverse Map Delegation</a> by default, by checking the <strong>Use X-Y:</strong> box a - (dash) format will be used. There is little obvious point in generating a reverse delegation zone if the /Prefix is any multiple of 8 (/24, /16, or /8), however, the calculator makes no checks.</p><p><strong>Clear</strong> will zap all entries in the IPv4 Reverse Zone Generator part only.</p><p><strong>Notes:</strong></p><ol>
+<li>Where a trailing dot is <a href="../apa/dot.html">essential for an FQDN</a> (<strong>Domain Label:</strong> and <strong>PTR Label:</strong>) the calculator will silently add it, if required, to ensure a viable zone is created. However, if you terminate either <strong>NS 1:</strong> or <strong>NS 2:</strong> without a dot then <strong>Domain Label:</strong> will be added. This may work for you or against you just like DNS. But it can save some typing if you get it right.</li>
+<li>Validation or other errors will appear in <strong>Reverse Zone</strong> or <strong>IPv4 Netmask:</strong> in neither case for very good reasons.</li>
+<li>Reverse zone files can get very big, very quickly, however, to prevent unintentional errors the calculator always prompts when more than 4096 entries will appear in the reverse zone.</li>
+<li>When generating delegated reverse zones with prefixes &lt; /24 the <strong>Delegated RRs</strong> are generated for the complete address block. Thus, if the <strong>IPv4/Prefix:</strong> is 192.168.0/20 it assumes that 16 subnets (each with a reverse map zone file of 4096 IP Addresses) are to be generated. If this is not the case selected <strong>Delegated RRs:</strong> need to be cut and pasted as appropriate. In such the &lt; 24 prefix case the <strong>Reverse File:</strong> entries are not generated (due to potentially huge volumes involved). To generate such files, if required, after creating the <strong>Delegation RRs:</strong> simply uncheck <strong>Delegate:</strong> and click <strong>Generate IPv4 Reverse Zone</strong> again. Edit the $ORIGIN statement in the resulting <strong>Reverse File:</strong> to reflect that defined in the appropriate DNAME RR. Repeat as many times as necesssary, modifying <strong>IPv4/Prefix:</strong> as appropriate, to generate the required files.</li>
+<li>To create a zone file, simply copy the contents of <strong>Reverse File:</strong> to the clipboard and paste into any suitable text editor, make any required changes (you may want to review the $TTL value and the SOA serial number) and save to an appropriately named file. BIND is completely agnostic about line ends (CR+LF or LF) so notepad on windows, for example, will generate a useable zone file. You may also want to verify the zone file using the BIND <strong>named-checkzone</strong> utility.</li>
+</ol><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>IPv4/Prefix:</strong></td>
+<td></td>
+<td><strong>No. of IPs:</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>IPv4 Netmask:</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>IPv4 Range:</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Reverse zone:</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Host Label:</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Domain Label:</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>NS 1:</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>NS 2:</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>PTR Label:</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Options:</strong></td>
+<td><strong>Delegate:</strong>  <strong>Use X-Y:</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Reverse File:</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Delegation RRs:</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table><p><strong>Notes:</strong></p><ol>
+<li>Javascript implementations may vary from browser to browser. This feature was tested with MSIE 10, Gecko (Firefox 25.0.1), Opera 11.10 and Chrome (31.0.1650.57 m) - so will likely work with any WebKit based browser, which obviously includes Safari (and now even Opera!). If the tester does not work for you we are very, very sad - but yell at your browser supplier not us. However, if you do think you have found an error, or want to suggest improvements, please take the time to email using the link at the foot of this page.</li>
+</ol></div></div></div>
+<h2 id="3-6-2-ipv6-address-tool" class="reveal"><span class="l-en">3.6.2 IPv6 Address Tool</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The tool has two parts that are interrelated but are invoked separately. The first part is essentially a simple IPv6 calculator and is invoked using the <strong>IPv6 Info</strong> button. The second part will generate a skeleton IPv6 reverse map file using the data supplied in the first part. This part is invoked with the <strong>Generate IPv6 Reverse File</strong> button.</p><p><strong>IPv6 Calculator:</strong> Enter an IPv6 address with its /Prefix (or slash) notation in the <strong>IPv6/Prefix:</strong> box and click <strong>IPv6 Info</strong>. The calculator will expand the IPv6 address and place in <strong>IPv6 Expanded:</strong>, the <strong>IPv6 Netmask</strong> value is calculated and shown in compressed format, <strong>IPv6 GPR</strong> (in compressed format) contains the top part or the address which may be the Global Routing Prefix (GRP) or not depending on the /Prefix value and <strong>IPv6 User:</strong> (in compressed format) is the lower part of the address based on the /Prefix value. Finally, the reverse map zone name of the IPv6 address is calculated based on the /Prefix value (IPv6 addresses below - to the left of - this name will be defined in the reverse zone file) and is shown in FQDN format in <strong>Reverse Zone</strong>. <strong>In Zone IPv6:</strong> shows the IPv6 address element that would appear with the zone file based on the /Prefix value. Since IPv6 addresses cover very serious numbers the <strong>No. of IPs:</strong> box is only used in the alternative mode described below and is only updated in that context.</p><p>Alternatively, enter a single IPv6 address (that lies anywhere in the desired range) without the /prefix in <strong>IPv6/Prefix</strong> and the number of desired IP addresses (if it is not a power of 2 it will be rounded up to the nearest power of 2 - a maximum of 6 digits is allowed) in <strong>No. of IPs</strong> then click <strong>IPv6 Info</strong>. The calculator will populate <strong>IPv6/Prefix</strong> (with the calculated /Prefix to cover the required or calculated number of IP addresses), <strong>No. of IPs</strong> will be updated if needed (due to any power of 2 rounding required) and <strong>IPv6 Netmask</strong>, <strong>IPv6 GPR</strong>, <strong>IPv6 User:</strong>, <strong>Reverse Zone</strong> and <strong>In Zone IPv6:</strong> will be populated normally.</p><p>The <strong>Clear</strong> button zaps ALL entries in the IPv6 Calculator only.</p><p><strong>Notes:</strong></p><ol>
+<li>Validation and other errors are shown in the <strong>IPv6 Netmask</strong> box for no very good reason.</li>
+<li>When entering a /prefix IPv6 address you only need to enter as many colon elements as are required by the /prefix (more is not a problem), if you enter less than the required number the calculator silently pads with zeros on the right.</li>
+<li>While a /Prefix for IPv6 is most normally a multiple of 8 (or even 16) the calculator allows any bit value. You can break on very strange boundaries if desired.</li>
+</ol><p><strong>IPv6 Reverse Zone Generator:</strong> This part generates a skeleton reverse zone which you can copy/paste/edit to create a suitable reverse zone file. It uses data supplied in the <strong>IPv6/Prefix:</strong> box to calculate the entries and adds $TTL, $ORIGIN, SOA and one or more NS RRs (which you can always edit manually if required). Each PTR entry added will be of the form X[.X.X.X] PTR <strong>host</strong>Y.<strong>domain.name.</strong>. The IPv6 reverse address part that appears inside the zone file (X[.X.X.X]) is calculated from the /prefix value of <strong>IPv6/Prefix:</strong>, <strong>host</strong> is the string that appears in <strong>Host Label:</strong> (always without a dot), Y is a sequential number starting from 0 (or modified by <strong>Host No. Start:</strong>) to the number calculated in <strong>No. of IPs:</strong>, <strong>domain.name.</strong> is the value entered in <strong>Domain Label:</strong> and should be terminated with a dot.</p><p>Enter an IPv6 address with its /Prefix (or slash) notation in the <strong>IPv6/Prefix:</strong> box (there is no need to click the <strong>IPv6 Info</strong> button if not required - but it does no harm to do so - since the generator will always invoke it automatically). Enter the <strong>Host Label:</strong> and <strong>Domain Label:</strong> as explained above. The value of <strong>Host no. Start:</strong> may be used to modify the starting number used to generate the unique PTR RRs. If this box is left blank it is defaulted to 0 (thus, the first PTR RR will have a name of <strong>host</strong>0.<strong>domain.label</strong>) if this box is set to 27 the first PTR RR will have a name of <strong>host</strong>27.<strong>domain.label</strong>. Enter the name of the first NS server for this zone in <strong>NS 1:</strong> (this value must be present) and can be either an FQDN or if an name is entered without the trailing dot then the value of <strong>Domain Label:</strong> will be appended. Enter the name of the second NS server for this zone in <strong>NS 2:</strong> (for externally visible domains this is required, for private domains this is not essential, but is usually present through habit or for resilience). Since, by definition, the NS servers for this zone lie in an out-of-zone domain no A/AAAA (glue) RRs are required. Click the <strong>Generate IPv6 Reverse Zone</strong> to activate and the results will appear in <strong>Reverse Zone</strong>.</p><p><strong>Clear</strong> will zap all entries in the IPv6 Reverse Zone Generator part only.</p><p><strong>Notes:</strong></p><ol>
+<li>Where a trailing dot is <a href="../apa/dot.html">essential for an FQDN</a> (<strong>Domain Label:</strong>)the calculator will silently add it, if required, to ensure a viable zone is created. However, if you terminate either <strong>NS 1:</strong> or <strong>NS 2:</strong> without a dot then <strong>Domain Label:</strong> will be added. This may work for you or against you just like DNS.</li>
+<li>Validation or other errors will appear in <strong>Reverse Zone</strong> or <strong>IPv6 Netmask:</strong> in neither case for very good reasons.</li>
+<li>The starting IPv6 Address used for the reverse zone file is that shown in <strong>IPv6 User:</strong> thus by modifying the <strong>IPv6/Prefix:</strong> address this number can be changed. The default initial sequence number is 0 appended to the <strong>Host Label:</strong> however, this value may be changed by adding a value in <strong>Host No. Start:</strong>. Thus, if <strong>Host No. Start:</strong> is set to 4097 the first PTR name will become <strong>host</strong>4097.<strong>domain.name</strong>. If you add a non-numeric value into <strong>Host no. Start:</strong> you will get the result you deserve.</li>
+<li>Reverse zone files can get very big, very quickly, however, to prevent unintentional errors the calculator always prompts when more than 4096 entries will appear in the reverse zone and will flat out refuse to generate zone files with more that 65536 entries in order to save your PC, your browser and your life - in that order of importance. However, by playing around with <strong>IPv6/Prefix:</strong> addresses and the <strong>Host No. Start:</strong> creatively and judicious use of copy/paste, larger files can be generated.</li>
+<li>To create a zone file, simply copy the contents of <strong>Reverse File:</strong> to the clipboard and paste into any suitable text editor, make any required changes (you may want to review the $TTL value and the SOA serial number) and save to an appropriately named file. BIND is completely agnostic about line ends (CR+LF or LF) so notepad on windows, for example, will generate a useable zone file. You may also want to verify the zone file using the BIND <strong>named-checkzone</strong> utility.</li>
+</ol><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>IPv6/Prefix:</strong></td>
+<td></td>
+<td><strong>No. of IPs:</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>IPv6 Expanded:</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>IPv6 Netmask:</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>IPv6 GPR:</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>IPv6 User:</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Reverse zone:</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>In Zone IPv6:</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Host Label:</strong></td>
+<td></td>
+<td><strong>Host No. Start:</strong></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Domain Label:</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>NS 1:</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>NS 2:</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Reverse File:</strong></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table><p><strong>Notes:</strong></p><ol>
+<li>Javascript implementations may vary from browser to browser. This feature was tested with MSIE 10, Gecko (Firefox 25.0.1), Opera 11.10 and Chrome (31.0.1650.57 m) - so will likely work with any WebKit based browser, which obviously includes Safari (and now even Opera!)). If the tester does not work for you we are very, very sad - but yell at your browser supplier not us. However, if you do think you have found an error, or want to suggest improvements, please take the time to email using the link at the foot of this page.</li>
+</ol><p><a href="#contents"><img alt="up icon" src="../../../images/go_up.gif"></a></p><hr></div></div></div>
+  </article>
+  <nav class="pn"><a class="prev" href="../ch2/index.html"><small>上一篇 Previous</small><span class="l-en">2. DNS Concepts</span><span class="l-zh">2. DNS Concepts</span></a><a class="next" href="../ch4/index.html"><small>下一篇 Next</small><span class="l-en">4. DNS Configuration Types</span><span class="l-zh">4. DNS Configuration Types</span></a></nav>
+  <footer class="foot">
+    <p>原著 © ZyTrax, Inc.《DNS for Rocket Scientists》，以 <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 授权；本站据 Internet Archive 2026-04-10 快照恢复，中文翻译与批注为衍生作品，同样以 CC BY-NC 4.0 发布，仅供非商业学习。</p>
+  </footer>
+</main>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" hidden><div class="sheet-grip"></div><div class="sheet-in" id="sheetIn"></div></div>
+<script src="../app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="bi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Start of Authority Resource Record (SOA RR) — DNS for Rocket Scientists</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script>
+(function(){try{var d=document.documentElement,l=localStorage.getItem('dnsbook-lang'),t=localStorage.getItem('dnsbook-theme');
+if(l)d.dataset.lang=l;if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;
+if(localStorage.getItem('dnsbook-side')==='closed')d.dataset.side='closed';}catch(e){}})();
+</script>
+</head>
+<body data-page="en-only">
+<a class="skip" href="#main">跳到正文</a>
+<header class="bar">
+  <button class="bracket" id="tocBtn" aria-controls="side" aria-expanded="false"><span>[</span> 目录 <span>]</span></button>
+  <a class="brand" href="../index.html">DNS for Rocket Scientists</a>
+  <div class="ctl">
+    <div class="seg" id="langSeg" role="radiogroup" aria-label="语言">
+      <i class="pill" aria-hidden="true"></i>
+      <button role="radio" data-v="bi">对照</button><button role="radio" data-v="zh">中</button><button role="radio" data-v="en">EN</button>
+    </div>
+    <button class="theme" id="themeBtn" aria-label="切换深浅色"><span data-v="light">Light</span> | <span data-v="dark">Dark</span></button>
+  </div>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<nav class="side" id="side" aria-label="目录">
+  <ol class="toc"><li class="d0"><a href="../index.html"><span class="l-en">DNS for Rocket Scientists</span></a></li><li class="d0"><a href="../todo.html"><span class="l-en">DNS for Rocket Scientists - To Do</span></a></li><li class="d0"><a href="../changelog.html"><span class="l-en">DNS for Rocket Scientists - Change Log</span></a></li><li class="d0"><a href="../ch1/index.html"><span class="l-en">Chapter 1 BoilerPlate &amp; Terminology</span></a></li><li class="d0"><a href="../ch2/index.html"><span class="l-en">2. DNS Concepts</span></a></li><li class="d0"><a href="../ch3/index.html"><span class="l-en">3. DNS Reverse Mapping</span></a></li><li class="d0"><a href="../ch4/index.html"><span class="l-en">4. DNS Configuration Types</span></a></li><li class="d0"><a href="../ch5/index.html"><span class="l-en">Chapter 5. BIND (Berkeley Internet Name Domain)</span></a></li><li class="d1"><a href="../ch5/win2k.html"><span class="l-en">Chapter 5. Bind on Windows</span></a></li><li class="d0"><a href="../ch6/index.html"><span class="l-en">6. DNS Sample BIND Configurations</span></a></li><li class="d0"><a href="../ch7/index.html"><span class="l-en">7. &#x27;named.conf&#x27; Configuration</span></a></li><li class="d1"><a href="../ch7/queries.html"><span class="l-en">DNS BIND9 Query Statements</span></a></li><li class="d1"><a href="../ch7/xfer.html"><span class="l-en">DNS BIND Zone Transfers and Updates</span></a></li><li class="d1"><a href="../ch7/statements.html"><span class="l-en">7. List of Statements</span></a></li><li class="d1"><a href="../ch7/bind9_features.html"><span class="l-en">BIND9 - Features by Version</span></a></li><li class="d1"><a href="../ch7/acl.html"><span class="l-en">DNS BIND acl clause</span></a></li><li class="d1"><a href="../ch7/controls.html"><span class="l-en">DNS BIND controls clause</span></a></li><li class="d1"><a href="../ch7/include.html"><span class="l-en">DNS BIND &#x27;named.conf&#x27; include statement</span></a></li><li class="d1"><a href="../ch7/key.html"><span class="l-en">DNS BIND key Clause</span></a></li><li class="d1"><a href="../ch7/logging.html"><span class="l-en">DNS BIND9 logging Clause</span></a></li><li class="d1"><a href="../ch7/options.html"><span class="l-en">7. Options Clause</span></a></li><li class="d1"><a href="../ch7/server.html"><span class="l-en">DNS BIND Server Clause</span></a></li><li class="d1"><a href="../ch7/trusted_keys.html"><span class="l-en">ch7/trusted-keys.md</span></a></li><li class="d1"><a href="../ch7/view.html"><span class="l-en">DNS BIND view Clause</span></a></li><li class="d1"><a href="../ch7/zone.html"><span class="l-en">DNS BIND zone clause</span></a></li><li class="d1"><a href="../ch7/rpz.html"><span class="l-en">BIND9 - Response Policy Zone Configuration</span></a></li><li class="d0"><a href="index.html"><span class="l-en">Chapter 8. DNS Resource Records (RRs)</span></a></li><li class="d1"><a href="include.html"><span class="l-en">$INCLUDE Directive</span></a></li><li class="d1"><a href="origin.html"><span class="l-en">Chapter 8 - $ORIGIN Directive</span></a></li><li class="d1"><a href="generate.html"><span class="l-en">$GENERATE Directive</span></a></li><li class="d1"><a href="a.html"><span class="l-en">IPv4 Address Record (A)</span></a></li><li class="d1"><a href="aaaa.html"><span class="l-en">IPv6 Address Record (AAAA)</span></a></li><li class="d1"><a href="cname.html"><span class="l-en">Canonical Name Record (CNAME)</span></a></li><li class="d1"><a href="dname.html"><span class="l-en">DNAME - Redirection in the DNS</span></a></li><li class="d1"><a href="hinfo.html"><span class="l-en">System Information Record (HINFO)</span></a></li><li class="d1"><a href="key.html"><span class="l-en">Public Key Record (KEY)</span></a></li><li class="d1"><a href="mx.html"><span class="l-en">Mail Exchange Record (MX)</span></a></li><li class="d1"><a href="naptr.html"><span class="l-en">Name Authority Pointer (NAPTR) RR</span></a></li><li class="d1"><a href="ns.html"><span class="l-en">Name Server Record (NS)</span></a></li><li class="d1"><a href="ptr.html"><span class="l-en">Pointer Record (PTR)</span></a></li><li class="d1"><a href="sig.html"><span class="l-en">Signature Record (SIG)</span></a></li><li class="d1"><a href="soa.html" aria-current="page"><span class="l-en">Start of Authority Resource Record (SOA RR)</span></a></li><li class="d1"><a href="srv.html"><span class="l-en">Services Record (SRV)</span></a></li><li class="d1"><a href="txt.html"><span class="l-en">Text Record (TXT)</span></a></li><li class="d0"><a href="../ch9/index.html"><span class="l-en">Chapter 9. HOWTOs</span></a></li><li class="d1"><a href="../ch9/rr.html"><span class="l-en">HOWTO - Configure Load Balancing</span></a></li><li class="d1"><a href="../ch9/suppress.html"><span class="l-en">HOWTO support http://example.com</span></a></li><li class="d1"><a href="../ch9/subdomain.html"><span class="l-en">HOWTO - Configure Sub-domains (a.k.a subzones)</span></a></li><li class="d1"><a href="../ch9/delegate.html"><span class="l-en">HOWTO - Delegate a Sub-domain (a.k.a. subzone)</span></a></li><li class="d1"><a href="../ch9/mail.html"><span class="l-en">HOWTO - Configure Mail Servers fail-over</span></a></li><li class="d1"><a href="../ch9/serial.html"><span class="l-en">HOWTO Fix SOA RR serial numbers</span></a></li><li class="d1"><a href="../ch9/spf.html"><span class="l-en">HOWTO - Define an SPF Record</span></a></li><li class="d1"><a href="../ch9/dkim.html"><span class="l-en">HOWTO define DKIM/ADSP RRs</span></a></li><li class="d1"><a href="../ch9/dhcp.html"><span class="l-en">DNS - DDNS with DHCPv4 and DHCPv6</span></a></li><li class="d1"><a href="../ch9/dnsbl.html"><span class="l-en">DNSBL (DNS Black List)</span></a></li><li class="d1"><a href="../ch9/redirect.html"><span class="l-en">Chapter 9. HOWTO redirect zones</span></a></li><li class="d1"><a href="../ch9/rpz.html"><span class="l-en">BIND9 - Configuring a DNS firewall with RPZ</span></a></li><li class="d0"><a href="../ch10/index.html"><span class="l-en">Chapter 10. DNS Diagnostics and Tools</span></a></li><li class="d0"><a href="../ch13/index.html"><span class="l-en">Chapter 13. Security</span></a></li><li class="d0"><a href="../ch15/index.html"><span class="l-en">Chapter 15 DNS Messages</span></a></li><li class="d0"><a href="../appendices.html"><span class="l-en">Appendices</span></a></li><li class="d0"><a href="../apa/index.html"><span class="l-en">Appendix A: Notes, Tips and Explanations</span></a></li><li class="d1"><a href="../apa/ttl.html"><span class="l-en">Time-to-Live (TTL) Values</span></a></li><li class="d1"><a href="../apa/origin.html"><span class="l-en">$ORIGIN, @ and blank Substitution</span></a></li><li class="d1"><a href="../apa/dot.html"><span class="l-en">The DOT in a Zone File</span></a></li><li class="d1"><a href="../apa/zones.html"><span class="l-en">Zones and Zone files</span></a></li><li class="d1"><a href="../apa/query.html"><span class="l-en">DNS Queries</span></a></li><li class="d1"><a href="../apa/resolver.html"><span class="l-en">Resolvers</span></a></li><li class="d1"><a href="../apa/referral.html"><span class="l-en">DNS Referrals</span></a></li><li class="d1"><a href="../apa/resource.html"><span class="l-en">Resource Records</span></a></li><li class="d1"><a href="../apa/conf.html"><span class="l-en">BIND: named.conf file</span></a></li><li class="d1"><a href="../apa/classless.html"><span class="l-en">Classless Routing Overview</span></a></li><li class="d0"><a href="../apb.html"><span class="l-en">Appendix B:</span></a></li><li class="d0"><a href="../apc/index.html"><span class="l-en">Appendix C: DNS Resources</span></a></li><li class="d0"><a href="../apd/index.html"><span class="l-en">Appendix D: DNS and Relevant RFCs</span></a></li><li class="d0"><a href="../apb/index.html"><span class="l-en">Appendix B: Domains and Registration</span></a></li><li class="d0"><a href="../ch12/index.html"><span class="l-en">Chapter 12. BIND API(s)</span></a></li><li class="d0"><a href="../info/index.html"><span class="l-en">DNS Articles and Information</span></a></li></ol>
+</nav>
+<main id="main" class="main">
+  <article class="doc">
+    <h1 class="title"><span class="l-en">Start of Authority Resource Record (SOA RR)</span></h1>
+    <div class="unit reveal"><div class="src"><div class="l-en"><p>Defined in <a href="../apd/rfc1035.txt">RFC 1035</a>. The SOA defines the global parameters for the zone (domain). Only one SOA resource record (RR) is allowed in a zone file and it must be the first RR in the zone. (Though it may follow <a href="origin.html">$ORIGIN</a> or <a href="../apa/ttl.html">$TTL</a> directives.)</p></div></div></div>
+<h2 id="format" class="reveal"><span class="l-en">Format</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code>owner-name  ttl class rr    name-server email-addr  (sn ref ret ex min)
+example.com.    IN    SOA   ns.example.com. hostmaster.example.com. (
+                              2003080800 ; sn = serial number
+                              172800     ; ref = refresh = 2d
+                              900        ; ret = update retry = 15m
+                              1209600    ; ex = expiry = 2w
+                              3600       ; nx = nxdomain ttl = 1h
+                              )
+; the following are also valid using @ and blank 
+@               IN    SOA   ns.example.com. hostmaster.example.com. (
+                IN    SOA   ns.example.com. hostmaster.example.com. (
+NOTE: We are reliably informed that while a blank is a perfectly
+      valid format certain DNSSEC signing tools may choke on this format.
+</code></pre><p>The most complex and most critical record in the zone file. The following notes apply:</p><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Field</strong></td>
+<td><strong>Description</strong></td>
+</tr>
+<tr>
+<td>owner-name</td>
+<td>Generically this is a normal owner or label field. I is the 'root name' or the apex of the zone. Most commonly written as <a href="../apa/origin.html">@ (which substitutes the $ORIGIN</a>) but can be the explicit base Domain Name in FQDN format (which is the same as the $ORIGIN or its synthesized version) as shown above.</td>
+</tr>
+<tr>
+<td>ttl</td>
+<td>Standard TTL values apply (range 0 to 2147483647 clarified by RFC 2181). A Slave DNS does not use this TTL value but various parameters defined within the SOA RR - see below. <a href="../apa/ttl.html">For more information about TTL values</a>.</td>
+</tr>
+<tr>
+<td>class</td>
+<td>Defines the class of record and normally takes the value IN = Internet (Defaulted ii not present). It may also take the value HS = Hesiod and CH = Chaos both historic MIT protocols.</td>
+</tr>
+<tr>
+<td>name-server</td>
+<td>Any name server that will respond authoritatively for the domain. Called the <em>Primary Master</em> in the context of <a href="../ch2/index.html#dyn-update">Dynamic DNS (DDNS)</a>. If DDNS is not used this may be any suitable name server either within the zone file (in-zone) or in an external or foreign zone (also called out-of-zone or even out-of-bailiwick by those of a more literary bent or with a taste for the exotic). To mimimise confusion this is most commonly written as a Fully-qualified Domain Name (FQDN - ends with a dot). If the record points to an EXTERNAL server (not defined in this zone) it MUST be a FQDN and end with a '.' (dot), for example, ns1.example.net. If the name server is within this domain (in this zone file) it can be written as ns1 (without the dot) which will be expanded to include the $ORIGIN. In the jargon this field is called <em>MNAME</em> field which is why we called it <em>name-server</em>. <a href="../apa/dot.html">When to use the dot</a>.</td>
+</tr>
+<tr>
+<td>email-addr</td>
+<td>Email address of the person responsible for this zone and to which email may be sent to report errors or problems. In the jargon this is called the <em>RNAME</em> field which is why we called it <em>email-addr</em>. The email address of a suitable DNS admin but more commonly the technical contact for the domain. By convention (in RFC 2142) it is suggested that the reserved mailbox <em>hostmaster</em> be used for this purpose but any sensible and stable email address will work. NOTE: Format is mailbox-name.domain.com, for example, hostmaster.example.com (uses a dot not the more normal @ sign, since @ has other uses in the zone file) but mail is sent to hostmaster@example.com. Most commonly ending with a '.' (dot) but if the email address lies within this domain you can just use <em>hostmaster</em> (see also example below). <a href="../apa/dot.html">when to use the dot</a>.</td>
+</tr>
+<tr>
+<td>sn = serial number</td>
+<td>Unsigned 32 bit value in range 1 to 4294967295 with a maximum increment of 2147483647. In BIND implementations this is defined to be a 10 digit field. This value MUST increment when any resource record in the zone file is updated. A slave (Secondary) DNS server will read the master DNS SOA record periodically, either on expiry of <em>refresh</em> (defined below) or when it receives a <a href="../ch2/index.html#notify">NOTIFY</a> and compares, arithmetically, its current value of <em>sn</em> with that received from the master. If the <em>sn</em> value from the master is arithmetically HIGHER than that currently stored by the slave then a zone transfer (AXFR/IXFR) is initiated by the slave. If the value of <em>sn</em> from the master DNS SOA is the same or LOWER then no zone transfer is initiated. The convention is to use a date based <em>sn</em> value to simplify the task of incrementing the <em>sn</em> - the most popular convention being yyyymmddss where yyyy = year, mm = month and dd = day ss = a sequence number in case you update it more than once in the day! Using this date format convention the value 2005021002 indicates the last update was on the 10th February 2005 and it was the third update that day. The date format is just a convention, not a requirement, so BIND (or any other DNS software) will not validate the contents of this field. It is easy to make mistakes and get serial numbers out of sequence. <a href="../ch9/serial.html">Fix Serial Numbers</a>.  <strong>Note:</strong> the arithmetic used by the serial number is defined in <a href="../apd/rfc1982.txt">RFC 1982</a>.</td>
+</tr>
+<tr>
+<td>refresh</td>
+<td>Signed 32 bit time value in seconds. Indicates the time when the slave will try to refresh the zone from the master (by reading the master DNS SOA RR). <a href="../apd/rfc1912.txt">RFC 1912</a> recommends 1200 to 43200 seconds, low (1200) if the data is volatile or 43200 (12 hours) if it's not. If you are using <a href="../ch2/index.html#notify">NOTIFY</a> you can set it to much higher values, for instance, 1 or more days (&gt; 86400 seconds). <a href="../apa/time.html">BIND Time format</a>.</td>
+</tr>
+<tr>
+<td>retry</td>
+<td>Signed 32 bit value in seconds. Defines the time between retries if the slave (secondary) fails to contact the master when <em>refresh</em> (above) has expired or a NOTIFY message is received. Typical values would be 180 (3 minutes) to 900 (15 minutes) or higher. <a href="../apa/time.html">BIND Time format</a>.</td>
+</tr>
+<tr>
+<td>expiry</td>
+<td>Signed 32 bit value in seconds. Indicates when the zone data is no longer authoritative. Used by Slave (Secondary) servers only. BIND9 slaves stop responding authoritatively to queries for the zone when this time has expired and no contact has been made with the master. Thus, every time the <em>refresh</em> values expires (or a NOTIFY message is received) the slave will attempt to read the SOA record from the zone master - and initiate a zone transfer AXFR/IXFR if <em>sn</em> is HIGHER. If contact is made the <em>expiry</em> and <em>refresh</em> values are reset and the cycle starts again. If the slave fails to contact the master it will retry every <em>retry</em> period but continue to respond authoritatively for the zone until the <em>expiry</em> value is reached at which point it will stop answering authoritatively for the domain. <a href="../apd/rfc1912.txt">RFC 1912</a> recommends 1209600 to 2419200 seconds (2-4 weeks) to allow for major outages of the zone master. <a href="../apa/time.html">BIND Time format</a>.</td>
+</tr>
+<tr>
+<td>nx = nxdomain ttl</td>
+<td>Signed 32 bit value in seconds. <a href="../apd/rfc2308.txt">RFC 2308</a> (implemented by BIND 9) redefined this value to be the negative caching time - the time a NAME ERROR = NXDOMAIN result may be cached by any resolver. The maximum value allowed by RFC 2308 for this parameter is 3 hours (10800 seconds). <strong>Note:</strong> This value was historically (in BIND 4 and 8) used to hold the default TTL value for any RR from the zone that did not specify an explicit TTL. RFC 2308 (and BIND 9) uses the $TTL directive as the zone default TTL. You may find older documentation or zone file configurations which reflect the old usage. <a href="../apa/time.html">BIND Time format</a>.</td>
+</tr>
+</tbody>
+</table><p><strong>Notes:</strong></p><ol>
+<li>BIND and most other DNS software will accept <a href="../apa/time.html">time values in a number of formats, for example, 1h 3m etc.</a>. Saves all that work with the calculator.</li>
+<li>The opening '(' (bracket) MUST appear on the same line as the SOA record. This is defined in RFC 1035 and BIND will reject the whole zone if this rule is broken. The terminating ')' (bracket) can appear on any line as shown in the examples.</li>
+<li>The name server defined in the SOA record will ALWAYS have a <a href="ns.html">NS record</a> (there may be more than one NS record). For the sake of completeness the NS record is shown in the example fragments.</li>
+</ol></div></div></div>
+<h4 id="examples" class="reveal"><span class="l-en">Examples</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code>; zone file fragment for example.com
+; both name servers are out-of-zone (or out-of-bailiwick)
+$TTL 2d ; zone TTL default = 2 days or 172800 seconds
+$ORIGIN example.com.
+@      IN      SOA   ns.example.net. hostmaster.example.com. (
+               2003080800 ; serial number
+               1d12h      ; refresh =  1 day 12 hours
+               15M        ; update retry = 15 minutes
+               3W12h      ; expiry = 3 weeks + 12 hours
+               2h20M      ; minimum = 2 hours + 20 minutes
+               )
+        IN     NS    ns.example.net. ; out-of-zone name server
+        IN     NS    ns.example.org. ; out-of-zone name server
+; since both name servers are out-of-zone (or out-of-bailiwick)
+; no A RRs are required (and will be rejected if present)
+</code></pre><p>The email address in the SOA lies within the domain and can be written as an unqualified (no-dot) name:</p><pre><code>; zone file fragment for example.com
+; both name servers are out-of-zone (or out-of-bailiwick)
+$TTL 2d ; zone TTL default = 2 days or 172800 seconds
+$ORIGIN example.com.
+@      IN      SOA   ns.example.net. hostmaster (
+               2003080800 ; serial number
+               1d12h      ; refresh =  1 day 12 hours
+               15M        ; update retry = 15 minutes
+               3W12h      ; expiry = 3 weeks + 12 hours
+               2h20M      ; minimum = 2 hours + 20 minutes
+               )
+        IN     NS    ns.example.net. ; out-of-zone
+        IN     NS    ns.example.org. ; out-of-zone
+; since both name servers are out-of-zone (or out-of-bailiwick)
+; no A RRs are required (and will be rejected if present)
+</code></pre><p>The master DNS is within the domain. The second name server is not:</p><pre><code>; zone file fragment for example.com 
+$TTL 2d ; zone TTL default = 2 days or 172800 seconds
+$ORIGIN example.com.
+@      IN      SOA   ns.example.com. hostmaster.example.com. (
+               2003080800 ; serial number
+               1d12h      ; refresh =  1 day 12 hours
+               15M        ; update retry = 15 minutes
+               3W12h      ; expiry = 3 weeks + 12 hours
+               2h20M      ; minimum = 2 hours + 20 minutes
+               )
+       IN      NS  ns.example.com.
+       IN      NS  ns.example.net. ; out-of-zone 
+...
+; A record for ns.example.com. RR above
+ns     IN      A   192.168.2.1
+; the above could have been written as
+; ns.example.com. IN  A   192.168.2.1
+; ns.example.net is out-of-zone (or out-of-bailiwick)
+; an A RRs is not required (and will be rejected if present)
+</code></pre><p>The above rewritten to use unqualified names:</p><pre><code>$TTL 2d ; zone TTL default = 2 days or 172800 seconds
+$ORIGIN example.com.
+@      IN      SOA   ns hostmaster (
+               2003080800 ; serial number
+               1d12h      ; refresh =  1 day 12 hours
+               15M        ; update retry = 15 minutes
+               3W12h      ; expiry = 3 weeks + 12 hours
+               2h20M      ; minimum = 2 hours + 20 minutes
+               )
+       IN      NS  ns
+       IN      NS  ns.example.net.  ; out-of-zone 
+...
+; A record for the NS RR above
+ns     IN      A   192.168.2.1
+; the above could have been written as
+; ns.example.com. IN  A   192.168.2.1
+; ns.example.net is out-of-zone (or out-of-bailiwick)
+; an A RRs is not required (and will be rejected if present)
+</code></pre><hr></div></div></div>
+  </article>
+  <nav class="pn"><a class="prev" href="sig.html"><small>上一篇 Previous</small><span class="l-en">Signature Record (SIG)</span><span class="l-zh">Signature Record (SIG)</span></a><a class="next" href="srv.html"><small>下一篇 Next</small><span class="l-en">Services Record (SRV)</span><span class="l-zh">Services Record (SRV)</span></a></nav>
+  <footer class="foot">
+    <p>原著 © ZyTrax, Inc.《DNS for Rocket Scientists》，以 <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 授权；本站据 Internet Archive 2026-04-10 快照恢复，中文翻译与批注为衍生作品，同样以 CC BY-NC 4.0 发布，仅供非商业学习。</p>
+  </footer>
+</main>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" hidden><div class="sheet-grip"></div><div class="sheet-in" id="sheetIn"></div></div>
+<script src="../app.js" defer></script>
+</body>
+</html>

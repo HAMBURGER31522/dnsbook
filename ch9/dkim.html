@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="bi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HOWTO define DKIM/ADSP RRs — DNS for Rocket Scientists</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script>
+(function(){try{var d=document.documentElement,l=localStorage.getItem('dnsbook-lang'),t=localStorage.getItem('dnsbook-theme');
+if(l)d.dataset.lang=l;if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;
+if(localStorage.getItem('dnsbook-side')==='closed')d.dataset.side='closed';}catch(e){}})();
+</script>
+</head>
+<body data-page="en-only">
+<a class="skip" href="#main">跳到正文</a>
+<header class="bar">
+  <button class="bracket" id="tocBtn" aria-controls="side" aria-expanded="false"><span>[</span> 目录 <span>]</span></button>
+  <a class="brand" href="../index.html">DNS for Rocket Scientists</a>
+  <div class="ctl">
+    <div class="seg" id="langSeg" role="radiogroup" aria-label="语言">
+      <i class="pill" aria-hidden="true"></i>
+      <button role="radio" data-v="bi">对照</button><button role="radio" data-v="zh">中</button><button role="radio" data-v="en">EN</button>
+    </div>
+    <button class="theme" id="themeBtn" aria-label="切换深浅色"><span data-v="light">Light</span> | <span data-v="dark">Dark</span></button>
+  </div>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<nav class="side" id="side" aria-label="目录">
+  <ol class="toc"><li class="d0"><a href="../index.html"><span class="l-en">DNS for Rocket Scientists</span></a></li><li class="d0"><a href="../todo.html"><span class="l-en">DNS for Rocket Scientists - To Do</span></a></li><li class="d0"><a href="../changelog.html"><span class="l-en">DNS for Rocket Scientists - Change Log</span></a></li><li class="d0"><a href="../ch1/index.html"><span class="l-en">Chapter 1 BoilerPlate &amp; Terminology</span></a></li><li class="d0"><a href="../ch2/index.html"><span class="l-en">2. DNS Concepts</span></a></li><li class="d0"><a href="../ch3/index.html"><span class="l-en">3. DNS Reverse Mapping</span></a></li><li class="d0"><a href="../ch4/index.html"><span class="l-en">4. DNS Configuration Types</span></a></li><li class="d0"><a href="../ch5/index.html"><span class="l-en">Chapter 5. BIND (Berkeley Internet Name Domain)</span></a></li><li class="d1"><a href="../ch5/win2k.html"><span class="l-en">Chapter 5. Bind on Windows</span></a></li><li class="d0"><a href="../ch6/index.html"><span class="l-en">6. DNS Sample BIND Configurations</span></a></li><li class="d0"><a href="../ch7/index.html"><span class="l-en">7. &#x27;named.conf&#x27; Configuration</span></a></li><li class="d1"><a href="../ch7/queries.html"><span class="l-en">DNS BIND9 Query Statements</span></a></li><li class="d1"><a href="../ch7/xfer.html"><span class="l-en">DNS BIND Zone Transfers and Updates</span></a></li><li class="d1"><a href="../ch7/statements.html"><span class="l-en">7. List of Statements</span></a></li><li class="d1"><a href="../ch7/bind9_features.html"><span class="l-en">BIND9 - Features by Version</span></a></li><li class="d1"><a href="../ch7/acl.html"><span class="l-en">DNS BIND acl clause</span></a></li><li class="d1"><a href="../ch7/controls.html"><span class="l-en">DNS BIND controls clause</span></a></li><li class="d1"><a href="../ch7/include.html"><span class="l-en">DNS BIND &#x27;named.conf&#x27; include statement</span></a></li><li class="d1"><a href="../ch7/key.html"><span class="l-en">DNS BIND key Clause</span></a></li><li class="d1"><a href="../ch7/logging.html"><span class="l-en">DNS BIND9 logging Clause</span></a></li><li class="d1"><a href="../ch7/options.html"><span class="l-en">7. Options Clause</span></a></li><li class="d1"><a href="../ch7/server.html"><span class="l-en">DNS BIND Server Clause</span></a></li><li class="d1"><a href="../ch7/trusted_keys.html"><span class="l-en">ch7/trusted-keys.md</span></a></li><li class="d1"><a href="../ch7/view.html"><span class="l-en">DNS BIND view Clause</span></a></li><li class="d1"><a href="../ch7/zone.html"><span class="l-en">DNS BIND zone clause</span></a></li><li class="d1"><a href="../ch7/rpz.html"><span class="l-en">BIND9 - Response Policy Zone Configuration</span></a></li><li class="d0"><a href="../ch8/index.html"><span class="l-en">Chapter 8. DNS Resource Records (RRs)</span></a></li><li class="d1"><a href="../ch8/include.html"><span class="l-en">$INCLUDE Directive</span></a></li><li class="d1"><a href="../ch8/origin.html"><span class="l-en">Chapter 8 - $ORIGIN Directive</span></a></li><li class="d1"><a href="../ch8/generate.html"><span class="l-en">$GENERATE Directive</span></a></li><li class="d1"><a href="../ch8/a.html"><span class="l-en">IPv4 Address Record (A)</span></a></li><li class="d1"><a href="../ch8/aaaa.html"><span class="l-en">IPv6 Address Record (AAAA)</span></a></li><li class="d1"><a href="../ch8/cname.html"><span class="l-en">Canonical Name Record (CNAME)</span></a></li><li class="d1"><a href="../ch8/dname.html"><span class="l-en">DNAME - Redirection in the DNS</span></a></li><li class="d1"><a href="../ch8/hinfo.html"><span class="l-en">System Information Record (HINFO)</span></a></li><li class="d1"><a href="../ch8/key.html"><span class="l-en">Public Key Record (KEY)</span></a></li><li class="d1"><a href="../ch8/mx.html"><span class="l-en">Mail Exchange Record (MX)</span></a></li><li class="d1"><a href="../ch8/naptr.html"><span class="l-en">Name Authority Pointer (NAPTR) RR</span></a></li><li class="d1"><a href="../ch8/ns.html"><span class="l-en">Name Server Record (NS)</span></a></li><li class="d1"><a href="../ch8/ptr.html"><span class="l-en">Pointer Record (PTR)</span></a></li><li class="d1"><a href="../ch8/sig.html"><span class="l-en">Signature Record (SIG)</span></a></li><li class="d1"><a href="../ch8/soa.html"><span class="l-en">Start of Authority Resource Record (SOA RR)</span></a></li><li class="d1"><a href="../ch8/srv.html"><span class="l-en">Services Record (SRV)</span></a></li><li class="d1"><a href="../ch8/txt.html"><span class="l-en">Text Record (TXT)</span></a></li><li class="d0"><a href="index.html"><span class="l-en">Chapter 9. HOWTOs</span></a></li><li class="d1"><a href="rr.html"><span class="l-en">HOWTO - Configure Load Balancing</span></a></li><li class="d1"><a href="suppress.html"><span class="l-en">HOWTO support http://example.com</span></a></li><li class="d1"><a href="subdomain.html"><span class="l-en">HOWTO - Configure Sub-domains (a.k.a subzones)</span></a></li><li class="d1"><a href="delegate.html"><span class="l-en">HOWTO - Delegate a Sub-domain (a.k.a. subzone)</span></a></li><li class="d1"><a href="mail.html"><span class="l-en">HOWTO - Configure Mail Servers fail-over</span></a></li><li class="d1"><a href="serial.html"><span class="l-en">HOWTO Fix SOA RR serial numbers</span></a></li><li class="d1"><a href="spf.html"><span class="l-en">HOWTO - Define an SPF Record</span></a></li><li class="d1"><a href="dkim.html" aria-current="page"><span class="l-en">HOWTO define DKIM/ADSP RRs</span></a></li><li class="d1"><a href="dhcp.html"><span class="l-en">DNS - DDNS with DHCPv4 and DHCPv6</span></a></li><li class="d1"><a href="dnsbl.html"><span class="l-en">DNSBL (DNS Black List)</span></a></li><li class="d1"><a href="redirect.html"><span class="l-en">Chapter 9. HOWTO redirect zones</span></a></li><li class="d1"><a href="rpz.html"><span class="l-en">BIND9 - Configuring a DNS firewall with RPZ</span></a></li><li class="d0"><a href="../ch10/index.html"><span class="l-en">Chapter 10. DNS Diagnostics and Tools</span></a></li><li class="d0"><a href="../ch13/index.html"><span class="l-en">Chapter 13. Security</span></a></li><li class="d0"><a href="../ch15/index.html"><span class="l-en">Chapter 15 DNS Messages</span></a></li><li class="d0"><a href="../appendices.html"><span class="l-en">Appendices</span></a></li><li class="d0"><a href="../apa/index.html"><span class="l-en">Appendix A: Notes, Tips and Explanations</span></a></li><li class="d1"><a href="../apa/ttl.html"><span class="l-en">Time-to-Live (TTL) Values</span></a></li><li class="d1"><a href="../apa/origin.html"><span class="l-en">$ORIGIN, @ and blank Substitution</span></a></li><li class="d1"><a href="../apa/dot.html"><span class="l-en">The DOT in a Zone File</span></a></li><li class="d1"><a href="../apa/zones.html"><span class="l-en">Zones and Zone files</span></a></li><li class="d1"><a href="../apa/query.html"><span class="l-en">DNS Queries</span></a></li><li class="d1"><a href="../apa/resolver.html"><span class="l-en">Resolvers</span></a></li><li class="d1"><a href="../apa/referral.html"><span class="l-en">DNS Referrals</span></a></li><li class="d1"><a href="../apa/resource.html"><span class="l-en">Resource Records</span></a></li><li class="d1"><a href="../apa/conf.html"><span class="l-en">BIND: named.conf file</span></a></li><li class="d1"><a href="../apa/classless.html"><span class="l-en">Classless Routing Overview</span></a></li><li class="d0"><a href="../apb.html"><span class="l-en">Appendix B:</span></a></li><li class="d0"><a href="../apc/index.html"><span class="l-en">Appendix C: DNS Resources</span></a></li><li class="d0"><a href="../apd/index.html"><span class="l-en">Appendix D: DNS and Relevant RFCs</span></a></li><li class="d0"><a href="../apb/index.html"><span class="l-en">Appendix B: Domains and Registration</span></a></li><li class="d0"><a href="../ch12/index.html"><span class="l-en">Chapter 12. BIND API(s)</span></a></li><li class="d0"><a href="../info/index.html"><span class="l-en">DNS Articles and Information</span></a></li></ol>
+</nav>
+<main id="main" class="main">
+  <article class="doc">
+    <h1 class="title"><span class="l-en">HOWTO define DKIM/ADSP RRs</span></h1>
+    <div class="unit reveal"><div class="src"><div class="l-en"><p>DomainKeys Identified Mail (DKIM) allows a receiving mail handler to authenticate one or more entities that have signed the mail item. The <a href="spf.html">SPF</a> (Sender Policy Framework) RR offers either an alternative or complimentary approach to DKIM by defining one or more IP addresses from which mail from any domain may be sent. DKIM is significantly more complex than SPF but also provides significantly more functionality. Finally, the <a href="dmarc.html">DMARC</a> RR provides a method by which a domain can advise the mail receiver whether mail originating from a domain will have DKIM, SPF or both, what to do with mail that fails either DKIM or SPF checks and whether it wishes failure reports from the mail receiving MTA. DMARC essentially extends and replaces the ADSP feature of DKIM.</p><p>In DKIM, any sending or handling mail agent - either an MTA (Mail Transfer Agent) or a MUA (Mail User Agent) - can cryptographically sign mail by adding a <strong>DKIM-Signature</strong> mail header to the mail item. The <strong>DKIM-Signature</strong> mail header contains a number of fields of which the most important are:</p><ol>
+<li><strong>Signer:</strong> identifies the mail signing source - either the originator of the mail or a delegated third party acting on their behalf.</li>
+<li><strong>Coverage:</strong> describes what parts of the mail item are covered--such as nominated mail headers, the mail body or specific parts of the mail body.</li>
+<li><strong>Scope:</strong> defines the mail signers scope, for example, a single email address, mail for the whole domain, or some subset of the domain.</li>
+</ol><p>The <strong>DKIM-Signature</strong> mail header is protected and authorized by the mail signers digital signature. Any DKIM compliant receiving (or intermediate) mail handler will read a DKIM-Signature header (there may be more than one), extract the fields describing the signing source and construct a domain name. A DNS query is used to read the DKIM TXT RR, containing, among other fields, a public key at the constructed domain name. The public key obtained is then used to validate both the integrity of the DKIM-Signature and authenticate the mail signer. The mail handler, if an intermediate (or relay), can simply pass the message on, add another DKIM-Signature header and/or add an Authenticated-Results header (defined in RFC 5451). In the case of a final delivery mail handler the mail can be accepted or even rejected based on the trustworthiness of the mail signer.</p><p>If, like most normal humans, you are cryptographically challenged then you might find <a href="../../../tech/survival/encryption.html">our crypto primer useful</a>. Then again, you may not.</p><p>In addition to the <a href="#text">DKIM TXT RR</a>, the DKIM specifications allows the domain owner to define an <a href="#adsp">Author Domain Signing Policies (ADSP) TXT RR</a> which, essentially, provides advice to the validating mail receiver about what to do if a mail item is not signed. ADSP functionality is extended and enhanced by <a href="dmarc.html">the DMARC RR</a> which essentially supersedes it.</p><p>DKIM is defined by a series of RFCs of which <a href="../apd/rfc6376.txt">RFC 6376</a> defines the DNS DKIM TXT RR format (as well as the added mail headers), <a href="../apd/rfc5617.txt">RFC 5617</a> defines DNS Author Domain Signing Policies (ADSP) TXT RR formats for indicating signing practises and <a href="../apd/rfc5585.txt">RFC 5585</a> describes how it all works. Serious stuff - if somewhat wordy.</p><p>Only that part of DKIM concerned with the DNS is described here. It is beyond the scope of this document to detail all the functionality offered by DKIM and readers are advised to consult the various listed RFCs for all the gory details. The following observations are made from the many, wordy and worthy RFCs:</p><ol>
+<li>DKIM authenticates the signer of the mail item and does not use any IP addresses (unlike SPF) as its base for validation. Mail content is verified not the path it takes.</li>
+<li>Clearly bad guys could equally use DKIM to sign email. The various DKIM RFCs emphasize that DKIM only authenticates the mail signer and needs to be used in conjunction with, say, a whitelist or other reputation system, for example, Vouch By Reference (RFC 5518), to allow decisions to be made about accepting or rejecting DKIM signed mail.</li>
+<li>DKIM does not provide mail confidentiality (encryption).</li>
+<li>DKIM digital signatures can, if the signature covers the mail body, be used to provide mail integrity - verifying that the mail item received is exactly the same as that sent.</li>
+<li>DKIM does not require purchase of SSL certificates. The public keys are obtained directly from the DNS of the authenticating domain and may be generated using OpenSSL (or other) tools.</li>
+</ol><p>Whether the above points are positive or negative will depend entirely on the implementor's context and requirements.</p><p>Many of the values in the DKIM TXT RR will depend on those defined for the mail signer software. While creating this documentation we used <a href="http://www.opendkim.org/">OpenDKIM</a> as a reference source which supports (currently) sendmail and postfix through the <a href="http://www.milter.org">milter interface</a>. Many other DKIM implementations exist and you are advised to carefully read your mail system's DKIM documentation.</p><p>A number of major email organization have already implemented DKIM, perhaps most notably google's gmail.</p></div></div></div>
+<h2 id="dkim-dns-rr-format" class="reveal"><span class="l-en">DKIM DNS RR Format</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>DKIM uses a TXT RR to contain DNS data. The generic format of the TXT and DKIM TXT RR is:</p><pre><code>; Generic TXT RR format
+name  ttl  class   TXT     &quot;text&quot;
+;DKIM TXT RR format
+selector._domainkey ttl class TXT &quot;DKIM-specific-text&quot;
+</code></pre><p>The content of the <strong>DKIM-specific-text</strong> field is defined in detail below but its principal role is to supply the public key to be used to authenticate arriving mail for the domain. The validating email receiver constructs the name of a DKIM TXT RR by extracting values contained in the <strong>DKIM-Signature</strong> mail header field (present in all DKIM signed mail). Specifically, the validating email receiver will construct this name by extracting the <strong>selector</strong> (s= tag-value field, defined in RFC 4871 Section 3.1 and 3.5, essentially a unique, but arbitary, value), appending the fixed subdomain name <strong>_domainkey</strong> and finally appending the extracted <strong>domain-name</strong> (d= tag-value field, defined in RFC 4871 Section 3.5). Thus, if the selector field contains the value <strong>all-mail</strong> and the domain-name field is <strong>example.net</strong> then a DNS TXT query is issued for <strong>all-mail._domainkey.example.net</strong>.</p><p>In part, the relative complexity of DKIM relates to the designers' objective to allow mail from a domain to be handled, and possibly signed, by various parties. For example, while <strong>user@example.com</strong> may normally send mail through a company mail service (MTA) the same user, using the same email address may also wish to send mail from home via an ISP's MTA. Equally, bulk mailing may be delegated to an external third party. Other scenarios may be imagined. DKIM's architecture thus allows for the domain owner or one, or more, trusted third parties to sign some, or all, of the mail from a given domain name. Trusted third parties may thus be said to be delegated signing responsibility for a domain's email.</p><p>To illustrate this process, assume that mail with an address of <strong>user@example.com</strong> when originated from the office is sent from, and signed by, the <strong>example.com</strong> MTA which maintains a single private/public key pair for this purpose. The example.com domain publishes the public key in its DNS in a DKIM TXT RR under the name <strong>onlyone._domainkey.example.com</strong>. The DKIM-Signature mail header from mail originating from the example.com MTA will therefore contain (among others) an <strong>s=onlyone</strong> (selector) field and a <strong>d=example.com</strong> (domain-name) field from which the receiving or validating mail server can construct the DKIM TXT RR name as defined above and authenticate the email.</p><p>Now assume further that <strong>user@example.com</strong> will also send mail from home via an ISP's MTA whose domain name is <strong>example.net</strong> and which publishes its DKIM public key under the name <strong>publicmail._domainkey.example.net</strong>. In this case the DKIM-Signature mail header covering mail sent from the mail address, say, <strong>user@example.com</strong> (and perhaps all other mail originating from this MTA) will contain an <strong>s=publicmail</strong> (selector) field and a <strong>d=example.net</strong> (domain-name) field from which, again, the receiving or validating mail server can construct the DKIM TXT RR name as defined above and authenticate the email. By default the signer will sign mail for the domain and all its subdomains - meaning that a single DKIM TXT RR can be created to cover the entire domain. Mail sent from <strong>user@example.com</strong> and <strong>user@sub.example.com</strong> <em>can</em> use the same selector and hence use the same key.</p><p>Where the domain owner wishes to use unique keys for subdomains (or where subdomains are known not to exist) the domain owner should set the <a href="#flags">'s' flag of the t= tag in the DKIM TXT RR for the domain</a>. In this case separate DKIM TXT RRs (and ADSP RRs) will be required for each subdomain that can send mail (<a href="#examples">See Examples</a>).</p></div></div></div>
+<h3 id="dkim-txt-rr-format-text" class="reveal"><span class="l-en">DKIM TXT RR Format - Text</span></h3>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The text part of the DKIM TXT RR can contain a number of semi-colon (;) separated tag=value fields (defined in RFC 4871 Section 3.6.1). The following section documents the allowed tags and values (<a href="#examples">a number of examples are provided</a> to show scenario specific RR values).</p><p><strong>Note:</strong> DKIM uses a tag=value notation to define fields in both the DKIM-Signature header and the DNS TXT RR text field. Somewhat confusingly, in a number of cases the tag name part, such as v= or s=, will take the same value for both the DKIM-Signature mail header and the DNS RR. In some case the meaning will be the same but the valid values may be different, in other cases the meaning of the tag is different for each entity. Readers are advised to ensure they consult the correct section of the specification. Specifically for DKIM-Signature mail header tag=value pairs use RFC 4871 Section 3.5 (updated by RFC 5672) and for DNS TXT RR tag=value pairs use RFC 4871 Section 3.6.1.</p><table>
+<thead>
+<tr>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v= (version)</td>
+</tr>
+<tr>
+<td>Optional. Defines the DKIM version number and may only (at this time) take the (defaulted) value DKIM1. While it may be safely omitted our advice is to include it.  <code>v=DKIM1;</code></td>
+</tr>
+<tr>
+<td>g= (granularity)</td>
+</tr>
+<tr>
+<td>Optional. Granularity defines the user (local) part of the email (everything to the left hand side of the @) to which this DKIM TXT RR applies. A single wild card (*) value may be used anywhere in the field. Defaults to g=*(all user - local - part addresses match). This value (after any wild card processing) must exactly match the mail <strong>From:</strong> user (local) part. However, assuming you are not doing anything too fancy (good luck if you are) it may be safely omitted.  <code># single email address form g=joe; # partial wild card form  g=*-maillist; # default form - everything g=*;</code></td>
+</tr>
+<tr>
+<td>h= (hash algorithm)</td>
+</tr>
+<tr>
+<td>Optional. Defines one or more colon (:) separated hash (digest) algorithms that will be used for the purpose of creating digital signatures (in conjunction with k= below) covering either or both of the defined mail headers or the mail body (including, optionally, MIME attachments). Allowable values are from the set <strong>sha1</strong> and <strong>sha256</strong>. Default is h=* (all). Since all implementations of DKIM are mandated to support both sha1 and sha256 hash (digest) algorithms it may be safely omitted.  <code>h=sha1:sha256; h=*;</code></td>
+</tr>
+<tr>
+<td>k= (key type)</td>
+</tr>
+<tr>
+<td>Optional. Defines the public key algorithm being used. Defaults to k=rsa. Since rsa is the only algorithm currently supported it may be safely omitted.  <code>k=rsa;</code></td>
+</tr>
+<tr>
+<td>n= (notes)</td>
+</tr>
+<tr>
+<td>Optional. Defines human readable text that may be used by validating receiver administrators. Unless this imparts significant, perhaps world-stopping, knowledge - such as a contact phone number or email address - it may be safely omitted.  <code>n=We are really, really trustworthy (snigger, snigger);</code></td>
+</tr>
+<tr>
+<td>p= (public key material)</td>
+</tr>
+<tr>
+<td>Defines the public key (in base64 text format) for the algorithm defined by the k= tag whose private key was used to digitally sign user defined parts of the mail item. The data for the public key may be created by openssl using the following command sequence (taken from <a href="../apd/rfc6376.txt">RFC 6376</a> Appendix C and reproduced here only for convenience):  <code># Create the RSA public private key pair # in dkim.private with a key length of 1024 bits openssl genrsa -out dkim.private 1024  openssl rsa -in dkim.private -out dkim.public -pubout -outform PEM # extracts the public key (in base 64 format to file dkim.public # in PEM (Privacy Enhanced Mail) format which looks like this: -----BEGIN PUBLIC KEY----- MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDwIRP/UC3SBsEmGqZ9ZJW3/DkM oGeLnQg1fWn7/zYtIxN2SnFCjxOCKG9v3b4jYfcTNh5ijSsq631uBItLa7od+v/R tdC2UzJ1lWT947qR+Rcac2gbto/NMqJ0fzfVjH4OuKhitdY9tf6mcwGjaNBcWToI MmPSPDdQPNUYckcQ2QIDAQAB -----END PUBLIC KEY-----</code>   Remove the lines beginning with "-" and edit the remaining text in any of the following formats (most key material replaced with ' ... ' for brevity):   <code>; single line format name._domainkey IN TXT "v=DKIM1;p=MIGfMA0G ... cQ2QIDAQAB"  ; multi-line format name._domainkey IN TXT ("v=DKIM1"                          "p=MIGfMA0G ... "                          "oGeLnQg ... "                          "tdC2UzJ1lW ... "                          "MmPSPDdQPNUYckcQ2QIDAQAB")</code>   See <a href="../ch8/txt.html">TXT RR</a> for additional information on layout and formatting of text.  If a key is to be revoked (declared invalid) then setting the p= tag to a null value will achieve this:   <code>p=;</code></td>
+</tr>
+<tr>
+<td>s= (service type)</td>
+</tr>
+<tr>
+<td>Optional. Defines the service type to which DKIM is applied. At this time the only valid value is <strong>email</strong> but clearly the designers had their sights set on greater goals. The default is s=* (all). Since email is, currently, the only DKIM supported service it may be safely omitted.  <code>s=email; s=*;</code></td>
+</tr>
+<tr>
+<td>t= (flags)</td>
+</tr>
+<tr>
+<td>Optional. Defaults to no flags set. A colon (:) separated list of flags to be used by the validator. Two flags are currently defined:</td>
+</tr>
+</tbody>
+</table><p>A <a href="#examples">number of worked examples are provided</a>.</p></div></div></div>
+<h2 id="adsp-txt-rr-format" class="reveal"><span class="l-en">ADSP TXT RR Format</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The Author Domain Signing Practices (ADSP) TXT RR is designed to allow a domain to indicate its mail signing policies. The ADSP TXT RR is optional but the ADSP policies may be used to assist a validating receiving MTA in determining how to handle mail that is not signed. The format of the ADSP TXT RR is:</p><pre><code>name  ttl  class   rr     text
+;ADSP TXT RR format is
+_adsp._domainkey ttl class rr ADSP-specific-text
+</code></pre><p><strong>Note:</strong> ADSP is extended and enhanced by the <a href="dmarc.html">DMARC RR</a> and may thus be regarded as essentially deprecated - though this is not formally documented and represents (at this time) only the author's opinion.</p><p>Only one ADSP TXT RR per domain may be defined - however each subdomain may also have its own ADSP TXT RR. <a href="#examples">See examples</a> for more detail.</p><p><strong>Note:</strong> While trusted third parties may sign some, or all, of a domain's mail (and therefore the DKIM TXT RR containing the public key will appear in the signers domain zone file) an ADSP TXT RR, if present, can only appear in the domain owner's zone file.</p></div></div></div>
+<h3 id="adsp-txt-rr-format-text" class="reveal"><span class="l-en">ADSP TXT RR Format - Text</span></h3>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The ADSP TXT RR text field uses the same tag=value format used throughout DKIM. The allowed tags and their corresponding values are:</p><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tag</td>
+<td>Values</td>
+</tr>
+<tr>
+<td>dkim=</td>
+<td>A single value from the following set of permissible values is allowed:</td>
+</tr>
+</tbody>
+</table><p><strong>Note:</strong></p><ol>
+<li>There are a number of additional tag=value pairs mentioned in various RFC drafts (which have no official status) and also in OpenDKIM documentation. The most interesting is an <strong>r=error-address</strong> tag=value pair which defines the local part of an email address to which extended error information may be sent. Thus if <strong>r=ouch;</strong> is present for the domain <strong>example.com</strong> then mail regarding any validation failures will be sent to <strong>ouch@exmple.com</strong>. The precise status (that is, will it work) of this tag=value pair is unknown (Jan 2010).</li>
+<li>While trusted third parties may sign some, or all, of a domain's mail (and therefore the DKIM TXT RR containing the public key will appear in the signers domain zone file) an ADSP TXT RR, if present, can only appear in the mail originator's zone file. Thus, if mail with the name user@example.com is signed by example.net then the DKIM TXT RR, containing the signer's public key, will appear in the example.net zone, but any DKIM ADSP TXT RR, containing the sender's signing policy, can only appear in the example.com zone.</li>
+</ol></div></div></div>
+<h2 id="examples" class="reveal"><span class="l-en">Examples</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>All domains are assumed to use the ubiquitous domain <strong>example.com</strong> unless otherwise stated. The public key material is denoted by blah...blah for simplicity and brevity.</p></div></div></div>
+<h3 id="all-mail-signed-one-mta-no-subdomains" class="reveal"><span class="l-en">All Mail Signed - One MTA, No Subdomains</span></h3>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The tightest and simplest scenario assumes that all mail for the domain is sent using a single path - typically an in-house MTA. No subdomains are used in email addresses. All the mail is signed and users working from home or remotely will use, say, a webmail interface to the in-house MTA. Email from any other source is deemed to be invalid. A single <strong>selector</strong> will be used in this instance, called <strong>mail</strong> whose choice, as is true for any selector, is arbitrary but unique. In this case its value, while perfectly valid, may indicate a singular lack of imagination:</p><pre><code>; zone example.com fragment
+...
+; DKIM TXT RR
+mail._domainkey  IN TXT &quot;v=DKIM1;t=s;p=blah....blah;&quot;
+; ADSP TXT RR
+_adsp._domainkey IN TXT &quot;dkim=discardable;&quot;
+; if you like typing you could have written
+mail._domainkey.example.com.  IN TXT &quot;v=DKIM1;t=s;p=blah....blah;&quot;
+_adsp._domainkey.example.com. IN TXT &quot;dkim=discardable;&quot;
+; OR you could use an $ORIGIN
+$ORIGIN _domainkey
+mail  IN TXT &quot;v=DKIM1;t=s;p=blah....blah;&quot;
+_adsp IN TXT &quot;dkim=discardable;&quot;
+; if RRs appear below this $ORIGIN then it will have to be reset
+</code></pre><p><strong>Notes:</strong></p><ol>
+<li>The DKIM TXT RR name of <strong>mail</strong> is entirely arbitrary we could, just as easily, have called it <strong>gobbledegook</strong> (though that is longer and we can't always spell it correctly) and is the selector for the domain <strong>example.com</strong>. The selector is defined using either the <strong>Selector</strong> directive or a <strong>KeyTable</strong> for OpenDKIM.</li>
+<li>Since all mail is signed the ADSP TXT RR uses the super macho <strong>discardable</strong> value, if you want to be more weasely use <strong>all</strong>.</li>
+<li>Since the domain does not send mail using any subdomains the t=s flag allows the validating receiver to be tighter in its handling by rejecting any mail from a subdomain. If subdomains are used, remove the entire t= tag.</li>
+<li>The v=DKIM1; tag could be omitted and will default to the defined value. It is always good practice to indicate which version of any specification you think you are supporting. In 5 years no-one will remember. Or, if you are like us, in 2 weeks time no-one will remember.</li>
+<li>All other tags are left to their default values (and no notes (n=) are supplied!).</li>
+</ol></div></div></div>
+<h3 id="loose-dkim-signing" class="reveal"><span class="l-en">Loose DKIM Signing</span></h3>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>For use during testing or for those not entirely sure what their mail users actually do - including whether, or not, they use subdomains in their mail addresses.</p><pre><code>; zone example.com fragment
+...
+; DKIM TXT RR
+hope._domainkey  IN TXT &quot;v=DKIM1;t=y;p=blah....blah;&quot;
+; ADSP TXT RR
+_adsp._domainkey IN TXT &quot;dkim=unknown;&quot;
+; if you like typing you could have written
+hope._domainkey.example.com.  IN TXT &quot;v=DKIM1;t=y;p=blah....blah;&quot;
+_adsp._domainkey.example.com. IN TXT &quot;dkim=unknown;&quot;
+; OR you could use an $ORIGIN
+$ORIGIN _domainkey
+hope  IN TXT &quot;v=DKIM1;t=y;p=blah....blah;&quot;
+_adsp IN TXT &quot;dkim=unknown;&quot;
+; if RRs appear below, $ORIGIN may have to be reset
+</code></pre><p><strong>Notes:</strong></p><ol>
+<li>The DKIM TXT RR name <strong>hope</strong> is entirely arbitrary we could, just as easily, have called it <strong>pray</strong> (both names faithfully reflect usage at this stage) and is the selector for the domain <strong>example.com</strong>. The selector is defined using either the <strong>Selector</strong> directive or a <strong>KeyTable</strong> for OpenDKIM.</li>
+<li>Since mail may, or may not, be signed the ADSP TXT RR must use the <strong>unknown</strong> value.</li>
+<li>The t=y flag indicates to the validating receiver that we would like as much help as possible (verbose, highly detailed, error messages hopefully) if anything goes wrong with any mail that we do, finally, get around to signing. Since we don't actually know if our users use subdomains it is not safe to use the s flag. If, however, we were positive about this one fact then we could use a flags field of t=y:s; and live dangerously.</li>
+</ol></div></div></div>
+<h3 id="multiple-subdomain-dkim-signing" class="reveal"><span class="l-en">Multiple Subdomain DKIM Signing</span></h3>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>Assume the domain example.com sends mail from the domain with a format of, for illustration, user@example.com and two subdomains, secure.example.com with a format of user@secure.example.com and maillist.example.com with a format of, for instance, newsletter@maillist.example.com. Mail from example.com and secure.example.com is signed by the in-house MTA but mail from the subdomain maillist.example.com is delegated to, and signed by, the domain example.net. We always sign mail from the subdomains but not always the main domain.</p><pre><code>; zone example.com fragment
+$ORIGIN example.com.
+...
+; DKIM and ADSP TXT RR for main domain
+; DKIM TXT RR
+domain._domainkey  IN TXT &quot;v=DKIM1;t=s;p=blah....blah;&quot;
+; ADSP TXT RR
+_adsp._domainkey IN TXT &quot;dkim=unknown;&quot;
+
+; DKIM and ADSP for secure subdomain
+; DKIM TXT RR
+internal._domainkey.secure  IN TXT &quot;v=DKIM1;t=s;p=blah....blah;&quot;
+; ADSP TXT RR
+_adsp._domainkey.secure   IN TXT &quot;dkim=discardable;&quot;
+; OR, using an $ORIGIN
+$ORIGIN _domainkey.secure
+internal  IN TXT &quot;v=DKIM1;t=s;p=blah....blah;&quot;
+_adsp   IN TXT &quot;dkim=discardable;&quot;
+; if RRs appear below, $ORIGIN may have to be set to a new value
+
+; ADSP for maillist subdomain
+; ADSP TXT RR
+_adsp._domainkey.maillist   IN TXT &quot;dkim=discardable;&quot;
+; OR, using an $ORIGIN
+$ORIGIN _domainkey.maillist
+_adsp     IN TXT &quot;dkim=discardable;&quot;
+; if other RRs appear below, $ORIGIN may have to be set to a new value
+</code></pre><p><strong>Notes:</strong></p><ol>
+<li>We use $ORIGIN directives in this scenario because we like them and think they make the subsequent definitions much clearer (and shorter as well). Entirely a matter of taste. The above shows the DKIM TXT RR definitions for the subdomains <strong>secure</strong> and <strong>maillist</strong> within the example.com zone using a <a href="subdomain.html">virtual (or pseudo) subdomain</a> structure. Alternatively, if the domains are <a href="delegate.html">fully delegated</a> the definitions would appear within the delegated subdomains' zone file.</li>
+<li>The DKIM TXT RR for the domain example.com and the subdomain secure.example.com both use the s flag (t=s;) since each RR has its own scope. Thus, the DKIM-Signature mail header for mail with addresses of the form user@secure.example.com will have a selector field of s=secure and domain-name field d=secure.example.com, whereas mail with addresses of the form user@example.com will have a selector field of s=domain and a domain-name field d=example.com.</li>
+<li>The DKIM TXT RRs names <strong>domain</strong> and <strong>external</strong> are entirely arbitrary we could, just as easily, have called them <strong>alice</strong> and <strong>uncle-bert</strong> and are the selectors for each of the separately signed part of mail from the domain <strong>example.com</strong>. A single selector is defined in the <strong>Selector</strong> directive of OpenDKIM or if multiple selectors are required they must be defined in an OpenDKIM <strong>KeyTable</strong>. <strong>Note:</strong> use of these selector values re-enforces the point that there is no necessary relationship between subdomain names and selector names. However, (and you may want to take a deep breath before continuing) it is also possible that both the main domain and the subdomain secure could both use the same, say, domain._domainkey.example.com DKIM TXT RR. In this case mail addresses of the form user@example.com and user@secure.example.com would both have a selector of s=domain and a domain-name of d=example.com in the DKIM-Signature mail header (and would require a t=s; flag as well). This is a legitimate, if somewhat confusing, construct. As long as the s= and d= fields of the DKIM-Signature allow the receiver to generate and obtain a public key which will validate the mail header everything works.</li>
+<li>Since we have no idea about signing from the main <strong>example.com</strong> domain (as we defined in scenario description) we use the <strong>unknown</strong> value, whereas since we know that the maillist and secure domain will always be signed we have used <strong>discardable</strong>. Wimps could use <strong>all</strong>.</li>
+<li>The subdomain maillist does not have a DKIM TXT RR in the zone example.com. This is because mail for this subdomain is signed by a external third party (assumed to be example.net as defined in the scenario description). DKIM-Signature mail headers will be authenticated by the public key published in a DKIM TXT RR in the DNS of the signing domain. Thus, if the external signing third party has a domain name of example.net and uses an arbitrary selector value for example.com's mail, say, of <strong>example-com-maillist</strong> then the DKIM-Signature mail headers will contain a selector field <strong>s=example-com-maillist</strong> and a domain-name field <strong>d=example.net</strong> and will publish a DKIM TXT RR in its zone file at the name <strong>example-com-maillist_domainkey.example.net</strong> even though the mail being signed may have addresses, such as, newsletter@maillist.example.com. The ADSP TXT RR is always defined in the zone file of the mail originator, in this case maillist.example.com and therefore the validating mail receiver can construst a DNS address of <strong>_adsp._domainkey.maillist.example.com</strong>.</li>
+<li>When using OpenDKIM in this scenario the values <strong>example.com</strong>, <strong>maillist.example.com</strong> and <strong>secure.example.com</strong> must all appear in either a <strong>Domains</strong> directive or a <strong>SigningTable</strong>, in both cases a <strong>SubDomains No</strong> directive must be used.</li>
+</ol><hr></div></div></div>
+  </article>
+  <nav class="pn"><a class="prev" href="spf.html"><small>上一篇 Previous</small><span class="l-en">HOWTO - Define an SPF Record</span><span class="l-zh">HOWTO - Define an SPF Record</span></a><a class="next" href="dhcp.html"><small>下一篇 Next</small><span class="l-en">DNS - DDNS with DHCPv4 and DHCPv6</span><span class="l-zh">DNS - DDNS with DHCPv4 and DHCPv6</span></a></nav>
+  <footer class="foot">
+    <p>原著 © ZyTrax, Inc.《DNS for Rocket Scientists》，以 <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 授权；本站据 Internet Archive 2026-04-10 快照恢复，中文翻译与批注为衍生作品，同样以 CC BY-NC 4.0 发布，仅供非商业学习。</p>
+  </footer>
+</main>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" hidden><div class="sheet-grip"></div><div class="sheet-in" id="sheetIn"></div></div>
+<script src="../app.js" defer></script>
+</body>
+</html>

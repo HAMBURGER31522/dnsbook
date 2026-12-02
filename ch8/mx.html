@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="bi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mail Exchange Record (MX) — DNS for Rocket Scientists</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script>
+(function(){try{var d=document.documentElement,l=localStorage.getItem('dnsbook-lang'),t=localStorage.getItem('dnsbook-theme');
+if(l)d.dataset.lang=l;if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;
+if(localStorage.getItem('dnsbook-side')==='closed')d.dataset.side='closed';}catch(e){}})();
+</script>
+</head>
+<body data-page="en-only">
+<a class="skip" href="#main">跳到正文</a>
+<header class="bar">
+  <button class="bracket" id="tocBtn" aria-controls="side" aria-expanded="false"><span>[</span> 目录 <span>]</span></button>
+  <a class="brand" href="../index.html">DNS for Rocket Scientists</a>
+  <div class="ctl">
+    <div class="seg" id="langSeg" role="radiogroup" aria-label="语言">
+      <i class="pill" aria-hidden="true"></i>
+      <button role="radio" data-v="bi">对照</button><button role="radio" data-v="zh">中</button><button role="radio" data-v="en">EN</button>
+    </div>
+    <button class="theme" id="themeBtn" aria-label="切换深浅色"><span data-v="light">Light</span> | <span data-v="dark">Dark</span></button>
+  </div>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<nav class="side" id="side" aria-label="目录">
+  <ol class="toc"><li class="d0"><a href="../index.html"><span class="l-en">DNS for Rocket Scientists</span></a></li><li class="d0"><a href="../todo.html"><span class="l-en">DNS for Rocket Scientists - To Do</span></a></li><li class="d0"><a href="../changelog.html"><span class="l-en">DNS for Rocket Scientists - Change Log</span></a></li><li class="d0"><a href="../ch1/index.html"><span class="l-en">Chapter 1 BoilerPlate &amp; Terminology</span></a></li><li class="d0"><a href="../ch2/index.html"><span class="l-en">2. DNS Concepts</span></a></li><li class="d0"><a href="../ch3/index.html"><span class="l-en">3. DNS Reverse Mapping</span></a></li><li class="d0"><a href="../ch4/index.html"><span class="l-en">4. DNS Configuration Types</span></a></li><li class="d0"><a href="../ch5/index.html"><span class="l-en">Chapter 5. BIND (Berkeley Internet Name Domain)</span></a></li><li class="d1"><a href="../ch5/win2k.html"><span class="l-en">Chapter 5. Bind on Windows</span></a></li><li class="d0"><a href="../ch6/index.html"><span class="l-en">6. DNS Sample BIND Configurations</span></a></li><li class="d0"><a href="../ch7/index.html"><span class="l-en">7. &#x27;named.conf&#x27; Configuration</span></a></li><li class="d1"><a href="../ch7/queries.html"><span class="l-en">DNS BIND9 Query Statements</span></a></li><li class="d1"><a href="../ch7/xfer.html"><span class="l-en">DNS BIND Zone Transfers and Updates</span></a></li><li class="d1"><a href="../ch7/statements.html"><span class="l-en">7. List of Statements</span></a></li><li class="d1"><a href="../ch7/bind9_features.html"><span class="l-en">BIND9 - Features by Version</span></a></li><li class="d1"><a href="../ch7/acl.html"><span class="l-en">DNS BIND acl clause</span></a></li><li class="d1"><a href="../ch7/controls.html"><span class="l-en">DNS BIND controls clause</span></a></li><li class="d1"><a href="../ch7/include.html"><span class="l-en">DNS BIND &#x27;named.conf&#x27; include statement</span></a></li><li class="d1"><a href="../ch7/key.html"><span class="l-en">DNS BIND key Clause</span></a></li><li class="d1"><a href="../ch7/logging.html"><span class="l-en">DNS BIND9 logging Clause</span></a></li><li class="d1"><a href="../ch7/options.html"><span class="l-en">7. Options Clause</span></a></li><li class="d1"><a href="../ch7/server.html"><span class="l-en">DNS BIND Server Clause</span></a></li><li class="d1"><a href="../ch7/trusted_keys.html"><span class="l-en">ch7/trusted-keys.md</span></a></li><li class="d1"><a href="../ch7/view.html"><span class="l-en">DNS BIND view Clause</span></a></li><li class="d1"><a href="../ch7/zone.html"><span class="l-en">DNS BIND zone clause</span></a></li><li class="d1"><a href="../ch7/rpz.html"><span class="l-en">BIND9 - Response Policy Zone Configuration</span></a></li><li class="d0"><a href="index.html"><span class="l-en">Chapter 8. DNS Resource Records (RRs)</span></a></li><li class="d1"><a href="include.html"><span class="l-en">$INCLUDE Directive</span></a></li><li class="d1"><a href="origin.html"><span class="l-en">Chapter 8 - $ORIGIN Directive</span></a></li><li class="d1"><a href="generate.html"><span class="l-en">$GENERATE Directive</span></a></li><li class="d1"><a href="a.html"><span class="l-en">IPv4 Address Record (A)</span></a></li><li class="d1"><a href="aaaa.html"><span class="l-en">IPv6 Address Record (AAAA)</span></a></li><li class="d1"><a href="cname.html"><span class="l-en">Canonical Name Record (CNAME)</span></a></li><li class="d1"><a href="dname.html"><span class="l-en">DNAME - Redirection in the DNS</span></a></li><li class="d1"><a href="hinfo.html"><span class="l-en">System Information Record (HINFO)</span></a></li><li class="d1"><a href="key.html"><span class="l-en">Public Key Record (KEY)</span></a></li><li class="d1"><a href="mx.html" aria-current="page"><span class="l-en">Mail Exchange Record (MX)</span></a></li><li class="d1"><a href="naptr.html"><span class="l-en">Name Authority Pointer (NAPTR) RR</span></a></li><li class="d1"><a href="ns.html"><span class="l-en">Name Server Record (NS)</span></a></li><li class="d1"><a href="ptr.html"><span class="l-en">Pointer Record (PTR)</span></a></li><li class="d1"><a href="sig.html"><span class="l-en">Signature Record (SIG)</span></a></li><li class="d1"><a href="soa.html"><span class="l-en">Start of Authority Resource Record (SOA RR)</span></a></li><li class="d1"><a href="srv.html"><span class="l-en">Services Record (SRV)</span></a></li><li class="d1"><a href="txt.html"><span class="l-en">Text Record (TXT)</span></a></li><li class="d0"><a href="../ch9/index.html"><span class="l-en">Chapter 9. HOWTOs</span></a></li><li class="d1"><a href="../ch9/rr.html"><span class="l-en">HOWTO - Configure Load Balancing</span></a></li><li class="d1"><a href="../ch9/suppress.html"><span class="l-en">HOWTO support http://example.com</span></a></li><li class="d1"><a href="../ch9/subdomain.html"><span class="l-en">HOWTO - Configure Sub-domains (a.k.a subzones)</span></a></li><li class="d1"><a href="../ch9/delegate.html"><span class="l-en">HOWTO - Delegate a Sub-domain (a.k.a. subzone)</span></a></li><li class="d1"><a href="../ch9/mail.html"><span class="l-en">HOWTO - Configure Mail Servers fail-over</span></a></li><li class="d1"><a href="../ch9/serial.html"><span class="l-en">HOWTO Fix SOA RR serial numbers</span></a></li><li class="d1"><a href="../ch9/spf.html"><span class="l-en">HOWTO - Define an SPF Record</span></a></li><li class="d1"><a href="../ch9/dkim.html"><span class="l-en">HOWTO define DKIM/ADSP RRs</span></a></li><li class="d1"><a href="../ch9/dhcp.html"><span class="l-en">DNS - DDNS with DHCPv4 and DHCPv6</span></a></li><li class="d1"><a href="../ch9/dnsbl.html"><span class="l-en">DNSBL (DNS Black List)</span></a></li><li class="d1"><a href="../ch9/redirect.html"><span class="l-en">Chapter 9. HOWTO redirect zones</span></a></li><li class="d1"><a href="../ch9/rpz.html"><span class="l-en">BIND9 - Configuring a DNS firewall with RPZ</span></a></li><li class="d0"><a href="../ch10/index.html"><span class="l-en">Chapter 10. DNS Diagnostics and Tools</span></a></li><li class="d0"><a href="../ch13/index.html"><span class="l-en">Chapter 13. Security</span></a></li><li class="d0"><a href="../ch15/index.html"><span class="l-en">Chapter 15 DNS Messages</span></a></li><li class="d0"><a href="../appendices.html"><span class="l-en">Appendices</span></a></li><li class="d0"><a href="../apa/index.html"><span class="l-en">Appendix A: Notes, Tips and Explanations</span></a></li><li class="d1"><a href="../apa/ttl.html"><span class="l-en">Time-to-Live (TTL) Values</span></a></li><li class="d1"><a href="../apa/origin.html"><span class="l-en">$ORIGIN, @ and blank Substitution</span></a></li><li class="d1"><a href="../apa/dot.html"><span class="l-en">The DOT in a Zone File</span></a></li><li class="d1"><a href="../apa/zones.html"><span class="l-en">Zones and Zone files</span></a></li><li class="d1"><a href="../apa/query.html"><span class="l-en">DNS Queries</span></a></li><li class="d1"><a href="../apa/resolver.html"><span class="l-en">Resolvers</span></a></li><li class="d1"><a href="../apa/referral.html"><span class="l-en">DNS Referrals</span></a></li><li class="d1"><a href="../apa/resource.html"><span class="l-en">Resource Records</span></a></li><li class="d1"><a href="../apa/conf.html"><span class="l-en">BIND: named.conf file</span></a></li><li class="d1"><a href="../apa/classless.html"><span class="l-en">Classless Routing Overview</span></a></li><li class="d0"><a href="../apb.html"><span class="l-en">Appendix B:</span></a></li><li class="d0"><a href="../apc/index.html"><span class="l-en">Appendix C: DNS Resources</span></a></li><li class="d0"><a href="../apd/index.html"><span class="l-en">Appendix D: DNS and Relevant RFCs</span></a></li><li class="d0"><a href="../apb/index.html"><span class="l-en">Appendix B: Domains and Registration</span></a></li><li class="d0"><a href="../ch12/index.html"><span class="l-en">Chapter 12. BIND API(s)</span></a></li><li class="d0"><a href="../info/index.html"><span class="l-en">DNS Articles and Information</span></a></li></ol>
+</nav>
+<main id="main" class="main">
+  <article class="doc">
+    <h1 class="title"><span class="l-en">Mail Exchange Record (MX)</span></h1>
+    <div class="unit reveal"><div class="src"><div class="l-en"><p>Defined in RFC 1035. Specifies the name and relative preference of mail servers (mail exchangers in the DNS jargon) for the zone. The MX RR is used by external SMTP (Mail) Agents to route incoming mail for the domain.</p></div></div></div>
+<h4 id="format" class="reveal"><span class="l-en">Format</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code>owner-name           ttl  class   rr  pref name
+example.com.         3w   IN      MX  10   mail.example.com.
+</code></pre><p>The <strong>pref</strong> (Preference) field is relative to any other MX record for the zone (value 0 to 65535). Low values are more preferred. The <strong>pref</strong> value 10 you see everywhere is just a convention you can use any number(s) you wish. The <strong>pref</strong> field is used by the SMTP (Mail) Agent to select the most preferred (lowest <strong>pref</strong> value) mail server. If this mail server is unavailable (down or too busy) then if a lower preference mail server is defined (has a higher <strong>pref</strong> value) it is tried. When all defined mail servers have been tried the mail agent will then fall back to its error recovery strategy - typically an increasing time back-off algorithm over a period of 24 to 48 hours.</p><p>Any number of MX records may be defined. If the mail server lies within the domain (in-zone) it requires an <a href="a.html">A record</a>. MX records do not need to point to a host in this zone - they may point to an out-of-zone server in which case an A/AAAA RR must not be defined. MX records should not point to CNAME RRs (but frequently do, see the <a href="cname.html">discussion on this topic</a>). Defining MX records for <a href="#subdomain">subdomains is covered separately</a>.</p><p>The sending SMTP Agent, for example sendmail or postfix, will query the DNS for an MX RR based on the format of the mail address. Thus, if the mail address is user@example.com the mail agent will issue an MX query for example.com whereas if the mail address is user@subdomain.example.com it will issue an MX query for subdomain.example.com.</p><p><strong>Notes:</strong></p><ol>
+<li>Mail is normally obtained by users (using POP3 or IMAP) only from the primary (lowest <strong>pref</strong>) mail server. Back-up mail servers (higher <strong>pref</strong> values) are usually configured to simply forward mail over a prolonged period (multiple days or even weeks) to the primary mail server.</li>
+<li>The MX RR is defined at the zone apex (has the same owner-name as the domain) and is one of the so-called domain (or zone) infrastructure records (<a href="soa.html">SOA</a> and <a href="ns.html">NS</a> are the others). Infrastructure RRs are unique in that they return another name value which requires at least one more DNS transaction to obtain an IP address (assuming an in-zone server). In most cases infrastructure records are stable (though the mail server IP address may change, perhaps even frequently) and consequently consideration should be given to running infrastructure RRs with very long TTL times such as the 3 weeks or more shown in the <strong>Format</strong> example above to reduce unnecessary DNS loads.</li>
+<li>If the domain does not receive email then it seems obvious that it should not define an MX RR. However, SMTP agents which follow the procedures defined in RFC 5321 (section 5), having failed to find an MX RR for the domain may still end up issuing unwanted A/AAAA queries to the domain's DNS. Instead, <a href="../apd/rfc7505.txt">RFC 7505</a> recommends that to prevent this unwanted traffic a NULL MX RR be published in the domain's DNS as shown in the following fragment:</li>
+</ol><p><code># zone file fragment for example.com
+   # which will not accept any incoming email
+   # Attempts to send mail to this domain will result in:
+   #  - a reply code 556
+   #  - enhance status code 5.1.10
+   ...
+   $ORIGIN example.com.
+   ...
+   # NULL MX RR 
+   # the single dot (.) signifies a null name
+   # and indicates definitively this domain cannot receive email
+   # use of zero in pref field indicates the highest preference
+   # This MUST be the only MX RR for this domain
+       MX  0 .
+   ...</code></p><p><strong>Note:</strong> If the domain sends email then some SMTP agents, to verify their incoming email, will use an MX lookup on the originating email domain name. Consequently, a NULL MX RR may result in email rejection and therefore should NOT be published. The only remedy in this situation is to grin and bear the unwanted A/AAAA lookup traffic load on unwanted incoming email (if you get the drift).</p></div></div></div>
+<h4 id="examples-variations" class="reveal"><span class="l-en">Examples &amp; Variations</span></h4>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code>; zone fragment example.com
+; mail servers in the same zone
+; will support incoming email with addresses of the format 
+; user@example.com
+$TTL 2d ; zone default = 2 days or 172800 seconds
+$ORIGIN example.com.
+; SOA using @ substitution
+@              IN       SOA   ns1.example.com. hostmaster.example.com. (
+; this is functionally the same as the line below
+; example.com. IN       SOA   ns1.example.com. hostmaster.example.com. (
+               2003080800 ; serial number
+               3h         ; refresh =  3 hours 
+               15M        ; update retry = 15 minutes
+               3W12h      ; expiry = 3 weeks + 12 hours
+               2h20M      ; nxttl = 2 hours + 20 minutes
+               )
+              IN      MX     10  mail  ; short form
+; the line above is functionally the same as the line below
+; example.com. IN     MX     10  mail.example.com.
+; any number of mail servers may be defined
+              IN      MX     20  mail2.example.com.
+; use an external (out-of-zone) back-up
+              IN      MX     30  mail.example.net.
+; the local (in-zone) mail server(s) need an A record   
+mail          IN      A      192.168.0.3
+mail2         IN      A      192.168.0.3
+</code></pre><p>No mail servers in-zone:</p><pre><code>; zone fragment for example.com
+; mail servers not in the zone (out-of-zone)
+; will support incoming email with addresses of the format 
+; user@example.com
+$TTL 2d ; zone default = 2 days or 172800 seconds
+$ORIGIN example.com.
+example.com. IN       SOA   ns1.example.com. root.example.com. (
+               2003080800 ; serial number
+               3h         ; refresh =  3 hours 
+               15M        ; update retry = 15 minutes
+               3W12h      ; expiry = 3 weeks + 12 hours
+               2h20M      ; nxttl = 2 hours + 20 minutes
+               )
+; mail servers not in zone - no A records required
+               IN     MX     10  mail.foo.com.
+               IN     MX     20  mail2.foo.com.
+</code></pre></div></div></div>
+<h2 id="subdomain-mx-records" class="reveal"><span class="l-en">Subdomain MX records</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>You can define subdomains (aka subzones) as being <a href="../ch9/delegate.html">fully delegated</a> (uses a separate zone file) or as what this guide terms <a href="../ch9/subdomain.html">virtual (or pseudo)</a> sub-domains (uses a single zone file). The following example uses a <strong>virtual</strong> subdomain (all the definitions are contained in a single zone file).</p><pre><code>; zone fragment for example.com
+; name servers in the same zone (in-zone)
+$TTL 2d ; zone default = 2 days or 172800 seconds
+$ORIGIN example.com.
+example.com. IN     SOA   ns1.example.com. hostmaster.example.com. (
+               2003080800 ; serial number
+               2h         ; refresh =  2 hours 
+               15M        ; update retry = 15 minutes
+               3W12h      ; expiry = 3 weeks + 12 hours
+               2h20M      ; nxttl = 2 hours + 20 minutes
+               )
+; mail server for main domain
+; will support email with addresses of the format 
+; user@example.com
+              IN      MX 10  mail.example.com.
+; A Record for mail server above using $ORIGIN subsitution
+mail          IN      A      192.168.0.5
+; other domain level hosts and services
+....
+; sub-domain definitions
+; will support email with addresses of the format 
+; user@us.example.com
+$ORIGIN us.example.com.
+              IN      MX 10  mail
+; record above could have been written as
+; us.example.com.   IN  MX 10 mail.us.example.com.
+; optional - define the main mail server as backup
+              IN      MX 20 mail.example.com.
+; A record for subdomain mail server using $ORIGIN subsitution
+mail          IN      A      10.10.0.29
+; the record above could have been written as 
+; mail.us.example.com. A 10.10.0.29 if it's less confusing
+....
+; other subdomain definitions as required 
+</code></pre><p>An alternate way of defining the above (which we think is confusing) is shown below:</p><pre><code>; zone fragment for example.com
+; name servers in the same zone
+$TTL 2d ; zone default = 2 days or 172800 seconds
+$ORIGIN example.com.
+example.com. IN     SOA   ns1.example.com. hostmaster.example.com. (
+               2003080800 ; serial number
+               2h         ; refresh =  2 hours 
+               15M        ; update retry = 15 minutes
+               3W12h      ; expiry = 3 weeks + 12 hours
+               2h20M      ; nxttl = 2 hours + 20 minutes
+               )
+; mail server for main domain
+; will support email with addresses of the format 
+; user@example.com
+              IN      MX 10  mail.example.com.
+; mail server for subdomain 'us'
+; will support email with addresses of the format 
+; user@us.example.com
+us            IN      MX 10  mail.us.example.com.
+us            IN      MX 20  mail.example.com.
+; A record for main mail server above 
+mail          IN      A      192.168.0.5
+; other domain level hosts and services
+....
+; sub-domain definitions
+$ORIGIN us.example.com.
+; A record for subdomain mail server
+mail          IN      A      10.10.0.29
+; the record above could have been written as 
+; mail.us.example.com. A 10.10.0.29 if it's less confusing
+....
+; other subdomain definitions as required 
+</code></pre><hr></div></div></div>
+  </article>
+  <nav class="pn"><a class="prev" href="key.html"><small>上一篇 Previous</small><span class="l-en">Public Key Record (KEY)</span><span class="l-zh">Public Key Record (KEY)</span></a><a class="next" href="naptr.html"><small>下一篇 Next</small><span class="l-en">Name Authority Pointer (NAPTR) RR</span><span class="l-zh">Name Authority Pointer (NAPTR) RR</span></a></nav>
+  <footer class="foot">
+    <p>原著 © ZyTrax, Inc.《DNS for Rocket Scientists》，以 <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 授权；本站据 Internet Archive 2026-04-10 快照恢复，中文翻译与批注为衍生作品，同样以 CC BY-NC 4.0 发布，仅供非商业学习。</p>
+  </footer>
+</main>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" hidden><div class="sheet-grip"></div><div class="sheet-in" id="sheetIn"></div></div>
+<script src="../app.js" defer></script>
+</body>
+</html>

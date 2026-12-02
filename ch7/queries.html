@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="bi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DNS BIND9 Query Statements — DNS for Rocket Scientists</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script>
+(function(){try{var d=document.documentElement,l=localStorage.getItem('dnsbook-lang'),t=localStorage.getItem('dnsbook-theme');
+if(l)d.dataset.lang=l;if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;
+if(localStorage.getItem('dnsbook-side')==='closed')d.dataset.side='closed';}catch(e){}})();
+</script>
+</head>
+<body data-page="en-only">
+<a class="skip" href="#main">跳到正文</a>
+<header class="bar">
+  <button class="bracket" id="tocBtn" aria-controls="side" aria-expanded="false"><span>[</span> 目录 <span>]</span></button>
+  <a class="brand" href="../index.html">DNS for Rocket Scientists</a>
+  <div class="ctl">
+    <div class="seg" id="langSeg" role="radiogroup" aria-label="语言">
+      <i class="pill" aria-hidden="true"></i>
+      <button role="radio" data-v="bi">对照</button><button role="radio" data-v="zh">中</button><button role="radio" data-v="en">EN</button>
+    </div>
+    <button class="theme" id="themeBtn" aria-label="切换深浅色"><span data-v="light">Light</span> | <span data-v="dark">Dark</span></button>
+  </div>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<nav class="side" id="side" aria-label="目录">
+  <ol class="toc"><li class="d0"><a href="../index.html"><span class="l-en">DNS for Rocket Scientists</span></a></li><li class="d0"><a href="../todo.html"><span class="l-en">DNS for Rocket Scientists - To Do</span></a></li><li class="d0"><a href="../changelog.html"><span class="l-en">DNS for Rocket Scientists - Change Log</span></a></li><li class="d0"><a href="../ch1/index.html"><span class="l-en">Chapter 1 BoilerPlate &amp; Terminology</span></a></li><li class="d0"><a href="../ch2/index.html"><span class="l-en">2. DNS Concepts</span></a></li><li class="d0"><a href="../ch3/index.html"><span class="l-en">3. DNS Reverse Mapping</span></a></li><li class="d0"><a href="../ch4/index.html"><span class="l-en">4. DNS Configuration Types</span></a></li><li class="d0"><a href="../ch5/index.html"><span class="l-en">Chapter 5. BIND (Berkeley Internet Name Domain)</span></a></li><li class="d1"><a href="../ch5/win2k.html"><span class="l-en">Chapter 5. Bind on Windows</span></a></li><li class="d0"><a href="../ch6/index.html"><span class="l-en">6. DNS Sample BIND Configurations</span></a></li><li class="d0"><a href="index.html"><span class="l-en">7. &#x27;named.conf&#x27; Configuration</span></a></li><li class="d1"><a href="queries.html" aria-current="page"><span class="l-en">DNS BIND9 Query Statements</span></a></li><li class="d1"><a href="xfer.html"><span class="l-en">DNS BIND Zone Transfers and Updates</span></a></li><li class="d1"><a href="statements.html"><span class="l-en">7. List of Statements</span></a></li><li class="d1"><a href="bind9_features.html"><span class="l-en">BIND9 - Features by Version</span></a></li><li class="d1"><a href="acl.html"><span class="l-en">DNS BIND acl clause</span></a></li><li class="d1"><a href="controls.html"><span class="l-en">DNS BIND controls clause</span></a></li><li class="d1"><a href="include.html"><span class="l-en">DNS BIND &#x27;named.conf&#x27; include statement</span></a></li><li class="d1"><a href="key.html"><span class="l-en">DNS BIND key Clause</span></a></li><li class="d1"><a href="logging.html"><span class="l-en">DNS BIND9 logging Clause</span></a></li><li class="d1"><a href="options.html"><span class="l-en">7. Options Clause</span></a></li><li class="d1"><a href="server.html"><span class="l-en">DNS BIND Server Clause</span></a></li><li class="d1"><a href="trusted_keys.html"><span class="l-en">ch7/trusted-keys.md</span></a></li><li class="d1"><a href="view.html"><span class="l-en">DNS BIND view Clause</span></a></li><li class="d1"><a href="zone.html"><span class="l-en">DNS BIND zone clause</span></a></li><li class="d1"><a href="rpz.html"><span class="l-en">BIND9 - Response Policy Zone Configuration</span></a></li><li class="d0"><a href="../ch8/index.html"><span class="l-en">Chapter 8. DNS Resource Records (RRs)</span></a></li><li class="d1"><a href="../ch8/include.html"><span class="l-en">$INCLUDE Directive</span></a></li><li class="d1"><a href="../ch8/origin.html"><span class="l-en">Chapter 8 - $ORIGIN Directive</span></a></li><li class="d1"><a href="../ch8/generate.html"><span class="l-en">$GENERATE Directive</span></a></li><li class="d1"><a href="../ch8/a.html"><span class="l-en">IPv4 Address Record (A)</span></a></li><li class="d1"><a href="../ch8/aaaa.html"><span class="l-en">IPv6 Address Record (AAAA)</span></a></li><li class="d1"><a href="../ch8/cname.html"><span class="l-en">Canonical Name Record (CNAME)</span></a></li><li class="d1"><a href="../ch8/dname.html"><span class="l-en">DNAME - Redirection in the DNS</span></a></li><li class="d1"><a href="../ch8/hinfo.html"><span class="l-en">System Information Record (HINFO)</span></a></li><li class="d1"><a href="../ch8/key.html"><span class="l-en">Public Key Record (KEY)</span></a></li><li class="d1"><a href="../ch8/mx.html"><span class="l-en">Mail Exchange Record (MX)</span></a></li><li class="d1"><a href="../ch8/naptr.html"><span class="l-en">Name Authority Pointer (NAPTR) RR</span></a></li><li class="d1"><a href="../ch8/ns.html"><span class="l-en">Name Server Record (NS)</span></a></li><li class="d1"><a href="../ch8/ptr.html"><span class="l-en">Pointer Record (PTR)</span></a></li><li class="d1"><a href="../ch8/sig.html"><span class="l-en">Signature Record (SIG)</span></a></li><li class="d1"><a href="../ch8/soa.html"><span class="l-en">Start of Authority Resource Record (SOA RR)</span></a></li><li class="d1"><a href="../ch8/srv.html"><span class="l-en">Services Record (SRV)</span></a></li><li class="d1"><a href="../ch8/txt.html"><span class="l-en">Text Record (TXT)</span></a></li><li class="d0"><a href="../ch9/index.html"><span class="l-en">Chapter 9. HOWTOs</span></a></li><li class="d1"><a href="../ch9/rr.html"><span class="l-en">HOWTO - Configure Load Balancing</span></a></li><li class="d1"><a href="../ch9/suppress.html"><span class="l-en">HOWTO support http://example.com</span></a></li><li class="d1"><a href="../ch9/subdomain.html"><span class="l-en">HOWTO - Configure Sub-domains (a.k.a subzones)</span></a></li><li class="d1"><a href="../ch9/delegate.html"><span class="l-en">HOWTO - Delegate a Sub-domain (a.k.a. subzone)</span></a></li><li class="d1"><a href="../ch9/mail.html"><span class="l-en">HOWTO - Configure Mail Servers fail-over</span></a></li><li class="d1"><a href="../ch9/serial.html"><span class="l-en">HOWTO Fix SOA RR serial numbers</span></a></li><li class="d1"><a href="../ch9/spf.html"><span class="l-en">HOWTO - Define an SPF Record</span></a></li><li class="d1"><a href="../ch9/dkim.html"><span class="l-en">HOWTO define DKIM/ADSP RRs</span></a></li><li class="d1"><a href="../ch9/dhcp.html"><span class="l-en">DNS - DDNS with DHCPv4 and DHCPv6</span></a></li><li class="d1"><a href="../ch9/dnsbl.html"><span class="l-en">DNSBL (DNS Black List)</span></a></li><li class="d1"><a href="../ch9/redirect.html"><span class="l-en">Chapter 9. HOWTO redirect zones</span></a></li><li class="d1"><a href="../ch9/rpz.html"><span class="l-en">BIND9 - Configuring a DNS firewall with RPZ</span></a></li><li class="d0"><a href="../ch10/index.html"><span class="l-en">Chapter 10. DNS Diagnostics and Tools</span></a></li><li class="d0"><a href="../ch13/index.html"><span class="l-en">Chapter 13. Security</span></a></li><li class="d0"><a href="../ch15/index.html"><span class="l-en">Chapter 15 DNS Messages</span></a></li><li class="d0"><a href="../appendices.html"><span class="l-en">Appendices</span></a></li><li class="d0"><a href="../apa/index.html"><span class="l-en">Appendix A: Notes, Tips and Explanations</span></a></li><li class="d1"><a href="../apa/ttl.html"><span class="l-en">Time-to-Live (TTL) Values</span></a></li><li class="d1"><a href="../apa/origin.html"><span class="l-en">$ORIGIN, @ and blank Substitution</span></a></li><li class="d1"><a href="../apa/dot.html"><span class="l-en">The DOT in a Zone File</span></a></li><li class="d1"><a href="../apa/zones.html"><span class="l-en">Zones and Zone files</span></a></li><li class="d1"><a href="../apa/query.html"><span class="l-en">DNS Queries</span></a></li><li class="d1"><a href="../apa/resolver.html"><span class="l-en">Resolvers</span></a></li><li class="d1"><a href="../apa/referral.html"><span class="l-en">DNS Referrals</span></a></li><li class="d1"><a href="../apa/resource.html"><span class="l-en">Resource Records</span></a></li><li class="d1"><a href="../apa/conf.html"><span class="l-en">BIND: named.conf file</span></a></li><li class="d1"><a href="../apa/classless.html"><span class="l-en">Classless Routing Overview</span></a></li><li class="d0"><a href="../apb.html"><span class="l-en">Appendix B:</span></a></li><li class="d0"><a href="../apc/index.html"><span class="l-en">Appendix C: DNS Resources</span></a></li><li class="d0"><a href="../apd/index.html"><span class="l-en">Appendix D: DNS and Relevant RFCs</span></a></li><li class="d0"><a href="../apb/index.html"><span class="l-en">Appendix B: Domains and Registration</span></a></li><li class="d0"><a href="../ch12/index.html"><span class="l-en">Chapter 12. BIND API(s)</span></a></li><li class="d0"><a href="../info/index.html"><span class="l-en">DNS Articles and Information</span></a></li></ol>
+</nav>
+<main id="main" class="main">
+  <article class="doc">
+    <h1 class="title"><span class="l-en">DNS BIND9 Query Statements</span></h1>
+    <div class="unit reveal"><div class="src"><div class="l-en"><p>This chapter describes all the statements available in BIND 9.x relating to or controlling queries. <a href="statements.html">Full list of named.conf statements</a>.</p><ol>
+<li><a href="#additional-from-auth">additional-from-auth, additional-from-cache</a></li>
+<li><a href="#allow-query">allow-query, allow-query-on</a></li>
+<li><a href="#allow-query-cache">allow-query-cache, allow-query-cache-on</a></li>
+<li><a href="#allow-recursion">allow-recursion, allow-recursion-on</a></li>
+<li><a href="#auth-nxdomain">auth-nxdomain</a></li>
+<li><a href="#blackhole">blackhole</a></li>
+<li><a href="#delegation-only">delegation-only</a></li>
+<li><a href="#deny-answer-addresses">deny-answer-addresses</a></li>
+<li><a href="#deny-answer-aliases">deny-answer-aliases</a></li>
+<li><a href="#disable-empty-zone">disable-empty-zone</a></li>
+<li><a href="#empty-contact">empty-contact</a></li>
+<li><a href="#empty-server">empty-server</a></li>
+<li><a href="#empty-zones-enable">empty-zones-enable</a></li>
+<li><a href="#forward">forward</a></li>
+<li><a href="#forwarders">forwarders</a></li>
+<li><a href="#minimal-responses">minimal-responses</a></li>
+<li><a href="#prefetch">prefetch</a></li>
+<li><a href="#query-source">query-source, query-source-v6</a></li>
+<li><a href="#recursion">recursion</a></li>
+<li><a href="#recursive-clients">recursive-clients</a></li>
+<li><a href="#resolver-query-timeout">resolver-query-timeout</a></li>
+<li><a href="rpz.html">response-policy</a></li>
+<li><a href="#root-delegation-only">root-delegation-only</a></li>
+<li><a href="#rrset-order">rrset-order</a></li>
+<li><a href="#sortlist">sortlist</a></li>
+</ol></div></div></div>
+<h2 id="additional-from-auth-additional-from-cache" class="reveal"><span class="l-en">additional-from-auth, additional-from-cache</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code>  additional-from-auth yes | no ;
+  additional-from-cache yes | no ;
+</code></pre><p><strong>additional-from-auth</strong> and <strong>additional-from-cache</strong> control the behaviour when zones have additional (out-of-zone) data or when following CNAME or DNAME records. These options are only used for configuring  <a href="../ch4/index.html#authoritative">authoritative-only (non-caching)</a> servers and are only effective if <a href="queries.html#recursion">recursion no</a> is specified in a global <a href="options.html">options</a> clause or in a <a href="view.html">view</a> clause. The default in both cases is <strong>yes</strong>. These statements may be used in a global <a href="options.html">options</a> or in a <a href="view.html">view</a> clause. The behaviour is defined by the table below:</p><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>auth</strong></td>
+<td><strong>cache</strong></td>
+<td><strong>BIND Behaviour</strong></td>
+</tr>
+<tr>
+<td>yes</td>
+<td>yes</td>
+<td>BIND will follow out of zone records e.g. it will follow the MX record specifying mail.example.net for zone example.com for which it is authoritative (master or slave). Default behaviour.</td>
+</tr>
+<tr>
+<td>no</td>
+<td>no</td>
+<td>Cache disabled. BIND will NOT follow out-of-zone records even if it is in the cache e.g. it will NOT follow the MX record specifying mail.example.net for zone example.com for which it is authoritative (master or slave). It will return REFUSED for the out-of-zone record.</td>
+</tr>
+<tr>
+<td>yes</td>
+<td>no</td>
+<td>Cache disabled. BIND will follow out-of-zone records but since this requires the cache (which is disabled) the net result is the same - BIND will return REFUSED for the out-of-zone record.</td>
+</tr>
+<tr>
+<td>no</td>
+<td>yes</td>
+<td>BIND will NOT follow out-of-zone records but if it is the cache it will be returned. If not in the cache BIND will return REFUSED for the out-of-zone record.</td>
+</tr>
+</tbody>
+</table><p>Prior to BIND 9.5 <strong>auth-from-cache</strong> also controlled whether a recursive query (even when <strong>recursion no;</strong> was specified) would return a referral to the root servers (since these would, most likely, be available in the cache). Since BIND 9.5+ such queries are now failed with <strong>REFUSED</strong> status.</p></div></div></div>
+<h2 id="allow-query-allow-query-on" class="reveal"><span class="l-en">allow-query, allow-query-on</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code>allow-query { address_match_list };
+allow-query-on { address_match_list };
+allow-query {10.0/16;};
+allow-query-on {192.168.2.1;};
+</code></pre><p><strong>allow-query</strong> defines an <a href="address_match_list.html">match list</a> of IP address(es) which are allowed to issue queries to the server. If not specified all hosts are allowed to make queries (defaults to <strong>allow-query {any;};</strong>).</p><p><strong>allow-query-on</strong> defines the server interface(s) from which queries are accepted and can be useful where a server is multi-homed, perhaps in conjunction with a <a href="view.html">view</a> clause. Defaults to <strong>allow-query-on {any;};</strong>) meaning that queries are accepted on any server interface.</p><p>These statements may be used in a <a href="zone.html">zone</a>, <a href="view.html">view</a> or a global <a href="options.html">options</a> clause.</p></div></div></div>
+<h2 id="allow-query-cache-allow-query-cache-on" class="reveal"><span class="l-en">allow-query-cache, allow-query-cache-on</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code>allow-query-cache { address_match_list };
+allow-query-cache-on { address_match_list };
+allow-query-cache { 10/8; };
+allow-query-cache-on { localhost; };
+</code></pre><p>Since BIND 9.4 <strong>allow-query-cache</strong> (or its default) controls access to the cache and thus effectively determines recursive behavior. This was done to limit the number of, possibly inadvertant, <a href="../ch9/close.html">OPEN</a> DNS resolvers. <strong>allow-query-cache</strong> defines an <a href="address_match_list.html">address_match_list</a> of IP address(es) which are allowed to issue queries that access the local cache - without access to the local cache recursive queries are effectively useless so, in effect, this statement (or its default) controls recursive behavior. Its default setting depends on:</p><ol>
+<li>If <strong>recursion no;</strong> present, defaults to <strong>allow-query-cache {none;};</strong>. No local cache access permitted.</li>
+<li>If <strong>recursion yes;</strong> (default) then, if <strong>allow-recursion</strong> present, defaults to the value of <strong>allow-recursion</strong>. Local cache access permitted to the same <a href="address_match_list.html">address_match_list</a> as <strong>allow-recursion</strong>.</li>
+<li>If <strong>recursion yes;</strong> (default) then, if <strong>allow-recursion</strong> is NOT present, defaults to <strong>allow-query-cache {localnets; localhost;};</strong>. Local cache access permitted to <a href="address_match_list.html#reserved-names"><strong>localnets</strong> and <strong>localhost</strong></a> only.</li>
+</ol><p>Both <strong>allow-query-cache</strong> and <strong>allow-recursion</strong> statements are allowed - this is a recipe for conflicts and a debuggers dream come true. Use either statement consistently - by preference <strong>allow-recursion</strong>.</p><p><strong>allow-query-cache-on</strong> defines the server interface(s) from which queries that access the local cache are accepted and can be useful where a server is multi-homed, perhaps in conjunction with a <a href="views.html">view</a> clause. Defaults to <strong>allow-query-cache-on {any;};</strong>) meaning that queries that access the local cache are accepted on any server interface.</p><p>These statements may be used in a <a href="view.html">view</a> or a global <a href="options.html">options</a> clause.</p></div></div></div>
+<h2 id="allow-recursion-allow-recursion-on" class="reveal"><span class="l-en">allow-recursion, allow-recursion-on</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code>allow-recursion { address_match_list };
+allow-recursion-on { address_match_list };
+allow-recursion { 10.0/16; };
+allow-recursion-on { 192.168.2.3; };
+</code></pre><p>Both statements are only relevant if <strong>recursion yes;</strong> is present or defaulted.</p><p><strong>allow-recursion</strong> defines a <a href="address_match_list.html">address_match_list</a> of IP address(es) which are allowed to issue recursive queries to the server. When <strong>allow-recursion</strong> is present <a href="#allow-query-cache">allow-query-cache</a> defaults to the same values. If <strong>allow-recursion</strong> is NOT present the <a href="#allow-query-cache">allow-query-cache</a> default is assumed (localnets, localhost only). Meaning that only localhost (the server's host) and hosts connected to the local LAN (localnets) are permitted to issue recursive queries.</p><p><strong>allow-recursion-on</strong> defines the server interface(s) from which recursive queries are accepted and can be useful where a server is multi-homed, perhaps in conjunction with a <a href="views.html">view</a> clause. Defaults to <strong>allow-recursion-on {any;};</strong> meaning that recursive queries are accepted on any server interface.</p><p>These statements may be used in a <a href="view.html">view</a> or a global <a href="options.html">options</a> clause.</p></div></div></div>
+<h2 id="auth-nxdomain" class="reveal"><span class="l-en">auth-nxdomain</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> [auth-nxdomain yes | no;]
+</code></pre><p>If <strong>auth-nxdomain</strong> is 'yes' allows the server to answer authoritatively (the AA bit is set) when returning NXDOMAIN (domain does not exist) answers, if 'no' (the default) the server will not answer authoritatively. <strong>NOTE:</strong> This changes the previous BIND 8 default setting. This statement may be used in a <a href="view.html">view</a> or a global <a href="options.html">options</a> clause.</p></div></div></div>
+<h2 id="blackhole" class="reveal"><span class="l-en">blackhole</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> blackhole { address_match_list };
+</code></pre><p><strong>blackhole</strong> defines a <a href="address_match_list.html">address_match_list</a> of hosts that the server will NOT respond to, or answer queries for. The default is 'none' (all hosts are responded to). This statement may only be used in a global <a href="options.html">options</a> clause.</p></div></div></div>
+<h2 id="delegation-only" class="reveal"><span class="l-en">delegation-only</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> delegation-only yes | no ;
+ delegation-only no;
+</code></pre><p><strong>delegation-only</strong> applies to hint and stub zones only and defines whether the zone will only respond with delegations (or referrals). See <a href="zone.html#type">type</a> for more information. The default is no. This statement may only be used in a <a href="zone.html">zone</a> clause.</p></div></div></div>
+<h2 id="deny-answer-addresses" class="reveal"><span class="l-en">deny-answer-addresses</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code>deny-answer-addresses { address_match_list } 
+  [ except-from { name_list } ];
+deny-answer-addresses {192.168.2.0/24;} 
+   except-from {&quot;example.com&quot;;&quot;example.net&quot;;};
+</code></pre><p>Allows a receiving recursive name server (full function resolver) to discard a query response which contains any IP address (IPv4 or IPv6) defined in the <a href="address_match_list.html">address_match_list</a> (while a <strong>key</strong> parameter is valid within an address_match_list it will be silently ignored in this context). The intent of the statement is to prevent DNS queries to external domains returning IP addresses that lie inside protected or private address space of the receiver (the so-called "re-binding attack").</p><p>The optional <strong>except-from ( name_list )</strong> may contain one or more names (; separated and terminated) which will bypass the <strong>deny-answer-address</strong> processing if the query name is for a matching domain name or a subdomain of a domain name that appears in the <strong>name_list</strong>. In the above example if a query from any domain responds with any address in the network block 192.168.2.0 to 192.169.2.255 it will be discarded (and a SERVFAIL message returned to the client which issued the original query) unless it is returned from a query to the domain or any subdomain of either example.com or example.net (both are defined in the <strong>except-from</strong> parameter which bypasses the filtering check). Thus, if a query to the name servers of domain example.com is issued for www.example.com and it returns an A record of 192.168.2.45 it will be accepted (it was defined in the <strong>except-from name_list</strong>) whereas if a query was issued to, say, the name servers for the domain <strong>someexternaldomain.com</strong> and it returns an A record of 192.168.2.45 it will be discarded. The statement may appear in a global <a href="options.html">options</a> clause.</p></div></div></div>
+<h2 id="deny-answer-aliases" class="reveal"><span class="l-en">deny-answer-aliases</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> deny-answer-aliases { name_list } 
+  [ except-from { name_list } ] ;
+ deny-answer-aliases {&quot;example.com&quot;;&quot;example.net&quot;;} 
+  except-from {&quot;example.com&quot;;&quot;example.net&quot;;};
+</code></pre><p><strong>deny-answer-aliases</strong> is similar to <strong>deny-answer-addresses</strong> but operates on any CNAME (or DNAME) records returned. The <strong>except-from ( name_list )</strong> parameter allows the user to optionally select names which can bypass the filter processing. In the above example if a query returns a CNAME pointing to the domain name (or any subdomain) of either example.com or example.net then the response will be discarded (and a SERVFAIL message returned to the client which issued the original query) unless it is returned from a query to the domain (or any subdomain) of either example.com or example.net (both are defined in the <strong>except-from</strong> parameter which bypasses the filtering check). Thus, if a query to the name servers of the domain example.com is issued for www.example.com and it returns a CNAME pointing to, say, fred.example.com it will be accepted (it was defined in the <strong>except-from name_list</strong>) whereas if a query was issued to, say, the name servers of the domain <strong>someexternaldomain.com</strong> and it returns a CNAME pointing to, say, fred.example.com it will be discarded. The statement may appear in a global <a href="options.html">options</a> clause.</p></div></div></div>
+<h2 id="disable-empty-zone" class="reveal"><span class="l-en">disable-empty-zone</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code>disable-empty-zone  zone_name ; 
+disable-empty-zone &quot;168.192.IN-ADDR.ARPA&quot;;
+</code></pre><p>By default <a href="#empty-zones-enable">empty-zones-enable</a> is set to <strong>yes</strong> which means that reverse queries for IPv4 and IPv6 addresses covered by RFCs 1918, 4193, 5737 and 6598 (as well as IPv6 local address (locally assigned), IPv6 link local addresses, the IPv6 loopback address and the IPv6 unknown address) but which is not covered by a locally defined zone clause will automatically return an NXDOMAIN response from the local name server. This prevents reverse map queries to such addresses escaping to the DNS hierarchy where they are simply noise and increase the already high level of query pollution caused by mis-configuration. <strong>disable-empty-zone</strong> may be used to selectively turn off empty zone responses for any particular zone in which case the query will escape to the DNS hierarchy. To turn off more than one empty-zone, multiple <strong>disable-empty-zone</strong> statements must be defined. There is no need to turn off empty-zones for which the user has defined a local <a href="zone.html">zone</a> clause since BIND automatically detects this, similarly if the name server forwards all queries, the empty-zone process is automatically inhibited. Other than name servers which delegate to the IN-ADDR.ARPA or IP6.ARPA domains, it is not clear who would want to use this statement. Perhaps more imaginative readers can see uses. The statement may appear in a global <a href="options.html">options</a> clause or a <a href="view.html">view</a> clause.</p><p><strong>Note:</strong> An empty zone contains only an SOA and a single NS RR.</p></div></div></div>
+<h2 id="empty-contact" class="reveal"><span class="l-en">empty-contact</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code>empty-contact  name ; 
+empty-contact &quot;hostmaster.example.com&quot;;
+</code></pre><p>By default <a href="#empty-zones-enable">empty-zones-enable</a> is set to <strong>yes</strong> which means that reverse queries for IPv4 and IPv6 addresses covered by RFCs 1918, 4193, 5737 and 6598 (as well as IPv6 local address (locally assigned), IPv6 link local addresses, the IPv6 loopback address and the IPv6 unknown address) but which is not covered by a locally defined zone clause will automatically return an NXDOMAIN response from the local name server. This prevents reverse map queries to such addresses escaping to the DNS hierarchy where they are simply noise and increase the already high level of query pollution caused by mis-configuration. The NXDOMAIN response provides the SOA RR in the <strong>Authority Section:</strong>. The <a href="#../ch8/soa.html">SOA</a> RR contains a number of fields which are synthesized by the empty zone feature. One of the fields is the mail address of a zone contact (the RNAME field). By default this is set to the value "." (a null value). <strong>empty-contact</strong> may be used to define an alternative email address which will be used in the SOA RR for all empty-zone responses. The example above defines <strong>hostmaster@example.com</strong> as an email address to which questions regarding this zone may be sent. The statement may appear in a global <a href="options.html">options</a> clause or a <a href="view.html">view</a> clause.</p><p><strong>Note:</strong> An empty zone contains only an SOA and a single NS RR.</p></div></div></div>
+<h2 id="empty-server" class="reveal"><span class="l-en">empty-server</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code>empty-server  name ; 
+empty-server &quot;ns1.example.com&quot;;
+</code></pre><p>By default <a href="#empty-zones-enable">empty-zones-enable</a> is set to <strong>yes</strong> which means that reverse queries for IPv4 and IPv6 addresses covered by RFCs 1918, 4193, 5737 and 6598 (as well as IPv6 local address (locally assigned), IPv6 link local addresses, the IPv6 loopback address and the IPv6 unknown address) but which is not not covered by a locally defined zone clause will automatically return an NXDOMAIN response from the local name server. This prevents reverse map queries to such addresses escaping to the DNS hierarchy where they are simply noise and increase the already high level of query pollution caused by mis-configuration. The NXDOMAIN response provides the SOA RR in the <strong>Authority Section:</strong>. The <a href="#../ch8/soa.html">SOA</a> RR contains a number of fields which are synthesized by the empty zone feature. One of the fields is the name of one of the zones names servers (the MNAME field). By default this is set to the value of the synthesized domain name. <strong>empty-server</strong> may be used to define an alternative name which will be used for all empty-zone responses. The example above indicates that <strong>ns1.example.com</strong> will appear as the name server name (MNAME) is all SOA RRs for empty-zone responses. The statement may appear in a global <a href="options.html">options</a> clause or a <a href="view.html">view</a> clause.</p><p><strong>Note:</strong> An empty zone contains only an SOA and a single NS RR.</p></div></div></div>
+<h2 id="empty-zones-enable" class="reveal"><span class="l-en">empty-zones-enable</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code>empty-zones-enable  yes | no ; 
+empty-zones-enable no;
+</code></pre><p>By default <a href="#empty-zones-enable">empty-zones-enable</a> is set to <strong>yes</strong> which means that reverse queries for IPv4 and IPv6 addresses covered by RFCs 1918, 4193, 5737 and 6598 (as well as IPv6 local address (locally assigned), IPv6 link local addresses, the IPv6 loopback address and the IPv6 unknown address) but which is not not covered by a locally defined zone clause will automatically return an NXDOMAIN response from the local name server. This prevents reverse map queries to such addresses escaping to the DNS hierarchy where they are simply noise and increase the already high level of query pollution caused by mis-configuration. The empty-zone feature may be turned off entirely by specifying <strong>empty-zones-enable no;</strong> or selectively by using one or more <a href="#disable-empty-zone">disable-empty-zone</a> statements. The statement may appear in a global <a href="options.html">options</a> clause or a <a href="view.html">view</a> clause.</p><p><strong>Note:</strong> An empty zone contains only an SOA and a single NS RR.</p></div></div></div>
+<h2 id="forward" class="reveal"><span class="l-en">forward</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> forward ( only | first );
+</code></pre><p><strong>forward</strong> is only relevant in conjunction with a valid <a href="#forwarders">forwarders</a> statement. If set to 'only' the server will only forward queries, if set to 'first' (default) it will send the queries to the forwarder and if not answered will attempt to answer the query. This statement may be used in a <a href="zone.html">zone</a>, <a href="view.html">view</a> or a global <a href="options.html">options</a> clause.</p></div></div></div>
+<h2 id="forwarders" class="reveal"><span class="l-en">forwarders</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> forwarders { ip_addr [port ip_port] ; [ ip_addr [port ip_port] ; ... ] };
+ forwarders { 10.2.3.4; 192.168.2.5; };
+</code></pre><p><strong>forwarders</strong> defines a list of IP address(es) (and optional port numbers) to which queries will be forwarded. Only relevant when used with the related <strong>forward</strong> statement. This statement may be used in a <a href="zone.html">zone</a>, <a href="view.html">view</a> or a global <a href="options.html">options</a> clause.</p></div></div></div>
+<h2 id="minimal-responses" class="reveal"><span class="l-en">minimal-responses</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> minimal-responses yes | no ;
+ minimal-responses yes ;
+</code></pre><p>If <strong>yes</strong> the server will only add <a href="../ch8/ns.html">NS</a> resource records to the <a href="../ch15/index.html#authority">Authority</a> section and <a href="../ch8/a.html">A</a> or <a href="../ch8/aaaa.html">AAAA</a> resource records (RRs) to the <a href="../ch15/index.html#additional">Additional</a> sections of a query response when they are required by the protocol, for instance, delegations (referrals) and negative responses. This may improve the performance of the server by reducing outgoing data volumes especially if the number of name servers is large. The BIND default is <strong>no</strong> which means that the Authority and Additional sections of the query response will always be fully populated (speeding up processing at the resolver). This statement may be used in a <a href="view.html">view</a> or a global <a href="options.html">options</a> clause.</p><p><strong>Note:</strong> In a delegation (referral) query response only the A/AAAA (IP Address) resource records of in-zone name servers are required to be added to the Additional Section of the response.</p></div></div></div>
+<h2 id="prefetch" class="reveal"><span class="l-en">prefetch</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> prefetch expiry-ttl-seconds [threshold-ttl-secs];
+ prefetch 5 ;
+</code></pre><p>Introduced with BIND 9.10. This statement applies to recursive servers (full service resolvers) and allows the user to control the time at which the cache may be refreshed. If the recursive server waits until the TTL of any cached record has reached zero then there will be a visible delay while the replacement record is being fetched from the authoritative server. In order to increase user visible performance BIND (since 9.10) by default now prefetches records if it accesses a cached record which has 2 seconds or less of TTL remaining. The <strong>prefetch</strong> statement allows the user to control this behaviour by defining the <strong>expiry-ttl-seconds</strong> which may lie in the range 0 to 10 seconds. The value 0 indicates that prefetch should be disabled (the cache will only be updated when the TTL reaches 0), values in the range 1 to 10 indicate that if a cached record is accessed and its remaining TTL is equal to or less than <strong>expiry-ttl-seconds</strong> the record will be prefetched to ensure consistent user performance (values greater than 10 will be silently reduced to 10).</p><p>The optional <strong>threshold-ttl-seconds</strong> defines the minimum number of seconds of the TTL on the original record to invoke prefetching. If not defined the default for this value is 9 seconds. Thus, if a record is read into the cache with an original TTL of 5 seconds then, assuming the default <strong>threshold-ttl-seconds</strong>, prefetching is inhibited for that record (it is less than the 9 second default value). The <strong>threshold-ttl-seconds</strong> must be at least 6 seconds greater that the <strong>expiry-ttl-seconds</strong>. If this is not the case BIND will silently increase <strong>threshold-ttl-seconds</strong>.</p><p>While on its face this looks as if records can never be discarded from the cache, this is not the case. The prefetch algorithm will in practise only be invoked for high activity cached records since these will, by their nature, be frequently accessed and thus will trigger prefetch behavior checks and action. Low activity records are, by their nature, accessed infrequently and therefore will most likely not invoke prefetch behavior checks and action - they will naturally reach zero and be discarded from the cache. This statement may be used in a global <a href="options.html">options</a> clause.</p></div></div></div>
+<h2 id="query-source-v6" class="reveal"><span class="l-en">query-source[-v6]</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> query-source [ address ( ip_addr | * ) ] [ port ( ip_port | * ) ];
+ query-source address 192.168.2.3 ;
+ query-source-v6 [ address ( ip_addr | * ) ] [ port ( ip_port | * ) ];
+ query-source-v6 address  * port 1188;
+</code></pre><p>Defines the IP address (IPv4 or IPv6) and optional port to be used as the source for outgoing queries from the server. The BIND default is any server interface IP address and a random unprivileged port (1024 to 65535). The optional port is only used to control UDP operations. <a href="hkpng.html#avoid">avoid-v4-udp-ports and avoid-v6-udp-ports</a> can be used to prevent selection of certain ports. This statement may be used in a <a href="view.html">view</a> or a global <a href="options.html">options</a> clause.</p><p><strong>Health Warning:</strong> Use of this option to define a fixed port number is extremely dangerous and can quickly lead to cache poisoning when used with any caching DNS server definition. An attacker normally has to guess both the transaction ID and the port number (both 16 bit values). If the port is fixed the bad guys have only to guess the transaction ID. You just made their job a lot easier. Don't do it.</p></div></div></div>
+<h2 id="recursion" class="reveal"><span class="l-en">recursion</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> recursion yes | no;
+</code></pre><p>If <strong>recursion</strong> is set to 'yes' (the default) the server will always provide <a href="../ch2/index.html#recursive">recursive query</a> behaviour if requested by the client (resolver). If set to 'no' the server will only provide <a href="../ch2/index.html#iterative">iterative query</a> behaviour - normally resulting in a referral. If the answer to the query already exists in the cache it will be returned irrespective of the value of this statement. This statement essentially controls caching behaviour in the server. The <a href="queries.html#allow-recursion">allow-recursion</a> statement and the <a href="view.html">view</a> clauses can provide fine-grained control. This statement may be used in a <a href="view.html">view</a> or a global <a href="options.html">options</a> clause.</p></div></div></div>
+<h2 id="recursive-clients" class="reveal"><span class="l-en">recursive-clients</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> recursive-clients number;
+ recursive-clients 25;
+</code></pre><p>Defines the number of simultaneous recursive lookups the server will perform on behalf of its clients. BIND 9 default is 1000, that is, it will support 1000 simultaneous recursive lookup requests - which should be enough! This statement may only be used in a global <a href="options.html">options</a> clause.</p></div></div></div>
+<h2 id="resolver-query-timeout" class="reveal"><span class="l-en">resolver-query-timeout</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code>resolver-query-timeout seconds;
+resolver-query-timeout 5;
+</code></pre><p>Applies only to recursive name servers (full service resolvers) and defines the maximum time in seconds a recursive name server will take to perform a recursive operation before returning an error to the requesting client. May take any value between 10 (the default) and 30, with the special value 0 interpreted as the default (10 seconds - go figure). This statement may only be used in a global <a href="options.html">options</a> clause.</p></div></div></div>
+<h2 id="response-policy" class="reveal"><span class="l-en">response-policy</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The <strong>response-policy</strong> statements allows BIND to intercept all queries and, based on a number of triggers and actions, to modify the returned responses. The feature is complex and is described on a <a href="rpz.html">Response Policy Zone</a> page. It can only appear once in a global <a href="options.html">options</a> clause.</p></div></div></div>
+<h2 id="root-delegation-only" class="reveal"><span class="l-en">root-delegation-only</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> root-delegation-only [ exclude { &quot;domain_name&quot;; ... } ];
+ root-delegation-only exclude { &quot;com&quot;; &quot;net&quot; };
+</code></pre><p>If present indicates that all responses will be referrals or delegations. The optional exclude list consist of one or more <strong>domain_name</strong> (a quoted string) parameters. This statement is intended to be used for root domains (the gTLDs and ccTLDs) but the delegation-only statement may be to create the same effect for specific zones. This statement may be used in a <a href="view.html">view</a> or a global <a href="options.html">options</a> clause.</p></div></div></div>
+<h2 id="rrset-order" class="reveal"><span class="l-en">rrset-order</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> rrset-order { order_spec ; [ order_spec ; ... ]
+</code></pre><p><strong>rrset-order</strong> defines the order in which multiple records of the same type are returned. This works for any record type in which the records are similar not just A or AAAA RRs and covers results in the ANSWER SECTION and the ADDITIONAL SECTION. The default is cyclic (round-robin).</p><p>The full specification of <strong>rrset-order</strong> is shown below. An 'order_spec' is defined as:</p><pre><code> class class_name ][ type type_name ][ name &quot;domain_name&quot;] order ordering;
+</code></pre><p>Where 'class_name' is the record class, for example, IN (default is 'any'), type is the <a href="../ch8/index.html">Resource Record</a> type (if none specified defaults to 'any'), domain_name limits the statement to a specific domain suffix and defaults to root (all domains), <em>order</em> is a key word and <em>ordering</em> may take one of the following values:</p><ul>
+<li><strong>fixed</strong> - records are returned in the order they are defined in the zone file</li>
+<li><strong>random</strong> - records are returned in a random order</li>
+<li><strong>cyclic</strong> - records are returned in a round-robin fashion</li>
+</ul><p><strong>Note:</strong> For reasons best known to the ISC (BIND's author) the <strong>fixed</strong> value is now (BIND 9.6+) only available if the configure option --with-fixed-rrset is used in the build. Neither BSD nor Debian standard packages use this option. This is likely to be true for Fedora and other RPMs but has not been verified (use named -V to check). For practical purposes only <strong>cyclic</strong> and <strong>random</strong> are the available choices.</p><p><strong>Examples</strong></p><p>Defines that all equal records for all domains will be returned in random order.</p><pre><code>rrset-order {order random;};
+</code></pre><p>Defines that all equal MX records for example.com will be returned in random order all others in cyclic order.</p><pre><code>rrset-order {type MX name &quot;example.com&quot; order random; order cyclic};
+</code></pre><p>This statement may be used in a <a href="view.html">view</a> or a global <a href="options.html">options</a> clause. (For more information on DNS based resilience and load balancing techniques <a href="../ch9/rr.html">see this article</a>.)</p></div></div></div>
+<h2 id="sortlist" class="reveal"><span class="l-en">sortlist</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> sortlist { address_match_list; ... };
+ sortlist { {10.2/16; };};
+</code></pre><p>The sortlist statement is used to order RRsets (groups of equal RRs) for use by a resolver (a client). It is the client side of the <a href="#rrset-order">rrset-order</a> statement and can work against the rrset-order statement when being used as part of a load-balancing configuration in that rrset-order may carefully deliver equal RRs in its order of preference to a remote resolver that may then proceed to re-order them with a sortlist statement! The sortlist statement attempts to order returned records based on the IP address of the <strong>client</strong> that initiated the request. This statement may only be used in a global <a href="options.html">options</a> or a <a href="view.html">view</a> clause.</p><p>(For more information on DNS based resilience and load balancing techniques <a href="../ch9/rr.html">see this article</a>.)</p><p>The address_match_list is used very differently from its use in all other statements and assumes that each element of the address_match_list is itself an address_match_list, it becomes a nested address_match_list and is enclosed in braces (curly brackets). Processing depends on whether there is one or more than one element in the nested address_match_list. In the simple case of one element as in the above example if the client's IP address matches 10.2/16 i.e. lies in range 10.2.0.0 to 10.2.255.255) and there are any IP addresses in the response in the same range they will be the first records supplied in the response. Any remaining records will be sorted according to the rrset-order (default is cyclic). If no match is found the records are returned in the order defined by the rrset-order or its default value (cyclic). If two elements are provided in the address match list then the second element is assumed to be an ordered list of preferences. This is best illustrated by an example. Assume the zone example.com has a zone file with multiple A RRs for lots.example.com:</p><pre><code>// zone file example.com
+$ORIGIN example.com.
+lots     IN  A  192.168.3.6
+         IN  A  192.168.4.5
+         IN  A  192.168.5.5
+         IN  A  10.2.4.5
+         IN  A  172.17.4.5
+</code></pre><p>The client side server has a sortlist statement as shown below:</p><pre><code>options {
+    ....
+    sortlist {
+    {// 1st preference block start
+     192.168.4/24;  // 1st client IP selection matches any of these
+     {10.2/16;   // return any of these response IPs as 1st preference
+      172.17.4/24;  // 2nd preference
+     };
+    }; // end first block
+    { // second preference block
+     192.168.5/24;  // 2nd client IP selection matches any of these
+     {192.168.4/24;   // return any of these response IPs as 1st preference
+      172.18.4/24;  // 2nd preference
+      10.2/16;  // 3rd preference
+     };
+    }; // end second block
+   }; // end sortlist
+};
+</code></pre><p>If the client, say a resolver, with an IP address of 192.168.5.33 issues an A query for lots.example.com then the RRs will be returned in the following order:</p><pre><code>192.168.4.5
+10.2.4.5
+192.168.3.6
+192.168.5.5
+172.17.4.5
+</code></pre><p>The results are computed as follows. The top level of the address_match_list is searched against the client IP (192.168.5.33) address and matches the line with a comment beginning "2nd client IP selection", the nested address_match_list is then treated as an ordered list for the A query result IPs (not the client IPs). The line with a comment terminating with "1st preference" matches so 192.168.4.5 becomes first in returned list, the line with the comment "2nd preference" does not match the returned IPs, the line with the comment "3rd preference" matches so 10.2.4.5 becomes second in the returned list and the remaining 3 RRs do not match any item in the address_match_list so are returned according to the rrset-order statement or its default (cyclic) if not defined.</p><hr></div></div></div>
+  </article>
+  <nav class="pn"><a class="prev" href="index.html"><small>上一篇 Previous</small><span class="l-en">7. &#x27;named.conf&#x27; Configuration</span><span class="l-zh">7. &#x27;named.conf&#x27; Configuration</span></a><a class="next" href="xfer.html"><small>下一篇 Next</small><span class="l-en">DNS BIND Zone Transfers and Updates</span><span class="l-zh">DNS BIND Zone Transfers and Updates</span></a></nav>
+  <footer class="foot">
+    <p>原著 © ZyTrax, Inc.《DNS for Rocket Scientists》，以 <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 授权；本站据 Internet Archive 2026-04-10 快照恢复，中文翻译与批注为衍生作品，同样以 CC BY-NC 4.0 发布，仅供非商业学习。</p>
+  </footer>
+</main>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" hidden><div class="sheet-grip"></div><div class="sheet-in" id="sheetIn"></div></div>
+<script src="../app.js" defer></script>
+</body>
+</html>

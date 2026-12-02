@@ -1,0 +1,1135 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="bi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Appendix D: DNS and Relevant RFCs — DNS for Rocket Scientists</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script>
+(function(){try{var d=document.documentElement,l=localStorage.getItem('dnsbook-lang'),t=localStorage.getItem('dnsbook-theme');
+if(l)d.dataset.lang=l;if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;
+if(localStorage.getItem('dnsbook-side')==='closed')d.dataset.side='closed';}catch(e){}})();
+</script>
+</head>
+<body data-page="en-only">
+<a class="skip" href="#main">跳到正文</a>
+<header class="bar">
+  <button class="bracket" id="tocBtn" aria-controls="side" aria-expanded="false"><span>[</span> 目录 <span>]</span></button>
+  <a class="brand" href="../index.html">DNS for Rocket Scientists</a>
+  <div class="ctl">
+    <div class="seg" id="langSeg" role="radiogroup" aria-label="语言">
+      <i class="pill" aria-hidden="true"></i>
+      <button role="radio" data-v="bi">对照</button><button role="radio" data-v="zh">中</button><button role="radio" data-v="en">EN</button>
+    </div>
+    <button class="theme" id="themeBtn" aria-label="切换深浅色"><span data-v="light">Light</span> | <span data-v="dark">Dark</span></button>
+  </div>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<nav class="side" id="side" aria-label="目录">
+  <ol class="toc"><li class="d0"><a href="../index.html"><span class="l-en">DNS for Rocket Scientists</span></a></li><li class="d0"><a href="../todo.html"><span class="l-en">DNS for Rocket Scientists - To Do</span></a></li><li class="d0"><a href="../changelog.html"><span class="l-en">DNS for Rocket Scientists - Change Log</span></a></li><li class="d0"><a href="../ch1/index.html"><span class="l-en">Chapter 1 BoilerPlate &amp; Terminology</span></a></li><li class="d0"><a href="../ch2/index.html"><span class="l-en">2. DNS Concepts</span></a></li><li class="d0"><a href="../ch3/index.html"><span class="l-en">3. DNS Reverse Mapping</span></a></li><li class="d0"><a href="../ch4/index.html"><span class="l-en">4. DNS Configuration Types</span></a></li><li class="d0"><a href="../ch5/index.html"><span class="l-en">Chapter 5. BIND (Berkeley Internet Name Domain)</span></a></li><li class="d1"><a href="../ch5/win2k.html"><span class="l-en">Chapter 5. Bind on Windows</span></a></li><li class="d0"><a href="../ch6/index.html"><span class="l-en">6. DNS Sample BIND Configurations</span></a></li><li class="d0"><a href="../ch7/index.html"><span class="l-en">7. &#x27;named.conf&#x27; Configuration</span></a></li><li class="d1"><a href="../ch7/queries.html"><span class="l-en">DNS BIND9 Query Statements</span></a></li><li class="d1"><a href="../ch7/xfer.html"><span class="l-en">DNS BIND Zone Transfers and Updates</span></a></li><li class="d1"><a href="../ch7/statements.html"><span class="l-en">7. List of Statements</span></a></li><li class="d1"><a href="../ch7/bind9_features.html"><span class="l-en">BIND9 - Features by Version</span></a></li><li class="d1"><a href="../ch7/acl.html"><span class="l-en">DNS BIND acl clause</span></a></li><li class="d1"><a href="../ch7/controls.html"><span class="l-en">DNS BIND controls clause</span></a></li><li class="d1"><a href="../ch7/include.html"><span class="l-en">DNS BIND &#x27;named.conf&#x27; include statement</span></a></li><li class="d1"><a href="../ch7/key.html"><span class="l-en">DNS BIND key Clause</span></a></li><li class="d1"><a href="../ch7/logging.html"><span class="l-en">DNS BIND9 logging Clause</span></a></li><li class="d1"><a href="../ch7/options.html"><span class="l-en">7. Options Clause</span></a></li><li class="d1"><a href="../ch7/server.html"><span class="l-en">DNS BIND Server Clause</span></a></li><li class="d1"><a href="../ch7/trusted_keys.html"><span class="l-en">ch7/trusted-keys.md</span></a></li><li class="d1"><a href="../ch7/view.html"><span class="l-en">DNS BIND view Clause</span></a></li><li class="d1"><a href="../ch7/zone.html"><span class="l-en">DNS BIND zone clause</span></a></li><li class="d1"><a href="../ch7/rpz.html"><span class="l-en">BIND9 - Response Policy Zone Configuration</span></a></li><li class="d0"><a href="../ch8/index.html"><span class="l-en">Chapter 8. DNS Resource Records (RRs)</span></a></li><li class="d1"><a href="../ch8/include.html"><span class="l-en">$INCLUDE Directive</span></a></li><li class="d1"><a href="../ch8/origin.html"><span class="l-en">Chapter 8 - $ORIGIN Directive</span></a></li><li class="d1"><a href="../ch8/generate.html"><span class="l-en">$GENERATE Directive</span></a></li><li class="d1"><a href="../ch8/a.html"><span class="l-en">IPv4 Address Record (A)</span></a></li><li class="d1"><a href="../ch8/aaaa.html"><span class="l-en">IPv6 Address Record (AAAA)</span></a></li><li class="d1"><a href="../ch8/cname.html"><span class="l-en">Canonical Name Record (CNAME)</span></a></li><li class="d1"><a href="../ch8/dname.html"><span class="l-en">DNAME - Redirection in the DNS</span></a></li><li class="d1"><a href="../ch8/hinfo.html"><span class="l-en">System Information Record (HINFO)</span></a></li><li class="d1"><a href="../ch8/key.html"><span class="l-en">Public Key Record (KEY)</span></a></li><li class="d1"><a href="../ch8/mx.html"><span class="l-en">Mail Exchange Record (MX)</span></a></li><li class="d1"><a href="../ch8/naptr.html"><span class="l-en">Name Authority Pointer (NAPTR) RR</span></a></li><li class="d1"><a href="../ch8/ns.html"><span class="l-en">Name Server Record (NS)</span></a></li><li class="d1"><a href="../ch8/ptr.html"><span class="l-en">Pointer Record (PTR)</span></a></li><li class="d1"><a href="../ch8/sig.html"><span class="l-en">Signature Record (SIG)</span></a></li><li class="d1"><a href="../ch8/soa.html"><span class="l-en">Start of Authority Resource Record (SOA RR)</span></a></li><li class="d1"><a href="../ch8/srv.html"><span class="l-en">Services Record (SRV)</span></a></li><li class="d1"><a href="../ch8/txt.html"><span class="l-en">Text Record (TXT)</span></a></li><li class="d0"><a href="../ch9/index.html"><span class="l-en">Chapter 9. HOWTOs</span></a></li><li class="d1"><a href="../ch9/rr.html"><span class="l-en">HOWTO - Configure Load Balancing</span></a></li><li class="d1"><a href="../ch9/suppress.html"><span class="l-en">HOWTO support http://example.com</span></a></li><li class="d1"><a href="../ch9/subdomain.html"><span class="l-en">HOWTO - Configure Sub-domains (a.k.a subzones)</span></a></li><li class="d1"><a href="../ch9/delegate.html"><span class="l-en">HOWTO - Delegate a Sub-domain (a.k.a. subzone)</span></a></li><li class="d1"><a href="../ch9/mail.html"><span class="l-en">HOWTO - Configure Mail Servers fail-over</span></a></li><li class="d1"><a href="../ch9/serial.html"><span class="l-en">HOWTO Fix SOA RR serial numbers</span></a></li><li class="d1"><a href="../ch9/spf.html"><span class="l-en">HOWTO - Define an SPF Record</span></a></li><li class="d1"><a href="../ch9/dkim.html"><span class="l-en">HOWTO define DKIM/ADSP RRs</span></a></li><li class="d1"><a href="../ch9/dhcp.html"><span class="l-en">DNS - DDNS with DHCPv4 and DHCPv6</span></a></li><li class="d1"><a href="../ch9/dnsbl.html"><span class="l-en">DNSBL (DNS Black List)</span></a></li><li class="d1"><a href="../ch9/redirect.html"><span class="l-en">Chapter 9. HOWTO redirect zones</span></a></li><li class="d1"><a href="../ch9/rpz.html"><span class="l-en">BIND9 - Configuring a DNS firewall with RPZ</span></a></li><li class="d0"><a href="../ch10/index.html"><span class="l-en">Chapter 10. DNS Diagnostics and Tools</span></a></li><li class="d0"><a href="../ch13/index.html"><span class="l-en">Chapter 13. Security</span></a></li><li class="d0"><a href="../ch15/index.html"><span class="l-en">Chapter 15 DNS Messages</span></a></li><li class="d0"><a href="../appendices.html"><span class="l-en">Appendices</span></a></li><li class="d0"><a href="../apa/index.html"><span class="l-en">Appendix A: Notes, Tips and Explanations</span></a></li><li class="d1"><a href="../apa/ttl.html"><span class="l-en">Time-to-Live (TTL) Values</span></a></li><li class="d1"><a href="../apa/origin.html"><span class="l-en">$ORIGIN, @ and blank Substitution</span></a></li><li class="d1"><a href="../apa/dot.html"><span class="l-en">The DOT in a Zone File</span></a></li><li class="d1"><a href="../apa/zones.html"><span class="l-en">Zones and Zone files</span></a></li><li class="d1"><a href="../apa/query.html"><span class="l-en">DNS Queries</span></a></li><li class="d1"><a href="../apa/resolver.html"><span class="l-en">Resolvers</span></a></li><li class="d1"><a href="../apa/referral.html"><span class="l-en">DNS Referrals</span></a></li><li class="d1"><a href="../apa/resource.html"><span class="l-en">Resource Records</span></a></li><li class="d1"><a href="../apa/conf.html"><span class="l-en">BIND: named.conf file</span></a></li><li class="d1"><a href="../apa/classless.html"><span class="l-en">Classless Routing Overview</span></a></li><li class="d0"><a href="../apb.html"><span class="l-en">Appendix B:</span></a></li><li class="d0"><a href="../apc/index.html"><span class="l-en">Appendix C: DNS Resources</span></a></li><li class="d0"><a href="index.html" aria-current="page"><span class="l-en">Appendix D: DNS and Relevant RFCs</span></a></li><li class="d0"><a href="../apb/index.html"><span class="l-en">Appendix B: Domains and Registration</span></a></li><li class="d0"><a href="../ch12/index.html"><span class="l-en">Chapter 12. BIND API(s)</span></a></li><li class="d0"><a href="../info/index.html"><span class="l-en">DNS Articles and Information</span></a></li></ol>
+</nav>
+<main id="main" class="main">
+  <article class="doc">
+    <h1 class="title"><span class="l-en">Appendix D: DNS and Relevant RFCs</span></h1>
+    <div class="unit reveal"><div class="src"><div class="l-en"><p>The following RFCs describe the DNS or are relevant to it.</p><p><strong>Note:</strong> The main repository for RFCs is  <a href="https://www.ietf.org/standards/rfcs">maintained by the IETF</a>, text versions (the normative reference, but PDF and HTML versions are also available) may be viewed at <strong>www.ietf.org/rfc/rfcXXXX.txt</strong> or <strong>www.rfc-editor.org/rfc/rfcXXXX.txt</strong> (where XXXX is the 4 digit RFC number - left padded with zeros as necessary). Currently published RFCs are pointed to <strong>https://www.rfc-editor.org/info/rfcXXXX</strong> which contains various information and links to the text (normative) reference and PDF and HTML (non-normative) version. The RFC may also be viewed at <strong>http://datatracker.ietf.org/doc/rfcXXXX/</strong> which also contains various RFC status information including errata together with a list of alternative formats, such as, text, PDF and HTML (this is the working area version of the document). Finally, there is now <a href="https://datatracker.ietf.org/doc/">a searchable RFC list</a>.</p><p><strong><ingrained habit></strong> The RFC links below yield a plain text (normative) version which was copied to our site when the RFC was issued. We started this service a long time ago when the world was young, RFCs were maintained in some strange places, occasionally moved location, and performance and reliability of the repositories was very variable (being generous). None of these conditions apply today, far from it. The RFC repository is a robust, fast service. Nevertheless, we persist in our ingrained habits for no particularly good reason (old dog...new tricks..). If you want/prefer/need more choice you are advised to use one of the links identified above, if, however, you just want to read the darned RFC, feel free to click the links below.<strong></ingrained habit></strong></p><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="rfc1034.txt">RFC 1034</a></td>
+<td>Domain names - concepts and facilities. P.V. Mockapetris. Nov-01-1987. (Format: TXT=129180 bytes) (Obsoletes RFC0973, RFC0882, RFC0883) (Updated by RFC1101, RFC1183, RFC1348, RFC1876, RFC1982, RFC2065, RFC2181, RFC2308, RFC2535) (Also STD0013) (Status: STANDARD). Still the classic work on the subject.</td>
+</tr>
+<tr>
+<td><a href="rfc1035.txt">RFC 1035</a></td>
+<td>Domain names - implementation and specification. P.V. Mockapetris. Nov-01-1987. (Format: TXT=125626 bytes) (Obsoletes RFC0973, RFC0882, RFC0883) (Updated by RFC1101, RFC1183, RFC1348, RFC1876, RFC1982, RFC1995, RFC1996, RFC2065, RFC2181, RFC2136, RFC2137, RFC2308, RFC2535, RFC2845) (Also STD0013) (Status: STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc1183.txt">RFC 1183</a></td>
+<td>New DNS RR Definitions. C.F. Everhart, L.A. Mamakos, R. Ullmann, P.V. Mockapetris. Oct-01-1990. (Format: TXT=23788 bytes) (Updates RFC1034, RFC1035) (Status: EXPERIMENTAL)</td>
+</tr>
+<tr>
+<td><a href="rfc1591.txt">RFC 1591</a></td>
+<td>Domain Name System Structure and Delegation. J. Postel. March 1994. (Format: TXT=16481 bytes) (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc1706.txt">RFC 1706</a></td>
+<td>DNS NSAP Resource Records. B. Manning, R. Colella. October 1994. (Format: TXT=19721 bytes) (Obsoletes RFC1637) (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc1794.txt">RFC 1794</a></td>
+<td>DNS Support for Load Balancing. T. Brisco. April 1995. (Format: TXT=15494 bytes) (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc1876.txt">RFC 1876</a></td>
+<td>A Means for Expressing Location Information in the Domain Name System. C. Davis, P. Vixie, T. Goodwin, I. Dickinson. January 1996. (Format: TXT=29631 bytes) (Updates RFC1034, RFC1035) (Status: EXPERIMENTAL)</td>
+</tr>
+<tr>
+<td><a href="rfc1912.txt">RFC 1912</a></td>
+<td>Common DNS Operational and Configuration Errors. D. Barr. February 1996. (Format: TXT=38252 bytes) (Obsoletes RFC1537) (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc1918.txt">RFC 1918</a></td>
+<td>Address Allocation for Private Internets. Y. Rekhter, B. Moskowitz, D. Karrenberg, G. J. de Groot, E. Lear. February 1996. (Format: TXT=22270 bytes) (Obsoletes RFC1627, RFC1597) (Also BCP0005) (Status: BEST CURRENT PRACTICE)</td>
+</tr>
+<tr>
+<td><a href="rfc1982.txt">RFC 1982</a></td>
+<td>Serial Number Arithmetic. R. Elz, R. Bush. August 1996. (Format: TXT=14440 bytes) (Updates RFC1034, RFC1035) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc1995.txt">RFC 1995</a></td>
+<td>Incremental Zone Transfer in DNS. M. Ohta. August 1996. (Format: TXT=16810 bytes) (Updates RFC1035) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc1996.txt">RFC 1996</a></td>
+<td>A Mechanism for Prompt Notification of Zone Changes (DNS NOTIFY). P. Vixie. August 1996. (Format: TXT=15247 bytes) (Updates RFC1035) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc2136.txt">RFC 2136</a></td>
+<td>Dynamic Updates in the Domain Name System (DNS UPDATE). P. Vixie, Ed., S. Thomson, Y. Rekhter, J. Bound. April 1997. (Format: TXT=56354 bytes) (Updates RFC1035) (Updated by RFC3007) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc2181.txt">RFC 2181</a></td>
+<td>Clarifications to the DNS Specification. R. Elz, R. Bush. July 1997. (Format: TXT=36989 bytes) (Updates RFC1034, RFC1035, RFC1123) (Updated by RFC2535) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc2230.txt">RFC 2230</a></td>
+<td>Key Exchange Delegation Record for the DNS. R. Atkinson. November 1997. (Format: TXT=25563 bytes) (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc2308.txt">RFC 2308</a></td>
+<td>Negative Caching of DNS Queries (DNS NCACHE). M. Andrews. March 1998. (Format: TXT=41428 bytes) (Updates RFC1034, RFC1035) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc2317.txt">RFC 2317</a></td>
+<td>Classless IN-ADDR.ARPA delegation. H. Eidnes, G. de Groot, P. Vixie. March 1998. (Format: TXT=17744 bytes) (Also BCP0020) (Status: BEST CURRENT PRACTICE)</td>
+</tr>
+<tr>
+<td><a href="rfc2536.txt">RFC 2536</a></td>
+<td>DSA KEYs and SIGs in the Domain Name System (DNS). D. Eastlake 3rd. March 1999. (Format: TXT=11121 bytes) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc2539.txt">RFC 2539</a></td>
+<td>Storage of Diffie-Hellman Keys in the Domain Name System (DNS). D. Eastlake 3rd. March 1999. (Format: TXT=21049 bytes) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc2540.txt">RFC 2540</a></td>
+<td>Detached Domain Name System (DNS) Information. D. Eastlake 3rd. March 1999. (Format: TXT=12546 bytes) (Status: EXPERIMENTAL)</td>
+</tr>
+<tr>
+<td><a href="rfc2606.txt">RFC 2606</a></td>
+<td>Reserved Top Level DNS Names. D. Eastlake 3rd, A. Panitz. June 1999. (Format: TXT=8008 bytes) (Also BCP0032) (Status: BEST CURRENT PRACTICE)</td>
+</tr>
+<tr>
+<td><a href="rfc2671.txt">RFC 2671</a></td>
+<td>Extension Mechanisms for DNS (EDNS0). P. Vixie. August 1999. (Format: TXT=15257 bytes) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc2672.txt">RFC 2672</a></td>
+<td>Non-Terminal DNS Name Redirection. M. Crawford. August 1999. (Format: TXT=18321 bytes) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc2673.txt">RFC 2673</a></td>
+<td>Binary Labels in the Domain Name System. M. Crawford. August 1999. (Format: TXT=12379 bytes) (Updated by RFC3363, RFC3364) (Status: EXPERIMENTAL)</td>
+</tr>
+<tr>
+<td><a href="rfc2694.txt">RFC 2694</a></td>
+<td>DNS extensions to Network Address Translators (DNS_ALG). P. Srisuresh, G. Tsirtsis, P. Akkiraju, A. Heffernan. September 1999. (Format: TXT=67720 bytes) (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc2782.txt">RFC 2782</a></td>
+<td>A DNS RR for specifying the location of services (DNS SRV). A. Gulbrandsen, P. Vixie, L. Esibov. February 2000. (Format: TXT=24013 bytes) (Obsoletes RFC2052) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc2845.txt">RFC 2845</a></td>
+<td>Secret Key Transaction Authentication for DNS (TSIG). P. Vixie, O. Gudmundsson, D. Eastlake 3rd, B. Wellington. May 2000. (Format: TXT=32272 bytes) (Updates RFC1035) (Updated by RFC3645) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc2874.txt">RFC 2874</a></td>
+<td>DNS Extensions to Support IPv6 Address Aggregation and Renumbering. M. Crawford, C. Huitema. July 2000. (Format: TXT=44204 bytes) (Status: EXPERIMENTAL)</td>
+</tr>
+<tr>
+<td><a href="rfc2930.txt">RFC 2930</a></td>
+<td>Secret Key Establishment for DNS (TKEY RR). D. Eastlake 3rd. September 2000. (Format: TXT=34894 bytes) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc2931.txt">RFC 2931</a></td>
+<td>DNS Request and Transaction Signatures ( SIG(0)s). D. Eastlake 3rd. September 2000. (Format: TXT=19073 bytes) (Updates RFC2535) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc3007.txt">RFC 3007</a></td>
+<td>Secure Domain Name System (DNS) Dynamic Update. B. Wellington. November 2000. (Format: TXT=18056 bytes) (Obsoletes RFC2137) (Updates RFC2535, RFC2136) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc3110.txt">RFC 3110</a></td>
+<td>RSA/SHA-1 SIGs and RSA KEYs in the Domain Name System (DNS). D. Eastlake 3rd. May 2001. (Format: TXT=14587 bytes) (Obsoletes RFC2537) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc3123.txt">RFC 3123</a></td>
+<td>A DNS RR Type for Lists of Address Prefixes (APL RR). P. Koch. June 2001. (Format: TXT=14648 bytes) (Status: EXPERIMENTAL)</td>
+</tr>
+<tr>
+<td><a href="rfc3225.txt">RFC 3225</a></td>
+<td>Indicating Resolver Support of DNSSEC. D. Conrad. December 2001. (Format: TXT=11548 bytes) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc3226.txt">RFC 3226</a></td>
+<td>DNSSEC and IPv6 A6 aware server/resolver message size requirements. O. Gudmundsson. December 2001. (Format: TXT=12078 bytes) (Updates RFC2535, RFC2874) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc3363.txt">RFC 3363</a></td>
+<td>Representing Internet Protocol version 6 (IPv6) Addresses in the Domain Name System (DNS). R. Bush, A. Durand, B. Fink, O. Gudmundsson, T. Hain. August 2002. (Format: TXT=11055 bytes) (Updates RFC2673, RFC2874) (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc3401.txt">RFC 3401</a></td>
+<td>Dynamic Delegation Discovery System (DDDS) Part One: The Comprehensive DDDS. M. Mealling. October 2002. (Format: TXT=10172 bytes) (Obsoletes RFC2915, RFC2168) (Updates RFC2276) (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc3402.txt">RFC 3402</a></td>
+<td>Dynamic Delegation Discovery System (DDDS) Part Two: The Algorithm. M. Mealling. October 2002. (Format: TXT=38925 bytes) (Obsoletes RFC2915, RFC2168) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc3403.txt">RFC 3403</a></td>
+<td>Dynamic Delegation Discovery System (DDDS) Part Three: The Domain Name System (DNS) Database. M. Mealling. October 2002. (Format: TXT=31058 bytes) (Obsoletes RFC2915, RFC2168) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc3404.txt">RFC 3404</a></td>
+<td>Dynamic Delegation Discovery System (DDDS) Part Four: The Uniform Resource Identifiers (URI). M. Mealling. October 2002. (Format: TXT=40124 bytes) (Obsoletes RFC2915, RFC2168) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc3405.txt">RFC 3405</a></td>
+<td>Dynamic Delegation Discovery System (DDDS) Part Five: URI.ARPA Assignment Procedures. M. Mealling. October 2002. (Format: TXT=19469 bytes) (Also BCP0065) (Status: BEST CURRENT PRACTICE)</td>
+</tr>
+<tr>
+<td><a href="rfc3425.txt">RFC 3425</a></td>
+<td>Obsoleting IQUERY. D. Lawrence. November 2002. (Format: TXT=8615 bytes) (Updates RFC1035) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc3484.txt">RFC 3484</a></td>
+<td>Default Address Selection for Internet Protocol version 6 (IPv6). R. Draves. February 2003. (Format: TXT=55076 bytes) (Obsoleted by RFC6724) (Status: PROPOSED STANDARD) (NB. Implications for client selection of both IPv4 and IPv6 addresses).</td>
+</tr>
+<tr>
+<td><a href="rfc3492.txt">RFC 3492</a></td>
+<td>Punycode: A Bootstring encoding of Unicode for Internationalized Domain Names in Applications (IDNA). A. Costello. March 2003. (Format: TXT=67439 bytes) (Updated by RFC5891) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc3596.txt">RFC 3596</a></td>
+<td>DNS Extensions to Support IP Version 6. S. Thomson, C. Huitema, V. Ksinant, M. Souissi. October 2003. (Format: TXT=14093 bytes) (Obsoletes RFC3152, RFC1886) (Status: INTERNET STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc3597.txt">RFC 3597</a></td>
+<td>Handling of Unknown DNS Resource Record (RR) Types. A. Gustafsson. September 2003. (Format: TXT=17559 bytes) (Updates RFC2163, RFC2535) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc3645.txt">RFC 3645</a></td>
+<td>Generic Security Service Algorithm for Secret Key Transaction Authentication for DNS (GSS-TSIG). S. Kwan, P. Garg, J. Gilroy, L. Esibov, J. Westhead, R. Hall. October 2003. (Format: TXT=56162 bytes) (Updates RFC2845) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc3761.txt">RFC 3761</a></td>
+<td>The E.164 to Uniform Resource Identifiers (URI) Dynamic Delegation Discovery System (DDDS) Application (ENUM). P. Faltstrom, M. Mealling. April 2004. (Format: TXT=41559 bytes) (Obsoletes RFC2916) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc3833.txt">RFC 3833</a></td>
+<td>Threat Analysis of the Domain Name System (DNS). D. Atkins, R. Austein. August 2004. (Format: TXT=39303 bytes) (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc3958.txt">RFC 3958</a></td>
+<td>Domain-Based Application Service Location Using SRV RRs and the Dynamic Delegation Discovery Service (DDDS). L. Daigle, A. Newton. January 2005. (Format: TXT=54568 bytes) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc4025.txt">RFC 4025</a></td>
+<td>A Method for Storing IPsec Keying Material in DNS. M. Richardson. March 2005. (Format: TXT=25408 bytes) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc4033.txt">RFC 4033</a></td>
+<td>DNS Security Introduction and Requirements. R. Arends, R. Austein, M. Larson, D. Massey, S. Rose. March 2005. (Format: TXT=52445 bytes) (Obsoletes RFC2535, RFC3008, RFC3090, RFC3445, RFC3655, RFC3658, RFC3755, RFC3757, RFC3845) (Updates RFC1034,RFC1035, RFC2136, RFC2181, RFC2308, RFC3225, RFC3007, RFC3597, RFC3226) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc4034.txt">RFC 4034</a></td>
+<td>Resource Records for the DNS Security Extensions. R. Arends, R. Austein, M. Larson, D. Massey, S. Rose. March 2005. (Format: TXT=63879 bytes) (Obsoletes RFC2535, RFC3008, RFC3090, RFC3445, RFC3655, RFC3658, RFC3755, RFC3757, RFC3845) (Updates RFC1034, RFC1035, RFC2136, RFC2181, RFC2308, RFC3225, RFC3007, RFC3597, RFC3226) (Updated by RFC4470)(Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc4035.txt">RFC 4035</a></td>
+<td>Protocol Modifications for the DNS Security Extensions. R. Arends, R. Austein, M. Larson, D. Massey, S. Rose. March 2005. (Format: TXT=130589 bytes) (Obsoletes RFC2535, RFC3008, RFC3090, RFC3445, RFC3655, RFC3658, RFC3755, RFC3757, RFC3845) (Updates RFC1034, RFC1035, RFC2136, RFC2181, RFC2308, RFC3225, RFC3007, RFC3597, RFC3226) (Updated by RFC4470) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc4255.txt">RFC 4255</a></td>
+<td>Using DNS to Securely Publish Secure Shell (SSH) Key Fingerprints. J. Schlyter, W. Griffin. January 2006. (Format: TXT=18399 bytes) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc4343.txt">RFC 4343</a></td>
+<td>Domain Name System (DNS) Case Insensitivity Clarification. D. Eastlake 3rd. January 2006. (Format: TXT=22899 bytes) (Updates RFC1034, RFC1035, RFC2181) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc4367.txt">RFC 4367</a></td>
+<td>What's in a Name: False Assumptions about DNS Names. J. Rosenberg, Ed., IAB. February 2006. (Format: TXT=41724 bytes) (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc4398.txt">RFC 4398</a></td>
+<td>Storing Certificates in the Domain Name System (DNS). S. Josefsson. March 2006. (Format: TXT=35652 bytes) (Obsoletes RFC2538) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc4408.txt">RFC 4408</a></td>
+<td>Sender Policy Framework (SPF) for Authorizing Use of Domains in E-Mail, Version 1. M. Wong, W. Schlitt. April 2006. (Format: TXT=105009 bytes) (Status: EXPERIMENTAL)</td>
+</tr>
+<tr>
+<td><a href="rfc4431.txt">RFC 4431</a></td>
+<td>The DNSSEC Lookaside Validation (DLV) DNS Resource Record. M. Andrews, S. Weiler. February 2006. (Format: TXT=7861 bytes) (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc4470.txt">RFC 4470</a></td>
+<td>Minimally Covering NSEC Records and DNSSEC On-line Signing. S. Weiler, J. Ihren. April 2006. (Format: TXT=17471 bytes) (Updates RFC4035, RFC4034) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc4472.txt">RFC 4472</a></td>
+<td>Operational Considerations and Issues with IPv6 DNS. A. Durand, J. Ihren, P. Savola. April 2006. (Format: TXT=68882 bytes) (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc4501.txt">RFC 4501</a></td>
+<td>Domain Name System Uniform Resource Identifiers. S. Josefsson. May 2006. (Format: TXT=20990 bytes) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc4509.txt">RFC 4509</a></td>
+<td>Use of SHA-256 in DNSSEC Delegation Signer (DS) Resource Records (RRs). W. Hardaker. May 2006. (Format: TXT=14155 bytes) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc4592.txt">RFC 4592</a></td>
+<td>The Role of Wildcards in the Domain Name System. E. Lewis. July 2006. (Format: TXT=43991 bytes) (Updates RFC1034, RFC2672) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc4635.txt">RFC 4635</a></td>
+<td>HMAC SHA (Hashed Message Authentication Code, Secure Hash Algorithm) TSIG Algorithm Identifiers. D. Eastlake 3rd. August 2006. (Format: TXT=16533 bytes) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc4641.txt">RFC 4641</a></td>
+<td>DNSSEC Operational Practices. O. Kolkman, R. Gieben. September 2006. (Format: TXT=79894 bytes) (Obsoletes RFC2541) (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc4648.txt">RFC 4648</a></td>
+<td>The Base16, Base32, and Base64 Data Encodings. S. Josefsson. October 2006. (Format: TXT=35491 bytes) (Obsoletes RFC3548) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc4697.txt">RFC 4697</a></td>
+<td>Observed DNS Resolution Misbehavior. M. Larson, P. Barber. October 2006. (Format: TXT=45187 bytes) (Also BCP0123) (Status: BEST CURRENT PRACTICE)</td>
+</tr>
+<tr>
+<td><a href="rfc4701.txt">RFC 4701</a></td>
+<td>A DNS Resource Record (RR) for Encoding Dynamic Host Configuration Protocol (DHCP) Information (DHCID RR). M. Stapp, T. Lemon, A. Gustafsson. October 2006. (Format: TXT=24570 bytes) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc4725.txt">RFC 4725</a></td>
+<td>ENUM Validation Architecture. A. Mayrhofer, B. Hoeneisen. November 2006. (Format: TXT=33216 bytes) (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc4759.txt">RFC 4759</a></td>
+<td>The ENUM Dip Indicator Parameter for the "tel" URI. R. Stastny, R. Shockey, L. Conroy. December 2006. (Format: TXT=15062 bytes) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc4848.txt">RFC 4848</a></td>
+<td>Domain-Based Application Service Location Using URIs and the Dynamic Delegation Discovery Service (DDDS). L. Daigle. April 2007. (Format: TXT=19341 bytes) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc4871.txt">RFC 4892</a></td>
+<td>Requirements for a Mechanism Identifying a Name Server Instance. S. Woolf, D. Conrad. June 2007. (Format: TXT=17605 bytes) (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc4955.txt">RFC 4955</a></td>
+<td>DNS Security (DNSSEC) Experiments. D. Blacka. July 2007. (Format: TXT=15417 bytes) (Status: PROPOSED STANDARD</td>
+</tr>
+<tr>
+<td><a href="rfc4956.txt">RFC 4956</a></td>
+<td>DNS Security (DNSSEC) Opt-In. R. Arends, M. Kosters, D. Blacka. July 2007. (Format: TXT=32033 bytes) (Status: EXPERIMENTAL)</td>
+</tr>
+<tr>
+<td><a href="rfc4969.txt">RFC 4969</a></td>
+<td>IANA Registration for vCard Enumservice. A. Mayrhofer. August 2007. (Format: TXT=14038 bytes) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc4979.txt">RFC 4979</a></td>
+<td>IANA Registration for Enumservice 'XMPP'. A. Mayrhofer. August 2007. (Format: TXT=11719 bytes) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc4986.txt">RFC 4986</a></td>
+<td>Requirements Related to DNS Security (DNSSEC) Trust Anchor Rollover. H. Eland, R. Mundy, S. Crocker, S. Krishnaswamy. August 2007. (Format: TXT=22647 bytes) (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc5001.txt">RFC 5001</a></td>
+<td>DNS Name Server Identifier (NSID) Option. R. Austein. August 2007. (Format: TXT=23754 bytes) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc5011.txt">RFC 5011</a></td>
+<td>Automated Updates of DNS Security (DNSSEC) Trust Anchors. M. StJohns. September 2007. (Format: TXT=30138 bytes) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc5016.txt">RFC 5016</a></td>
+<td>Requirements for a DomainKeys Identified Mail (DKIM) Signing Practices Protocol. M. Thomas. October 2007. (Format: TXT=33710 bytes) (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc5028.txt">RFC 5028</a></td>
+<td>A Telephone Number Mapping (ENUM) Service Registration for Instant Messaging (IM) Services. R. Mahy. October 2007. (Format: TXT=9804 bytes) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc5067.txt">RFC 5067</a></td>
+<td>Infrastructure ENUM Requirements. S. Lind, P. Pfautz. November 2007. (Format: TXT=14311 bytes) (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc5074.txt">RFC 5074</a></td>
+<td>DNSSEC Lookaside Validation (DLV). S. Weiler. November 2007. (Format: TXT=23375 bytes) (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc5076.txt">RFC 5076</a></td>
+<td>ENUM Validation Information Mapping for the Extensible Provisioning Protocol. B. Hoeneisen. December 2007. (Format: TXT=44679 bytes) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc5105.txt">RFC 5105</a></td>
+<td>ENUM Validation Token Format Definition. O. Lendl. December 2007. (Format: TXT=33057 bytes) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc5155.txt">RFC 5155</a></td>
+<td>DNS Security (DNSSEC) Hashed Authenticated Denial of Existence. B. Laurie, G. Sisson, R. Arends, D. Blacka. March 2008. (Format: TXT=112338 bytes) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc5158.txt">RFC 5158</a></td>
+<td>6to4 Reverse DNS Delegation Specification. G. Huston. March 2008. (Format: TXT=25536 bytes) (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc5358.txt">RFC 5358</a></td>
+<td>Preventing Use of Recursive Nameservers in Reflector Attacks. J. Damas, F. Neves. October 2008. (Format: TXT=14957 bytes) (Also BCP0140) (Status: BEST CURRENT PRACTICE)</td>
+</tr>
+<tr>
+<td><a href="rfc5395.txt">RFC 5395</a></td>
+<td>Domain Name System (DNS) IANA Considerations. D. Eastlake 3rd. November 2008. (Format: TXT=33725 bytes) (Obsoletes RFC2929) (Updates RFC1183, RFC3597) (Also BCP0042) (Status: BEST CURRENT PRACTICE)</td>
+</tr>
+<tr>
+<td><a href="rfc5452.txt">RFC 5452</a></td>
+<td>Measures for Making DNS More Resilient against Forged Answers. A. Hubert, R. van Mook. January 2009. (Format: TXT=37432 bytes) (Updates RFC2181) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc5483.txt">RFC 5483</a></td>
+<td>ENUM Implementation Issues and Experiences. L. Conroy, K. Fujiwara. March 2009. (Format: TXT=72780 bytes) (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc5507.txt">RFC 5507</a></td>
+<td>Design Choices When Expanding the DNS. IAB, P. Faltstrom, Ed., R. Austein, Ed., P. Koch, Ed.. April 2009. (Format: TXT=44045 bytes) (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc5526.txt">RFC 5526</a></td>
+<td>The E.164 to Uniform Resource Identifiers (URI) Dynamic Delegation Discovery System (DDDS) Application for Infrastructure ENUM. J. Livingood, P. Pfautz, R. Stastny. April 2009. (Format: TXT=9624 bytes) (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc5564.txt">RFC 5564</a></td>
+<td>Linguistic Guidelines for the Use of the Arabic Language in Internet Domains. A. El-Sherbiny, M. Farah, I. Oueichek, A. Al-Zoman. February 2010. (Format: TXT=22850 bytes) (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc5585.txt">RFC 5585</a></td>
+<td>DomainKeys Identified Mail (DKIM) Service Overview. T. Hansen, D. Crocker, P. Hallam-Baker. July 2009. (Format: TXT=54110 bytes) (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc5617.txt">RFC 5617</a></td>
+<td>DomainKeys Identified Mail (DKIM) Author Domain Signing Practices (ADSP). E. Allman, J. Fenton, M. Delany, J. Levine. August 2009. (Format: TXT=43093 bytes) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc5625.txt">RFC 5625</a></td>
+<td>DNS Proxy Implementation Guidelines. R. Bellis. August 2009. (Format: TXT=24585 bytes) (Also BCP0152) (Status: BEST CURRENT PRACTICE)</td>
+</tr>
+<tr>
+<td><a href="rfc5679.txt">RFC 5679</a></td>
+<td>Locating IEEE 802.21 Mobility Services Using DNS. G. Bajko. December 2009. (Format: TXT=21127 bytes) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc5730.txt">RFC 5730</a></td>
+<td>Extensible Provisioning Protocol (EPP). S. Hollenbeck. August 2009. (Format: TXT=134464 bytes) (Obsoletes RFC4930) (Also STD0069) (Status: STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc5731.txt">RFC 5731</a></td>
+<td>Extensible Provisioning Protocol (EPP) Domain Name Mapping. S. Hollenbeck. August 2009. (Format: TXT=87764 bytes) (Obsoletes RFC4931) (Also STD0069) (Status: STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc5732.txt">RFC 5732</a></td>
+<td>Extensible Provisioning Protocol (EPP) Host Mapping. S. Hollenbeck. August 2009. (Format: TXT=56219 bytes) (Obsoletes RFC4932) (Also STD0069) (Status: STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc5733.txt">RFC 5733</a></td>
+<td>Extensible Provisioning Protocol (EPP) Contact Mapping. S. Hollenbeck. August 2009. (Format: TXT=80698 bytes) (Obsoletes RFC4933) (Also STD0069) (Status: STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc5734.txt">RFC 5734</a></td>
+<td>Extensible Provisioning Protocol (EPP) Transport over TCP. S. Hollenbeck. August 2009. (Format: TXT=27887 bytes) (Obsoletes RFC4934) (Also STD0069) (Status: STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc5782.txt">RFC 5782</a></td>
+<td>DNS Blacklists and Whitelists. J. Levine. February 2010. (Format: TXT=25296 bytes) (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc5855.txt">RFC 5855</a></td>
+<td>Nameservers for IPv4 and IPv6 Reverse Zones. J. Abley, T. Manderson. May 2010. (Format: TXT=23027 bytes) (Also BCP0155) (Status: BEST CURRENT PRACTICE)</td>
+</tr>
+<tr>
+<td><a href="rfc5863.txt">RFC 5863</a></td>
+<td>DomainKeys Identified Mail (DKIM) Development, Deployment, and Operations. T. Hansen, E. Siegel, P. Hallam-Baker, D. Crocker. May 2010. (Format: TXT=126915 bytes) (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc5864.txt">RFC 5864</a></td>
+<td>DNS SRV Resource Records for AFS. R. Allbery. April 2010. (Format: TXT=23846 bytes) (Updates RFC1183) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc5864.txt">RFC 5887</a></td>
+<td>Renumbering Still Needs Work. B. Carpenter, R. Atkinson, H. Flinck. May 2010. (Format: TXT=87131 bytes) (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc5890.txt">RFC 5890</a></td>
+<td>Internationalized Domain Names for Applications (IDNA): Definitions and Document Framework. J. Klensin. August 2010. (Format: TXT=54245 bytes) (Obsoletes RFC3490) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc5891.txt">RFC 5891</a></td>
+<td>Internationalized Domain Names in Applications (IDNA): Protocol. J. Klensin. August 2010. (Format: TXT=38105 bytes) (Obsoletes RFC3490, RFC3491) (Updates RFC3492) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc5892.txt">RFC 5892</a></td>
+<td>The Unicode Code Points and Internationalized Domain Names for Applications (IDNA). P. Faltstrom, Ed.. August 2010. (Format: TXT=187370 bytes) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc5893.txt">RFC 5893</a></td>
+<td>Right-to-Left Scripts for Internationalized Domain Names for Applications (IDNA). H. Alvestrand, Ed., C. Karp. August 2010. (Format: TXT=38870 bytes) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc5894.txt">RFC 5894</a></td>
+<td>Internationalized Domain Names for Applications (IDNA): Background, Explanation, and Rationale. J. Klensin. August 2010. (Format: TXT=115174 bytes) (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc5910.txt">RFC 5910</a></td>
+<td>Domain Name System (DNS) Security Extensions Mapping for the Extensible Provisioning Protocol (EPP). J. Gould, S. Hollenbeck. May 2010. (Format: TXT=72490 bytes) (Obsoletes RFC4310) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc5914.txt">RFC 5914</a></td>
+<td>Trust Anchor Format. R. Housley, S. Ashmore, C. Wallace. June 2010. (Format: TXT=28393 bytes) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc5933.txt">RFC 5933</a></td>
+<td>Use of GOST Signature Algorithms in DNSKEY and RRSIG Resource Records for DNSSEC. V. Dolmatov, Ed., A. Chuprina, I. Ustinov. July 2010. (Format: TXT=17657 bytes) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc5934.txt">RFC 5934</a></td>
+<td>Trust Anchor Management Protocol (TAMP). R. Housley, S. Ashmore, C. Wallace. August 2010. (Format: TXT=196043 bytes) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc5936.txt">RFC 5936</a></td>
+<td>DNS Zone Transfer Protocol (AXFR) E. Lewis, A. Hoenes. June 2010. (Format: TXT=66337 bytes) (Updates RFC1034, RFC1035) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc5966.txt">RFC 5966</a></td>
+<td>DNS Transport over TCP - Implementation Requirements. R. Bellis. August 2010. (Format: TXT=14970 bytes) (Updates RFC1035, RFC1123) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc5992.txt">RFC 5992</a></td>
+<td>Internationalized Domain Names Registration and Administration Guidelines for European Languages Using Cyrillic. S. Sharikov, D. Miloshevic, J. Klensin. October 2010. (Format: TXT=54378 bytes) (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc6024.txt">RFC 6024</a></td>
+<td>Trust Anchor Management Requirements. R. Reddy, C. Wallace. October 2010. (Format: TXT=33415 bytes) (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc6055.txt">RFC 6055</a></td>
+<td>IAB Thoughts on Encodings for Internationalized Domain Names. D. Thaler, J. Klensin, S. Cheshire. February 2011. (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc6116.txt">RFC 6116</a></td>
+<td>The E.164 to Uniform Resource Identifiers (URI) Dynamic Delegation Discovery System (DDDS) Application (ENUM). S. Bradner, L. Conroy, K. Fujiwara. March 2011. (Obsoletes RFC3761) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc6117.txt">RFC 6117</a></td>
+<td>IANA Registration of Enumservices: Guide, Template, and IANA Considerations. B. Hoeneisen, A. Mayrhofer, J. Livingood. March 2011. (Obsoletes RFC3761) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc6147.txt">RFC 6147</a></td>
+<td>DNS64: DNS Extensions for Network Address Translation from IPv6 Clients to IPv4 Servers. M. Bagnulo, A. Sullivan, P. Matthews, I. van Beijnum. April 2011. (Format: TXT=75103 bytes) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc6168.txt">RFC 6168</a></td>
+<td>Requirements for Management of Name Servers for the DNS. W. Hardaker. May 2011. (Format: TXT=36679 bytes) (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc6186.txt">RFC 6186</a></td>
+<td>Use of SRV Records for Locating Email Submission/Access Services. C. Daboo. March 2011. (Updates 1939, 3501) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc6195.txt">RFC 6195</a></td>
+<td>Domain Name System (DNS) IANA Considerations. D. Eastlake 3rd. March 2011. (Updates 1183, 3597) (Status: BEST CURRENT PRACTICE)</td>
+</tr>
+<tr>
+<td><a href="rfc6276.txt">RFC 6276</a></td>
+<td>DHCPv6 Prefix Delegation for Network Mobility (NEMO). R. Droms, P. Thubert, F. Dupont, W. Haddad, C. Bernardos. July 2011. (Format: TXT=30430 bytes) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc6303.txt">RFC 6303</a></td>
+<td>Locally Served DNS Zones. M. Andrews. July 2011. (Format: TXT=22503 bytes) (Also BCP0163) (Status: BEST CURRENT PRACTICE)</td>
+</tr>
+<tr>
+<td><a href="rfc6304.txt">RFC 6304</a></td>
+<td>AS112 Nameserver Operations. J. Abley, W. Maton. July 2011. (Format: TXT=34002 bytes) (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc6305.txt">RFC 6305</a></td>
+<td>I'm Being Attacked by PRISONER.IANA.ORG!. J. Abley, W. Maton. July 2011. (Format: TXT=15287 bytes) (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc6335.txt">RFC 6335</a></td>
+<td>Internet Assigned Numbers Authority (IANA) Procedures for the Management of the Service Name and Transport Protocol Port Number Registry. M. Cotton, L. Eggert, J. Touch, M. Westerlund, S. Cheshire. August 2011. (Format: TXT=79088 bytes) (Updates RFC2780, RFC2782, RFC3828, RFC4340, RFC4960, RFC5595) (Also BCP0165) (Status: BEST CURRENT PRACTICE)</td>
+</tr>
+<tr>
+<td><a href="rfc6376.txt">RFC 6376</a></td>
+<td>DomainKeys Identified Mail (DKIM) Signatures. D. Crocker, Ed., T. Hansen, Ed., M. Kucherawy, Ed.. July 2013. (Format: TXT=176999 bytes) (Obsoletes RFC4871, RFC5672) (Also STD0076) (Status: INTERNET STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc6377.txt">RFC 6377</a></td>
+<td>DomainKeys Identified Mail (DKIM) and Mailing Lists. M. Kucherawy. September 2011. (Format: TXT=61792 bytes) (Also BCP0167) (Status: BEST CURRENT PRACTICE)</td>
+</tr>
+<tr>
+<td><a href="rfc6394.txt">RFC 6394</a></td>
+<td>Use Cases and Requirements for DNS-Based Authentication of Named Entities (DANE). R. Barnes. October 2011. (Format: TXT=29477 bytes) (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc6452.txt">RFC 6452</a></td>
+<td>The Unicode Code Points and Internationalized Domain Names for Applications (IDNA) - Unicode 6.0. P. Faltstrom, Ed., P. Hoffman, Ed.. November 2011. (Format: TXT=6817 bytes) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc6471.txt">RFC 6471</a></td>
+<td>Overview of Best Email DNS-Based List (DNSBL) Operational Practices. C. Lewis, M. Sergeant. January 2012. (Format: TXT=49264 bytes) (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc6541.txt">RFC 6541</a></td>
+<td>DomainKeys Identified Mail (DKIM) Authorized Third-Party Signatures. M. Kucherawy. February 2012. (Format: TXT=31655 bytes) (Status: EXPERIMENTAL)</td>
+</tr>
+<tr>
+<td><a href="rfc6563.txt">RFC 6563</a></td>
+<td>Moving A6 to Historic Status. S. Jiang, D. Conrad, B. Carpenter. March 2012. (Format: TXT=16654 bytes) (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc6594.txt">RFC 6594</a></td>
+<td>Use of the SHA-256 Algorithm with RSA, Digital Signature Algorithm (DSA), and Elliptic Curve DSA (ECDSA) in SSHFP Resource Records. O. Sury. April 2012. (Format: TXT=17418 bytes) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc6641.txt">RFC 6641</a></td>
+<td>Using DNS SRV to Specify a Global File Namespace with NFS Version 4. C. Everhart, W. Adamson, J. Zhang. June 2012. (Format: TXT=24047 bytes) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc6651.txt">RFC 6651</a></td>
+<td>Extensions to DomainKeys Identified Mail (DKIM) for Failure Reporting. M. Kucherawy. June 2012. (Format: TXT=35028 bytes) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc6652.txt">RFC 6652</a></td>
+<td>Sender Policy Framework (SPF) Authentication Failure Reporting Using the Abuse Reporting Format. S. Kitterman. June 2012. (Format: TXT=15373 bytes) (Updates RFC4408) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc6672.txt">RFC 6672</a></td>
+<td>DNAME Redirection in the DNS. S. Rose, W. Wijngaards. June 2012. (Format: TXT=45704 bytes) (Obsoletes RFC2672) (Updates RFC3363) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc6686.txt">RFC 6686</a></td>
+<td>Resolution of the Sender Policy Framework (SPF) and Sender ID Experiments. M. Kucherawy. July 2012. (Format: TXT=26421 bytes) (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc6698.txt">RFC 6698</a></td>
+<td>The DNS-Based Authentication of Named Entities (DANE) Transport Layer Security (TLS) Protocol: TLSA. P. Hoffman, J. Schlyter. August 2012. (Format: TXT=84034 bytes) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc6724.txt">RFC 6724</a></td>
+<td>Default Address Selection for Internet Protocol Version 6 (IPv6). D. Thaler, Ed., R. Draves, A. Matsumoto, T. Chown. September 2012. (Format: TXT=74407 bytes) (Obsoletes RFC3484) (Status: PROPOSED STANDARD) (<strong>NB:</strong> Implications for client selection of both IPv4 and IPv6 addresses).</td>
+</tr>
+<tr>
+<td><a href="rfc6725.txt">RFC 6725</a></td>
+<td>DNS Security (DNSSEC) DNSKEY Algorithm IANA Registry Updates. S. Rose. August 2012. (Format: TXT=9236 bytes) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc6731.txt">RFC 6731</a></td>
+<td>Improved Recursive DNS Server Selection for Multi-Interfaced Nodes. T. Savolainen, J. Kato, T. Lemon. December 2012. (Format: TXT=68882 bytes) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc6742.txt">RFC 6742</a></td>
+<td>DNS Resource Records for the Identifier-Locator Network Protocol (ILNP). RJ Atkinson, SN Bhatti, S. Rose. November 2012. (Format: TXT=42996 bytes) (Status: EXPERIMENTAL)</td>
+</tr>
+<tr>
+<td><a href="rfc6761.txt">RFC 6761</a></td>
+<td>Special-Use Domain Names. S. Cheshire, M. Krochmal. February 2013. (Format: TXT=28862 bytes) (Updates RFC1918, RFC2606) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc6762.txt">RFC 6762</a></td>
+<td>Multicast DNS. S. Cheshire, M. Krochmal. February 2013. (Format: TXT=184992 bytes) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc6763.txt">RFC 6763</a></td>
+<td>DNS-Based Service Discovery. S. Cheshire, M. Krochmal. February 2013. (Format: TXT=125192 bytes) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc6764.txt">RFC 6764</a></td>
+<td>Locating Services for Calendaring Extensions to WebDAV (CalDAV) and vCard Extensions to WebDAV (CardDAV). C. Daboo. February 2013. (Format: TXT=28361 bytes) (Updates RFC4791, RFC6352) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc6781.txt">RFC 6781</a></td>
+<td>DNSSEC Operational Practices, Version 2. O. Kolkman, W. Mekking, R. Gieben. December 2012. (Format: TXT=161581 bytes) (Obsoletes RFC4641) (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc6840.txt">RFC 6840</a></td>
+<td>Clarifications and Implementation Notes for DNS Security (DNSSEC). S. Weiler, Ed., D. Blacka, Ed.. February 2013. (Format: TXT=47283 bytes) (Updates RFC4033, RFC4034, RFC4035, RFC5155) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc6841.txt">RFC 6841</a></td>
+<td>A Framework for DNSSEC Policies and DNSSEC Practice Statements. F. Ljunggren, AM. Eklund Lowinder, T. Okubo. January 2013. (Format: TXT=57936 bytes) (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc6844.txt">RFC 6844</a></td>
+<td>DNS Certification Authority Authorization (CAA) Resource Record. P. Hallam-Baker, R. Stradling. January 2013. (Format: TXT=36848 bytes) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc6885.txt">RFC 6885</a></td>
+<td>Stringprep Revision and Problem Statement for the Preparation and Comparison of Internationalized Strings (PRECIS). M. Blanchet, A. Sullivan. March 2013. (Format: TXT=72167 bytes) (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc6891.txt">RFC 6891</a></td>
+<td>Extension Mechanisms for DNS (EDNS(0)). J. Damas, M. Graff, P. Vixie. April 2013. (Format: TXT=32856 bytes) (Obsoletes RFC2671, RFC2673) (Also STD0075) (Status: INTERNET STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc6895.txt">RFC 6895</a></td>
+<td>Domain Name System (DNS) IANA Considerations. D. Eastlake 3rd. April 2013. (Format: TXT=38979 bytes) (Obsoletes RFC6195) (Updates RFC1183, RFC2845, RFC2930, RFC3597) (Also BCP0042) (Status: BEST CURRENT PRACTICE)</td>
+</tr>
+<tr>
+<td><a href="rfc6912.txt">RFC 6912</a></td>
+<td>Principles for Unicode Code Point Inclusion in Labels in the DNS. A. Sullivan, D. Thaler, J. Klensin, O. Kolkman. April 2013. (Format: TXT=27078 bytes) (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc6927.txt">RFC 6927</a></td>
+<td>Variants in Second-Level Names Registered in Top-Level Domains. J. Levine, P. Hoffman. May 2013. (Format: TXT=39615 bytes) (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc6944.txt">RFC 6944</a></td>
+<td>Applicability Statement: DNS Security (DNSSEC) DNSKEY Algorithm Implementation Status. S. Rose. April 2013. (Format: TXT=13876 bytes) (Updates RFC2536, RFC2539, RFC3110, RFC4034, RFC4398, RFC5155, RFC5702, RFC5933) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc6950.txt">RFC 6950</a></td>
+<td>Architectural Considerations on Application Features in the DNS. J. Peterson, O. Kolkman, H. Tschofenig, B. Aboba. October 2013. (Format: TXT=85548 bytes) (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc6975.txt">RFC 6975</a></td>
+<td>Signaling Cryptographic Algorithm Understanding in DNS Security Extensions (DNSSEC). S. Crocker, S. Rose. July 2013. (Format: TXT=18353 bytes) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc7043.txt">RFC 7043</a></td>
+<td>Resource Records for EUI-48 and EUI-64 Addresses in the DNS. J. Abley. October 2013. (Format: TXT=15504 bytes) (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc7075.txt">RFC 7075</a></td>
+<td>Realm-Based Redirection In Diameter. T. Tsou, R. Hao, T. Taylor, Ed.. November 2013. (Format: TXT=21434 bytes) (Updates RFC6733) (Status: PROPOSED STANDARD) [NAPTR - S-NAPTR]</td>
+</tr>
+<tr>
+<td><a href="rfc7085.txt">RFC 7085</a></td>
+<td>Top-Level Domains That Are Already Dotless. J. Levine, P. Hoffman. December 2013. (Format: TXT=11369 bytes) (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc7094.txt">RFC 7094</a></td>
+<td>Architectural Considerations of IP Anycast. D. McPherson, D. Oran, D. Thaler, E. Osterweil. January 2014. (Format: TXT=50246 bytes) (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc7129.txt">RFC 7129</a></td>
+<td>Authenticated Denial of Existence in the DNS. R. Gieben, W. Mekking. February 2014. (Format: TXT=62936 bytes) (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc7208.txt">RFC 7208</a></td>
+<td>Sender Policy Framework (SPF) for Authorizing Use of Domains in Email, Version 1. S. Kitterman. April 2014. (Format: TXT=144189 bytes) (Obsoletes RFC4408) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc7216.txt">RFC 7216</a></td>
+<td>Location Information Server (LIS) Discovery Using IP Addresses and Reverse DNS. M. Thomson, R. Bellis. April 2014. (Format: TXT=39389 bytes) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc7218.txt">RFC 7218</a></td>
+<td>Adding Acronyms to Simplify Conversations about DNS-Based Authentication of Named Entities (DANE). O. Gudmundsson. April 2014. (Format: TXT=8907 bytes) (Updates RFC6698) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc7304.txt">RFC 7304</a></td>
+<td>A Method for Mitigating Namespace Collisions. W. Kumari. July 2014. (Format: TXT=6626 bytes) (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc7314.txt">RFC 7314</a></td>
+<td>Extension Mechanisms for DNS (EDNS) EXPIRE Option. M. Andrews. July 2014. (Format: TXT=8473 bytes) (Status: EXPERIMENTAL)</td>
+</tr>
+<tr>
+<td><a href="rfc7344.txt">RFC 7344</a></td>
+<td>Automating DNSSEC Delegation Trust Maintenance. W. Kumari, O. Gudmundsson, G. Barwood. September 2014. (Format: TXT=39434 bytes) (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc7393.txt">RFC 7393</a></td>
+<td>Using the Port Control Protocol (PCP) to Update Dynamic DNS. X. Deng, M. Boucadair, Q. Zhao, J. Huang, C. Zhou. November 2014. (Format: TXT=30130 bytes) (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc7477.txt">RFC 7477</a></td>
+<td>Child-to-Parent Synchronization in DNS. W. Hardaker. March 2015. (Format: TXT=34471 bytes) (Status: PROPOSED STANDARD)</td>
+</tr>
+<tr>
+<td><a href="rfc7479.txt">RFC 7479</a></td>
+<td>Using Ed25519 in SSHFP Resource Records. S. Moonesamy. March 2015. (Format: TXT=6440 bytes) (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc7489.txt">RFC 7489</a></td>
+<td>Domain-based Message Authentication, Reporting, and Conformance (DMARC). M. Kucherawy, Ed., E. Zwicky, Ed.. March 2015. (Format: TXT=162707 bytes) (Status: INFORMATIONAL)</td>
+</tr>
+<tr>
+<td><a href="rfc7534.txt">RFC 7534</a></td>
+<td>AS112 Nameserver Operations. J. Abley, W. Sotomayor. May 2015. (Format: TXT=47269 bytes) (Obsoletes RFC6304) (Status: INFORMATIONAL) (DOI: 10.17487/RFC7534)</td>
+</tr>
+<tr>
+<td><a href="rfc7535.txt">RFC 7535</a></td>
+<td>AS112 Redirection Using DNAME. J. Abley, B. Dickson, W. Kumari, G. Michaelson. May 2015. (Format: TXT=31730 bytes) (Status: INFORMATIONAL) (DOI: 10.17487/RFC7535)</td>
+</tr>
+<tr>
+<td><a href="rfc7505.txt">RFC 7505</a></td>
+<td>A "Null MX" No Service Resource Record for Domains That Accept No Mail. J. Levine, M. Delany. June 2015. (Format: TXT=12534 bytes) (Status: PROPOSED STANDARD) (DOI: 10.17487/RFC7505)</td>
+</tr>
+<tr>
+<td><a href="rfc7553.txt">RFC 7553</a></td>
+<td>The Uniform Resource Identifier (URI) DNS Resource Record. P. Faltstrom, O. Kolkman. June 2015. (Format: TXT=28278 bytes) (Status: INFORMATIONAL) (DOI: 10.17487/RFC7553)</td>
+</tr>
+<tr>
+<td><a href="rfc7558.txt">RFC 7558</a></td>
+<td>Requirements for Scalable DNS-Based Service Discovery (DNS-SD) / Multicast DNS (mDNS) Extensions. K. Lynn, S. Cheshire, M. Blanchet, D. Migault. July 2015. (Format: TXT=30291 bytes) (Status: INFORMATIONAL) (DOI: 10.17487/RFC7558)</td>
+</tr>
+<tr>
+<td><a href="rfc7564.txt">RFC 7564</a></td>
+<td>PRECIS Framework: Preparation, Enforcement, and Comparison of Internationalized Strings in Application Protocols. P. Saint-Andre, M. Blanchet. May 2015. (Format: TXT=93580 bytes) (Obsoletes RFC3454) (Status: PROPOSED STANDARD) (DOI: 10.17487/RFC7564)</td>
+</tr>
+<tr>
+<td><a href="rfc7565.txt">RFC 7565</a></td>
+<td>The 'acct' URI Scheme. P. Saint-Andre. May 2015. (Format: TXT=18244 bytes) (Status: PROPOSED STANDARD) (DOI: 10.17487/RFC7565)</td>
+</tr>
+<tr>
+<td><a href="rfc7566.txt">RFC 7566</a></td>
+<td>Enumservice Registration for 'acct' URI. L. Goix, K. Li. June 2015. (Format: TXT=16874 bytes) (Status: EXPERIMENTAL) (DOI: 10.17487/RFC7566)</td>
+</tr>
+<tr>
+<td><a href="rfc7583.txt">RFC 7583</a></td>
+<td>DNSSEC Key Rollover Timing Considerations. S. Morris, J. Ihren, J. Dickinson, W. Mekking. October 2015. (Format: TXT=66442 bytes) (Status: INFORMATIONAL) (DOI: 10.17487/RFC7583)</td>
+</tr>
+<tr>
+<td><a href="rfc7626.txt">RFC 7626</a></td>
+<td>DNS Privacy Considerations. S. Bortzmeyer. August 2015. (Format: TXT=43202 bytes) (Status: INFORMATIONAL) (DOI: 10.17487/RFC7626)</td>
+</tr>
+<tr>
+<td><a href="rfc7646.txt">RFC 7646</a></td>
+<td>Definition and Use of DNSSEC Negative Trust Anchors. P. Ebersman, W. Kumari, C. Griffiths, J. Livingood, R. Weber. September 2015. (Format: TXT=36117 bytes) (Status: INFORMATIONAL) (DOI: 10.17487/RFC7646)</td>
+</tr>
+<tr>
+<td><a href="rfc7671.txt">RFC 7671</a></td>
+<td>The DNS-Based Authentication of Named Entities (DANE) Protocol: Updates and Operational Guidance. V. Dukhovni, W. Hardaker. October 2015. (Format: TXT=80496 bytes) (Updates RFC6698) (Status: PROPOSED STANDARD) (DOI: 10.17487/RFC7671)</td>
+</tr>
+<tr>
+<td><a href="rfc7672.txt">RFC 7672</a></td>
+<td>SMTP Security via Opportunistic DNS-Based Authentication of Named Entities (DANE) Transport Layer Security (TLS). V. Dukhovni, W. Hardaker. October 2015. (Format: TXT=87943 bytes) (Status: PROPOSED STANDARD) (DOI: 10.17487/RFC7672)</td>
+</tr>
+<tr>
+<td><a href="rfc7673.txt">RFC 7673</a></td>
+<td>Using DNS-Based Authentication of Named Entities (DANE) TLSA Records with SRV Records. T. Finch, M. Miller, P. Saint-Andre. October 2015. (Format: TXT=34193 bytes) (Status: PROPOSED STANDARD) (DOI: 10.17487/RFC7673)</td>
+</tr>
+<tr>
+<td><a href="rfc7706.txt">RFC 7706</a></td>
+<td>Decreasing Access Time to Root Servers by Running One on Loopback. W. Kumari, P. Hoffman. November 2015. (Format: TXT=24234 bytes) (Status: INFORMATIONAL) (DOI: 10.17487/RFC7706)</td>
+</tr>
+<tr>
+<td><a href="rfc7710.txt">RFC 7710</a></td>
+<td>Captive-Portal Identification Using DHCP or Router Advertisements (RAs). W. Kumari, O. Gudmundsson, P. Ebersman, S. Sheng. December 2015. (Format: TXT=16352 bytes) (Status: PROPOSED STANDARD) (DOI: 10.17487/RFC7710)</td>
+</tr>
+<tr>
+<td><a href="rfc7712.txt">RFC 7712</a></td>
+<td>Domain Name Associations (DNA) in the Extensible Messaging and Presence Protocol (XMPP). P. Saint-Andre, M. Miller, P. Hancke. November 2015. (Format: TXT=49879 bytes) (Status: PROPOSED STANDARD) (DOI: 10.17487/RFC7712)</td>
+</tr>
+<tr>
+<td><a href="rfc7719.txt">RFC 7719</a></td>
+<td>DNS Terminology. P. Hoffman, A. Sullivan, K. Fujiwara. December 2015. (Format: TXT=68383 bytes) (Status: INFORMATIONAL) (DOI: 10.17487/RFC7719)</td>
+</tr>
+<tr>
+<td><a href="rfc7720.txt">RFC 7720</a></td>
+<td>DNS Root Name Service Protocol and Deployment Requirements. M. Blanchet, L-J. Liman. December 2015. (Format: TXT=10552 bytes) (Obsoletes RFC2870) (Also BCP0040) (Status: BEST CURRENT PRACTICE) (DOI: 10.17487/RFC7720)</td>
+</tr>
+<tr>
+<td><a href="rfc7724.txt">RFC 7724</a></td>
+<td>Active DHCPv4 Lease Query. K. Kinnear, M. Stapp, B. Volz, N. Russell. December 2015. (Format: TXT=66964 bytes) (Updates RFC6926) (Status: PROPOSED STANDARD) (DOI: 10.17487/RFC7724)</td>
+</tr>
+<tr>
+<td><a href="rfc7745.txt">RFC 7745</a></td>
+<td>XML Schemas for Reverse DNS Management. T. Manderson. January 2016. (Format: TXT=17788 bytes) (Status: INFORMATIONAL) (DOI: 10.17487/RFC7745)</td>
+</tr>
+<tr>
+<td><a href="rfc7754.txt">RFC 7754</a></td>
+<td>Technical Considerations for Internet Service Blocking and Filtering. R. Barnes, A. Cooper, O. Kolkman, D. Thaler, E. Nordmark. March 2016. (Format: TXT=85046 bytes) (Status: INFORMATIONAL) (DOI: 10.17487/RFC7754)</td>
+</tr>
+<tr>
+<td><a href="rfc7766.txt">RFC 7766</a></td>
+<td>DNS Transport over TCP - Implementation Requirements. J. Dickinson, S. Dickinson, R. Bellis, A. Mankin, D. Wessels. March 2016. (Format: TXT=40616 bytes) (Obsoletes RFC5966) (Updates RFC1035, RFC1123) (Status: PROPOSED STANDARD) (DOI: 10.17487/RFC7766)</td>
+</tr>
+<tr>
+<td><a href="rfc7790.txt">RFC 7790</a></td>
+<td>Mapping Characters for Classes of the Preparation, Enforcement, and Comparison of Internationalized Strings (PRECIS). Y. Yoneya, T. Nemoto. February 2016. (Format: TXT=20806 bytes) (Status: INFORMATIONAL) (DOI: 10.17487/RFC7790)</td>
+</tr>
+<tr>
+<td><a href="rfc7816.txt">RFC 7816</a></td>
+<td>DNS Query Name Minimisation to Improve Privacy. S. Bortzmeyer. March 2016. (Format: TXT=23941 bytes) (Status: EXPERIMENTAL) (DOI: 10.17487/RFC7816)</td>
+</tr>
+<tr>
+<td><a href="rfc7819.txt">RFC 7819</a></td>
+<td>Privacy Considerations for DHCP. S. Jiang, S. Krishnan, T. Mrugalski. April 2016. (Format: TXT=32944 bytes) (Status: INFORMATIONAL) (DOI: 10.17487/RFC7819)</td>
+</tr>
+<tr>
+<td><a href="rfc7824.txt">RFC 7824</a></td>
+<td>Privacy Considerations for DHCPv6. S. Krishnan, T. Mrugalski, S. Jiang. May 2016. (Format: TXT=42561 bytes) (Status: INFORMATIONAL) (DOI: 10.17487/RFC7824)</td>
+</tr>
+<tr>
+<td><a href="rfc7828.txt">RFC 7828</a></td>
+<td>The edns-tcp-keepalive EDNS0 Option. P. Wouters, J. Abley, S. Dickinson, R. Bellis. April 2016. (Format: TXT=24282 bytes) (Status: PROPOSED STANDARD) (DOI: 10.17487/RFC7828)</td>
+</tr>
+<tr>
+<td><a href="rfc7830.txt">RFC 7830</a></td>
+<td>The EDNS(0) Padding Option. A. Mayrhofer. May 2016. (Format: TXT=9520 bytes) (Status: PROPOSED STANDARD) (DOI: 10.17487/RFC7830)</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>---</td>
+<td>---</td>
+</tr>
+<tr>
+<td><a href="rfc7839.txt">RFC 7839</a></td>
+<td>Access-Network-Identifier Option in DHCP. S. Bhandari, S. Gundavelli, M. Grayson, B. Volz, J. Korhonen. June 2016. (Format: TXT=42942 bytes) (Status: PROPOSED STANDARD) (DOI: 10.17487/RFC7839)</td>
+</tr>
+<tr>
+<td><a href="rfc7844.txt">RFC 7844</a></td>
+<td>Anonymity Profiles for DHCP Clients. C. Huitema, T. Mrugalski, S. Krishnan. May 2016. (Format: TXT=62026 bytes) (Status: PROPOSED STANDARD) (DOI: 10.17487/RFC7844)</td>
+</tr>
+<tr>
+<td><a href="rfc7858.txt">RFC 7858</a></td>
+<td>Specification for DNS over Transport Layer Security (TLS). Z. Hu, L. Zhu, J. Heidemann, A. Mankin, D. Wessels, P. Hoffman. May 2016. (Format: TXT=42138 bytes) (Status: PROPOSED STANDARD) (DOI: 10.17487/RFC7858)</td>
+</tr>
+<tr>
+<td><a href="rfc7871.txt">RFC 7871</a></td>
+<td>Client Subnet in DNS Queries. C. Contavalli, W. van der Gaast, D. Lawrence, W. Kumari. May 2016. (Format: TXT=67651 bytes) (Status: INFORMATIONAL) (DOI: 10.17487/RFC7871)</td>
+</tr>
+<tr>
+<td><a href="rfc7873.txt">RFC 7873</a></td>
+<td>Domain Name System (DNS) Cookies. D. Eastlake 3rd, M. Andrews. May 2016. (Format: TXT=55356 bytes) (Status: PROPOSED STANDARD) (DOI: 10.17487/RFC7873)</td>
+</tr>
+<tr>
+<td><a href="rfc7901.txt">RFC 7901</a></td>
+<td>CHAIN Query Requests in DNS. P. Wouters. June 2016. (Format: TXT=35252 bytes) (Status: EXPERIMENTAL) (DOI: 10.17487/RFC7901)</td>
+</tr>
+<tr>
+<td><a href="rfc7929.txt">RFC 7929</a></td>
+<td>DNS-Based Authentication of Named Entities (DANE) Bindings for OpenPGP. P. Wouters. August 2016. (Format: TXT=44695 bytes) (Status: EXPERIMENTAL) (DOI: 10.17487/RFC7929)</td>
+</tr>
+<tr>
+<td><a href="rfc7960.txt">RFC 7960</a></td>
+<td>Interoperability Issues between Domain-based Message Authentication, Reporting, and Conformance (DMARC) and Indirect Email Flows. F. Martin, Ed., E. Lear, Ed., T. Draegen. Ed., E. Zwicky, Ed., K. Andersen, Ed.. September 2016. (Format: TXT=58739 bytes) (Status: INFORMATIONAL) (DOI: 10.17487/RFC7960)</td>
+</tr>
+<tr>
+<td><a href="rfc7969.txt">RFC 7969</a></td>
+<td>Customizing DHCP Configuration on the Basis of Network Topology. T. Lemon, T. Mrugalski. October 2016. (Format: TXT=46674 bytes) (Status: INFORMATIONAL) (DOI: 10.17487/RFC7969)</td>
+</tr>
+<tr>
+<td><a href="rfc8020.txt">RFC 8020</a></td>
+<td>NXDOMAIN: There Really Is Nothing Underneath. S. Bortzmeyer, S. Huque. November 2016. (Format: TXT=22301 bytes) (Updates RFC1034, RFC2308) (Status: PROPOSED STANDARD) (DOI: 10.17487/RFC8020)</td>
+</tr>
+<tr>
+<td><a href="rfc8026.txt">RFC 8026</a></td>
+<td>Unified IPv4-in-IPv6 Softwire Customer Premises Equipment (CPE): A DHCPv6-Based Prioritization Mechanism. M. Boucadair, I. Farrer. November 2016. (Format: TXT=22857 bytes) (Status: PROPOSED STANDARD) (DOI: 10.17487/RFC8026)</td>
+</tr>
+<tr>
+<td><a href="rfc8027.txt">RFC 8027</a></td>
+<td>DNSSEC Roadblock Avoidance. W. Hardaker, O. Gudmundsson, S. Krishnaswamy. November 2016. (Format: TXT=40173 bytes) (Also BCP0207) (Status: BEST CURRENT PRACTICE) (DOI: 10.17487/RFC8027)</td>
+</tr>
+<tr>
+<td><a href="rfc8056.txt">RFC 8056</a></td>
+<td>Extensible Provisioning Protocol (EPP) and Registration Data Access Protocol (RDAP) Status Mapping. J. Gould. January 2017. (Format: TXT=22084 bytes) (Status: PROPOSED STANDARD) (DOI: 10.17487/RFC8056)</td>
+</tr>
+<tr>
+<td><a href="rfc8078.txt">RFC 8078</a></td>
+<td>Managing DS Records from the Parent via CDS/CDNSKEY. O. Gudmundsson, P. Wouters. March 2017. (Format: TXT=21001 bytes) (Updates RFC7344) (Status: PROPOSED STANDARD) (DOI: 10.17487/RFC8078)</td>
+</tr>
+<tr>
+<td><a href="rfc8080.txt">RFC 8080</a></td>
+<td>Edwards-Curve Digital Security Algorithm (EdDSA) for DNSSEC. O. Sury, R. Edmonds. February 2017. (Format: TXT=13513 bytes) (Status: PROPOSED STANDARD) (DOI: 10.17487/RFC8080)</td>
+</tr>
+<tr>
+<td><a href="rfc8094.txt">RFC 8094</a></td>
+<td>DNS over Datagram Transport Layer Security (DTLS). T. Reddy, D. Wing, P. Patil. February 2017. (Format: TXT=31130 bytes) (Status: EXPERIMENTAL) (DOI: 10.17487/RFC8094)</td>
+</tr>
+<tr>
+<td><a href="rfc8106.txt">RFC 8106</a></td>
+<td>IPv6 Router Advertisement Options for DNS Configuration. J. Jeong, S. Park, L. Beloeil, S. Madanapalli. March 2017. (Format: TXT=43092 bytes) (Obsoletes RFC6106) (Status: PROPOSED STANDARD) (DOI: 10.17487/RFC8106)</td>
+</tr>
+<tr>
+<td><a href="rfc8109.txt">RFC 8109</a></td>
+<td>Initializing a DNS Resolver with Priming Queries. P. Koch, M. Larson, P. Hoffman. March 2017. (Format: TXT=15645 bytes) (Also BCP0209) (Status: BEST CURRENT PRACTICE) (DOI: 10.17487/RFC8109)</td>
+</tr>
+<tr>
+<td><a href="rfc8115.txt">RFC 8115</a></td>
+<td>DHCPv6 Option for IPv4-Embedded Multicast and Unicast IPv6 Prefixes. M. Boucadair, J. Qin, T. Tsou, X. Deng. March 2017. (Format: TXT=17386 bytes) (Status: PROPOSED STANDARD) (DOI: 10.17487/RFC8115)</td>
+</tr>
+<tr>
+<td><a href="rfc8145.txt">RFC 8145</a></td>
+<td>Signaling Trust Anchor Knowledge in DNS Security Extensions (DNSSEC). D. Wessels, W. Kumari, P. Hoffman. April 2017. (Format: TXT=27110 bytes) (Status: PROPOSED STANDARD) (DOI: 10.17487/RFC8145)</td>
+</tr>
+<tr>
+<td><a href="rfc8156.txt">RFC 8156</a></td>
+<td>DHCPv6 Failover Protocol. T. Mrugalski, K. Kinnear. June 2017. (Format: TXT=214505 bytes) (Status: PROPOSED STANDARD) (DOI: 10.17487/RFC8156)</td>
+</tr>
+<tr>
+<td><a href="rfc8162.txt">RFC 8162</a></td>
+<td>Using Secure DNS to Associate Certificates with Domain Names for S/MIME. P. Hoffman, J. Schlyter. May 2017. (Format: TXT=27124 bytes) (Status: EXPERIMENTAL) (DOI: 10.17487/RFC8162)</td>
+</tr>
+<tr>
+<td><a href="rfc8198.txt">RFC 8198</a></td>
+<td>Aggressive Use of DNSSEC-Validated Cache. K. Fujiwara, A. Kato, W. Kumari. July 2017. (Format: TXT=27918 bytes) (Updates RFC4035) (Status: PROPOSED STANDARD) (DOI: 10.17487/RFC8198)</td>
+</tr>
+<tr>
+<td><a href="rfc8213.txt">RFC 8213</a></td>
+<td>Security of Messages Exchanged between Servers and Relay Agents. B. Volz, Y. Pal. August 2017. (Format: TXT=17657 bytes) (Status: PROPOSED STANDARD) (DOI: 10.17487/RFC8213)</td>
+</tr>
+<tr>
+<td><a href="rfc8222.txt">RFC 8222</a></td>
+<td>Selecting Labels for Use with Conventional DNS and Other Resolution Systems in DNS-Based Service Discovery. A. Sullivan. September 2017. (Format: TXT=28735 bytes) (Status: INFORMATIONAL) (DOI: 10.17487/RFC8222)</td>
+</tr>
+<tr>
+<td><a href="rfc8264.txt">RFC 8264</a></td>
+<td>PRECIS Framework: Preparation, Enforcement, and Comparison of Internationalized Strings in Application Protocols. P. Saint-Andre, M. Blanchet. October 2017. (Format: TXT=105530 bytes) (Obsoletes RFC7564) (Status: PROPOSED STANDARD) (DOI: 10.17487/RFC8264)</td>
+</tr>
+<tr>
+<td><a href="rfc8265.txt">RFC 8265</a></td>
+<td>Preparation, Enforcement, and Comparison of Internationalized Strings Representing Usernames and Passwords. P. Saint-Andre, A. Melnikov. October 2017. (Format: TXT=62557 bytes) (Obsoletes RFC7613) (Status: PROPOSED STANDARD) (DOI: 10.17487/RFC8265)</td>
+</tr>
+<tr>
+<td><a href="rfc8266.txt">RFC 8266</a></td>
+<td>Preparation, Enforcement, and Comparison of Internationalized Strings Representing Nicknames. P. Saint-Andre. October 2017. (Format: TXT=27632 bytes) (Obsoletes RFC7700) (Status: PROPOSED STANDARD) (DOI: 10.17487/RFC8266)</td>
+</tr>
+<tr>
+<td><a href="rfc8301.txt">RFC 8301</a></td>
+<td>Cryptographic Algorithm and Key Usage Update to DomainKeys Identified Mail (DKIM). S. Kitterman. January 2018. (Format: TXT=10075 bytes) (Updates RFC6376) (Status: PROPOSED STANDARD) (DOI: 10.17487/RFC8301)</td>
+</tr>
+<tr>
+<td><a href="rfc8310.txt">RFC 8310</a></td>
+<td>Usage Profiles for DNS over TLS and DNS over DTLS. S. Dickinson, D. Gillmor, T. Reddy. March 2018. (Format: TXT=58893 bytes) (Updates RFC7858) (Status: PROPOSED STANDARD) (DOI: 10.17487/RFC8310)</td>
+</tr>
+<tr>
+<td><a href="rfc8324.txt">RFC 8324</a></td>
+<td>DNS Privacy, Authorization, Special Uses, Encoding, Characters, Matching, and Root Structure: Time for Another Look?. J. Klensin. February 2018. (Format: TXT=75196 bytes) (Status: INFORMATIONAL) (DOI: 10.17487/RFC8324)</td>
+</tr>
+<tr>
+<td><a href="rfc8334.txt">RFC 8334</a></td>
+<td>Launch Phase Mapping for the Extensible Provisioning Protocol (EPP). J. Gould, W. Tan, G. Brown. March 2018. (Format: TXT=106211 bytes) (Status: PROPOSED STANDARD) (DOI: 10.17487/RFC8334)</td>
+</tr>
+<tr>
+<td><a href="rfc8357.txt">RFC 8357</a></td>
+<td>Generalized UDP Source Port for DHCP Relay. N. Shen, E. Chen. March 2018. (Format: TXT=21266 bytes) (Status: PROPOSED STANDARD) (DOI: 10.17487/RFC8357)</td>
+</tr>
+<tr>
+<td><a href="rfc8375.txt">RFC 8375</a></td>
+<td>Special-Use Domain 'home.arpa.'. P. Pfister, T. Lemon. May 2018. (Format: TXT=27377 bytes) (Updates RFC7788) (Status: PROPOSED STANDARD) (DOI: 10.17487/RFC8375)</td>
+</tr>
+<tr>
+<td><a href="rfc8396.txt">RFC 8396</a></td>
+<td>Managing, Ordering, Distributing, Exposing, and Registering Telephone Numbers (MODERN): Problem Statement, Use Cases, and Framework. J. Peterson, T. McGarry. July 2018. (Format: TXT=57355 bytes) (Status: INFORMATIONAL) (DOI: 10.17487/RFC8396)</td>
+</tr>
+<tr>
+<td><a href="rfc8427.txt">RFC 8427</a></td>
+<td>Representing DNS Messages in JSON. P. Hoffman. July 2018. (Format: TXT=30517 bytes) (Status: INFORMATIONAL) (DOI: 10.17487/RFC8427)</td>
+</tr>
+<tr>
+<td><a href="rfc843.txt">RFC 8463</a></td>
+<td>A New Cryptographic Signature Method for DomainKeys Identified Mail (DKIM). J. Levine. September 2018. (Format: TXT=14152 bytes) (Updates RFC6376) (Status: PROPOSED STANDARD) (DOI: 10.17487/RFC8463)</td>
+</tr>
+<tr>
+<td><a href="rfc8467.txt">RFC 8467</a></td>
+<td>Padding Policies for Extension Mechanisms for DNS (EDNS(0)). A. Mayrhofer. October 2018. (Format: TXT=19435 bytes) (Status: EXPERIMENTAL) (DOI: 10.17487/RFC8467)</td>
+</tr>
+<tr>
+<td><a href="rfc8482.txt">RFC 8482</a></td>
+<td>Providing Minimal-Sized Responses to DNS Queries That Have QTYPE=ANY. J. Abley, O. Gudmundsson, M. Majkowski, E. Hunt. January 2019. (Format: TXT=21577 bytes) (Updates RFC1034, RFC1035) (Status: PROPOSED STANDARD) (DOI: 10.17487/RFC8482)</td>
+</tr>
+<tr>
+<td><a href="rfc8483.txt">RFC 8483</a></td>
+<td>Yeti DNS Testbed. L. Song, Ed., D. Liu, P. Vixie, A. Kato, S. Kerr. October 2018. (Format: TXT=95837 bytes) (Status: INFORMATIONAL) (DOI: 10.17487/RFC8483)</td>
+</tr>
+<tr>
+<td><a href="rfc8484.txt">RFC 8484</a></td>
+<td>DNS Queries over HTTPS (DoH). P. Hoffman, P. McManus. October 2018. (Format: TXT=46879 bytes) (Status: PROPOSED STANDARD) (DOI: 10.17487/RFC8484)</td>
+</tr>
+<tr>
+<td><a href="rfc8490.txt">RFC 8490</a></td>
+<td>DNS Stateful Operations. R. Bellis, S. Cheshire, J. Dickinson, S. Dickinson, T. Lemon, T. Pusateri. March 2019. (Format: TXT=149030 bytes) (Updates RFC1035, RFC7766) (Status: PROPOSED STANDARD) (DOI: 10.17487/RFC8490)</td>
+</tr>
+<tr>
+<td><a href="rfc8499.txt">RFC 8499</a></td>
+<td>DNS Terminology. P. Hoffman, A. Sullivan, K. Fujiwara. January 2019. (Format: TXT=119094 bytes) (Obsoletes RFC7719) (Updates RFC2308) (Also BCP0219) (Status: BEST CURRENT PRACTICE) (DOI: 10.17487/RFC8499)</td>
+</tr>
+<tr>
+<td><a href="rfc8501.txt">RFC 8501</a></td>
+<td>Reverse DNS in IPv6 for Internet Service Providers. L. Howard. November 2018. (Format: TXT=34189 bytes) (Status: INFORMATIONAL) (DOI: 10.17487/RFC8501)</td>
+</tr>
+<tr>
+<td><a href="rfc8509.txt">RFC 8509</a></td>
+<td>A Root Key Trust Anchor Sentinel for DNSSEC. G. Huston, J. Damas, W. Kumari. December 2018. (Format: TXT=43683 bytes) (Status: PROPOSED STANDARD) (DOI: 10.17487/RFC8509)</td>
+</tr>
+<tr>
+<td><a href="rfc8539.txt">RFC 8539</a></td>
+<td>Softwire Provisioning Using DHCPv4 over DHCPv6. I. Farrer, Q. Sun, Y. Cui, L. Sun. March 2019. (Format: TXT=39504 bytes) (Updates RFC7598) (Status: PROPOSED STANDARD) (DOI: 10.17487/RFC8539)</td>
+</tr>
+<tr>
+<td><a href="rfc8543.txt">RFC 8543</a></td>
+<td>Extensible Provisioning Protocol (EPP) Organization Mapping. L. Zhou, N. Kong, J. Yao, J. Gould, G. Zhou. March 2019. (Format: TXT=79348, HTML=0 bytes) (Status: PROPOSED STANDARD) (DOI: 10.17487/RFC8543)</td>
+</tr>
+<tr>
+<td><a href="rfc8544.txt">RFC 8544</a></td>
+<td>Organization Extension for the Extensible Provisioning Protocol (EPP). L. Zhou, N. Kong, J. Wei, J. Yao, J. Gould. April 2019. (Format: TXT=38658, HTML=0 bytes) (Status: PROPOSED STANDARD) (DOI: 10.17487/RFC8544)</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>---</td>
+<td>---</td>
+</tr>
+<tr>
+<td><a href="rfc8552.txt">RFC 8552</a></td>
+<td>Scoped Interpretation of DNS Resource Records through "Underscored" Naming of Attribute Leaves. D. Crocker. March 2019. (Format: TXT=35306 bytes) (Also BCP0222) (Status: BEST CURRENT PRACTICE) (DOI: 10.17487/RFC8552)</td>
+</tr>
+<tr>
+<td><a href="rfc8553.txt">RFC 8553</a></td>
+<td>DNS Attrleaf Changes: Fixing Specifications That Use Underscored Node Names. D. Crocker. March 2019. (Format: TXT=33458 bytes) (Updates RFC2782, RFC3263, RFC3529, RFC3620, RFC3832, RFC3887, RFC3958, RFC4120, RFC4227, RFC4386, RFC4387, RFC4976, RFC5026, RFC5328, RFC5389, RFC5415, RFC5518, RFC5555, RFC5617, RFC5679, RFC5766, RFC5780, RFC5804, RFC5864, RFC5928, RFC6120, RFC6186, RFC6376, RFC6733, RFC6763, RFC7208, RFC7489, RFC8145) (Also BCP0222) (Status: BEST CURRENT PRACTICE) (DOI: 10.17487/RFC8553)</td>
+</tr>
+<tr>
+<td><a href="rfc8590.txt">RFC 8590</a></td>
+<td>Change Poll Extension for the Extensible Provisioning Protocol (EPP). J. Gould, K. Feher. May 2019. (Format: TXT=39444, HTML=0 bytes) (Status: PROPOSED STANDARD) (DOI: 10.17487/RFC8590)</td>
+</tr>
+<tr>
+<td><a href="rfc8598.txt">RFC 8598</a></td>
+<td>Split DNS Configuration for the Internet Key Exchange Protocol Version 2 (IKEv2). T. Pauly, P. Wouters. May 2019. (Format: TXT=36887, HTML=0 bytes) (Status: PROPOSED STANDARD) (DOI: 10.17487/RFC8598)</td>
+</tr>
+<tr>
+<td><a href="rfc8624.txt">RFC 8624</a></td>
+<td>Algorithm Implementation Requirements and Usage Guidance for DNSSEC. P. Wouters, O. Sury. June 2019. (Format: TXT=24118, HTML=0 bytes) (Obsoletes RFC6944) (Status: PROPOSED STANDARD) (DOI: 10.17487/RFC8624)</td>
+</tr>
+</tbody>
+</table><hr></div></div></div>
+  </article>
+  <nav class="pn"><a class="prev" href="../apc/index.html"><small>上一篇 Previous</small><span class="l-en">Appendix C: DNS Resources</span><span class="l-zh">Appendix C: DNS Resources</span></a><a class="next" href="../apb/index.html"><small>下一篇 Next</small><span class="l-en">Appendix B: Domains and Registration</span><span class="l-zh">Appendix B: Domains and Registration</span></a></nav>
+  <footer class="foot">
+    <p>原著 © ZyTrax, Inc.《DNS for Rocket Scientists》，以 <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 授权；本站据 Internet Archive 2026-04-10 快照恢复，中文翻译与批注为衍生作品，同样以 CC BY-NC 4.0 发布，仅供非商业学习。</p>
+  </footer>
+</main>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" hidden><div class="sheet-grip"></div><div class="sheet-in" id="sheetIn"></div></div>
+<script src="../app.js" defer></script>
+</body>
+</html>

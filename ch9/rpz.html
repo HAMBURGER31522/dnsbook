@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="bi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BIND9 - Configuring a DNS firewall with RPZ — DNS for Rocket Scientists</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script>
+(function(){try{var d=document.documentElement,l=localStorage.getItem('dnsbook-lang'),t=localStorage.getItem('dnsbook-theme');
+if(l)d.dataset.lang=l;if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;
+if(localStorage.getItem('dnsbook-side')==='closed')d.dataset.side='closed';}catch(e){}})();
+</script>
+</head>
+<body data-page="en-only">
+<a class="skip" href="#main">跳到正文</a>
+<header class="bar">
+  <button class="bracket" id="tocBtn" aria-controls="side" aria-expanded="false"><span>[</span> 目录 <span>]</span></button>
+  <a class="brand" href="../index.html">DNS for Rocket Scientists</a>
+  <div class="ctl">
+    <div class="seg" id="langSeg" role="radiogroup" aria-label="语言">
+      <i class="pill" aria-hidden="true"></i>
+      <button role="radio" data-v="bi">对照</button><button role="radio" data-v="zh">中</button><button role="radio" data-v="en">EN</button>
+    </div>
+    <button class="theme" id="themeBtn" aria-label="切换深浅色"><span data-v="light">Light</span> | <span data-v="dark">Dark</span></button>
+  </div>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<nav class="side" id="side" aria-label="目录">
+  <ol class="toc"><li class="d0"><a href="../index.html"><span class="l-en">DNS for Rocket Scientists</span></a></li><li class="d0"><a href="../todo.html"><span class="l-en">DNS for Rocket Scientists - To Do</span></a></li><li class="d0"><a href="../changelog.html"><span class="l-en">DNS for Rocket Scientists - Change Log</span></a></li><li class="d0"><a href="../ch1/index.html"><span class="l-en">Chapter 1 BoilerPlate &amp; Terminology</span></a></li><li class="d0"><a href="../ch2/index.html"><span class="l-en">2. DNS Concepts</span></a></li><li class="d0"><a href="../ch3/index.html"><span class="l-en">3. DNS Reverse Mapping</span></a></li><li class="d0"><a href="../ch4/index.html"><span class="l-en">4. DNS Configuration Types</span></a></li><li class="d0"><a href="../ch5/index.html"><span class="l-en">Chapter 5. BIND (Berkeley Internet Name Domain)</span></a></li><li class="d1"><a href="../ch5/win2k.html"><span class="l-en">Chapter 5. Bind on Windows</span></a></li><li class="d0"><a href="../ch6/index.html"><span class="l-en">6. DNS Sample BIND Configurations</span></a></li><li class="d0"><a href="../ch7/index.html"><span class="l-en">7. &#x27;named.conf&#x27; Configuration</span></a></li><li class="d1"><a href="../ch7/queries.html"><span class="l-en">DNS BIND9 Query Statements</span></a></li><li class="d1"><a href="../ch7/xfer.html"><span class="l-en">DNS BIND Zone Transfers and Updates</span></a></li><li class="d1"><a href="../ch7/statements.html"><span class="l-en">7. List of Statements</span></a></li><li class="d1"><a href="../ch7/bind9_features.html"><span class="l-en">BIND9 - Features by Version</span></a></li><li class="d1"><a href="../ch7/acl.html"><span class="l-en">DNS BIND acl clause</span></a></li><li class="d1"><a href="../ch7/controls.html"><span class="l-en">DNS BIND controls clause</span></a></li><li class="d1"><a href="../ch7/include.html"><span class="l-en">DNS BIND &#x27;named.conf&#x27; include statement</span></a></li><li class="d1"><a href="../ch7/key.html"><span class="l-en">DNS BIND key Clause</span></a></li><li class="d1"><a href="../ch7/logging.html"><span class="l-en">DNS BIND9 logging Clause</span></a></li><li class="d1"><a href="../ch7/options.html"><span class="l-en">7. Options Clause</span></a></li><li class="d1"><a href="../ch7/server.html"><span class="l-en">DNS BIND Server Clause</span></a></li><li class="d1"><a href="../ch7/trusted_keys.html"><span class="l-en">ch7/trusted-keys.md</span></a></li><li class="d1"><a href="../ch7/view.html"><span class="l-en">DNS BIND view Clause</span></a></li><li class="d1"><a href="../ch7/zone.html"><span class="l-en">DNS BIND zone clause</span></a></li><li class="d1"><a href="../ch7/rpz.html"><span class="l-en">BIND9 - Response Policy Zone Configuration</span></a></li><li class="d0"><a href="../ch8/index.html"><span class="l-en">Chapter 8. DNS Resource Records (RRs)</span></a></li><li class="d1"><a href="../ch8/include.html"><span class="l-en">$INCLUDE Directive</span></a></li><li class="d1"><a href="../ch8/origin.html"><span class="l-en">Chapter 8 - $ORIGIN Directive</span></a></li><li class="d1"><a href="../ch8/generate.html"><span class="l-en">$GENERATE Directive</span></a></li><li class="d1"><a href="../ch8/a.html"><span class="l-en">IPv4 Address Record (A)</span></a></li><li class="d1"><a href="../ch8/aaaa.html"><span class="l-en">IPv6 Address Record (AAAA)</span></a></li><li class="d1"><a href="../ch8/cname.html"><span class="l-en">Canonical Name Record (CNAME)</span></a></li><li class="d1"><a href="../ch8/dname.html"><span class="l-en">DNAME - Redirection in the DNS</span></a></li><li class="d1"><a href="../ch8/hinfo.html"><span class="l-en">System Information Record (HINFO)</span></a></li><li class="d1"><a href="../ch8/key.html"><span class="l-en">Public Key Record (KEY)</span></a></li><li class="d1"><a href="../ch8/mx.html"><span class="l-en">Mail Exchange Record (MX)</span></a></li><li class="d1"><a href="../ch8/naptr.html"><span class="l-en">Name Authority Pointer (NAPTR) RR</span></a></li><li class="d1"><a href="../ch8/ns.html"><span class="l-en">Name Server Record (NS)</span></a></li><li class="d1"><a href="../ch8/ptr.html"><span class="l-en">Pointer Record (PTR)</span></a></li><li class="d1"><a href="../ch8/sig.html"><span class="l-en">Signature Record (SIG)</span></a></li><li class="d1"><a href="../ch8/soa.html"><span class="l-en">Start of Authority Resource Record (SOA RR)</span></a></li><li class="d1"><a href="../ch8/srv.html"><span class="l-en">Services Record (SRV)</span></a></li><li class="d1"><a href="../ch8/txt.html"><span class="l-en">Text Record (TXT)</span></a></li><li class="d0"><a href="index.html"><span class="l-en">Chapter 9. HOWTOs</span></a></li><li class="d1"><a href="rr.html"><span class="l-en">HOWTO - Configure Load Balancing</span></a></li><li class="d1"><a href="suppress.html"><span class="l-en">HOWTO support http://example.com</span></a></li><li class="d1"><a href="subdomain.html"><span class="l-en">HOWTO - Configure Sub-domains (a.k.a subzones)</span></a></li><li class="d1"><a href="delegate.html"><span class="l-en">HOWTO - Delegate a Sub-domain (a.k.a. subzone)</span></a></li><li class="d1"><a href="mail.html"><span class="l-en">HOWTO - Configure Mail Servers fail-over</span></a></li><li class="d1"><a href="serial.html"><span class="l-en">HOWTO Fix SOA RR serial numbers</span></a></li><li class="d1"><a href="spf.html"><span class="l-en">HOWTO - Define an SPF Record</span></a></li><li class="d1"><a href="dkim.html"><span class="l-en">HOWTO define DKIM/ADSP RRs</span></a></li><li class="d1"><a href="dhcp.html"><span class="l-en">DNS - DDNS with DHCPv4 and DHCPv6</span></a></li><li class="d1"><a href="dnsbl.html"><span class="l-en">DNSBL (DNS Black List)</span></a></li><li class="d1"><a href="redirect.html"><span class="l-en">Chapter 9. HOWTO redirect zones</span></a></li><li class="d1"><a href="rpz.html" aria-current="page"><span class="l-en">BIND9 - Configuring a DNS firewall with RPZ</span></a></li><li class="d0"><a href="../ch10/index.html"><span class="l-en">Chapter 10. DNS Diagnostics and Tools</span></a></li><li class="d0"><a href="../ch13/index.html"><span class="l-en">Chapter 13. Security</span></a></li><li class="d0"><a href="../ch15/index.html"><span class="l-en">Chapter 15 DNS Messages</span></a></li><li class="d0"><a href="../appendices.html"><span class="l-en">Appendices</span></a></li><li class="d0"><a href="../apa/index.html"><span class="l-en">Appendix A: Notes, Tips and Explanations</span></a></li><li class="d1"><a href="../apa/ttl.html"><span class="l-en">Time-to-Live (TTL) Values</span></a></li><li class="d1"><a href="../apa/origin.html"><span class="l-en">$ORIGIN, @ and blank Substitution</span></a></li><li class="d1"><a href="../apa/dot.html"><span class="l-en">The DOT in a Zone File</span></a></li><li class="d1"><a href="../apa/zones.html"><span class="l-en">Zones and Zone files</span></a></li><li class="d1"><a href="../apa/query.html"><span class="l-en">DNS Queries</span></a></li><li class="d1"><a href="../apa/resolver.html"><span class="l-en">Resolvers</span></a></li><li class="d1"><a href="../apa/referral.html"><span class="l-en">DNS Referrals</span></a></li><li class="d1"><a href="../apa/resource.html"><span class="l-en">Resource Records</span></a></li><li class="d1"><a href="../apa/conf.html"><span class="l-en">BIND: named.conf file</span></a></li><li class="d1"><a href="../apa/classless.html"><span class="l-en">Classless Routing Overview</span></a></li><li class="d0"><a href="../apb.html"><span class="l-en">Appendix B:</span></a></li><li class="d0"><a href="../apc/index.html"><span class="l-en">Appendix C: DNS Resources</span></a></li><li class="d0"><a href="../apd/index.html"><span class="l-en">Appendix D: DNS and Relevant RFCs</span></a></li><li class="d0"><a href="../apb/index.html"><span class="l-en">Appendix B: Domains and Registration</span></a></li><li class="d0"><a href="../ch12/index.html"><span class="l-en">Chapter 12. BIND API(s)</span></a></li><li class="d0"><a href="../info/index.html"><span class="l-en">DNS Articles and Information</span></a></li></ol>
+</nav>
+<main id="main" class="main">
+  <article class="doc">
+    <h1 class="title"><span class="l-en">BIND9 - Configuring a DNS firewall with RPZ</span></h1>
+    <div class="unit reveal"><div class="src"><div class="l-en"><p><a href="../ch7/rpz.html">Response Policy Zone (RPZ)</a> is a BIND9.10+ feature (the basic capability was released with BIND9.8) that allows a recursive server (resolver) to perform a user defined action based on the definition of one or more zone files. The RPZ feature is invoked by referencing these RPZ zone files within a  <a href="../ch7/rpz.html#response-policy">response-policy statement</a> in the <a href="../ch7/options.html">options clause</a>.</p><ol>
+<li><a href="#spec">RPZ Zone Blocker Functions</a></li>
+<li><a href="#config">RPZ Zone Blocker named.conf</a></li>
+<li><a href="#zone-file">RPZ Zone File</a></li>
+<li><a href="#bypass">Exclude Users from RPZ Actions</a></li>
+</ol></div></div></div>
+<h2 id="rpz-zone-blocker-functions" class="reveal"><span class="l-en">RPZ Zone Blocker Functions</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>This howto illustrates the use of RPZ to implement a simple zone blocker (also frequently refered to as a DNS firewall) in a recursive server (Resolver) providing the following functionality:</p><ol>
+<li>The resolver operator defines the domain names that they wish to block users from accessing in an RPZ zone file. The reasons for wanting to do this may be anything from eliminating access to non-essential sites in a work environment, blocking sites of a distateful nature where young people may be involved, preventing access to sites known to infect PCs with viruses or any other reason. Using the domain name method involves only <a href="../ch7/rpz.html#policy-triggers">one of five possible RPZ ways</a> this could be done.</li>
+<li>When a user attempts to access a domain name that is blocked by the RPZ feature the request may be diverted to a web site (perhaps explaining what happened), or the request may simply be dropped (leading to a timeout that will manifest itself either as Network error page or the dreaded 'Page cannot be displayed' in the user's browser). Both types are illustrated in this configuration. These are only <a href="../ch7rpz.html#policy-actions">two of 6 possible RPZ actions</a>.</li>
+<li>The RPZ configuration is flat - it does not differentiate in any way between users. All users who access the public Internet via any resolver running this RPZ file will be blocked from those sites defined in the RPZ file. RPZ does make it possible to allow defined uers to bypass the blocking feature and a small sample is included to illustrate how this would be done.</li>
+</ol><p>This domain name blocker (aka DNS firewall) uses a trivial subset of the full power of the RPZ feature to keep configuration simple and to minimize the danger of inadvertant collateral damage - very easy to do with RPZ. The full capability (defining every RPZ Policy Trigger and every Policy Action) with copious examples is <a href="../ch7/rpz.html">described in nauseating detail on this page</a>. Readers who wish to control access to the, sadly, increasing number of sites whose entire motivation seems to be related to infecting unsuspecting viewers are well advised to take the time to fully understand RPZ since it offers a rich and subtle feature set which can yield results with substantial scope by intercepting further up the query chain.</p></div></div></div>
+<h2 id="rpz-named-conf" class="reveal"><span class="l-en">RPZ named.conf</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The RPZ feature is invoked by referencing one or more RPZ zones within a <a href="../ch7/rpz.html#response-policy">response-policy statement</a> in the global <a href="../ch7/options.html">options clause</a> (or within a <a href="view.html">view clause</a>). Each RPZ zone must also be defined using a normal <a href="../ch7/zone.clause">zone clause</a>. Throughout the user's zone is assumed to the classic, but boring, <strong>example.com</strong>.</p><p>RPZ is only possible in a recursive server (Resolver) the named.conf fragment required to invoke RPZ is shown below. Many other permutations exist, this is one of the simplest:</p><pre><code>// example.com named.conf fragments relevant to RPZ
+// stream the log to separate rpz info
+logging{
+  channel normal-log{
+    // alternatively use default_syslog above to log 
+    // everything apart from RPZ info to syslog and omit
+    // the file statement below
+    file &quot;/var/named/named.log&quot; versions 3 size 1m;
+    severity info;
+  };
+  channel named-rpz {
+     // change path as appropriate
+     file &quot;/var/named/rpz.log&quot; versions 3 size 250k;
+     severity info;
+  };
+  category rpz{
+    named-rpz;
+  };
+  // everything else
+  category default{
+    normal-log;
+  };
+};
+options {
+  ...
+  // this must be a recursive server
+  recursion on; // the default but good practice
+  // CLOSE the server - change IPs as appropriate
+  // or use allow-recursion (localnets; localhost;};
+  allow-recursion (192.168.2/24;};
+  // invoke RPZ
+  response-policy {zone &quot;perfume.example.com&quot;;};
+  ...
+  allow-transfer {none;};
+  allow-update {none};
+};
+// RPZ zone definition
+zone &quot;perfume.example.com&quot;{
+  type master;
+  file &quot;master/perfume.example.com&quot;;
+};
+// standard recursive zone files
+// hints, localhost forward and reverse maps
+// reverse map for 192.168.2/24 
+</code></pre><p><strong>Notes:</strong></p><ol>
+<li><strong>Doman name:</strong> The RPZ zone name can break all the normal rules due to its limited visibility, however, the sample has chosen to use a fairly innocuous name <a href="../ch7/rpz.html#rpz-domain-names">for the reasons discussed on this page</a>. It could equally, and correctly, have been called "roguesgallery". If you elect to use a name within your domain space then ensure that the name does not appear in your normal (example.com in this case) zone file to avoid any, internal or external, attempts to access it.</li>
+<li><strong>response-policy:</strong> The statement shown invokes a fully functional RPZ zone whose actions are determined by the contents of the RPZ zone file. During the testing phase the following statement will perform all the RPZ actions, log them to the RPZ channel, then return the real result to the user:</li>
+</ol><p><code>response-policy {zone "perfume.example.com" policy disabled;};</code></p></div></div></div>
+<h2 id="rpz-zone-file" class="reveal"><span class="l-en">RPZ Zone File</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The following commented zone file shows diversion of the various blocked domain names (using the <a href="../ch7/rpz.html#policy-triggers">QNAME policy trigger</a> - many other triggers can be used) to one or more alternative sites (assumed to be webpages but they could be anything) or simply dropping any response thus causing a user timeout after 5 seconds or longer). <a href="../ch7/rpz.html#policy-actions">Many other outcomes (Policy Actions) are possible</a>.</p><pre><code>; zone file perfume.example.com
+$TTL 2h ; default TTL
+$ORIGIN perfume.example.com.
+; email address is never used
+@        SOA nonexistent.nodomain.none. dummy.nodomain.none. 1 12h 15m 3w 2h
+; name server is never accessed but out-of-zone
+         NS  nonexistant.nodomain.none.
+
+; divert single domain name www.example.net to 
+; special web page at explain.example.com
+; explain.example.com must have A/AAAA RR
+; in the example.com zone file
+www.example.net CNAME explain.example.com.
+
+; divert whole example.net domain name to 
+; special web page at explain.example.com
+; explain.example.com must have A/AAAA RR
+; in the example.com zone file
+example.net CNAME explain.example.com.
+*.example.net CNAME explain.example.com.
+
+; divert just subdomains of example.net domain name to 
+; special web page at explain.example.com
+; allows MX record to be read and web sites of form http://example.net
+; but blocks, for instance, www.example.net or ftp.example.com
+; explain.example.com must have A/AAAA RR
+; in the example.com zone file
+*.example.net CNAME explain.example.com.
+
+; divert different domains to different locations
+; special web pages at explain and noway.example.com
+; both noway and explain.example.com must have A/AAAA RRs
+; in the example.com zone file
+example.net CNAME explain.example.com.
+*.example.net CNAME explain.example.com.
+example.org CNAME noway.example.com.
+*.example.org CNAME noway.example.com.
+
+; no response (timeout) a single domain name 
+; www.example.net
+www.example.net CNAME rpz-drop.
+
+; no response (timeout) to whole example.net domain name
+example.net CNAME rpz-drop.
+*.example.net CNAME rpz-drop.
+
+; no response (timeout) to subdomains of example.net domain name
+; allows MX record to be read and web sites of form http://example.net
+; but drops, for instance, www.example.net or ftp.example.com
+*.example.net CNAME rpz-drop.
+</code></pre><p><strong>Notes:</strong></p><ol>
+<li>All left-hand (owner-name) names must NOT end with a dot.</li>
+<li>Add as many names as required. Order is not important since they are sorted into canonical order when the zone is loaded.</li>
+<li>RPZ zones may well be very large &gt; 1 million RRs. To speed up zone loading BIND9.10 includes a new <strong>map</strong> option with <strong>named-compilezone</strong> and the <a href="../ch7/zone.html#masterfile-format">masterfile-format statement</a>.</li>
+</ol></div></div></div>
+<h2 id="excluding-users-from-rpz-actions" class="reveal"><span class="l-en">Excluding Users from RPZ Actions</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The following shows a method by which certain users (assuming known and fixed IP addresses) may be excluded from all RPZ actions:</p><pre><code>// named.conf
+options {
+  ...
+  // define a second zone file - order is important in
+  // response-policy statement
+  response-policy {zone &quot;exclude.example.com&quot;; zone &quot;perfume.example.com&quot;;};
+  ...
+};
+// add new RPZ zone clause
+zone &quot;exclude.example.com&quot;{
+  type master;
+  file &quot;master/exclude.example.com&quot;;
+  ...
+};
+// zone file for perfume.example.com
+// zone files for hints, localhost (forward and reverse map)
+// reverse map for local IPs
+
+; zone file exclude.example.com
+$TTL 2h ; default TTL
+$ORIGIN exclude.example.com.
+@        SOA nonexistent.nodomain.none. dummy.nodomain.none. 1 12h 15m 3w 2h
+; name server is never accessed but out-of-zone
+         NS  nonexistant.nodomain.none.
+
+; this exludes a single 
+; IP address 192.168.2.5
+; address can be written as 192.168.2.5/32
+32.5.2.168.192.rpz-client-ip CNAME rpz-passthru.
+
+; this defines a block of 8 IPs 
+; containing 192.168.2.7
+; address can be written as 
+; 192.167.2.5/29
+29.5.2.168.192.rpz-client-ip CNAME rpz-passthru.
+</code></pre><p><strong>Notes:</strong></p><ol>
+<li>If you need an <a href="../../../tech/protocols/ip_classes.html#calculator">IPv4 calculator</a>.</li>
+<li>All left-hand (owner-name) names must NOT end with a dot.</li>
+<li>RPZ searches trigger conditions from the zones in the order in which they are defined in the <strong>response-policy</strong> statement.</li>
+</ol><hr></div></div></div>
+  </article>
+  <nav class="pn"><a class="prev" href="redirect.html"><small>上一篇 Previous</small><span class="l-en">Chapter 9. HOWTO redirect zones</span><span class="l-zh">Chapter 9. HOWTO redirect zones</span></a><a class="next" href="../ch10/index.html"><small>下一篇 Next</small><span class="l-en">Chapter 10. DNS Diagnostics and Tools</span><span class="l-zh">Chapter 10. DNS Diagnostics and Tools</span></a></nav>
+  <footer class="foot">
+    <p>原著 © ZyTrax, Inc.《DNS for Rocket Scientists》，以 <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 授权；本站据 Internet Archive 2026-04-10 快照恢复，中文翻译与批注为衍生作品，同样以 CC BY-NC 4.0 发布，仅供非商业学习。</p>
+  </footer>
+</main>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" hidden><div class="sheet-grip"></div><div class="sheet-in" id="sheetIn"></div></div>
+<script src="../app.js" defer></script>
+</body>
+</html>

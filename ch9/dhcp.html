@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="bi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DNS - DDNS with DHCPv4 and DHCPv6 — DNS for Rocket Scientists</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script>
+(function(){try{var d=document.documentElement,l=localStorage.getItem('dnsbook-lang'),t=localStorage.getItem('dnsbook-theme');
+if(l)d.dataset.lang=l;if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;
+if(localStorage.getItem('dnsbook-side')==='closed')d.dataset.side='closed';}catch(e){}})();
+</script>
+</head>
+<body data-page="en-only">
+<a class="skip" href="#main">跳到正文</a>
+<header class="bar">
+  <button class="bracket" id="tocBtn" aria-controls="side" aria-expanded="false"><span>[</span> 目录 <span>]</span></button>
+  <a class="brand" href="../index.html">DNS for Rocket Scientists</a>
+  <div class="ctl">
+    <div class="seg" id="langSeg" role="radiogroup" aria-label="语言">
+      <i class="pill" aria-hidden="true"></i>
+      <button role="radio" data-v="bi">对照</button><button role="radio" data-v="zh">中</button><button role="radio" data-v="en">EN</button>
+    </div>
+    <button class="theme" id="themeBtn" aria-label="切换深浅色"><span data-v="light">Light</span> | <span data-v="dark">Dark</span></button>
+  </div>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<nav class="side" id="side" aria-label="目录">
+  <ol class="toc"><li class="d0"><a href="../index.html"><span class="l-en">DNS for Rocket Scientists</span></a></li><li class="d0"><a href="../todo.html"><span class="l-en">DNS for Rocket Scientists - To Do</span></a></li><li class="d0"><a href="../changelog.html"><span class="l-en">DNS for Rocket Scientists - Change Log</span></a></li><li class="d0"><a href="../ch1/index.html"><span class="l-en">Chapter 1 BoilerPlate &amp; Terminology</span></a></li><li class="d0"><a href="../ch2/index.html"><span class="l-en">2. DNS Concepts</span></a></li><li class="d0"><a href="../ch3/index.html"><span class="l-en">3. DNS Reverse Mapping</span></a></li><li class="d0"><a href="../ch4/index.html"><span class="l-en">4. DNS Configuration Types</span></a></li><li class="d0"><a href="../ch5/index.html"><span class="l-en">Chapter 5. BIND (Berkeley Internet Name Domain)</span></a></li><li class="d1"><a href="../ch5/win2k.html"><span class="l-en">Chapter 5. Bind on Windows</span></a></li><li class="d0"><a href="../ch6/index.html"><span class="l-en">6. DNS Sample BIND Configurations</span></a></li><li class="d0"><a href="../ch7/index.html"><span class="l-en">7. &#x27;named.conf&#x27; Configuration</span></a></li><li class="d1"><a href="../ch7/queries.html"><span class="l-en">DNS BIND9 Query Statements</span></a></li><li class="d1"><a href="../ch7/xfer.html"><span class="l-en">DNS BIND Zone Transfers and Updates</span></a></li><li class="d1"><a href="../ch7/statements.html"><span class="l-en">7. List of Statements</span></a></li><li class="d1"><a href="../ch7/bind9_features.html"><span class="l-en">BIND9 - Features by Version</span></a></li><li class="d1"><a href="../ch7/acl.html"><span class="l-en">DNS BIND acl clause</span></a></li><li class="d1"><a href="../ch7/controls.html"><span class="l-en">DNS BIND controls clause</span></a></li><li class="d1"><a href="../ch7/include.html"><span class="l-en">DNS BIND &#x27;named.conf&#x27; include statement</span></a></li><li class="d1"><a href="../ch7/key.html"><span class="l-en">DNS BIND key Clause</span></a></li><li class="d1"><a href="../ch7/logging.html"><span class="l-en">DNS BIND9 logging Clause</span></a></li><li class="d1"><a href="../ch7/options.html"><span class="l-en">7. Options Clause</span></a></li><li class="d1"><a href="../ch7/server.html"><span class="l-en">DNS BIND Server Clause</span></a></li><li class="d1"><a href="../ch7/trusted_keys.html"><span class="l-en">ch7/trusted-keys.md</span></a></li><li class="d1"><a href="../ch7/view.html"><span class="l-en">DNS BIND view Clause</span></a></li><li class="d1"><a href="../ch7/zone.html"><span class="l-en">DNS BIND zone clause</span></a></li><li class="d1"><a href="../ch7/rpz.html"><span class="l-en">BIND9 - Response Policy Zone Configuration</span></a></li><li class="d0"><a href="../ch8/index.html"><span class="l-en">Chapter 8. DNS Resource Records (RRs)</span></a></li><li class="d1"><a href="../ch8/include.html"><span class="l-en">$INCLUDE Directive</span></a></li><li class="d1"><a href="../ch8/origin.html"><span class="l-en">Chapter 8 - $ORIGIN Directive</span></a></li><li class="d1"><a href="../ch8/generate.html"><span class="l-en">$GENERATE Directive</span></a></li><li class="d1"><a href="../ch8/a.html"><span class="l-en">IPv4 Address Record (A)</span></a></li><li class="d1"><a href="../ch8/aaaa.html"><span class="l-en">IPv6 Address Record (AAAA)</span></a></li><li class="d1"><a href="../ch8/cname.html"><span class="l-en">Canonical Name Record (CNAME)</span></a></li><li class="d1"><a href="../ch8/dname.html"><span class="l-en">DNAME - Redirection in the DNS</span></a></li><li class="d1"><a href="../ch8/hinfo.html"><span class="l-en">System Information Record (HINFO)</span></a></li><li class="d1"><a href="../ch8/key.html"><span class="l-en">Public Key Record (KEY)</span></a></li><li class="d1"><a href="../ch8/mx.html"><span class="l-en">Mail Exchange Record (MX)</span></a></li><li class="d1"><a href="../ch8/naptr.html"><span class="l-en">Name Authority Pointer (NAPTR) RR</span></a></li><li class="d1"><a href="../ch8/ns.html"><span class="l-en">Name Server Record (NS)</span></a></li><li class="d1"><a href="../ch8/ptr.html"><span class="l-en">Pointer Record (PTR)</span></a></li><li class="d1"><a href="../ch8/sig.html"><span class="l-en">Signature Record (SIG)</span></a></li><li class="d1"><a href="../ch8/soa.html"><span class="l-en">Start of Authority Resource Record (SOA RR)</span></a></li><li class="d1"><a href="../ch8/srv.html"><span class="l-en">Services Record (SRV)</span></a></li><li class="d1"><a href="../ch8/txt.html"><span class="l-en">Text Record (TXT)</span></a></li><li class="d0"><a href="index.html"><span class="l-en">Chapter 9. HOWTOs</span></a></li><li class="d1"><a href="rr.html"><span class="l-en">HOWTO - Configure Load Balancing</span></a></li><li class="d1"><a href="suppress.html"><span class="l-en">HOWTO support http://example.com</span></a></li><li class="d1"><a href="subdomain.html"><span class="l-en">HOWTO - Configure Sub-domains (a.k.a subzones)</span></a></li><li class="d1"><a href="delegate.html"><span class="l-en">HOWTO - Delegate a Sub-domain (a.k.a. subzone)</span></a></li><li class="d1"><a href="mail.html"><span class="l-en">HOWTO - Configure Mail Servers fail-over</span></a></li><li class="d1"><a href="serial.html"><span class="l-en">HOWTO Fix SOA RR serial numbers</span></a></li><li class="d1"><a href="spf.html"><span class="l-en">HOWTO - Define an SPF Record</span></a></li><li class="d1"><a href="dkim.html"><span class="l-en">HOWTO define DKIM/ADSP RRs</span></a></li><li class="d1"><a href="dhcp.html" aria-current="page"><span class="l-en">DNS - DDNS with DHCPv4 and DHCPv6</span></a></li><li class="d1"><a href="dnsbl.html"><span class="l-en">DNSBL (DNS Black List)</span></a></li><li class="d1"><a href="redirect.html"><span class="l-en">Chapter 9. HOWTO redirect zones</span></a></li><li class="d1"><a href="rpz.html"><span class="l-en">BIND9 - Configuring a DNS firewall with RPZ</span></a></li><li class="d0"><a href="../ch10/index.html"><span class="l-en">Chapter 10. DNS Diagnostics and Tools</span></a></li><li class="d0"><a href="../ch13/index.html"><span class="l-en">Chapter 13. Security</span></a></li><li class="d0"><a href="../ch15/index.html"><span class="l-en">Chapter 15 DNS Messages</span></a></li><li class="d0"><a href="../appendices.html"><span class="l-en">Appendices</span></a></li><li class="d0"><a href="../apa/index.html"><span class="l-en">Appendix A: Notes, Tips and Explanations</span></a></li><li class="d1"><a href="../apa/ttl.html"><span class="l-en">Time-to-Live (TTL) Values</span></a></li><li class="d1"><a href="../apa/origin.html"><span class="l-en">$ORIGIN, @ and blank Substitution</span></a></li><li class="d1"><a href="../apa/dot.html"><span class="l-en">The DOT in a Zone File</span></a></li><li class="d1"><a href="../apa/zones.html"><span class="l-en">Zones and Zone files</span></a></li><li class="d1"><a href="../apa/query.html"><span class="l-en">DNS Queries</span></a></li><li class="d1"><a href="../apa/resolver.html"><span class="l-en">Resolvers</span></a></li><li class="d1"><a href="../apa/referral.html"><span class="l-en">DNS Referrals</span></a></li><li class="d1"><a href="../apa/resource.html"><span class="l-en">Resource Records</span></a></li><li class="d1"><a href="../apa/conf.html"><span class="l-en">BIND: named.conf file</span></a></li><li class="d1"><a href="../apa/classless.html"><span class="l-en">Classless Routing Overview</span></a></li><li class="d0"><a href="../apb.html"><span class="l-en">Appendix B:</span></a></li><li class="d0"><a href="../apc/index.html"><span class="l-en">Appendix C: DNS Resources</span></a></li><li class="d0"><a href="../apd/index.html"><span class="l-en">Appendix D: DNS and Relevant RFCs</span></a></li><li class="d0"><a href="../apb/index.html"><span class="l-en">Appendix B: Domains and Registration</span></a></li><li class="d0"><a href="../ch12/index.html"><span class="l-en">Chapter 12. BIND API(s)</span></a></li><li class="d0"><a href="../info/index.html"><span class="l-en">DNS Articles and Information</span></a></li></ol>
+</nav>
+<main id="main" class="main">
+  <article class="doc">
+    <h1 class="title"><span class="l-en">DNS - DDNS with DHCPv4 and DHCPv6</span></h1>
+    <div class="unit reveal"><div class="src"><div class="l-en"><p>This page describes using and configuring DHCP for IPv4 (DHCPv4) and IPv6 (DHCPv6) to enable automatic updating of both the forward and reverse mapping zone file. While this is extremely useful for IPv4 it is practically essential for IPv6.</p><p><strong>Note:</strong> The configurations assume use of ISC's DHCP verion 4.x+ unless otherwise noted.</p><ol>
+<li><a href="#dhcp-overview">DHCP Overview</a></li>
+<li><a href="#dhcp-config">ISC DHCP Configuration File Layout</a></li>
+<li><a href="#ex-ipv4">IPv4 - IP based security</a></li>
+<li><a href="#ex-ipv4-tsig">IPv4 - TSIG based security</a></li>
+<li><a href="#ex-ipv6">IPv6 - IP based security</a></li>
+<li><a href="#ex-ipv6-tsig">IPv6 - TSIG based security</a></li>
+<li><a href="#ipv4-and-ipv6">DHCP with Mixed IPv4/IPv6</a></li>
+</ol></div></div></div>
+<h2 id="dhcp-overview" class="reveal"><span class="l-en">DHCP Overview</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>DHCP was primarily designed to enable automatic and centralized provisioning of IP addresses and other configuration elements, such as, default router address, DNS server(s). These additional elements are known as <strong>options</strong> in the DHCP jargon. In general, when a PC/server, configured to use DHCP (a DHCP Client), is booted it attempts to make contact with a DHCP server by sending a UDP DHCPDISCOVER message (to port 67) using the <a href="../../../tech/protocols/ip_classes.html">local network broadcast address</a> (though RFC 2131 explicitly uses the value 255.255.255.255). Since at this point the PC/Server does not have an IP address is uses the special value 0.0.0.0. The DHCP server responds (after a number of checks) using the local network broadcast address using UDP on port 68 with an IP address and a variable <strong>lease</strong> time (together with any configured <strong>options</strong>). The <strong>lease</strong> time in effect says how long the PC/Server may retain the IP address before it must request another one or renew its lease.</p><p>Because the IP addresses are being allocated dynamically by the DHCP server, this poses a problem for any DNS configuration which needs to keep track of both the forward map (name to IP address) and possibly the <a href="../ch3/index.html">reverse map</a> (IP address to name). One way to solve this problem is to use Dynamic DNS (DDNS) to update the forward (and possibly reverse) map files. There are a number of ways this can be done as shown in figure 1 below:</p><p><img alt="DHCP DNS Update Process" src="dhcp_1.png"></p><p>Figure 1 - DHCP DNS Update Flow</p><p><strong>Transactions 1 and 2:</strong> show the DHCP Client/Server dialog. There are a further two messages exchanged (not shown simply to keep the diagram uncluttered), DHCPREQUEST in which the client confirms it got the request by echoing the DHCPOFFER and a final DHCPACK in which the server authorizes use of the IP.</p><p><strong>Transactions 3 and 4:</strong> show the DHCP server updating the forward map and reverse map DNS. These tranasctions are illustrated in the examples that follow. The DDNS transactions may be secured using either IP based security or TSIG (<a href="../../../tech/survival/encryption.html">a symmetric-like MAC)</a> based security. The DDNS standards allow a further method based on an <a href="../../../tech/survival/encryption.html">asymmetric cipher</a> called SIG(0). ISC DHCP does not (as of v4.x) support SIG(0) and it is not discussed further.</p><p><strong>Transactions 5 and 6:</strong> show an alternative method of providing the same DNS update service directly from the DNS client. This normally occurs in cases where DHCP is not used such as <a href="../../../tech/protocols/ipv6.html#slaac">IPv6 using SLAAC</a> though a number of DHCP clients elect to do this even when using DHCP (includes most Windows clients). The DHCP client can signal its intention to perform a DDNS update (to either or both the forward and reverse files) to the DHCP server by using the FQDN option in the DHCPDISCOVER/DHCPREQUEST message (<a href="../apd/rfc4702.txt">RFC 4702</a>). These transaction types are not discussed further other than where they are relevant to DHCP configuration statements.</p></div></div></div>
+<h2 id="isc-dhcp-v4-config-file-layout" class="reveal"><span class="l-en">ISC DHCP V4.+ Config File Layout</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>DHCP provides a lot of flexibility using a bucket load of statements and many clauses to control its behavior. These statements are defined in the dhcpd.conf configuration file. It is beyond the scope of this page to describe DHCP in any but superficial detail - appropriate documentation should be consulted - but the typical file layout is, by convention, shown below. However, it should be noted that the order of clauses is not important and should reflect that which makes most sense for the user.</p><p><strong>Note:</strong>Consistent with our DNS approach we use the terms <strong>statements (atomic items)</strong> and <strong>clauses (groups of items)</strong> when discussing DHCP configuration.</p><pre><code># global statements are applicable to all subnets
+global statements
+...
+# zone clauses are optional and required
+# only to define params for DDNS
+# may be one or more zone clauses
+zone example.com {
+  ...
+  zone statements
+}
+# key clauses are optional
+# required only for DDNS TSIG
+# may be one or more key clauses
+key key-name {
+  ...
+  key statements
+}
+# must be at least one subnet clause
+# in a dhcpd.conf file
+subnets d.d.d.d netmask d.d.d.d {
+  ...
+  subnet statements
+}
+# other clauses may exist, for example, group
+# which have no relevance for DDNS configuration
+# and are not shown
+</code></pre><p>All the following configurations use the private IPv4 Address (RFC 1918) 192.168.2.254/24 range and example.com, example.net, example.org conventions for boring, but safe, reasons. IPv6 Addresses use the non-routable documentation address 2001:db8::. Both forward and reverse maps are assumed to be running on the same server (ns1.example.com - IP 192.168.2.15) for the sake of simplicity - there is no requirement that this be the case. The DHCP server is assumed to have the IP address 192.168.2.33.</p></div></div></div>
+<h2 id="example-1-ipv4-ip-only" class="reveal"><span class="l-en">Example 1 - IPv4 - IP Only</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>This example assumes that DDNS will only use IP security. This is generally a trivial, but potentially - depending on the environment - insecure, form of configuration. We all know that IP addresses can be spoofed, however, depending on the likelihood of external penetration (or the risk of local rogue machines) it may be a perfectly reasonable solution for, say, home networks or even those sitting behind a NAT gateway or Firewall. Security is always a judicious blend of paranoia versus real threat. Frankly, if you do have a rogue machine on your local private network perhaps the last thing you should be worried about is DDNS corruption.</p><p>The dhcpd.conf file is shown - relevant DDNS statements and clauses are shown in <strong>bold</strong>:</p><pre><code># global statements are applicable to all subnets
+authoritative; # assume this is the only DHCP server on network
+# global statements
+...
+# DDNS statements
+ddns-updates on;           # default but good practice
+ddns-update-style interim; # only supported active option
+allow client-updates;      # default but good practice
+do-forward-updates;        # default but good practice
+...
+# zone clauses are optional and required
+# only to define params for DDNS
+# may be one or more zone clauses
+zone example.com {
+  ...
+  primary ns1.example.com;
+  # uses name format could use IP address format
+}
+zone 2.168.192.in-addr.arpa {
+  ...
+  primary 192.168.2.15;
+  # the above can use a dns name, instead of an IP
+  # which is probably more flexible
+  # primary ns1.example.com.
+}
+
+# must be at least one subnet clause
+# in a dhcpd.conf file
+subnet 192.168.2.254 netmask 255.255.255.0 {
+  # useable IP addresses in this subnet
+  range 192.168.2.0 192.168.2.32;
+  range 192.168.2.34 192.168.2.128;
+  ....
+  subnet statements
+  ....
+  # DDNS statements
+  ddns-domainname &quot;example.com.&quot;;
+  # use this domain name to update A RR (forward map)
+  ddns-rev-domainname &quot;in-addr.arpa.&quot;;
+  # use this domain name to update PTR RR (reverse map)
+}
+# other clauses may exist, for example, group or host
+# which are not relevant for DDNS configuration
+# and are not shown
+</code></pre><p><strong>Notes:</strong></p><ol>
+<li>The configuration is defensive in that significant default values are explicitly defined. While seeming excessive, this policy prevents problems due to changes in default values in new releases, but has the overriding merit of not needing to consult any documentation about default values when debugging under stress. The values are defined in the dhcpd.conf file - who knows or even cares about default values.</li>
+<li>DHCP is normally used to download host configuration information such as DNS servers, default gateways etc. These are defined in DHCP using <strong>option</strong> statements. None are shown in the configuration simply to avoid clutter. DHCP also provides multiple additional statements to control its behavior, only those relevant to DDNS are shown. Appropriate DHCP documentation should be consulted for other statement and clause types.</li>
+<li>DHCP documentation is very ill-disciplined over the use of, and insistence upon, an FQDN (with a terminating dot) in certain statements. In all cases the sun does not fall out of the sky if the dot is missing since the software, sensibly, checks for and inserts the dot when it requires an FQDN.</li>
+<li>DHCP does not require that clauses are terminated by }; as in BIND but it does support this format and happily skips silently over the ;.</li>
+</ol><p>The skeleton named.conf file to enable DDNS from the DHCP server using IP security is shown below. It is assumed that both the forward and reverse zone are supported by the same name server for simplicity.</p><pre><code>options {
+  // global options
+  ....
+  allow-update {none;}; // disable globally - default
+  ....
+};
+// other clauses as required
+
+// zone clauses
+zone &quot;example.com&quot; {
+  type master;
+  ....
+  allow-update {192.168.2.33;}; # ip of dhcp server
+};
+// reverse zone
+zone &quot;2.168.192.in-addr.arpa&quot; {
+    type master;
+  ....
+  allow-update {192.168.2.33;}; # ip of dhcp server
+};
+</code></pre><p><strong>Notes:</strong></p><ol>
+<li>The <a href="../ch7/xfer.html#allow-update">allow-update {none;};</a> in the global options clause is the default but it is good defensive practise to explicitly disable it. Each zone that does allow DDNS update must then be specifically enabled.</li>
+<li>The <a href="../ch7/xfer.html#allow-update">allow-update {192.168.2.33;};</a> in the zone clauses allows only the defined IP address to update any RR in the zone. If DHCP clients on individual hosts can update DNS their individual IP addresses (or range) must be explicitly defined in the <a href="../ch7/address_match_list.html">allow-update address_match_list structure</a>. Alternatively, multiple <strong>allow-update</strong> statements can appear in any zone clause.</li>
+<li>DDNS is only allowed to the <strong>primary master name server</strong>. This name server is defined as the name server which appears in the SOA RR for the zone. Thus, the name server <strong>ns1.example.com</strong> (defined as the <strong>primary</strong> in the zone clause for example.com in the dhcpd.conf above) must appear in the SOA RR for the zone example.com as shown:</li>
+</ol><p><code>; zone file snippet for example.com
+   $ORIGIN example.com.
+   @        SOA ns1.example.com. hostmaster.example.com. (
+               ... // other SOA parameters
+               )
+   ....
+   ; other zone RRs
+   ....</code></p></div></div></div>
+<h2 id="example-2-ipv4-tsig" class="reveal"><span class="l-en">Example 2 - IPv4 - TSIG</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>This example assumes that DDNS will use cryptographic security when doing DDNS updates. While DDNS is specified to support both TSIG (symmetric-like hash) and SIG() (asymmetric) ciphers (and indeed BIND does support both) DHCP, however, (as of v4.x) only supports TSIG and only with one rather weak option.</p><p>To configure TSIG requires that both the DNS server and the DHCP server have copies of a shared secret key. This key must be handled with extreme caution, since if it is exposed or can be read either on the DNS server or the DHCP server (or any other location where it is stored for "safe-keeping") it is compromised and must be discarded and a new key generated. Clearly the last thing any attacker will do is to boast that they have discovered the key, rather they will elect to happily and silently cause as much damage as possible. The following configurations attempt to minimise the possibility of key compromise.</p><p>TSIG keys are generated using the BIND9 utility <strong>dnssec-keygen</strong> using a command like that shown in an appropriate directory:</p><pre><code>dnssec-keygen -a hmac-md5 -b 128 -n host -C ddns-a-rrs
+
+# when complete dnssec-keygen will ouput a message such as 
+Kddns-a-rrs.+157+xxxxx
+
+# a listing of the directory will reveal two files
+Kddns-a-rrs.+157+xxxxx.key
+Kddns-a-rrs.+157+xxxxx.private
+</code></pre><p>The <strong>-a hmac-md5</strong> argument defines the type of TSIG shared secret we are using. DHCP only supports hmac-md5 (dnssec-keygen supports many other types). The <strong>-b 128</strong> argument indicates the number of bits to be used in the HMAC (range 1 - 512), <strong>-n host</strong> is mandatory when generating TSIG keys the <strong>-C ddns-a-rrs</strong> argument should be used with modern versions of BIND (it omits timing and state meta data). If your version of dnssec-keygen chokes on -C it can be omitted (and your version of BIND should be immediately updated). The name <strong>ddns-a-rrs</strong> is arbitrary and defines the key-name as it will be referenced in both BIND and DHCP. The name chosen is supposed to suggest that the key will be used by DDNS to update only A RR types - you may disagree. Feel free to let your imagination run wild with key names.</p><p>The output message <strong>Kddns-a-rrs.+157+xxxxx</strong> is a constant K immediately followed by the key-name, +157 defines the key type (in this case HMAC-MD5) and xxxxx is a 5 digit number that uniquely idetifies this key and will change every time you generate a new key. Inspection of the file Kddns-a-rrs.+157+xxxxx.key will show something like:</p><pre><code>ddns-a-rrs. IN KEY 512 3 157 toXHab4lEVauzUYRbiogxg==
+</code></pre><p>This is an artifact of the keygen process and is not used in our configuration. Its presence is a security risk - <strong>delete this file</strong>. Inspection of the file Kddns-a-rrs.+157+xxxxx.private will shown something like:</p><pre><code>Private-key-format: v1.2
+Algorithm: 157 (HMAC_MD5)
+Key: toXHab4lEVauzUYRbiogxg==
+Bits: AAA=
+</code></pre><p>Edit this file to look like the following (a  <a href="../ch7/key.html">key clause</a>) and save it to the same file name:</p><pre><code>key &quot;ddns-a-rrs&quot; {
+algorithm hmac-md5;
+secret toXHab4lEVauzUYRbiogxg==;
+};
+</code></pre><p>Essentially, the material which appears after <strong>Key:</strong> is the base-64 secret key and must be unchanged on the secret line in the edited file structure (though terminated with a ;), some folks enclose this material in quotes ("") to make it easier to work with, though this is not a requirement. (<strong>Note:</strong> Much confusion reigns over when to use a quoted string and when it does not matter. In general, the rule says that if the item contains a space character it must be enclosed in quotes otherwise it's optional. Since the key material is encoded in base64 it can never contain a space so quotes are not essential.)</p><p><strong>Note for the Perennially Curious:</strong> In the example above the key material consists of 24 characters. This is the base64 representation of 128-bits (the -b 128 dnssec-keygen argument). Base64 uses a 6-bit character set (ASCII is a 7-bit code) that explicitly excludes the space character. RFC 4648 contains all the gruesome details.</p><p>The resulting key clause file contains the shared secret and thus presents a security risk. The file is saved to the same name to ensure that we do not have multiple copies lying around - always a poor policy. You can subsequently rename the file if required (it does have a horrible name format), the objective being to keep a single copy of this file. Assuming you generated this file on the DNS server, secure the file with read only permission for the user BIND runs as, normally <strong>named</strong> (Linux) or <strong>bind</strong> (BSD) (better yet, secure it for read only access by root if you have root access). Copy the file to the DHCP server and secure it for read-only access for the DHCP user (normally <strong>dhcp</strong>) or root. If you copy the file from a third party machine make sure to delete it or a the very least secure it with minimal read-only permissions. This file will be <strong>included</strong> as shown in both the dhcpd.conf file and the named.conf file. The use of include is a further security precaution, in the event your .conf files are read the secret is not exposed.</p><p>Depending on your local policy another key called, say, <strong>ddns-ptr-rrs</strong> can be generated and the same process followed. Alternatively, you may choose to use a single key for both in which case a more appropriate key-name may be something like <strong>anyone-anytime</strong>. Just kidding. It's a perfectly viable, if potentially weak, policy especially if the DHCP clients will update the A RRs and the DHCP server will update the PTR RRs or vice versa. As a general matter of policy a single key should be used for a single function from a single source. Not always possible or practical but always the best policy where it is.</p><p>The configurations now look like this:</p><pre><code># dhcpd.conf fragment
+# global statements are applicable to all subnets
+authoritative; # assume this is the only DHCP server on network
+# global statements
+...
+# DDNS statements
+ddns-updates on;           # default but good practice
+ddns-update-style interim; # only supported active option
+allow client-updates;      # default but good practice
+do-forward-updates;        # default but good practice
+...
+# zone clauses are optional and required
+# only to define params for DDNS
+# may be one or more zone clauses
+zone example.com {
+  ...
+  primary ns1.example.com;
+  # uses name format could use IP address format
+  key ddns-a-rrs; # binds this key to forward (A) RR updates
+}
+zone 2.168.192.in-addr.arpa {
+  ...
+  primary 192.168.2.15;
+  # the above can use a dns name, instead of an IP
+  # which is probably more flexible
+  # primary ns1.example.com.
+  key ddns-ptr-rrs; # binds this key to reverse (PTR) RR updates
+}
+include &quot;/etc/keys/Kddns-a-rrs.+157+xxxxx.private&quot;;
+include &quot;/etc/keys/Kddns-ptr-rrs.+157+xxxxx.private&quot;;
+
+# must be at least one subnet clause
+# in a dhcpd.conf file
+subnet 192.168.2.254 netmask 255.255.255.0 {
+  # useable IP addresses in this subnet
+  range 192.168.2.0 192.168.2.32;
+  range 192.168.2.34 192.168.2.128;
+  ....
+  subnet statements
+  ....
+  # DDNS statements
+  ddns-domainname &quot;example.com.&quot;;
+  # use this domain name to update A RR (forward map)
+  ddns-rev-domainname &quot;in-addr.arpa.&quot;;
+  # use this domain name to update PTR RR (reverse map)
+}
+# other clauses may exist, for example, group or host
+# which are not relevant for DDNS configuration
+# and are not shown
+</code></pre><p><strong>Notes:</strong></p><ol>
+<li>The <strong>key ddns-a-rrs</strong> and <strong>key ddns-ptr-rrs</strong> statements in the respective <strong>zone</strong> clauses bind the use of the key-name to any transaction. This means it is possible to have key-per-zone configuration granularity.</li>
+<li>DHCP does not require that clauses are terminated by }; as in BIND but it does support this format and happily skips silently over the ;. This feature allows the same key clause to be used unmodified in both BIND and DHCP.</li>
+</ol><p>The skeleton named.conf file to enable DDNS from the DHCP server using TSIG security is shown below. It is assumed both the forward and reverse zone are supported by the same name server for simplicity.</p><pre><code>options {
+  // global options
+  ....
+  allow-update {none;}; // disable globally - default
+  ....
+};
+include &quot;/etc/keys/Kddns-a-rrs.+157+xxxxx.private&quot;;
+include &quot;/etc/keys/Kddns-ptr-rrs.+157+xxxxx.private&quot;;
+// other clauses as required
+
+// zone clauses
+zone &quot;example.com&quot; {
+  type master;
+  ....
+  // update-policy and allow-update are mutually exclusive
+  allow-update {key &quot;ddns-a-rrs&quot;;}; # allowed key
+  update-policy {grant &quot;ddns-a-ptr&quot; self * A TXT DHCID;}; 
+};
+// reverse zone
+zone &quot;2.168.192.in-addr.arpa&quot; {
+    type master;
+  ....
+  // update-policy and allow-update are mutually exclusive
+  allow-update {key &quot;ddns-ptr-rrs&quot;;}; # allowed key
+  update-policy {grant &quot;ddns-ptr-rrs&quot; self * PTR TXT DHCID;}; 
+};
+</code></pre><p><strong>Notes:</strong></p><ol>
+<li>The choice of directory location for the included keys is a matter of site policy, remember only to set minimal read-only directory/file permissions. When both DHCP and BIND are loaded they initially run as root (to allocate priority port numbers among other functions) before issuing a suid() call to change to their normal (-u) account. The include statements are processed during the root user period which means that key files set read-only under root can be read.</li>
+<li><a href="../ch7/xfer.html#allow-update">allow-update</a> and <a href="../ch7/xfer.html#allow-update">update-policy</a> are mutually exclusive - select a strategy based on one or the other statements (though multiple statements of each type may appear in any zone). Both are shown in the same zone clause (a load-time error) for illustrative purposes only.</li>
+<li><a href="../ch7/xfer.html#update-policy">update-policy</a> allows a ferocious number of options and is a seriously complex statement to implement. Many variation are both relevant and applicable depending on the requirements. The policy shown in the examples is one of many possibilities. The policy says <strong>grant</strong> (allow or permit) any DDNS transaction which uses the key-name defined (ddns-a-rrs for example.com - forward map, and ddns-ptr-rrs for 2.168.192.in-addr.arpa - reverse map) to update any (<strong>*</strong>) RR with the same name (<strong>self</strong>) but only of the defined RR type (A TXT or DHCID for example.com and PTR TXT or DHCID for 2.168.192.in-addr.arpa) all other transactions will fail. Thus, a DDNS transaction with the correct key for, say, joe.example.com will be allowed to update any A, TXT or DHCID RR with the name joe.example.com. The use of TXT and DHCID allows various versions of DHCP, when used in DHCP master/slave configurations, to keep track of updates. When the update source is MS AD the options <a href="../ch7/xfer.html#update-policy">ms-self or ms-subdomain</a> are relevant. For <a href="../../../tech/survival/kerberos.html">Kerberos 5</a> update sources the options <strong>krb5-self</strong> and <strong>krb5-subdomain</strong> are relevant.</li>
+<li>DDNS is only allowed to the <strong>primary master name server</strong>. This name server is defined as the name server which appears in the SOA RR for the zone. Thus, the name server <strong>ns1.example.com</strong> (defined as the <strong>primary</strong> in the zone clause for example.com in the dhcpd.conf above) must appear in the SOA RR for the zone example.com as shown:</li>
+</ol><p><code>; zone file snippet for example.com
+   $ORIGIN example.com.
+   @        SOA ns1.example.com. hostmaster.example.com. (
+               ... // other SOA parameters
+               )
+   ....
+   ; other zone RRs
+   ....</code></p></div></div></div>
+<h2 id="example-3-ipv6-ip-only" class="reveal"><span class="l-en">Example 3 - IPv6 - IP Only</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The principle behind DHCP-DNS IPv6 is similar to that defined above for IPv4. In order to avoid repeating the background material you are advised to read the <a href="#ex-ipv4">IPv4 - IP</a> section as well as the <a href="#dhcp-overview">DHCP Overview</a> and <a href="#dhcp-config">DHCP Config Layout Notes</a>. This section will focus only on the IPv6 configuration and relevant notes. Finally, if you are running a mixed (dual stack) IPv4 and IPv6 network <a href="#ipv4-and-ipv6">please read these notes, otherwise strange things may happen</a>.</p><p>Recall, that IPv6 addresses are defined using <a href="../ch8/aaaa.html">AAAA (Quad A)</a> RRs and the method of creating <a href="../ch3/index.html#ipv6">IPv6 reverse map zone names uses a nibble format</a> (but uses a PTR RR). The example shows a fairly standard IPv6 delegation of a 2001:db8::/64 address range. The reverse map file is also assumed to lie on the /64 boundary. (<a href="../ch3/index.html#ipv6-calculator">If you need an IPv6 calculator</a>.) The dhcpd.conf file is shown for a typical IPv6 configuration:</p><pre><code># global statements are applicable to all subnets
+authoritative; # assume this is the only DHCP server on network
+# global statements
+...
+# DDNS statements
+ddns-updates on;           # default but good practice
+ddns-update-style interim; # only supported active option
+allow client-updates;      # default but good practice
+do-forward-updates;        # default but good practice
+...
+# zone clauses are optional and required
+# only to define params for DDNS
+# may be one or more zone clauses
+zone example.com {
+  ...
+  primary ns1.example.com;
+  # uses name format could use IPv6 address format
+}
+zone 0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa {
+  ...
+  primary 2001:db8::17;
+  # the above can use a dns name, instead of an IP
+  # which is probably more flexible
+  # primary ns1.example.com.
+  # and for IPv6 can be much shorter
+}
+
+# must be at least one subnet clause
+# in a dhcpd.conf file
+subnet6 2001:db8::/64 {
+  # useable IP addresses in this subnet
+  # can be range or /prefix format (used in example)
+  range6 2001:db8::/112;
+  # optional use of temporary IPv6 addresses will not update
+  # forward or reverse maps as defined by RFC 4941
+  range6 2001:db8:0:0:1::/104 temporary;
+  ....
+  subnet statements
+  ....
+  # DDNS statements
+  ddns-domainname &quot;example.com.&quot;;
+  # use this domain name to update AAAA RR (forward map)
+  ddns-rev-domainname &quot;ip6.arpa.&quot;;
+  # use this domain name to update PTR RR (reverse map)
+}
+# other clauses may exist, for example, group or host
+# which are not relevant for DDNS configuration
+# and are not shown
+</code></pre><p>The skeleton named.conf file to enable DDNS from the DHCP server using only IP security is shown below. It is assumed that both the forward and reverse zone are supported by the same name server for simplicity.</p><pre><code>// named.conf assumed at 2001:db8::17/ns1.example.com
+options {
+  // global options
+  ....
+  allow-update {none;}; // disable globally - default
+  ....
+};
+// other clauses as required
+
+// zone clauses
+zone &quot;example.com&quot; {
+  type master;
+  ....
+  allow-update {192.168.2.33;}; # ipv4 of dhcp server
+  allow-update {2001:db8::3c5;}; # ipv6 of dhcp server
+};
+
+// reverse zone
+zone &quot;0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa&quot; {
+  type master;
+  ....
+  allow-update {2001:db8::3c5;}; # ipv6 of dhcp server
+};
+</code></pre><p><strong>Notes:</strong></p><ol>
+<li>The <a href="../ch7/xfer.html#allow-update">allow-update {none;};</a> in the global options clause is the default but it is good defensive practise to explicitly disable it. Each zone that does allow DDNS update must then be specifically enabled.</li>
+<li>The <a href="../ch7/xfer.html#allow-update">allow-update {2001:db8::3c5;};</a> in the zone clauses allows only the defined IP address to update any RR in the zone. If DHCP clients on individual hosts can update DNS their individual IP addresses (or range) must be explicitly definedin the <a href="../ch7/address_match_list.html">allow-update address_match_list structure</a>. Alternatively, multiple <strong>allow-update</strong> statements can appear in any zone clause.</li>
+<li>In the <strong>example.com</strong> zone both an IPv4 and an IPv6 address are shown in <strong>allow-update</strong> statements to illustrate that such a configuration is possible. For example, in a dual stack environment separate instances of the DHCP server  <a href="#ipv4-and-ipv6">must be running for both IPv4 and IPv6</a>. Since IPv4 and IPv6 addresses may be freely mixed in a forward map zone file this configuration is highly likely. Reverse map zones for IPv6 use a different format and zone name so the presence of an IPv4 address in the <strong>allow-update</strong> for the zone 0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa would be an error - updates must always be from an IPv6 address.</li>
+<li>The reverse zone is shown as <strong>0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa</strong> based on the /64 break. This is fairly arbitrary and it could have been based on the /112 which is the useable range allocated in the <strong>subnet</strong> clause which would have created a reverse zone of <strong>0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa</strong> - <a href="../ch3/index.html#ipv6">see discusion in IPv6 reverse maps on this topic.</a></li>
+<li><a href="../../../tech/protocols/rfc4941.txt">RFC 4941</a> specifically recommends that temporary IPv6 addresses (used to provide privacy) are not forward or reverse mapped.</li>
+<li>DDNS is only allowed to the <strong>primary master name server</strong>. This name server is defined as the name server which appears in the SOA RR for the zone. Thus, the name server <strong>ns1.example.com</strong> (defined as the <strong>primary</strong> in the zone clause for example.com in the dhcpd.conf above) must appear in the SOA RR for the zone example.com as shown:</li>
+</ol><p><code>; zone file snippet for example.com
+   $ORIGIN example.com.
+   @        SOA ns1.example.com. hostmaster.example.com. (
+               ... // other SOA parameters
+               )
+   ....
+   ; other zone RRs
+   ....</code></p></div></div></div>
+<h2 id="example-4-ipv6-tsig" class="reveal"><span class="l-en">Example 4 - IPv6 - TSIG</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The principle behind DHCP-DNS IPv6 is similar to that defined above for IPv4. In order to avoid repeating the background material you are advised to read the <a href="#ex-ipv4-tsig">IPv4 - TSIG</a> section as well as the <a href="#dhcp-overview">DHCP Overview</a> and <a href="#dhcp-config">DHCP Config Layout Notes</a>. This section will focus only on the IPv6 configuration and relevant notes. Finally, if you are running a mixed IPv4 and IPv6 solution <a href="#ipv4-and-ipv6">please read these important notes, otherwise the sun may fall out of the sky</a>.</p><p>Recall, that IPv6 addresses are defined using <a href="../ch8/aaaa.html">AAAA (Quad A) RRs</a> and the method of creating <a href="../ch3/index.html#ipv6">IPv6 reverse map zone names uses an IPv6 nibble format</a>. The example shows a fairly standard IPv6 delegation of a 2001:db8::/64 address range (though /48 and /56 are also common). The reverse map file is also assumed to lie on the /64 boundary though alternative configurations are possible. (<a href="../ch3/index.html#ipv6-calculator">If you need an IPv6 calculator</a>.)</p><p>The key generation process for IPv6 TSIG (and the key handling precautions) are <a href="#tsig-key-generation">exactly the same as those for IPv4</a> and are not repeated here. (The sole exception is that we have assumed the forward mapping update key is called <strong>ddns-aaaa-rrs</strong> to reflect the fact that we are updating AAAA RRs (not A RRs as for IPv4).)</p><p>The dhcpd.conf file, assuming the procedures for TSIG generation have been followed, is shown for a typical IPv6 configuration:</p><pre><code># dhcpd.conf fragment
+# global statements are applicable to all subnets
+authoritative; # assume this is the only DHCP server on network
+# global statements
+...
+# DDNS statements
+ddns-updates on;           # default but good practice
+ddns-update-style interim; # only supported active option
+allow client-updates;      # default but good practice
+do-forward-updates;        # default but good practice
+...
+# zone clauses are optional and required
+# only to define params for DDNS
+# may be one or more zone clauses
+zone example.com {
+  ...
+  primary ns1.example.com;
+  # uses name format could use IP address format
+  key ddns-aaaa-rrs; # binds this key to forward (A) RR updates
+}
+zone 0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa {
+  ...
+  primary 2001:db8::17;
+  # the above can use a dns name, instead of an IP
+  # which is probably more flexible
+  # primary ns1.example.com.
+  # and for IPv6 can be much shorter
+  key ddns-ptr-rrs; # binds this key to reverse (PTR) RR updates
+}
+include &quot;/etc/keys/Kddns-aaaa-rrs.+157+xxxxx.private&quot;;
+include &quot;/etc/keys/Kddns-ptr-rrs.+157+xxxxx.private&quot;;
+
+# must be at least one subnet clause
+# in a dhcpd.conf file
+subnet6 2001:db8::/64 {
+  # useable IP addresses in this subnet
+  # can be range or /prefix format (used in example)
+  range6 2001:db8::/112;
+  # optional use of temporary IPv6 addresses will not update
+  # forward or reverse maps as defined by RFC 4941
+  range6 2001:db8:0:0:1::/104 temporary;
+  ....
+  subnet statements
+  ....
+  # DDNS statements
+  ddns-domainname &quot;example.com.&quot;;
+  # use this domain name to update A RR (forward map)
+  ddns-rev-domainname &quot;ip6.arpa.&quot;;
+  # use this domain name to update PTR RR (reverse map)
+}
+# other clauses may exist, for example, group or host
+# which are not relevant for DDNS configuration
+# and are not shown
+</code></pre><p><strong>Notes:</strong></p><ol>
+<li>The <strong>key ddns-aaaa-rrs</strong> and <strong>key ddns-ptr-rrs</strong> statements in the respective <strong>zone</strong> clauses bind the use of the key-name to any transaction. This means it is possible to have key-per-zone configuration granularity.</li>
+<li>DHCP does not require that clauses are terminated by }; as in BIND but it does support this format and happily skips silently over the ;. This feature allows the same key clause to be used unmodified in both BIND and DHCP.</li>
+</ol><p>The skeleton named.conf file to enable DDNS from the DHCP server using TSIG security is shown below. It is assumed both the forward and reverse zone are supported by the same name server for simplicity.</p><pre><code>// named.conf assumed at 2001:db8::17/ns1.example.com
+options {
+  // global options
+  ....
+  allow-update {none;}; // disable globally - default
+  ....
+};
+include &quot;/etc/keys/Kddns-aaaa-rrs.+157+xxxxx.private&quot;;
+include &quot;/etc/keys/Kddns-ptr-rrs.+157+xxxxx.private&quot;;
+// other clauses as required
+
+// zone clauses
+zone &quot;example.com&quot; {
+  type master;
+  ....
+  // update-policy and allow-update are mutually exclusive
+  allow-update {key &quot;ddns-aaaa-rrs&quot;;}; # allowed key
+  update-policy {grant &quot;ddns-aaaa-ptr&quot; self * AAAA TXT DHCID;}; 
+};
+// reverse zone
+zone &quot;0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa&quot; {
+  type master;
+  ....
+  // update-policy and allow-update are mutually exclusive
+  allow-update {key &quot;ddns-ptr-rrs&quot;;}; # allowed key
+  update-policy {grant &quot;ddns-ptr-rrs&quot; self * PTR TXT DHCID;}; 
+};
+</code></pre><p><strong>Notes:</strong></p><ol>
+<li>The choice of directory location for the included keys is a matter of site policy, remember only to set minimal read-only directory/file permissions. When both DHCP and BIND are loaded they initially run as root (to allocate priority port numbers among other functions) before issuing a suid() call to change to their normal (-u) account. The include statements are processed during the root user period which means that key files set read-only under root can be read.</li>
+<li><a href="../ch7/xfer.html#allow-update">allow-update</a> and <a href="../ch7/xfer.html#allow-update">update-policy</a> are mutually exclusive - select a strategy based on one or the other statements (though multiple statements of each type may appear in any zone). Both are shown in the same zone clause (a load-time error) for illustrative purposes only.</li>
+<li><a href="../ch7/xfer.html#update-policy">update-policy</a> allows a ferocious number of options and is a seriously complex statement to implement. Many variation are both relevant and applicable depending on the requirements. The policy shown in the examples is one of many possibilities. The policy says <strong>grant</strong> (allow or permit) any DDNS transaction which uses the key-name defined (ddns-aaaa-rrs for example.com - forward map, and ddns-ptr-rrs for 0.0.0.0.0.0.0.0.8.b.d.0.1.0.0.2.ip6.arpa - reverse map) to update any (<strong>*</strong>) RR with the same name (<strong>self</strong>) but only of the defined RR type (AAAA TXT or DHCID for example.com and PTR TXT or DHCID for 2.168.192.in-addr.arpa) all other transactions will fail. Thus, a DDNS transaction with the correct key for, say, joe.example.com will be allowed to update any AAAA, TXT or DHCID RR with the name joe.example.com. The use of TXT and DHCID allows various versions of DHCP, when used in DHCP master/slave configurations, to keep track of updates. When the update source is MS AD the options <a href="../ch7/xfer.html#update-policy">ms-self or ms-subdomain</a> are relevant. For <a href="../../../tech/survival/kerberos.html">Kerberos 5</a> update sources the options <strong>krb5-self</strong> and <strong>krb5-subdomain</strong> are relevant.</li>
+<li>DDNS is only allowed to the <strong>primary master name server</strong>. This name server is defined as the name server which appears in the SOA RR for the zone. Thus, the name server <strong>ns1.example.com</strong> (defined as the <strong>primary</strong> in the zone clause for example.com in the dhcpd.conf above) must appear in the SOA RR for the zone example.com as shown:</li>
+</ol><p><code>; zone file snippet for example.com
+   $ORIGIN example.com.
+   @        SOA ns1.example.com. hostmaster.example.com. (
+               ... // other SOA parameters
+               )
+   ....
+   ; other zone RRs
+   ....</code></p></div></div></div>
+<h2 id="dhcp-with-mixed-ipv4-ipv6" class="reveal"><span class="l-en">DHCP with Mixed IPv4/IPv6</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>Dual stacked (IPv4/IPv6) environments add a significant amount of confusion and complexity that, perhaps, not even your mother can sort out. In general, they should be avoided like the plague. However, we live in a modern world of antibiotics and strange bosses. The following notes are unlikely to be helpful, but....</p><ol>
+<li>In its current form a single instance of DHCP (4.2) will not support both IPv4 and IPv6. Two instances are required one of which must be started with the -6 argument (IPv6) and one with the -4 argument (IPv4). If both instances run on the same server then one needs to use a non-standard dhcpd.conf path (and pid name for start/stop scripts). The following shows a possible solution:</li>
+</ol><p><code># dhcp for IPv4 assumes standard dhcpd.conf location
+   # the default if neither -4 nor -6 has changed at least once
+   # always specify it
+   dhcpd -4 
+   # dhcp for IPv4 assumes standard dhcpd.conf location
+   dhcpd -6 -cf /etc/dhcpd6.conf -pf /var/run/dhcpd6.pid</code></p><p>Additionally, service start scripts will need to be modified or created with appropriate settings to allow for Linux users commands like <strong>service dhcp6 start</strong>.
+2. In general, a better solution is to create a separate world of IPv6 only and IPv4 only systems and progressively (read rapidly) migrate users from one world to the other. IPv6 provides so many tunneling and interworking methods for IPv4 that even the protocol designers get confused. When it comes to DHCP DDNS updating the forward map must be shared between IPv4 and IPv6 (<a href="#ipv6-update-ipv4">shown and briefly discussed above</a>), whereas the reverse maps are by their nature separate with unrelated delegation paths and can easily be maintained on separate DNS servers.
+3. Carefully consider changing career.</p><hr></div></div></div>
+  </article>
+  <nav class="pn"><a class="prev" href="dkim.html"><small>上一篇 Previous</small><span class="l-en">HOWTO define DKIM/ADSP RRs</span><span class="l-zh">HOWTO define DKIM/ADSP RRs</span></a><a class="next" href="dnsbl.html"><small>下一篇 Next</small><span class="l-en">DNSBL (DNS Black List)</span><span class="l-zh">DNSBL (DNS Black List)</span></a></nav>
+  <footer class="foot">
+    <p>原著 © ZyTrax, Inc.《DNS for Rocket Scientists》，以 <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 授权；本站据 Internet Archive 2026-04-10 快照恢复，中文翻译与批注为衍生作品，同样以 CC BY-NC 4.0 发布，仅供非商业学习。</p>
+  </footer>
+</main>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" hidden><div class="sheet-grip"></div><div class="sheet-in" id="sheetIn"></div></div>
+<script src="../app.js" defer></script>
+</body>
+</html>

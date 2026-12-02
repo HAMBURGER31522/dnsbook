@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="bi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BIND9 - Features by Version — DNS for Rocket Scientists</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script>
+(function(){try{var d=document.documentElement,l=localStorage.getItem('dnsbook-lang'),t=localStorage.getItem('dnsbook-theme');
+if(l)d.dataset.lang=l;if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;
+if(localStorage.getItem('dnsbook-side')==='closed')d.dataset.side='closed';}catch(e){}})();
+</script>
+</head>
+<body data-page="en-only">
+<a class="skip" href="#main">跳到正文</a>
+<header class="bar">
+  <button class="bracket" id="tocBtn" aria-controls="side" aria-expanded="false"><span>[</span> 目录 <span>]</span></button>
+  <a class="brand" href="../index.html">DNS for Rocket Scientists</a>
+  <div class="ctl">
+    <div class="seg" id="langSeg" role="radiogroup" aria-label="语言">
+      <i class="pill" aria-hidden="true"></i>
+      <button role="radio" data-v="bi">对照</button><button role="radio" data-v="zh">中</button><button role="radio" data-v="en">EN</button>
+    </div>
+    <button class="theme" id="themeBtn" aria-label="切换深浅色"><span data-v="light">Light</span> | <span data-v="dark">Dark</span></button>
+  </div>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<nav class="side" id="side" aria-label="目录">
+  <ol class="toc"><li class="d0"><a href="../index.html"><span class="l-en">DNS for Rocket Scientists</span></a></li><li class="d0"><a href="../todo.html"><span class="l-en">DNS for Rocket Scientists - To Do</span></a></li><li class="d0"><a href="../changelog.html"><span class="l-en">DNS for Rocket Scientists - Change Log</span></a></li><li class="d0"><a href="../ch1/index.html"><span class="l-en">Chapter 1 BoilerPlate &amp; Terminology</span></a></li><li class="d0"><a href="../ch2/index.html"><span class="l-en">2. DNS Concepts</span></a></li><li class="d0"><a href="../ch3/index.html"><span class="l-en">3. DNS Reverse Mapping</span></a></li><li class="d0"><a href="../ch4/index.html"><span class="l-en">4. DNS Configuration Types</span></a></li><li class="d0"><a href="../ch5/index.html"><span class="l-en">Chapter 5. BIND (Berkeley Internet Name Domain)</span></a></li><li class="d1"><a href="../ch5/win2k.html"><span class="l-en">Chapter 5. Bind on Windows</span></a></li><li class="d0"><a href="../ch6/index.html"><span class="l-en">6. DNS Sample BIND Configurations</span></a></li><li class="d0"><a href="index.html"><span class="l-en">7. &#x27;named.conf&#x27; Configuration</span></a></li><li class="d1"><a href="queries.html"><span class="l-en">DNS BIND9 Query Statements</span></a></li><li class="d1"><a href="xfer.html"><span class="l-en">DNS BIND Zone Transfers and Updates</span></a></li><li class="d1"><a href="statements.html"><span class="l-en">7. List of Statements</span></a></li><li class="d1"><a href="bind9_features.html" aria-current="page"><span class="l-en">BIND9 - Features by Version</span></a></li><li class="d1"><a href="acl.html"><span class="l-en">DNS BIND acl clause</span></a></li><li class="d1"><a href="controls.html"><span class="l-en">DNS BIND controls clause</span></a></li><li class="d1"><a href="include.html"><span class="l-en">DNS BIND &#x27;named.conf&#x27; include statement</span></a></li><li class="d1"><a href="key.html"><span class="l-en">DNS BIND key Clause</span></a></li><li class="d1"><a href="logging.html"><span class="l-en">DNS BIND9 logging Clause</span></a></li><li class="d1"><a href="options.html"><span class="l-en">7. Options Clause</span></a></li><li class="d1"><a href="server.html"><span class="l-en">DNS BIND Server Clause</span></a></li><li class="d1"><a href="trusted_keys.html"><span class="l-en">ch7/trusted-keys.md</span></a></li><li class="d1"><a href="view.html"><span class="l-en">DNS BIND view Clause</span></a></li><li class="d1"><a href="zone.html"><span class="l-en">DNS BIND zone clause</span></a></li><li class="d1"><a href="rpz.html"><span class="l-en">BIND9 - Response Policy Zone Configuration</span></a></li><li class="d0"><a href="../ch8/index.html"><span class="l-en">Chapter 8. DNS Resource Records (RRs)</span></a></li><li class="d1"><a href="../ch8/include.html"><span class="l-en">$INCLUDE Directive</span></a></li><li class="d1"><a href="../ch8/origin.html"><span class="l-en">Chapter 8 - $ORIGIN Directive</span></a></li><li class="d1"><a href="../ch8/generate.html"><span class="l-en">$GENERATE Directive</span></a></li><li class="d1"><a href="../ch8/a.html"><span class="l-en">IPv4 Address Record (A)</span></a></li><li class="d1"><a href="../ch8/aaaa.html"><span class="l-en">IPv6 Address Record (AAAA)</span></a></li><li class="d1"><a href="../ch8/cname.html"><span class="l-en">Canonical Name Record (CNAME)</span></a></li><li class="d1"><a href="../ch8/dname.html"><span class="l-en">DNAME - Redirection in the DNS</span></a></li><li class="d1"><a href="../ch8/hinfo.html"><span class="l-en">System Information Record (HINFO)</span></a></li><li class="d1"><a href="../ch8/key.html"><span class="l-en">Public Key Record (KEY)</span></a></li><li class="d1"><a href="../ch8/mx.html"><span class="l-en">Mail Exchange Record (MX)</span></a></li><li class="d1"><a href="../ch8/naptr.html"><span class="l-en">Name Authority Pointer (NAPTR) RR</span></a></li><li class="d1"><a href="../ch8/ns.html"><span class="l-en">Name Server Record (NS)</span></a></li><li class="d1"><a href="../ch8/ptr.html"><span class="l-en">Pointer Record (PTR)</span></a></li><li class="d1"><a href="../ch8/sig.html"><span class="l-en">Signature Record (SIG)</span></a></li><li class="d1"><a href="../ch8/soa.html"><span class="l-en">Start of Authority Resource Record (SOA RR)</span></a></li><li class="d1"><a href="../ch8/srv.html"><span class="l-en">Services Record (SRV)</span></a></li><li class="d1"><a href="../ch8/txt.html"><span class="l-en">Text Record (TXT)</span></a></li><li class="d0"><a href="../ch9/index.html"><span class="l-en">Chapter 9. HOWTOs</span></a></li><li class="d1"><a href="../ch9/rr.html"><span class="l-en">HOWTO - Configure Load Balancing</span></a></li><li class="d1"><a href="../ch9/suppress.html"><span class="l-en">HOWTO support http://example.com</span></a></li><li class="d1"><a href="../ch9/subdomain.html"><span class="l-en">HOWTO - Configure Sub-domains (a.k.a subzones)</span></a></li><li class="d1"><a href="../ch9/delegate.html"><span class="l-en">HOWTO - Delegate a Sub-domain (a.k.a. subzone)</span></a></li><li class="d1"><a href="../ch9/mail.html"><span class="l-en">HOWTO - Configure Mail Servers fail-over</span></a></li><li class="d1"><a href="../ch9/serial.html"><span class="l-en">HOWTO Fix SOA RR serial numbers</span></a></li><li class="d1"><a href="../ch9/spf.html"><span class="l-en">HOWTO - Define an SPF Record</span></a></li><li class="d1"><a href="../ch9/dkim.html"><span class="l-en">HOWTO define DKIM/ADSP RRs</span></a></li><li class="d1"><a href="../ch9/dhcp.html"><span class="l-en">DNS - DDNS with DHCPv4 and DHCPv6</span></a></li><li class="d1"><a href="../ch9/dnsbl.html"><span class="l-en">DNSBL (DNS Black List)</span></a></li><li class="d1"><a href="../ch9/redirect.html"><span class="l-en">Chapter 9. HOWTO redirect zones</span></a></li><li class="d1"><a href="../ch9/rpz.html"><span class="l-en">BIND9 - Configuring a DNS firewall with RPZ</span></a></li><li class="d0"><a href="../ch10/index.html"><span class="l-en">Chapter 10. DNS Diagnostics and Tools</span></a></li><li class="d0"><a href="../ch13/index.html"><span class="l-en">Chapter 13. Security</span></a></li><li class="d0"><a href="../ch15/index.html"><span class="l-en">Chapter 15 DNS Messages</span></a></li><li class="d0"><a href="../appendices.html"><span class="l-en">Appendices</span></a></li><li class="d0"><a href="../apa/index.html"><span class="l-en">Appendix A: Notes, Tips and Explanations</span></a></li><li class="d1"><a href="../apa/ttl.html"><span class="l-en">Time-to-Live (TTL) Values</span></a></li><li class="d1"><a href="../apa/origin.html"><span class="l-en">$ORIGIN, @ and blank Substitution</span></a></li><li class="d1"><a href="../apa/dot.html"><span class="l-en">The DOT in a Zone File</span></a></li><li class="d1"><a href="../apa/zones.html"><span class="l-en">Zones and Zone files</span></a></li><li class="d1"><a href="../apa/query.html"><span class="l-en">DNS Queries</span></a></li><li class="d1"><a href="../apa/resolver.html"><span class="l-en">Resolvers</span></a></li><li class="d1"><a href="../apa/referral.html"><span class="l-en">DNS Referrals</span></a></li><li class="d1"><a href="../apa/resource.html"><span class="l-en">Resource Records</span></a></li><li class="d1"><a href="../apa/conf.html"><span class="l-en">BIND: named.conf file</span></a></li><li class="d1"><a href="../apa/classless.html"><span class="l-en">Classless Routing Overview</span></a></li><li class="d0"><a href="../apb.html"><span class="l-en">Appendix B:</span></a></li><li class="d0"><a href="../apc/index.html"><span class="l-en">Appendix C: DNS Resources</span></a></li><li class="d0"><a href="../apd/index.html"><span class="l-en">Appendix D: DNS and Relevant RFCs</span></a></li><li class="d0"><a href="../apb/index.html"><span class="l-en">Appendix B: Domains and Registration</span></a></li><li class="d0"><a href="../ch12/index.html"><span class="l-en">Chapter 12. BIND API(s)</span></a></li><li class="d0"><a href="../info/index.html"><span class="l-en">DNS Articles and Information</span></a></li></ol>
+</nav>
+<main id="main" class="main">
+  <article class="doc">
+    <h1 class="title"><span class="l-en">BIND9 - Features by Version</span></h1>
+    <div class="unit reveal"><div class="src"><div class="l-en"><p>This list was started in BIND9.7 and documents features made available at each version, it is not exhaustive and excludes certain (IOHO) non-features. Clearly there are multiple reasons for any BIND release such as bugs, performance tuning etc. these are not covered in this list:</p><p><a href="bind9_features.html">Bind 9 Features by Release (9.7 to 9.10)</a></p><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Release BIND9.10</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Major Release</td>
+<td>Feature</td>
+<td>Notes</td>
+</tr>
+<tr>
+<td>9.10</td>
+<td>Source Identity Token</td>
+<td>Non-standard feature use --enable-sit in configure to build. SIT identified clients are not subject to rate-limit. Defined by draft-eastlake-dnsext-cookies-04.txt</td>
+</tr>
+<tr>
+<td></td>
+<td>pkcs11 support</td>
+<td>Configure option --enable-native-pkcs11 allows direct support of HSM devices which support full pkcs11 API without openssl.</td>
+</tr>
+<tr>
+<td></td>
+<td>named</td>
+<td>Now preserves domain name case (at last - its in RFC 1035). This can be suppressed with a no-case-compress ACL setting.</td>
+</tr>
+<tr>
+<td></td>
+<td>rndc scan</td>
+<td>Triggers interface scan manually - see automatic-interface-scan.</td>
+</tr>
+<tr>
+<td></td>
+<td>rndc -q</td>
+<td>suppresses all but error messages</td>
+</tr>
+<tr>
+<td></td>
+<td>rndc signing -nsec3param</td>
+<td>specifying auto will generate a random salt</td>
+</tr>
+<tr>
+<td></td>
+<td>rndc flushtree</td>
+<td>flushes all references</td>
+</tr>
+<tr>
+<td></td>
+<td>rndc zonestatus</td>
+<td>new command</td>
+</tr>
+<tr>
+<td></td>
+<td>rndc delzone -clean</td>
+<td>removes zone files!!</td>
+</tr>
+<tr>
+<td></td>
+<td>rndc validation check</td>
+<td>reports DNSSEC validation status</td>
+</tr>
+<tr>
+<td></td>
+<td>hmac-sha1, -sha224, -sha256, -sha384, and -sha512</td>
+<td>new options in rndc-confgen and rndc</td>
+</tr>
+<tr>
+<td></td>
+<td>dig +subnet</td>
+<td>Non-standard feature (draft-vandergaast-edns-client-subnet-02.txt). Sends IP address/IP Prefix in EDNS CLIENT-SUBNET message.</td>
+</tr>
+<tr>
+<td></td>
+<td>dig +expire</td>
+<td>Non-standard feature (draft-andrews-dnsext-expire-00.txt). Sends EDNS EXPIRE.</td>
+</tr>
+<tr>
+<td></td>
+<td>dig +nocrypto</td>
+<td>Suppresses print on DNSSEC RRs</td>
+</tr>
+<tr>
+<td></td>
+<td>dig -u</td>
+<td>time in microseconds (was milliseconds)</td>
+</tr>
+<tr>
+<td></td>
+<td>dig +nssearch</td>
+<td>displays NS with no A or AAAA RRs or NS names is NXDOMAIN</td>
+</tr>
+<tr>
+<td></td>
+<td>BIND-DLZ</td>
+<td>BIND-DLZ extension now supports multiple database and master and redirect types.</td>
+</tr>
+<tr>
+<td></td>
+<td>delv</td>
+<td>New dig-like utility, primarily for DNSSEC validation.</td>
+</tr>
+<tr>
+<td></td>
+<td>dnssec-signzone</td>
+<td>-Q argument removes signatures which use inactive keys.</td>
+</tr>
+<tr>
+<td></td>
+<td>dnssec-coverage</td>
+<td>Python tool. New options -k and -z check coverage for KSK and ZSK and -l checks for duration.</td>
+</tr>
+<tr>
+<td></td>
+<td>named-rrchecker</td>
+<td>Utility. Syntax check for each RR type</td>
+</tr>
+<tr>
+<td></td>
+<td>in-view zone</td>
+<td>Allows zone definitions to be shared between views (<a href="zone.html#in-view">explanation &amp; example</a>).</td>
+</tr>
+<tr>
+<td></td>
+<td>dnssec-checkds</td>
+<td>Utility. Checks for requireed DS RR to be published to parent. Not installed without Python (3.0).</td>
+</tr>
+<tr>
+<td></td>
+<td>dnssec-verify</td>
+<td>New utility. Verifies DNSSEC status.</td>
+</tr>
+<tr>
+<td></td>
+<td>dnssec-importkey</td>
+<td>Utility to import externally generated DNSSEC key</td>
+</tr>
+<tr>
+<td></td>
+<td>tsig-keygen</td>
+<td>Same as ddns-confgen -q</td>
+</tr>
+<tr>
+<td></td>
+<td>named-checkzone  named-compilezone</td>
+<td>-J reads any journal file(s). Reads/write map format.</td>
+</tr>
+<tr>
+<td></td>
+<td>dnssec-keyfromlabel</td>
+<td>Supports -S and -i flags (like dnssec-keygen).</td>
+</tr>
+<tr>
+<td></td>
+<td>logs SOA serial numbers when starting/loading zone</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>response-policy  "response-policy" added "min-ns-dots" (default 1)  "response-policy" added "rpz-client-ip"  "response-policy" added "recursive-only yes</td>
+<td>no"  "response-policy" added "max-policy-ttl"  --enable-rpz-nsip and --enable-rpz-nsdname now default for build</td>
+</tr>
+<tr>
+<td></td>
+<td>automatic-interface-scan statement</td>
+<td>On systems with routing sockets BIND scans interfaces when they change.</td>
+</tr>
+<tr>
+<td></td>
+<td>prefetch statement</td>
+<td>By default BIND will now prefect caches entries up to 2 seconds before they expire. prefetch statement can control this behavior.</td>
+</tr>
+<tr>
+<td></td>
+<td>max-zone-ttl statement</td>
+<td>Master zones only. Fails to load a zone with higher TTLs. rndc will truncate TTL if higher.</td>
+</tr>
+<tr>
+<td></td>
+<td>disable-ds-digests statement</td>
+<td>by domain(s)</td>
+</tr>
+<tr>
+<td></td>
+<td>rate-limit statement</td>
+<td>Allows control over identical (and other) response rates. Logged to rate-limit category. Compiled in as standard.</td>
+</tr>
+<tr>
+<td></td>
+<td>max-rsa-exponent-size statement</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>EUI48 &amp; EUI64 RRs</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>dscp option as well as port</td>
+<td>All statements that support port keyword allow dscp. DiffServ for traffic management</td>
+</tr>
+<tr>
+<td></td>
+<td>IPv4 &amp; IPv6 listen</td>
+<td>Both (if available) now default to all interfaces.</td>
+</tr>
+<tr>
+<td></td>
+<td>zone-statistics</td>
+<td>3 options yes (full), no (none), terse</td>
+</tr>
+<tr>
+<td></td>
+<td>zone statistics V3.0</td>
+<td>New XML schema. New XSL stylesheet and JSON output allowing use of Google Chart</td>
+</tr>
+<tr>
+<td></td>
+<td>statistics</td>
+<td>no. of REFUSED responses</td>
+</tr>
+<tr>
+<td></td>
+<td>max-cache-size  max-acache-size</td>
+<td>now allow over 4GB</td>
+</tr>
+<tr>
+<td></td>
+<td>ACLs</td>
+<td>allow definitions using MaxMind GeoIP</td>
+</tr>
+<tr>
+<td></td>
+<td>DNS64 AAAA</td>
+<td>record number of RRset synthesized</td>
+</tr>
+<tr>
+<td></td>
+<td>'map' zone file format</td>
+<td>Faster zone load format. Added directly via nmap(). masterfile-format statement support.</td>
+</tr>
+<tr>
+<td></td>
+<td>statistics</td>
+<td>stats for Stale RRsets</td>
+</tr>
+<tr>
+<td></td>
+<td>filter-aaaa-on-v6</td>
+<td>similar to filter-aaaa-on-v4 (configure option --enable-filter-aaaa not on by default)</td>
+</tr>
+<tr>
+<td></td>
+<td>ECDSA spport</td>
+<td>US Govt. DSA using ECC crypto.</td>
+</tr>
+<tr>
+<td></td>
+<td>sdb API</td>
+<td>allows access to wire-format.</td>
+</tr>
+<tr>
+<td>Release BIND9.9</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Major Release</td>
+<td>Feature</td>
+<td>Notes</td>
+</tr>
+<tr>
+<td>9.9</td>
+<td>rrset-order defaults to random</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>empty zones</td>
+<td>suppress enabling/disabling</td>
+</tr>
+<tr>
+<td></td>
+<td>nsupdate</td>
+<td>"prereq" and "update" optional</td>
+</tr>
+<tr>
+<td></td>
+<td>zone raw format incompatible</td>
+<td>need raw0 to generate backward compatible raw zone format</td>
+</tr>
+<tr>
+<td></td>
+<td>named -U</td>
+<td>Argument allows max no of UDP listener threads per interface</td>
+</tr>
+<tr>
+<td></td>
+<td>dnssec-signzone</td>
+<td>-f prints to stdout, -O full prints single line per RR</td>
+</tr>
+<tr>
+<td></td>
+<td>dnssec-lookaside</td>
+<td>added option "no"</td>
+</tr>
+<tr>
+<td></td>
+<td>dig</td>
+<td>defaults to +adflag and +edns=0 normally, +dnssec defaulted when using dig +trace,</td>
+</tr>
+<tr>
+<td></td>
+<td>rndc querylog</td>
+<td>takes on/off (no longer a toggle)</td>
+</tr>
+<tr>
+<td></td>
+<td>rndc signing option</td>
+<td>(auto-dnssec zones only) where option may be  -clear  -list  -nsec3param  Remove rndc keydone</td>
+</tr>
+<tr>
+<td></td>
+<td>in-line signing</td>
+<td>all zone types 9.9.0b1+</td>
+</tr>
+<tr>
+<td>9.9.0a3</td>
+<td>RPZ</td>
+<td>logging channel added (rpz)  NO-OP renamed PASSTHRU  DISABLED override</td>
+</tr>
+<tr>
+<td></td>
+<td>request-ixfr</td>
+<td>operates at zone level</td>
+</tr>
+<tr>
+<td></td>
+<td>rndc flushtree</td>
+<td>new command</td>
+</tr>
+<tr>
+<td></td>
+<td>empty zones</td>
+<td>all RFC1918 reverse zones (enabled by empty-zones-enable statement)</td>
+</tr>
+<tr>
+<td></td>
+<td>nsupdate</td>
+<td>increment (default) or unixtime for handling zone sn</td>
+</tr>
+<tr>
+<td></td>
+<td>rndc thaw</td>
+<td>removes journal file if ixfr-from-differences is not currently active</td>
+</tr>
+<tr>
+<td></td>
+<td>dnssec-update-mode statement</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>also-notify</td>
+<td>uses same syntax as masters statement allowing TSIG key and use of masters clause</td>
+</tr>
+<tr>
+<td></td>
+<td>logging</td>
+<td>TSIG key-name added</td>
+</tr>
+<tr>
+<td></td>
+<td>dnssec-loadkeys-interval statement</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>--with-gssapi</td>
+<td>now default make option</td>
+</tr>
+<tr>
+<td></td>
+<td>dnssec-dsfromkey</td>
+<td>-f allows stdin which means input can be piped from other commands</td>
+</tr>
+<tr>
+<td></td>
+<td>dnssec-signzone</td>
+<td>-R removes signatures generated by a key which has been deleted/removed, -D only writes signed RRs, -X date allows RRSIG expiration date override</td>
+</tr>
+<tr>
+<td></td>
+<td>dnssec-key, dnssec-settime, dnssec-keyfromlabel</td>
+<td>-L argument sets TTL</td>
+</tr>
+<tr>
+<td></td>
+<td>dig</td>
+<td>dnssec output reformatted and comments made more verbose, +norrcomments supresses all comments</td>
+</tr>
+<tr>
+<td></td>
+<td>URI RR supported</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>redirect on NXDOMAIN</td>
+<td>new zone type definition</td>
+</tr>
+<tr>
+<td></td>
+<td>resolver-query-timeout statement</td>
+<td>default = 10 seconds, range 1 to 30 seconds</td>
+</tr>
+<tr>
+<td>Release BIND9.8</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Major Release</td>
+<td>Feature</td>
+<td>Notes</td>
+</tr>
+<tr>
+<td>9.8</td>
+<td>RPZ support</td>
+<td>(9.8.0b1+)</td>
+</tr>
+<tr>
+<td></td>
+<td>TSIG Keys</td>
+<td>dynamically generated (by GSSAPI) are maintained accross server reloads</td>
+</tr>
+<tr>
+<td></td>
+<td>dns64 statement</td>
+<td>DNS64 Forward and Reverse support</td>
+</tr>
+<tr>
+<td></td>
+<td>update-policy</td>
+<td>new external option</td>
+</tr>
+<tr>
+<td></td>
+<td>dnssec-validation auto; statement</td>
+<td>added trust anchor for root zone</td>
+</tr>
+<tr>
+<td></td>
+<td>GOST (crypto) support</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>named -V</td>
+<td>reports opnssl and libxml2 versions</td>
+</tr>
+<tr>
+<td></td>
+<td>tkey-gssapi-keytab statement</td>
+<td>may deprecate tkey-gssapi-credential in future</td>
+</tr>
+<tr>
+<td></td>
+<td>zone type static-sub supported</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>rndc loadkeys</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>dnssec-keygen, dnssec-settime</td>
+<td>-S argument added</td>
+</tr>
+<tr>
+<td></td>
+<td>allow-new-zones (yes</td>
+<td>no) statement</td>
+</tr>
+<tr>
+<td></td>
+<td>rndc delzone  rndc-addzone</td>
+<td>dynamically add and delete zones (zones not added with rndc addzone cannot be deleted with rndc delzone</td>
+</tr>
+<tr>
+<td></td>
+<td>acl filter aaaa added</td>
+<td></td>
+</tr>
+<tr>
+<td></td>
+<td>dig +onesoa</td>
+<td>suppress last SOA in AXFR</td>
+</tr>
+<tr>
+<td>Release BIND9.7</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Major Release</td>
+<td>Feature</td>
+<td>Notes</td>
+</tr>
+<tr>
+<td>9.7.0rc1</td>
+<td>check-dup-records statement</td>
+<td>controls removal of records which are different in DNSSEC but same in non-DNSSEC</td>
+</tr>
+<tr>
+<td></td>
+<td>dnssec-secure-to-insecure statement</td>
+<td>renamed (was secure-to-insecure)</td>
+</tr>
+<tr>
+<td></td>
+<td>ddnssec-dnskey-kskonly statement</td>
+<td>renamed (was dnskey-ksk-only)</td>
+</tr>
+<tr>
+<td></td>
+<td>filter-aaaa-on-v4 in view clause</td>
+<td>make option</td>
+</tr>
+<tr>
+<td>9.7.0b3</td>
+<td>minimal responses</td>
+<td>always returned if 512 UDP negotiated (not EDNS0)</td>
+</tr>
+<tr>
+<td></td>
+<td>log TCP queries</td>
+<td></td>
+</tr>
+<tr>
+<td>9.7.0b2</td>
+<td>dnssec-keygen</td>
+<td>-q argument stops all progress output</td>
+</tr>
+<tr>
+<td></td>
+<td>filter-aaaa-on-v4</td>
+<td>make option --enable-filter-aaaa</td>
+</tr>
+<tr>
+<td></td>
+<td>dnssec-keygen</td>
+<td>now displays progress markers to allow user to see lack of entropy</td>
+</tr>
+<tr>
+<td></td>
+<td>key-directory statement</td>
+<td>nows supports relative path</td>
+</tr>
+<tr>
+<td></td>
+<td>RSASHA256 &amp; RSASHA512</td>
+<td>Addition to DNSSEC crypto suite</td>
+</tr>
+<tr>
+<td>9.7.0b1</td>
+<td>dnskey-ksk-only statement</td>
+<td>(renamed dnskey-ksk-only in 0c1) uses only KSK to sign zone</td>
+</tr>
+<tr>
+<td></td>
+<td>dnssec-signzone</td>
+<td>-x argument allows zone signing with only KSK</td>
+</tr>
+<tr>
+<td></td>
+<td>dnssec-signzone</td>
+<td>-u argument controls NSEC to NSEC3</td>
+</tr>
+<tr>
+<td></td>
+<td>-E argument</td>
+<td>allows use of OpenSSL for crypto utilities with HSM</td>
+</tr>
+<tr>
+<td></td>
+<td>dig -k</td>
+<td>TSIG arguments from standard key clause format</td>
+</tr>
+<tr>
+<td></td>
+<td>dnssec-keygen, dnssec-settime</td>
+<td>-G and -I arguments control ready for use or Inactive key status</td>
+</tr>
+</tbody>
+</table><hr></div></div></div>
+  </article>
+  <nav class="pn"><a class="prev" href="statements.html"><small>上一篇 Previous</small><span class="l-en">7. List of Statements</span><span class="l-zh">7. List of Statements</span></a><a class="next" href="acl.html"><small>下一篇 Next</small><span class="l-en">DNS BIND acl clause</span><span class="l-zh">DNS BIND acl clause</span></a></nav>
+  <footer class="foot">
+    <p>原著 © ZyTrax, Inc.《DNS for Rocket Scientists》，以 <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 授权；本站据 Internet Archive 2026-04-10 快照恢复，中文翻译与批注为衍生作品，同样以 CC BY-NC 4.0 发布，仅供非商业学习。</p>
+  </footer>
+</main>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" hidden><div class="sheet-grip"></div><div class="sheet-in" id="sheetIn"></div></div>
+<script src="../app.js" defer></script>
+</body>
+</html>

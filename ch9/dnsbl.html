@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="bi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DNSBL (DNS Black List) — DNS for Rocket Scientists</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script>
+(function(){try{var d=document.documentElement,l=localStorage.getItem('dnsbook-lang'),t=localStorage.getItem('dnsbook-theme');
+if(l)d.dataset.lang=l;if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;
+if(localStorage.getItem('dnsbook-side')==='closed')d.dataset.side='closed';}catch(e){}})();
+</script>
+</head>
+<body data-page="en-only">
+<a class="skip" href="#main">跳到正文</a>
+<header class="bar">
+  <button class="bracket" id="tocBtn" aria-controls="side" aria-expanded="false"><span>[</span> 目录 <span>]</span></button>
+  <a class="brand" href="../index.html">DNS for Rocket Scientists</a>
+  <div class="ctl">
+    <div class="seg" id="langSeg" role="radiogroup" aria-label="语言">
+      <i class="pill" aria-hidden="true"></i>
+      <button role="radio" data-v="bi">对照</button><button role="radio" data-v="zh">中</button><button role="radio" data-v="en">EN</button>
+    </div>
+    <button class="theme" id="themeBtn" aria-label="切换深浅色"><span data-v="light">Light</span> | <span data-v="dark">Dark</span></button>
+  </div>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<nav class="side" id="side" aria-label="目录">
+  <ol class="toc"><li class="d0"><a href="../index.html"><span class="l-en">DNS for Rocket Scientists</span></a></li><li class="d0"><a href="../todo.html"><span class="l-en">DNS for Rocket Scientists - To Do</span></a></li><li class="d0"><a href="../changelog.html"><span class="l-en">DNS for Rocket Scientists - Change Log</span></a></li><li class="d0"><a href="../ch1/index.html"><span class="l-en">Chapter 1 BoilerPlate &amp; Terminology</span></a></li><li class="d0"><a href="../ch2/index.html"><span class="l-en">2. DNS Concepts</span></a></li><li class="d0"><a href="../ch3/index.html"><span class="l-en">3. DNS Reverse Mapping</span></a></li><li class="d0"><a href="../ch4/index.html"><span class="l-en">4. DNS Configuration Types</span></a></li><li class="d0"><a href="../ch5/index.html"><span class="l-en">Chapter 5. BIND (Berkeley Internet Name Domain)</span></a></li><li class="d1"><a href="../ch5/win2k.html"><span class="l-en">Chapter 5. Bind on Windows</span></a></li><li class="d0"><a href="../ch6/index.html"><span class="l-en">6. DNS Sample BIND Configurations</span></a></li><li class="d0"><a href="../ch7/index.html"><span class="l-en">7. &#x27;named.conf&#x27; Configuration</span></a></li><li class="d1"><a href="../ch7/queries.html"><span class="l-en">DNS BIND9 Query Statements</span></a></li><li class="d1"><a href="../ch7/xfer.html"><span class="l-en">DNS BIND Zone Transfers and Updates</span></a></li><li class="d1"><a href="../ch7/statements.html"><span class="l-en">7. List of Statements</span></a></li><li class="d1"><a href="../ch7/bind9_features.html"><span class="l-en">BIND9 - Features by Version</span></a></li><li class="d1"><a href="../ch7/acl.html"><span class="l-en">DNS BIND acl clause</span></a></li><li class="d1"><a href="../ch7/controls.html"><span class="l-en">DNS BIND controls clause</span></a></li><li class="d1"><a href="../ch7/include.html"><span class="l-en">DNS BIND &#x27;named.conf&#x27; include statement</span></a></li><li class="d1"><a href="../ch7/key.html"><span class="l-en">DNS BIND key Clause</span></a></li><li class="d1"><a href="../ch7/logging.html"><span class="l-en">DNS BIND9 logging Clause</span></a></li><li class="d1"><a href="../ch7/options.html"><span class="l-en">7. Options Clause</span></a></li><li class="d1"><a href="../ch7/server.html"><span class="l-en">DNS BIND Server Clause</span></a></li><li class="d1"><a href="../ch7/trusted_keys.html"><span class="l-en">ch7/trusted-keys.md</span></a></li><li class="d1"><a href="../ch7/view.html"><span class="l-en">DNS BIND view Clause</span></a></li><li class="d1"><a href="../ch7/zone.html"><span class="l-en">DNS BIND zone clause</span></a></li><li class="d1"><a href="../ch7/rpz.html"><span class="l-en">BIND9 - Response Policy Zone Configuration</span></a></li><li class="d0"><a href="../ch8/index.html"><span class="l-en">Chapter 8. DNS Resource Records (RRs)</span></a></li><li class="d1"><a href="../ch8/include.html"><span class="l-en">$INCLUDE Directive</span></a></li><li class="d1"><a href="../ch8/origin.html"><span class="l-en">Chapter 8 - $ORIGIN Directive</span></a></li><li class="d1"><a href="../ch8/generate.html"><span class="l-en">$GENERATE Directive</span></a></li><li class="d1"><a href="../ch8/a.html"><span class="l-en">IPv4 Address Record (A)</span></a></li><li class="d1"><a href="../ch8/aaaa.html"><span class="l-en">IPv6 Address Record (AAAA)</span></a></li><li class="d1"><a href="../ch8/cname.html"><span class="l-en">Canonical Name Record (CNAME)</span></a></li><li class="d1"><a href="../ch8/dname.html"><span class="l-en">DNAME - Redirection in the DNS</span></a></li><li class="d1"><a href="../ch8/hinfo.html"><span class="l-en">System Information Record (HINFO)</span></a></li><li class="d1"><a href="../ch8/key.html"><span class="l-en">Public Key Record (KEY)</span></a></li><li class="d1"><a href="../ch8/mx.html"><span class="l-en">Mail Exchange Record (MX)</span></a></li><li class="d1"><a href="../ch8/naptr.html"><span class="l-en">Name Authority Pointer (NAPTR) RR</span></a></li><li class="d1"><a href="../ch8/ns.html"><span class="l-en">Name Server Record (NS)</span></a></li><li class="d1"><a href="../ch8/ptr.html"><span class="l-en">Pointer Record (PTR)</span></a></li><li class="d1"><a href="../ch8/sig.html"><span class="l-en">Signature Record (SIG)</span></a></li><li class="d1"><a href="../ch8/soa.html"><span class="l-en">Start of Authority Resource Record (SOA RR)</span></a></li><li class="d1"><a href="../ch8/srv.html"><span class="l-en">Services Record (SRV)</span></a></li><li class="d1"><a href="../ch8/txt.html"><span class="l-en">Text Record (TXT)</span></a></li><li class="d0"><a href="index.html"><span class="l-en">Chapter 9. HOWTOs</span></a></li><li class="d1"><a href="rr.html"><span class="l-en">HOWTO - Configure Load Balancing</span></a></li><li class="d1"><a href="suppress.html"><span class="l-en">HOWTO support http://example.com</span></a></li><li class="d1"><a href="subdomain.html"><span class="l-en">HOWTO - Configure Sub-domains (a.k.a subzones)</span></a></li><li class="d1"><a href="delegate.html"><span class="l-en">HOWTO - Delegate a Sub-domain (a.k.a. subzone)</span></a></li><li class="d1"><a href="mail.html"><span class="l-en">HOWTO - Configure Mail Servers fail-over</span></a></li><li class="d1"><a href="serial.html"><span class="l-en">HOWTO Fix SOA RR serial numbers</span></a></li><li class="d1"><a href="spf.html"><span class="l-en">HOWTO - Define an SPF Record</span></a></li><li class="d1"><a href="dkim.html"><span class="l-en">HOWTO define DKIM/ADSP RRs</span></a></li><li class="d1"><a href="dhcp.html"><span class="l-en">DNS - DDNS with DHCPv4 and DHCPv6</span></a></li><li class="d1"><a href="dnsbl.html" aria-current="page"><span class="l-en">DNSBL (DNS Black List)</span></a></li><li class="d1"><a href="redirect.html"><span class="l-en">Chapter 9. HOWTO redirect zones</span></a></li><li class="d1"><a href="rpz.html"><span class="l-en">BIND9 - Configuring a DNS firewall with RPZ</span></a></li><li class="d0"><a href="../ch10/index.html"><span class="l-en">Chapter 10. DNS Diagnostics and Tools</span></a></li><li class="d0"><a href="../ch13/index.html"><span class="l-en">Chapter 13. Security</span></a></li><li class="d0"><a href="../ch15/index.html"><span class="l-en">Chapter 15 DNS Messages</span></a></li><li class="d0"><a href="../appendices.html"><span class="l-en">Appendices</span></a></li><li class="d0"><a href="../apa/index.html"><span class="l-en">Appendix A: Notes, Tips and Explanations</span></a></li><li class="d1"><a href="../apa/ttl.html"><span class="l-en">Time-to-Live (TTL) Values</span></a></li><li class="d1"><a href="../apa/origin.html"><span class="l-en">$ORIGIN, @ and blank Substitution</span></a></li><li class="d1"><a href="../apa/dot.html"><span class="l-en">The DOT in a Zone File</span></a></li><li class="d1"><a href="../apa/zones.html"><span class="l-en">Zones and Zone files</span></a></li><li class="d1"><a href="../apa/query.html"><span class="l-en">DNS Queries</span></a></li><li class="d1"><a href="../apa/resolver.html"><span class="l-en">Resolvers</span></a></li><li class="d1"><a href="../apa/referral.html"><span class="l-en">DNS Referrals</span></a></li><li class="d1"><a href="../apa/resource.html"><span class="l-en">Resource Records</span></a></li><li class="d1"><a href="../apa/conf.html"><span class="l-en">BIND: named.conf file</span></a></li><li class="d1"><a href="../apa/classless.html"><span class="l-en">Classless Routing Overview</span></a></li><li class="d0"><a href="../apb.html"><span class="l-en">Appendix B:</span></a></li><li class="d0"><a href="../apc/index.html"><span class="l-en">Appendix C: DNS Resources</span></a></li><li class="d0"><a href="../apd/index.html"><span class="l-en">Appendix D: DNS and Relevant RFCs</span></a></li><li class="d0"><a href="../apb/index.html"><span class="l-en">Appendix B: Domains and Registration</span></a></li><li class="d0"><a href="../ch12/index.html"><span class="l-en">Chapter 12. BIND API(s)</span></a></li><li class="d0"><a href="../info/index.html"><span class="l-en">DNS Articles and Information</span></a></li></ol>
+</nav>
+<main id="main" class="main">
+  <article class="doc">
+    <h1 class="title"><span class="l-en">DNSBL (DNS Black List)</span></h1>
+    <div class="unit reveal"><div class="src"><div class="l-en"><p>Black Lists are used in the context of email to define the IP addresses or netblocks of <em>well known</em> sources of SPAM. DNSBL defines a method of using standard <a href="../../../books/dns/ch8/index.html#zone">DNS zone files</a> to store such IP addresses. Standard DNS A RR queries are used to interrogate the black list which is organised as a <a href="../../books/dns/ch3/index.html">reverse mapping</a> zone file. DNSBL is now the subject of <a href="../apd/rfc5782.txt">RFC 5782</a> which has INFORMATIONAL status.</p><p>Assuming the blacklist is held at the domain name blacklist.example.com, the process works as follows:</p><ol>
+<li>The receiving SMTP Agent extracts the IP address of the sending SMTP Agent, for example 192.168.2.135.</li>
+<li>The address is reversed to create a label, in the above case this becomes 135.2.168.192</li>
+<li>The reversed label is prepended to the DNSRBL name to give a domain name of 135.2.168.192.blacklist.example.com</li>
+<li>A DNS A RR query is issued to the domain name of 135.2.168.192.blacklist.example.com</li>
+<li>The responding name server either returns a valid A RR (confirming the IP address is in the black list) or an NXDOMAIN error (the IP address is not in the blacklist).</li>
+<li>For those IP addresses which appear in the black list the DNSBL may optionally store a standard TXT RR at the same name giving some explanation for the black listing.</li>
+<li>The fact that an A RR is returned confirms that the queried IP address does appear in the specific blacklist. The actual address returned is by convention in the loopback range 127/8 - each address may have a specific meaning - it is used as a return code - some of which are defined in the <a href="#list">list below</a>.</li>
+<li>IPv6 addresses may be handled within the same blacklist. The construction of the reverse map is defined in <a href="../ch3/index.html#ipv6">IPv6 Reverse Mapping</a>.</li>
+</ol></div></div></div>
+<h2 id="example-black-list-zone-file" class="reveal"><span class="l-en">Example black list zone file</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The following shows a black list zone file fragment:</p><pre><code>$TTL 2d # default RR TTL
+$ORIGIN blacklist.example.com.
+               IN      SOA   ns1.example.com. hostmaster.example.com.(
+                              2003080800 ; se = serial number
+                              3h         ; ref = refresh
+                              15m        ; ret = update retry
+                              3w         ; ex = expiry
+                              3h         ; min = minimum
+                              )
+               IN      NS      ns1.example.com.
+               IN      NS      ns2.example.com.
+# black list records - using origin substitution rule
+# order not important other than for local usage reasons
+# by convention this address should be listed to allow for external testing 
+2.0.0.127      IN      A             127.0.0.2
+# black list RRs
+135.2.168.192  IN      A       127.0.0.2 # or some specific result code address
+               IN      TXT     &quot;Optional - Some explanation for black listing&quot;
+# the above entries expand to 135.2.168.192.blacklist.example.com
+...
+135.17.168.192 IN      A       127.0.0.2 # generic list
+...
+</code></pre><p><strong>Note:</strong> An A RR for the address 127.0.0.2, by convention, should always be present in any DNSBL system to allow for external testing and confirmation of operation - bear in mind, however, that spammers may also use this knowledge to mount DoS attacks on the DNSBL.</p></div></div></div>
+<h2 id="127-8-return-codes" class="reveal"><span class="l-en">127/8 Return Codes</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>There is no standard, or even consensus, usage of the address returned by the DNS A RR query other that it lies in the netblock 127/8 (127.0.0.0 - 127.255.255.255). In most cases email software which uses DNSBL access will return a failing code if any address is returned (the IP is in the list). When reviewing a number of DNSBL web sites to obtain the value of return codes they were not easily identifiable. The following is the meaning of the returned address when using the <a href="http://www.us.sorbs.net/using.shtml">SORBS</a> black list:</p><pre><code>127.0.0.2  - Open HTTP Proxy Server (http.dnsbl.sorbs.net)
+127.0.0.3  - Open SOCKS Proxy Server (socks.dnsbl.sorbs.net)
+127.0.0.4  - Open Proxy Server not listed in the SOCKS or 
+             HTTP lists. (misc.dnsbl.sorbs.net)
+127.0.0.5  - Open SMTP relay server (smtp.dnsbl.sorbs.net)
+127.0.0.6  - Hosts sending spam/UCE/UBE to SORBS, netblocks 
+             of spam supporting service providers
+             (list.spam.dnsbl.sorbs.net)
+127.0.0.7  - Web servers email vulnerabilities (e.g. FormMail scripts)
+             (web.dnsbl.sorbs.net)
+127.0.0.8  - Hosts demanding not to be tested by SORBS (block.dnsbl.sorbs.net)
+127.0.0.9  - Networks hijacked from original owners (zombie.dnsbl.sorbs.net)
+127.0.0.10 - Dynamic IP Address ranges (dul.dnsbl.sorbs.net)
+127.0.0.11 - Domain names with bad A or MX RRs (badconf.rhsbl.sorbs.net)
+127.0.0.12 - Domain names with no emai originating (nomail.rhsbl.sorbs.net) 
+</code></pre></div></div></div>
+<h2 id="some-additional-notes" class="reveal"><span class="l-en">Some Additional Notes:</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>While the terminology - DNSBL - defines the above to be a black list there is nothing to stop it being used as, say, a white list to speed up handling of incoming mail by using the SMTP Agent's IP addresses. Always assuming your favorite mail software will support such a concept and format. Further by prepending domain names or full email addresses such a white list may be even more useful. For example assume the following zone file fragment for whitelist.example.com (or even vhost.whitelist.example.com for virtual hosted sites)</p><pre><code>$TTL 2d # default RR TTL
+$ORIGIN whitelist.example.com.
+...
+# white list records - using origin substitution rule
+# order not important other than for local usage reasons
+# normal whitelist RRs
+# by convention this address should be listed to allow for external testing 
+2.0.0.127      IN      A             127.0.0.2
+# black list RRs
+135.2.168.192  IN      A       127.0.0.2 # or some specific result code address
+               IN      TXT     &quot;Optional - Some explanation for white listing&quot;
+# the above entries expand to 135.2.168.192.blacklist.example.com
+...
+135.17.168.192 IN      A       127.0.0.2 # generic list
+...
+# name based RRs for white listing
+friend.com     IN      A       127.0.0.1 # all domain email addresses
+# expands to friend.com.whitelist.example.com
+joe.my.my      IN      A       127.0.0.2 # single address
+# expands to joe.my.my.whitelist.example.com
+...
+</code></pre><p>In the above example mail addresses of the form joe@my.my would require subsitution of @ with . (dot) before being appended to the whitelist domain name to avoid use of @ in the domain name.</p></div></div></div>
+<h2 id="resources" class="reveal"><span class="l-en">Resources</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p><a href="http://www.declude.com/Articles.asp?ID=97">DECLUDE</a> maintain a page containing many known DNSBL format black lists.</p><hr></div></div></div>
+  </article>
+  <nav class="pn"><a class="prev" href="dhcp.html"><small>上一篇 Previous</small><span class="l-en">DNS - DDNS with DHCPv4 and DHCPv6</span><span class="l-zh">DNS - DDNS with DHCPv4 and DHCPv6</span></a><a class="next" href="redirect.html"><small>下一篇 Next</small><span class="l-en">Chapter 9. HOWTO redirect zones</span><span class="l-zh">Chapter 9. HOWTO redirect zones</span></a></nav>
+  <footer class="foot">
+    <p>原著 © ZyTrax, Inc.《DNS for Rocket Scientists》，以 <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 授权；本站据 Internet Archive 2026-04-10 快照恢复，中文翻译与批注为衍生作品，同样以 CC BY-NC 4.0 发布，仅供非商业学习。</p>
+  </footer>
+</main>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" hidden><div class="sheet-grip"></div><div class="sheet-in" id="sheetIn"></div></div>
+<script src="../app.js" defer></script>
+</body>
+</html>

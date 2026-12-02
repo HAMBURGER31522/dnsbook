@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="bi" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapter 5. BIND (Berkeley Internet Name Domain) — DNS for Rocket Scientists</title>
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../style.css">
+<script>
+(function(){try{var d=document.documentElement,l=localStorage.getItem('dnsbook-lang'),t=localStorage.getItem('dnsbook-theme');
+if(l)d.dataset.lang=l;if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';d.dataset.theme=t;
+if(localStorage.getItem('dnsbook-side')==='closed')d.dataset.side='closed';}catch(e){}})();
+</script>
+</head>
+<body data-page="en-only">
+<a class="skip" href="#main">跳到正文</a>
+<header class="bar">
+  <button class="bracket" id="tocBtn" aria-controls="side" aria-expanded="false"><span>[</span> 目录 <span>]</span></button>
+  <a class="brand" href="../index.html">DNS for Rocket Scientists</a>
+  <div class="ctl">
+    <div class="seg" id="langSeg" role="radiogroup" aria-label="语言">
+      <i class="pill" aria-hidden="true"></i>
+      <button role="radio" data-v="bi">对照</button><button role="radio" data-v="zh">中</button><button role="radio" data-v="en">EN</button>
+    </div>
+    <button class="theme" id="themeBtn" aria-label="切换深浅色"><span data-v="light">Light</span> | <span data-v="dark">Dark</span></button>
+  </div>
+</header>
+<div class="scrim" id="scrim" hidden></div>
+<nav class="side" id="side" aria-label="目录">
+  <ol class="toc"><li class="d0"><a href="../index.html"><span class="l-en">DNS for Rocket Scientists</span></a></li><li class="d0"><a href="../todo.html"><span class="l-en">DNS for Rocket Scientists - To Do</span></a></li><li class="d0"><a href="../changelog.html"><span class="l-en">DNS for Rocket Scientists - Change Log</span></a></li><li class="d0"><a href="../ch1/index.html"><span class="l-en">Chapter 1 BoilerPlate &amp; Terminology</span></a></li><li class="d0"><a href="../ch2/index.html"><span class="l-en">2. DNS Concepts</span></a></li><li class="d0"><a href="../ch3/index.html"><span class="l-en">3. DNS Reverse Mapping</span></a></li><li class="d0"><a href="../ch4/index.html"><span class="l-en">4. DNS Configuration Types</span></a></li><li class="d0"><a href="index.html" aria-current="page"><span class="l-en">Chapter 5. BIND (Berkeley Internet Name Domain)</span></a></li><li class="d1"><a href="win2k.html"><span class="l-en">Chapter 5. Bind on Windows</span></a></li><li class="d0"><a href="../ch6/index.html"><span class="l-en">6. DNS Sample BIND Configurations</span></a></li><li class="d0"><a href="../ch7/index.html"><span class="l-en">7. &#x27;named.conf&#x27; Configuration</span></a></li><li class="d1"><a href="../ch7/queries.html"><span class="l-en">DNS BIND9 Query Statements</span></a></li><li class="d1"><a href="../ch7/xfer.html"><span class="l-en">DNS BIND Zone Transfers and Updates</span></a></li><li class="d1"><a href="../ch7/statements.html"><span class="l-en">7. List of Statements</span></a></li><li class="d1"><a href="../ch7/bind9_features.html"><span class="l-en">BIND9 - Features by Version</span></a></li><li class="d1"><a href="../ch7/acl.html"><span class="l-en">DNS BIND acl clause</span></a></li><li class="d1"><a href="../ch7/controls.html"><span class="l-en">DNS BIND controls clause</span></a></li><li class="d1"><a href="../ch7/include.html"><span class="l-en">DNS BIND &#x27;named.conf&#x27; include statement</span></a></li><li class="d1"><a href="../ch7/key.html"><span class="l-en">DNS BIND key Clause</span></a></li><li class="d1"><a href="../ch7/logging.html"><span class="l-en">DNS BIND9 logging Clause</span></a></li><li class="d1"><a href="../ch7/options.html"><span class="l-en">7. Options Clause</span></a></li><li class="d1"><a href="../ch7/server.html"><span class="l-en">DNS BIND Server Clause</span></a></li><li class="d1"><a href="../ch7/trusted_keys.html"><span class="l-en">ch7/trusted-keys.md</span></a></li><li class="d1"><a href="../ch7/view.html"><span class="l-en">DNS BIND view Clause</span></a></li><li class="d1"><a href="../ch7/zone.html"><span class="l-en">DNS BIND zone clause</span></a></li><li class="d1"><a href="../ch7/rpz.html"><span class="l-en">BIND9 - Response Policy Zone Configuration</span></a></li><li class="d0"><a href="../ch8/index.html"><span class="l-en">Chapter 8. DNS Resource Records (RRs)</span></a></li><li class="d1"><a href="../ch8/include.html"><span class="l-en">$INCLUDE Directive</span></a></li><li class="d1"><a href="../ch8/origin.html"><span class="l-en">Chapter 8 - $ORIGIN Directive</span></a></li><li class="d1"><a href="../ch8/generate.html"><span class="l-en">$GENERATE Directive</span></a></li><li class="d1"><a href="../ch8/a.html"><span class="l-en">IPv4 Address Record (A)</span></a></li><li class="d1"><a href="../ch8/aaaa.html"><span class="l-en">IPv6 Address Record (AAAA)</span></a></li><li class="d1"><a href="../ch8/cname.html"><span class="l-en">Canonical Name Record (CNAME)</span></a></li><li class="d1"><a href="../ch8/dname.html"><span class="l-en">DNAME - Redirection in the DNS</span></a></li><li class="d1"><a href="../ch8/hinfo.html"><span class="l-en">System Information Record (HINFO)</span></a></li><li class="d1"><a href="../ch8/key.html"><span class="l-en">Public Key Record (KEY)</span></a></li><li class="d1"><a href="../ch8/mx.html"><span class="l-en">Mail Exchange Record (MX)</span></a></li><li class="d1"><a href="../ch8/naptr.html"><span class="l-en">Name Authority Pointer (NAPTR) RR</span></a></li><li class="d1"><a href="../ch8/ns.html"><span class="l-en">Name Server Record (NS)</span></a></li><li class="d1"><a href="../ch8/ptr.html"><span class="l-en">Pointer Record (PTR)</span></a></li><li class="d1"><a href="../ch8/sig.html"><span class="l-en">Signature Record (SIG)</span></a></li><li class="d1"><a href="../ch8/soa.html"><span class="l-en">Start of Authority Resource Record (SOA RR)</span></a></li><li class="d1"><a href="../ch8/srv.html"><span class="l-en">Services Record (SRV)</span></a></li><li class="d1"><a href="../ch8/txt.html"><span class="l-en">Text Record (TXT)</span></a></li><li class="d0"><a href="../ch9/index.html"><span class="l-en">Chapter 9. HOWTOs</span></a></li><li class="d1"><a href="../ch9/rr.html"><span class="l-en">HOWTO - Configure Load Balancing</span></a></li><li class="d1"><a href="../ch9/suppress.html"><span class="l-en">HOWTO support http://example.com</span></a></li><li class="d1"><a href="../ch9/subdomain.html"><span class="l-en">HOWTO - Configure Sub-domains (a.k.a subzones)</span></a></li><li class="d1"><a href="../ch9/delegate.html"><span class="l-en">HOWTO - Delegate a Sub-domain (a.k.a. subzone)</span></a></li><li class="d1"><a href="../ch9/mail.html"><span class="l-en">HOWTO - Configure Mail Servers fail-over</span></a></li><li class="d1"><a href="../ch9/serial.html"><span class="l-en">HOWTO Fix SOA RR serial numbers</span></a></li><li class="d1"><a href="../ch9/spf.html"><span class="l-en">HOWTO - Define an SPF Record</span></a></li><li class="d1"><a href="../ch9/dkim.html"><span class="l-en">HOWTO define DKIM/ADSP RRs</span></a></li><li class="d1"><a href="../ch9/dhcp.html"><span class="l-en">DNS - DDNS with DHCPv4 and DHCPv6</span></a></li><li class="d1"><a href="../ch9/dnsbl.html"><span class="l-en">DNSBL (DNS Black List)</span></a></li><li class="d1"><a href="../ch9/redirect.html"><span class="l-en">Chapter 9. HOWTO redirect zones</span></a></li><li class="d1"><a href="../ch9/rpz.html"><span class="l-en">BIND9 - Configuring a DNS firewall with RPZ</span></a></li><li class="d0"><a href="../ch10/index.html"><span class="l-en">Chapter 10. DNS Diagnostics and Tools</span></a></li><li class="d0"><a href="../ch13/index.html"><span class="l-en">Chapter 13. Security</span></a></li><li class="d0"><a href="../ch15/index.html"><span class="l-en">Chapter 15 DNS Messages</span></a></li><li class="d0"><a href="../appendices.html"><span class="l-en">Appendices</span></a></li><li class="d0"><a href="../apa/index.html"><span class="l-en">Appendix A: Notes, Tips and Explanations</span></a></li><li class="d1"><a href="../apa/ttl.html"><span class="l-en">Time-to-Live (TTL) Values</span></a></li><li class="d1"><a href="../apa/origin.html"><span class="l-en">$ORIGIN, @ and blank Substitution</span></a></li><li class="d1"><a href="../apa/dot.html"><span class="l-en">The DOT in a Zone File</span></a></li><li class="d1"><a href="../apa/zones.html"><span class="l-en">Zones and Zone files</span></a></li><li class="d1"><a href="../apa/query.html"><span class="l-en">DNS Queries</span></a></li><li class="d1"><a href="../apa/resolver.html"><span class="l-en">Resolvers</span></a></li><li class="d1"><a href="../apa/referral.html"><span class="l-en">DNS Referrals</span></a></li><li class="d1"><a href="../apa/resource.html"><span class="l-en">Resource Records</span></a></li><li class="d1"><a href="../apa/conf.html"><span class="l-en">BIND: named.conf file</span></a></li><li class="d1"><a href="../apa/classless.html"><span class="l-en">Classless Routing Overview</span></a></li><li class="d0"><a href="../apb.html"><span class="l-en">Appendix B:</span></a></li><li class="d0"><a href="../apc/index.html"><span class="l-en">Appendix C: DNS Resources</span></a></li><li class="d0"><a href="../apd/index.html"><span class="l-en">Appendix D: DNS and Relevant RFCs</span></a></li><li class="d0"><a href="../apb/index.html"><span class="l-en">Appendix B: Domains and Registration</span></a></li><li class="d0"><a href="../ch12/index.html"><span class="l-en">Chapter 12. BIND API(s)</span></a></li><li class="d0"><a href="../info/index.html"><span class="l-en">DNS Articles and Information</span></a></li></ol>
+</nav>
+<main id="main" class="main">
+  <article class="doc">
+    <h1 class="title"><span class="l-en">Chapter 5. BIND (Berkeley Internet Name Domain)</span></h1>
+    <div class="unit reveal"><div class="src"><div class="l-en"><p>This chapter describes HOWTO install BIND 9.x on a variety of OS Platforms as well as BIND's command line arguments. Finally - BIND runs as the daemon <strong>named</strong> on *nix systems and named.exe under Windows.</p><ul>
+<li><a href="#fbsd">FreeBSD Install</a>;</li>
+<li><a href="#linux">Linux Install</a>;</li>
+<li><a href="win2k.html">Windows Install (Windows 10, Windows 7, Server 2008)</a>;</li>
+<li><a href="#command-line">BIND Command Line Arguments</a>.</li>
+</ul></div></div></div>
+<h2 id="freebsd-installation" class="reveal"><span class="l-en">FreeBSD Installation</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>FreeBSD differentiates between a base DNS install and a normal DNS install. There are some serious choices to be made when installing from the ports system. We assume the theory behind this is to enable experimentation with the new software but with the ability to return to the original DNS software by changing configuration options in the rc.conf file if things get a bit wobbly.</p><p>You can either install an updated BIND 9 <em>as well as</em> the default BIND 9 installation or you can replace the base version. The base version is installed in /usr/sbin (and the tools in /usr/bin) whereas a normal (non-base) ports installation is made to /usr/local/sbin (and the tools to /usr/local/bin). Finally the base version assumes the named.conf file in /etc/namedb/named.conf whereas a non-base install assumes /usr/local/etc/named.conf.</p></div></div></div>
+<h3 id="bind-9-non-base-install" class="reveal"><span class="l-en">BIND 9 non-base install</span></h3>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>Assuming you have updated the ports-dns collection proceed as normal:</p><pre><code>cd /usr/ports/dns/bind9
+make install clean
+</code></pre><p>The above sequence installs BIND9 in /usr/local/sbin and the tools in /usr/local/bin and assumes the named.conf file is in /usr/local/etc.</p><p>If you want to run BIND9 at startup you must edit /etc/rc.conf as follows:</p><pre><code># add following line if not present
+named_enable=&quot;YES&quot;
+# the line below must replace the line named_program=&quot;/usr/sbin/named' if present 
+# otherwise add it
+named_program=&quot;/usr/local/sbin/named&quot;
+</code></pre><p>Either copy your named.conf file from /etc/namedb to /usr/local/etc before you restart Bind or create a new version of the file in this directory.</p><p>To use the BIND9 tools you must precede the command with the BIND9 tool directory path:</p><pre><code>
+# this will run the newly installed Bind9 version
+/usr/local/bin/dig example.com any
+# but this command
+dig example.com
+# this will run the base dig version
+dig example.com
+</code></pre></div></div></div>
+<h3 id="bind-9-replace-base-install" class="reveal"><span class="l-en">BIND 9 replace base install</span></h3>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>This assumes you either want to run the latest version of BIND as the base system - replacing the exiting BIND - or a new install with Bind 9 as the base system. Assuming you have updated the ports-dns collection proceed as follows:</p><pre><code>cd /usr/ports/dns/bind9
+make WITH_PORT_REPLACES_BASE_BIND9=yes install clean
+</code></pre><p>The above sequence installs BIND9 in /usr/sbin and the tools in /usr/bin.</p><p>If you want to run BIND9 at startup you may need to edit /etc/rc.conf as follows:</p><pre><code># add following line if not present
+named_enable=&quot;YES&quot;
+# add the line following line if not present
+named_program=&quot;/usr/sbin/named&quot;
+</code></pre><p>No special action is required to run BIND9 tools:</p><pre><code>
+# this will run the Bind9 dig version
+dig example.com
+</code></pre></div></div></div>
+<h2 id="freebsd-issues" class="reveal"><span class="l-en">FreeBSD Issues</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>By default FreeBSD installs Bind 9 as the default (or base) version but with the following wrinkles:</p><ol>
+<li>Bind9 defaults to run in a chroot jail or a sandbox (which nows seems the "in" term for a jail) in which <em>all</em> BIND9 files are maintained under /var/named - including named.conf, log files and pid files (hard links are provided so you can continue to find the files where you thought they would be). To disable the sandbox add to /etc/rc.conf the following line(s):</li>
+</ol><p><code>named_chrootdir=""                  # disables jail/sandbox 
+   named_pidfile="/var/run/named/pid" # Must set this in named.conf as well
+   named_chroot_autoupdate="NO"       # Automatically install/update chrooted
+                                      # components of named. See /etc/rc.d/named.
+   named_symlink_enable="NO"             # Symlink the chrooted pid file</code></p><p>The default value of these parameters in /etc/defaults/rc.conf are:</p><p><code>named_enable="YES"                 # Run named, the DNS server (or NO).
+   named_program="/usr/sbin/named"     # path to named, if you want a different one.
+   named_flags="-u bind"              # Flags for named
+   named_pidfile="/var/run/named/pid" # Must set this in named.conf as well
+   named_chrootdir="/var/named"       # Chroot directory (or "" not to auto-chroot it)
+   named_chroot_autoupdate="YES"      # Automatically install/update chrooted
+                                      # components of named. See /etc/rc.d/named.
+   named_symlink_enable="YES"         # Symlink the chrooted pid file</code></p><p>As always you should not update the /etc/defaults/rc.conf file but rather edit /etc/rc.conf which will replace entries already defined in /etc/defaults/rc.conf.
+2. The system does not ship with localhost or localhost.ca (localhost.rev in our terminology) files instead there is a script /etc/namedb/named.sh which will help you define these files.</p><p><a href="#contents"><img alt="up icon" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h2 id="linux-installation" class="reveal"><span class="l-en">Linux Installation</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>This information was seriously out of date so we will update it - One day real soon now™</p><p><img alt="" src="../../../images/constr.gif"></p><p><a href="#contents"><img alt="up icon" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h2 id="bind-command-line-arguments" class="reveal"><span class="l-en">BIND Command Line Arguments</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>This section describes the various command line options for BIND. You can get these using <strong>man named</strong> but reproduced here for consistency.</p><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Arg</td>
+<td>Param</td>
+<td>Notes</td>
+</tr>
+<tr>
+<td>-c</td>
+<td>/path/to/config-file</td>
+<td>Absolute path to the config file (named.conf). This allows you to both change the location and the name of this file. Default depends of OS (Linux = /etc/named.conf, BSD = either /etc/namedb/named.conf or /etc/local/etc/named.conf, Windows = c:\winnt\system32\dns\etc\named.conf.</td>
+</tr>
+<tr>
+<td>-d</td>
+<td>de-bug level</td>
+<td></td>
+</tr>
+<tr>
+<td>-f</td>
+<td>-</td>
+<td>run in foreground (don't run as daemon) - normally only for de-bug purposes.</td>
+</tr>
+<tr>
+<td>-g</td>
+<td>-</td>
+<td>run in foreground (don't run as daemon) and log to stderr (console) - normally only for de-bug purposes.</td>
+</tr>
+<tr>
+<td>-n</td>
+<td>#cpus</td>
+<td>Create #cpus worker threads to take advantage of multiple CPUs. If not specified, named will try to determine the number of CPUs present and create one thread per CPU. If it is unable to determine the number of CPUs, a single worker thread will be created.</td>
+</tr>
+<tr>
+<td>-p</td>
+<td>port-no</td>
+<td>Listen on defined port number. Default is 53. Normally only used for debugging purposes since queries are received on port 53.</td>
+</tr>
+<tr>
+<td>-t</td>
+<td>directory</td>
+<td>The path to the a directory to be used when named is run in a sandbox (a chroot jail). This is conventionally set to /var/named/chroot in most systems which offer this service as a standard configuration or option (BSD and FC2 do) but can be set to anything you want. Must be used in conjunction with the -u argument below to provide any meaningful security.</td>
+</tr>
+<tr>
+<td>-u</td>
+<td>user</td>
+<td>Cause bind to <strong>suid()</strong> (change user name) after creating sockets on port 53 (which is in the privileged range of &lt; 1024). If not present runs as user <strong>root</strong>. Generally used only with <strong>chroot</strong> options (-t above) but most start-up scripts now use -u named argument even if not chrooted which means that log files files will have to have appropriate permissions set.</td>
+</tr>
+<tr>
+<td>-v</td>
+<td>-</td>
+<td>Displays the bind version number to stdout (console) and exit.</td>
+</tr>
+</tbody>
+</table><p>There are two further arguments (-s and -x) which should only be used by developers and have been omitted.</p><p><a href="#contents"><img alt="up icon" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h2 id="install-on-windows-win2k-md" class="reveal"><span class="l-en"><a href="win2k.html">Install on Windows</a></span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><hr></div></div></div>
+  </article>
+  <nav class="pn"><a class="prev" href="../ch4/index.html"><small>上一篇 Previous</small><span class="l-en">4. DNS Configuration Types</span><span class="l-zh">4. DNS Configuration Types</span></a><a class="next" href="win2k.html"><small>下一篇 Next</small><span class="l-en">Chapter 5. Bind on Windows</span><span class="l-zh">Chapter 5. Bind on Windows</span></a></nav>
+  <footer class="foot">
+    <p>原著 © ZyTrax, Inc.《DNS for Rocket Scientists》，以 <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 授权；本站据 Internet Archive 2026-04-10 快照恢复，中文翻译与批注为衍生作品，同样以 CC BY-NC 4.0 发布，仅供非商业学习。</p>
+  </footer>
+</main>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" hidden><div class="sheet-grip"></div><div class="sheet-in" id="sheetIn"></div></div>
+<script src="../app.js" defer></script>
+</body>
+</html>
