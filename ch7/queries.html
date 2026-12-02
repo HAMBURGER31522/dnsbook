@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>DNS BIND9 Query Statements — DNS for Rocket Scientists</title>
+<title>DNS BIND9 Query Statements · DNS BIND9 查询类语句 — DNS for Rocket Scientists</title>
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="../style.css">
@@ -13,7 +13,7 @@ if(l)d.dataset.lang=l;if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches
 if(localStorage.getItem('dnsbook-side')==='closed')d.dataset.side='closed';}catch(e){}})();
 </script>
 </head>
-<body data-page="en-only">
+<body data-page="bi">
 <a class="skip" href="#main">跳到正文</a>
 <header class="bar">
   <button class="bracket" id="tocBtn" aria-controls="side" aria-expanded="false"><span>[</span> 目录 <span>]</span></button>
@@ -28,12 +28,31 @@ if(localStorage.getItem('dnsbook-side')==='closed')d.dataset.side='closed';}catc
 </header>
 <div class="scrim" id="scrim" hidden></div>
 <nav class="side" id="side" aria-label="目录">
-  <ol class="toc"><li class="d0"><a href="../index.html"><span class="l-en">DNS for Rocket Scientists</span></a></li><li class="d0"><a href="../todo.html"><span class="l-en">DNS for Rocket Scientists - To Do</span></a></li><li class="d0"><a href="../changelog.html"><span class="l-en">DNS for Rocket Scientists - Change Log</span></a></li><li class="d0"><a href="../ch1/index.html"><span class="l-en">Chapter 1 BoilerPlate &amp; Terminology</span></a></li><li class="d0"><a href="../ch2/index.html"><span class="l-en">2. DNS Concepts</span></a></li><li class="d0"><a href="../ch3/index.html"><span class="l-en">3. DNS Reverse Mapping</span></a></li><li class="d0"><a href="../ch4/index.html"><span class="l-en">4. DNS Configuration Types</span></a></li><li class="d0"><a href="../ch5/index.html"><span class="l-en">Chapter 5. BIND (Berkeley Internet Name Domain)</span></a></li><li class="d1"><a href="../ch5/win2k.html"><span class="l-en">Chapter 5. Bind on Windows</span></a></li><li class="d0"><a href="../ch6/index.html"><span class="l-en">6. DNS Sample BIND Configurations</span></a></li><li class="d0"><a href="index.html"><span class="l-en">7. &#x27;named.conf&#x27; Configuration</span></a></li><li class="d1"><a href="queries.html" aria-current="page"><span class="l-en">DNS BIND9 Query Statements</span></a></li><li class="d1"><a href="xfer.html"><span class="l-en">DNS BIND Zone Transfers and Updates</span></a></li><li class="d1"><a href="statements.html"><span class="l-en">7. List of Statements</span></a></li><li class="d1"><a href="bind9_features.html"><span class="l-en">BIND9 - Features by Version</span></a></li><li class="d1"><a href="acl.html"><span class="l-en">DNS BIND acl clause</span></a></li><li class="d1"><a href="controls.html"><span class="l-en">DNS BIND controls clause</span></a></li><li class="d1"><a href="include.html"><span class="l-en">DNS BIND &#x27;named.conf&#x27; include statement</span></a></li><li class="d1"><a href="key.html"><span class="l-en">DNS BIND key Clause</span></a></li><li class="d1"><a href="logging.html"><span class="l-en">DNS BIND9 logging Clause</span></a></li><li class="d1"><a href="options.html"><span class="l-en">7. Options Clause</span></a></li><li class="d1"><a href="server.html"><span class="l-en">DNS BIND Server Clause</span></a></li><li class="d1"><a href="trusted_keys.html"><span class="l-en">ch7/trusted-keys.md</span></a></li><li class="d1"><a href="view.html"><span class="l-en">DNS BIND view Clause</span></a></li><li class="d1"><a href="zone.html"><span class="l-en">DNS BIND zone clause</span></a></li><li class="d1"><a href="rpz.html"><span class="l-en">BIND9 - Response Policy Zone Configuration</span></a></li><li class="d0"><a href="../ch8/index.html"><span class="l-en">Chapter 8. DNS Resource Records (RRs)</span></a></li><li class="d1"><a href="../ch8/include.html"><span class="l-en">$INCLUDE Directive</span></a></li><li class="d1"><a href="../ch8/origin.html"><span class="l-en">Chapter 8 - $ORIGIN Directive</span></a></li><li class="d1"><a href="../ch8/generate.html"><span class="l-en">$GENERATE Directive</span></a></li><li class="d1"><a href="../ch8/a.html"><span class="l-en">IPv4 Address Record (A)</span></a></li><li class="d1"><a href="../ch8/aaaa.html"><span class="l-en">IPv6 Address Record (AAAA)</span></a></li><li class="d1"><a href="../ch8/cname.html"><span class="l-en">Canonical Name Record (CNAME)</span></a></li><li class="d1"><a href="../ch8/dname.html"><span class="l-en">DNAME - Redirection in the DNS</span></a></li><li class="d1"><a href="../ch8/hinfo.html"><span class="l-en">System Information Record (HINFO)</span></a></li><li class="d1"><a href="../ch8/key.html"><span class="l-en">Public Key Record (KEY)</span></a></li><li class="d1"><a href="../ch8/mx.html"><span class="l-en">Mail Exchange Record (MX)</span></a></li><li class="d1"><a href="../ch8/naptr.html"><span class="l-en">Name Authority Pointer (NAPTR) RR</span></a></li><li class="d1"><a href="../ch8/ns.html"><span class="l-en">Name Server Record (NS)</span></a></li><li class="d1"><a href="../ch8/ptr.html"><span class="l-en">Pointer Record (PTR)</span></a></li><li class="d1"><a href="../ch8/sig.html"><span class="l-en">Signature Record (SIG)</span></a></li><li class="d1"><a href="../ch8/soa.html"><span class="l-en">Start of Authority Resource Record (SOA RR)</span></a></li><li class="d1"><a href="../ch8/srv.html"><span class="l-en">Services Record (SRV)</span></a></li><li class="d1"><a href="../ch8/txt.html"><span class="l-en">Text Record (TXT)</span></a></li><li class="d0"><a href="../ch9/index.html"><span class="l-en">Chapter 9. HOWTOs</span></a></li><li class="d1"><a href="../ch9/rr.html"><span class="l-en">HOWTO - Configure Load Balancing</span></a></li><li class="d1"><a href="../ch9/suppress.html"><span class="l-en">HOWTO support http://example.com</span></a></li><li class="d1"><a href="../ch9/subdomain.html"><span class="l-en">HOWTO - Configure Sub-domains (a.k.a subzones)</span></a></li><li class="d1"><a href="../ch9/delegate.html"><span class="l-en">HOWTO - Delegate a Sub-domain (a.k.a. subzone)</span></a></li><li class="d1"><a href="../ch9/mail.html"><span class="l-en">HOWTO - Configure Mail Servers fail-over</span></a></li><li class="d1"><a href="../ch9/serial.html"><span class="l-en">HOWTO Fix SOA RR serial numbers</span></a></li><li class="d1"><a href="../ch9/spf.html"><span class="l-en">HOWTO - Define an SPF Record</span></a></li><li class="d1"><a href="../ch9/dkim.html"><span class="l-en">HOWTO define DKIM/ADSP RRs</span></a></li><li class="d1"><a href="../ch9/dhcp.html"><span class="l-en">DNS - DDNS with DHCPv4 and DHCPv6</span></a></li><li class="d1"><a href="../ch9/dnsbl.html"><span class="l-en">DNSBL (DNS Black List)</span></a></li><li class="d1"><a href="../ch9/redirect.html"><span class="l-en">Chapter 9. HOWTO redirect zones</span></a></li><li class="d1"><a href="../ch9/rpz.html"><span class="l-en">BIND9 - Configuring a DNS firewall with RPZ</span></a></li><li class="d0"><a href="../ch10/index.html"><span class="l-en">Chapter 10. DNS Diagnostics and Tools</span></a></li><li class="d0"><a href="../ch13/index.html"><span class="l-en">Chapter 13. Security</span></a></li><li class="d0"><a href="../ch15/index.html"><span class="l-en">Chapter 15 DNS Messages</span></a></li><li class="d0"><a href="../appendices.html"><span class="l-en">Appendices</span></a></li><li class="d0"><a href="../apa/index.html"><span class="l-en">Appendix A: Notes, Tips and Explanations</span></a></li><li class="d1"><a href="../apa/ttl.html"><span class="l-en">Time-to-Live (TTL) Values</span></a></li><li class="d1"><a href="../apa/origin.html"><span class="l-en">$ORIGIN, @ and blank Substitution</span></a></li><li class="d1"><a href="../apa/dot.html"><span class="l-en">The DOT in a Zone File</span></a></li><li class="d1"><a href="../apa/zones.html"><span class="l-en">Zones and Zone files</span></a></li><li class="d1"><a href="../apa/query.html"><span class="l-en">DNS Queries</span></a></li><li class="d1"><a href="../apa/resolver.html"><span class="l-en">Resolvers</span></a></li><li class="d1"><a href="../apa/referral.html"><span class="l-en">DNS Referrals</span></a></li><li class="d1"><a href="../apa/resource.html"><span class="l-en">Resource Records</span></a></li><li class="d1"><a href="../apa/conf.html"><span class="l-en">BIND: named.conf file</span></a></li><li class="d1"><a href="../apa/classless.html"><span class="l-en">Classless Routing Overview</span></a></li><li class="d0"><a href="../apb.html"><span class="l-en">Appendix B:</span></a></li><li class="d0"><a href="../apc/index.html"><span class="l-en">Appendix C: DNS Resources</span></a></li><li class="d0"><a href="../apd/index.html"><span class="l-en">Appendix D: DNS and Relevant RFCs</span></a></li><li class="d0"><a href="../apb/index.html"><span class="l-en">Appendix B: Domains and Registration</span></a></li><li class="d0"><a href="../ch12/index.html"><span class="l-en">Chapter 12. BIND API(s)</span></a></li><li class="d0"><a href="../info/index.html"><span class="l-en">DNS Articles and Information</span></a></li></ol>
+  <ol class="toc"><li class="d0"><a href="../index.html"><span class="l-en">DNS for Rocket Scientists</span></a></li><li class="d0"><a href="../todo.html"><span class="l-en">DNS for Rocket Scientists - To Do</span><span class="l-zh">《DNS for Rocket Scientists》待办清单</span></a></li><li class="d0"><a href="../changelog.html"><span class="l-en">DNS for Rocket Scientists - Change Log</span></a></li><li class="d0"><a href="../ch1/index.html"><span class="l-en">Chapter 1 BoilerPlate &amp; Terminology</span></a></li><li class="d0"><a href="../ch2/index.html"><span class="l-en">2. DNS Concepts</span></a></li><li class="d0"><a href="../ch3/index.html"><span class="l-en">3. DNS Reverse Mapping</span></a></li><li class="d0"><a href="../ch4/index.html"><span class="l-en">4. DNS Configuration Types</span></a></li><li class="d0"><a href="../ch5/index.html"><span class="l-en">Chapter 5. BIND (Berkeley Internet Name Domain)</span><span class="l-zh">第 5 章 BIND（伯克利互联网域名服务器）</span></a></li><li class="d1"><a href="../ch5/win2k.html"><span class="l-en">Chapter 5. Bind on Windows</span></a></li><li class="d0"><a href="../ch6/index.html"><span class="l-en">6. DNS Sample BIND Configurations</span></a></li><li class="d0"><a href="index.html"><span class="l-en">7. &#x27;named.conf&#x27; Configuration</span><span class="l-zh">7. named.conf 配置</span></a></li><li class="d1"><a href="queries.html" aria-current="page"><span class="l-en">DNS BIND9 Query Statements</span><span class="l-zh">DNS BIND9 查询类语句</span></a></li><li class="d1"><a href="xfer.html"><span class="l-en">DNS BIND Zone Transfers and Updates</span></a></li><li class="d1"><a href="statements.html"><span class="l-en">7. List of Statements</span><span class="l-zh">7. 语句列表</span></a></li><li class="d1"><a href="bind9_features.html"><span class="l-en">BIND9 - Features by Version</span></a></li><li class="d1"><a href="acl.html"><span class="l-en">DNS BIND acl clause</span><span class="l-zh">DNS BIND acl 子句</span></a></li><li class="d1"><a href="controls.html"><span class="l-en">DNS BIND controls clause</span></a></li><li class="d1"><a href="include.html"><span class="l-en">DNS BIND &#x27;named.conf&#x27; include statement</span></a></li><li class="d1"><a href="key.html"><span class="l-en">DNS BIND key Clause</span></a></li><li class="d1"><a href="logging.html"><span class="l-en">DNS BIND9 logging Clause</span></a></li><li class="d1"><a href="options.html"><span class="l-en">7. Options Clause</span></a></li><li class="d1"><a href="server.html"><span class="l-en">DNS BIND Server Clause</span></a></li><li class="d1"><a href="trusted_keys.html"><span class="l-en">ch7/trusted-keys.md</span></a></li><li class="d1"><a href="view.html"><span class="l-en">DNS BIND view Clause</span></a></li><li class="d1"><a href="zone.html"><span class="l-en">DNS BIND zone clause</span></a></li><li class="d1"><a href="rpz.html"><span class="l-en">BIND9 - Response Policy Zone Configuration</span></a></li><li class="d0"><a href="../ch8/index.html"><span class="l-en">Chapter 8. DNS Resource Records (RRs)</span></a></li><li class="d1"><a href="../ch8/include.html"><span class="l-en">$INCLUDE Directive</span></a></li><li class="d1"><a href="../ch8/origin.html"><span class="l-en">Chapter 8 - $ORIGIN Directive</span></a></li><li class="d1"><a href="../ch8/generate.html"><span class="l-en">$GENERATE Directive</span></a></li><li class="d1"><a href="../ch8/a.html"><span class="l-en">IPv4 Address Record (A)</span></a></li><li class="d1"><a href="../ch8/aaaa.html"><span class="l-en">IPv6 Address Record (AAAA)</span></a></li><li class="d1"><a href="../ch8/cname.html"><span class="l-en">Canonical Name Record (CNAME)</span></a></li><li class="d1"><a href="../ch8/dname.html"><span class="l-en">DNAME - Redirection in the DNS</span></a></li><li class="d1"><a href="../ch8/hinfo.html"><span class="l-en">System Information Record (HINFO)</span></a></li><li class="d1"><a href="../ch8/key.html"><span class="l-en">Public Key Record (KEY)</span></a></li><li class="d1"><a href="../ch8/mx.html"><span class="l-en">Mail Exchange Record (MX)</span></a></li><li class="d1"><a href="../ch8/naptr.html"><span class="l-en">Name Authority Pointer (NAPTR) RR</span></a></li><li class="d1"><a href="../ch8/ns.html"><span class="l-en">Name Server Record (NS)</span></a></li><li class="d1"><a href="../ch8/ptr.html"><span class="l-en">Pointer Record (PTR)</span></a></li><li class="d1"><a href="../ch8/sig.html"><span class="l-en">Signature Record (SIG)</span></a></li><li class="d1"><a href="../ch8/soa.html"><span class="l-en">Start of Authority Resource Record (SOA RR)</span></a></li><li class="d1"><a href="../ch8/srv.html"><span class="l-en">Services Record (SRV)</span></a></li><li class="d1"><a href="../ch8/txt.html"><span class="l-en">Text Record (TXT)</span></a></li><li class="d0"><a href="../ch9/index.html"><span class="l-en">Chapter 9. HOWTOs</span></a></li><li class="d1"><a href="../ch9/rr.html"><span class="l-en">HOWTO - Configure Load Balancing</span></a></li><li class="d1"><a href="../ch9/suppress.html"><span class="l-en">HOWTO support http://example.com</span></a></li><li class="d1"><a href="../ch9/subdomain.html"><span class="l-en">HOWTO - Configure Sub-domains (a.k.a subzones)</span></a></li><li class="d1"><a href="../ch9/delegate.html"><span class="l-en">HOWTO - Delegate a Sub-domain (a.k.a. subzone)</span></a></li><li class="d1"><a href="../ch9/mail.html"><span class="l-en">HOWTO - Configure Mail Servers fail-over</span></a></li><li class="d1"><a href="../ch9/serial.html"><span class="l-en">HOWTO Fix SOA RR serial numbers</span></a></li><li class="d1"><a href="../ch9/spf.html"><span class="l-en">HOWTO - Define an SPF Record</span></a></li><li class="d1"><a href="../ch9/dkim.html"><span class="l-en">HOWTO define DKIM/ADSP RRs</span></a></li><li class="d1"><a href="../ch9/dhcp.html"><span class="l-en">DNS - DDNS with DHCPv4 and DHCPv6</span></a></li><li class="d1"><a href="../ch9/dnsbl.html"><span class="l-en">DNSBL (DNS Black List)</span></a></li><li class="d1"><a href="../ch9/redirect.html"><span class="l-en">Chapter 9. HOWTO redirect zones</span><span class="l-zh">第 9 章 操作指南：重定向区域</span></a></li><li class="d1"><a href="../ch9/rpz.html"><span class="l-en">BIND9 - Configuring a DNS firewall with RPZ</span><span class="l-zh">BIND9——用 RPZ 配置 DNS 防火墙</span></a></li><li class="d0"><a href="../ch10/index.html"><span class="l-en">Chapter 10. DNS Diagnostics and Tools</span><span class="l-zh">第 10 章 DNS 诊断与工具</span></a></li><li class="d0"><a href="../ch13/index.html"><span class="l-en">Chapter 13. Security</span></a></li><li class="d0"><a href="../ch15/index.html"><span class="l-en">Chapter 15 DNS Messages</span></a></li><li class="d0"><a href="../appendices.html"><span class="l-en">Appendices</span><span class="l-zh">附录</span></a></li><li class="d0"><a href="../apa/index.html"><span class="l-en">Appendix A: Notes, Tips and Explanations</span><span class="l-zh">附录 A：笔记、技巧与解释</span></a></li><li class="d1"><a href="../apa/ttl.html"><span class="l-en">Time-to-Live (TTL) Values</span></a></li><li class="d1"><a href="../apa/origin.html"><span class="l-en">$ORIGIN, @ and blank Substitution</span></a></li><li class="d1"><a href="../apa/dot.html"><span class="l-en">The DOT in a Zone File</span></a></li><li class="d1"><a href="../apa/zones.html"><span class="l-en">Zones and Zone files</span></a></li><li class="d1"><a href="../apa/query.html"><span class="l-en">DNS Queries</span><span class="l-zh">DNS 查询</span></a></li><li class="d1"><a href="../apa/resolver.html"><span class="l-en">Resolvers</span></a></li><li class="d1"><a href="../apa/referral.html"><span class="l-en">DNS Referrals</span><span class="l-zh">DNS 引荐（Referral）</span></a></li><li class="d1"><a href="../apa/resource.html"><span class="l-en">Resource Records</span><span class="l-zh">资源记录</span></a></li><li class="d1"><a href="../apa/conf.html"><span class="l-en">BIND: named.conf file</span><span class="l-zh">BIND：named.conf 文件</span></a></li><li class="d1"><a href="../apa/classless.html"><span class="l-en">Classless Routing Overview</span><span class="l-zh">无类别路由概述</span></a></li><li class="d0"><a href="../apb.html"><span class="l-en">Appendix B:</span><span class="l-zh">附录 B：</span></a></li><li class="d0"><a href="../apc/index.html"><span class="l-en">Appendix C: DNS Resources</span></a></li><li class="d0"><a href="../apd/index.html"><span class="l-en">Appendix D: DNS and Relevant RFCs</span></a></li><li class="d0"><a href="../apb/index.html"><span class="l-en">Appendix B: Domains and Registration</span></a></li><li class="d0"><a href="../ch12/index.html"><span class="l-en">Chapter 12. BIND API(s)</span></a></li><li class="d0"><a href="../info/index.html"><span class="l-en">DNS Articles and Information</span><span class="l-zh">DNS 文章与资料</span></a></li></ol>
 </nav>
 <main id="main" class="main">
   <article class="doc">
-    <h1 class="title"><span class="l-en">DNS BIND9 Query Statements</span></h1>
-    <div class="unit reveal"><div class="src"><div class="l-en"><p>This chapter describes all the statements available in BIND 9.x relating to or controlling queries. <a href="statements.html">Full list of named.conf statements</a>.</p><ol>
+    <h1 class="title"><span class="l-en">DNS BIND9 Query Statements</span><span class="l-zh">DNS BIND9 查询类语句</span></h1>
+    <div class="unit reveal has-note"><div class="src"><div class="l-en"><p>This chapter describes all the statements available in BIND 9.x relating to or controlling queries. <a href="statements.html">Full list of named.conf statements</a>.</p></div><div class="l-zh"><p>本章介绍 BIND 9.x 中所有与查询有关、或用来控制查询的语句。<a href="statements.html">named.conf 全部语句列表</a>。</p></div></div><div class="notes"><aside class="note" id="n1" data-note><button class="note-head" aria-expanded="false" aria-controls="n1-b"><span class="note-dot"></span><span class="note-t">先搞懂：named.conf 里的「语句」和「子句」是什么？</span></button><div class="note-b" id="n1-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>statements available in BIND 9.x relating to or controlling queries</code></p>
+</blockquote>
+<p><strong>一句话定义</strong>：BIND 的主程序叫 <code>named</code>，它启动时读取一个纯文本配置文件 <code>named.conf</code>；文件由若干「子句（clause，也叫 block 块）」组成，比如 <code>options { ... };</code>、<code>view "名字" { ... };</code>、<code>zone "example.com" { ... };</code>，每个子句的花括号里再写一条条「语句（statement）」，比如 <code>recursion no;</code>。</p>
+<p><strong>它要解决什么问题</strong>：同一台 DNS 服务器可能既替公司员工「上网查地址」，又对外公布自己公司的域名。哪些人可以问？问到不知道的要不要替他去外面查？查的时候从哪个地址发出去？——这些全靠本页这些「查询类语句」来规定。</p>
+<p><strong>怎么运作（作用域）</strong>：
+- 写在 <code>options { }</code> 里 = 全局默认值，对所有区域生效；
+- 写在 <code>view { }</code> 里 = 只对这个视图（按客户端来源划分的一套"平行配置"）生效；
+- 写在 <code>zone { }</code> 里 = 只对这一个区域生效，并覆盖全局值。</p>
+<p>一个最小的例子：</p>
+<pre><code>options {
+    directory &quot;/var/named&quot;;
+    recursion yes;
+    allow-recursion { 192.168.1.0/24; localhost; };
+};
+</code></pre>
+<p>意思是：工作目录是 /var/named；允许递归；但只替 192.168.1.x 网段和本机递归。</p>
+<p><strong>类比</strong>：<code>options</code> 像公司的《员工手册》总则，<code>view</code> 像「某个分公司的补充规定」，<code>zone</code> 像「某个部门的专门规定」——越具体的越优先。类比不准之处：BIND 里并不是所有语句都能写在三处，每条语句能出现在哪些子句里是固定的（本页每节末尾都会说明），写错位置 <code>named-checkconf</code> 会直接报错。</p>
+<p><strong>现状提醒</strong>：本书写于 BIND 9.x 早期，本页列出的语句里有好几条在 BIND 9.18/9.20 已被删除或改名（如 <code>additional-from-*</code>、<code>delegation-only</code>、<code>root-delegation-only</code>），下面会逐条标出。以 ISC 官方《BIND 9 管理员参考手册》（ARM）为准。</p><p class="note-src">来源：<a href="https://bind9.readthedocs.io/en/stable/reference.html">BIND 9.20 ARM 参考手册</a> · <a href="https://bind9.readthedocs.io/en/v9.18.44/reference.html">BIND 9.18 ARM 参考手册</a></p></div></div></aside></div></div>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><ol>
 <li><a href="#additional-from-auth">additional-from-auth, additional-from-cache</a></li>
 <li><a href="#allow-query">allow-query, allow-query-on</a></li>
 <li><a href="#allow-query-cache">allow-query-cache, allow-query-cache-on</a></li>
@@ -59,11 +78,106 @@ if(localStorage.getItem('dnsbook-side')==='closed')d.dataset.side='closed';}catc
 <li><a href="#root-delegation-only">root-delegation-only</a></li>
 <li><a href="#rrset-order">rrset-order</a></li>
 <li><a href="#sortlist">sortlist</a></li>
-</ol></div></div></div>
-<h2 id="additional-from-auth-additional-from-cache" class="reveal"><span class="l-en">additional-from-auth, additional-from-cache</span></h2>
-<div class="unit reveal"><div class="src"><div class="l-en"><pre><code>  additional-from-auth yes | no ;
+</ol></div><div class="l-zh"><ol>
+<li><a href="#additional-from-auth">additional-from-auth、additional-from-cache</a></li>
+<li><a href="#allow-query">allow-query、allow-query-on</a></li>
+<li><a href="#allow-query-cache">allow-query-cache、allow-query-cache-on</a></li>
+<li><a href="#allow-recursion">allow-recursion、allow-recursion-on</a></li>
+<li><a href="#auth-nxdomain">auth-nxdomain</a></li>
+<li><a href="#blackhole">blackhole</a></li>
+<li><a href="#delegation-only">delegation-only</a></li>
+<li><a href="#deny-answer-addresses">deny-answer-addresses</a></li>
+<li><a href="#deny-answer-aliases">deny-answer-aliases</a></li>
+<li><a href="#disable-empty-zone">disable-empty-zone</a></li>
+<li><a href="#empty-contact">empty-contact</a></li>
+<li><a href="#empty-server">empty-server</a></li>
+<li><a href="#empty-zones-enable">empty-zones-enable</a></li>
+<li><a href="#forward">forward</a></li>
+<li><a href="#forwarders">forwarders</a></li>
+<li><a href="#minimal-responses">minimal-responses</a></li>
+<li><a href="#prefetch">prefetch</a></li>
+<li><a href="#query-source">query-source、query-source-v6</a></li>
+<li><a href="#recursion">recursion</a></li>
+<li><a href="#recursive-clients">recursive-clients</a></li>
+<li><a href="#resolver-query-timeout">resolver-query-timeout</a></li>
+<li><a href="rpz.html">response-policy</a></li>
+<li><a href="#root-delegation-only">root-delegation-only</a></li>
+<li><a href="#rrset-order">rrset-order</a></li>
+<li><a href="#sortlist">sortlist</a></li>
+</ol></div></div><div class="notes"><aside class="note" id="n2" data-note><button class="note-head" aria-expanded="false" aria-controls="n2-b"><span class="note-dot"></span><span class="note-t">这张目录在 BIND 9.18/9.20 里还剩多少？</span></button><div class="note-b" id="n2-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>additional-from-auth</code>、<code>delegation-only</code>、<code>root-delegation-only</code>、<code>sortlist</code></p>
+</blockquote>
+<p>我把这 25 项逐一拿去对照了 ISC 官方 ARM 的 9.18 和 9.20 版本，以及 9.20.0 / 9.18.0 的发行说明，结果如下（「—」表示仍然正常可用）：</p>
+<table>
+<thead>
+<tr>
+<th>语句</th>
+<th>BIND 9.18</th>
+<th>BIND 9.20</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>additional-from-auth / -cache</td>
+<td>已删除（9.12 起就没了）</td>
+<td>已删除</td>
+</tr>
+<tr>
+<td>delegation-only</td>
+<td>标记 deprecated（弃用）</td>
+<td><strong>已删除，写了就是配置错误</strong></td>
+</tr>
+<tr>
+<td>root-delegation-only</td>
+<td>deprecated</td>
+<td><strong>已删除</strong></td>
+</tr>
+<tr>
+<td>sortlist</td>
+<td>—</td>
+<td>deprecated，计划在 9.21.x 删除</td>
+</tr>
+<tr>
+<td>rrset-order 的 <code>fixed</code> 值</td>
+<td>需编译开关</td>
+<td>deprecated</td>
+</tr>
+<tr>
+<td>query-source 的 <code>port</code> 参数</td>
+<td>弃用并会记警告</td>
+<td>文档语法里已不再列出</td>
+</tr>
+<tr>
+<td>resolver-query-timeout</td>
+<td>单位已改为<strong>毫秒</strong></td>
+<td>同左，最小值放宽到 301 毫秒</td>
+</tr>
+<tr>
+<td>minimal-responses</td>
+<td>默认值已改为 <code>no-auth-recursive</code></td>
+<td>同左</td>
+</tr>
+</tbody>
+</table>
+<p>其余（allow-query 系列、blackhole、forward/forwarders、empty-zones 系列、prefetch、recursion、recursive-clients、deny-answer-*、response-policy）在 9.20 中依然存在。下面每一节我都会把细节补上。</p>
+<p><strong>为什么这么多东西被删？</strong> ISC 的总体思路是：删掉为历史事件打的补丁（如 delegation-only 是 2003 年为对付 VeriSign 的 Site Finder 加的），删掉"让人依赖记录顺序"的功能（sortlist、fixed），并把各种零散的 DNSSEC 签名参数收拢到 <code>dnssec-policy</code>。</p><p class="note-src">来源：<a href="https://bind9.readthedocs.io/en/v9.20.0/notes.html#removed-features">BIND 9.20.0 发行说明</a> · <a href="https://bind9.readthedocs.io/en/v9.18.0/notes.html">BIND 9.18.0 发行说明</a> · <a href="https://bind9.readthedocs.io/en/stable/changelog.html">BIND 9 CHANGELOG</a></p></div></div></aside></div></div>
+<h2 id="additional-from-auth-additional-from-cache" class="reveal"><span class="l-en">additional-from-auth, additional-from-cache</span><span class="l-zh">additional-from-auth、additional-from-cache</span></h2>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><pre><code>  additional-from-auth yes | no ;
   additional-from-cache yes | no ;
-</code></pre><p><strong>additional-from-auth</strong> and <strong>additional-from-cache</strong> control the behaviour when zones have additional (out-of-zone) data or when following CNAME or DNAME records. These options are only used for configuring  <a href="../ch4/index.html#authoritative">authoritative-only (non-caching)</a> servers and are only effective if <a href="queries.html#recursion">recursion no</a> is specified in a global <a href="options.html">options</a> clause or in a <a href="view.html">view</a> clause. The default in both cases is <strong>yes</strong>. These statements may be used in a global <a href="options.html">options</a> or in a <a href="view.html">view</a> clause. The behaviour is defined by the table below:</p><table>
+</code></pre><p><strong>additional-from-auth</strong> and <strong>additional-from-cache</strong> control the behaviour when zones have additional (out-of-zone) data or when following CNAME or DNAME records. These options are only used for configuring  <a href="../ch4/index.html#authoritative">authoritative-only (non-caching)</a> servers and are only effective if <a href="queries.html#recursion">recursion no</a> is specified in a global <a href="options.html">options</a> clause or in a <a href="view.html">view</a> clause. The default in both cases is <strong>yes</strong>. These statements may be used in a global <a href="options.html">options</a> or in a <a href="view.html">view</a> clause. The behaviour is defined by the table below:</p></div><div class="l-zh"><p><strong>additional-from-auth</strong> 和 <strong>additional-from-cache</strong> 控制当区域含有附加（区域外，out-of-zone）数据、或在跟随 CNAME 或 DNAME 记录时的行为。这两个选项只用于配置<a href="../ch4/index.html#authoritative">纯权威（不带缓存）</a>服务器，并且只有在全局 <a href="options.html">options</a> 子句或某个 <a href="view.html">view</a> 子句中指定了 <a href="queries.html#recursion">recursion no</a> 时才生效。两者的默认值都是 <strong>yes</strong>。这两条语句可以用在全局 <a href="options.html">options</a> 或 <a href="view.html">view</a> 子句中。具体行为见下表：</p></div></div><div class="notes"><aside class="note" id="n3" data-note><button class="note-head" aria-expanded="false" aria-controls="n3-b"><span class="note-dot"></span><span class="note-t">「附加数据」和「区域外记录」到底是啥？</span></button><div class="note-b" id="n3-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>zones have additional (out-of-zone) data</code></p>
+</blockquote>
+<p><strong>一句话定义</strong>：DNS 应答报文分四个区（section）：Question（问题）、Answer（回答）、Authority（权威）、Additional（附加）。「附加区」里放的是"你接下来大概率还要问的东西"，比如回答了 MX（邮件服务器名字）之后，顺手把那台邮件服务器的 IP 地址也塞进来，省得客户端再问一次。RFC 1035 第 4.1 节定义了这四个区。</p>
+<p><strong>区域外（out-of-zone）</strong>：假设你的服务器管理 <code>example.com</code> 这个区域，里面有一条 <code>example.com. MX 10 mail.example.net.</code>。邮件服务器的名字在 <code>example.net</code> 下——这不是你管的区域，所以它的 IP 你"按理不知道"。要往附加区里填它的地址，只能：①去缓存里找（cache），或 ②到别的你恰好也权威的区域里找（auth）。这就是这两个开关的名字来历。</p>
+<p><strong>具体例子</strong>：</p>
+<pre><code>;; ANSWER SECTION:
+example.com.      3600 IN MX 10 mail.example.net.
+;; ADDITIONAL SECTION:
+mail.example.net. 3600 IN A  192.0.2.25   ← 这一行就是&quot;附加数据&quot;
+</code></pre>
+<p><strong>类比</strong>：你去问前台"财务部在哪"，前台答"在 B 栋"，顺手递给你一张 B 栋地图——地图就是"附加数据"。但如果 B 栋不归这个前台管，地图只能从他以前收到的传单（缓存）里翻。类比不准之处：DNS 客户端不一定信任别人顺手给的附加记录，现代解析器对"越界"附加数据很警惕（这正是缓存投毒攻击的入口之一）。</p>
+<p><strong>现状（重要）</strong>：这两个选项<strong>已经不存在了</strong>。BIND 9.12.0 的 CHANGELOG 第 4605 条写明：为了提升性能，移除了 acache 功能、增加了 glue cache，并"Removes additional-from-cache and additional-from-auth features"。在 9.18 / 9.20 的 ARM 里搜不到这两个词。今天如果想控制附加区内容，用的是下文的 <code>minimal-responses</code>。</p><p class="note-src">来源：<a href="https://www.rfc-editor.org/rfc/rfc1035">RFC 1035 §4.1</a> · <a href="https://bind9.readthedocs.io/en/stable/changelog.html">BIND 9 CHANGELOG（第 4605 条）</a> · <a href="https://bind9.readthedocs.io/en/stable/reference.html">BIND 9.20 ARM</a></p></div></div></aside></div></div>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><table>
 <thead>
 <tr>
 <th></th>
@@ -98,126 +212,612 @@ if(localStorage.getItem('dnsbook-side')==='closed')d.dataset.side='closed';}catc
 <td>BIND will NOT follow out-of-zone records but if it is the cache it will be returned. If not in the cache BIND will return REFUSED for the out-of-zone record.</td>
 </tr>
 </tbody>
-</table><p>Prior to BIND 9.5 <strong>auth-from-cache</strong> also controlled whether a recursive query (even when <strong>recursion no;</strong> was specified) would return a referral to the root servers (since these would, most likely, be available in the cache). Since BIND 9.5+ such queries are now failed with <strong>REFUSED</strong> status.</p></div></div></div>
-<h2 id="allow-query-allow-query-on" class="reveal"><span class="l-en">allow-query, allow-query-on</span></h2>
-<div class="unit reveal"><div class="src"><div class="l-en"><pre><code>allow-query { address_match_list };
+</table></div><div class="l-zh"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>auth</strong></td>
+<td><strong>cache</strong></td>
+<td><strong>BIND 的行为</strong></td>
+</tr>
+<tr>
+<td>yes</td>
+<td>yes</td>
+<td>BIND 会跟随区域外记录，例如：对于它权威（主或辅）的区域 example.com，它会跟随指向 mail.example.net 的 MX 记录。这是默认行为。</td>
+</tr>
+<tr>
+<td>no</td>
+<td>no</td>
+<td>缓存被禁用。即使记录在缓存中，BIND 也<strong>不会</strong>跟随区域外记录，例如：对于它权威（主或辅）的区域 example.com，它<strong>不会</strong>跟随指向 mail.example.net 的 MX 记录。对于区域外记录，它将返回 REFUSED。</td>
+</tr>
+<tr>
+<td>yes</td>
+<td>no</td>
+<td>缓存被禁用。BIND 会去跟随区域外记录，但由于这需要用到缓存（而缓存已被禁用），最终结果是一样的——BIND 对区域外记录返回 REFUSED。</td>
+</tr>
+<tr>
+<td>no</td>
+<td>yes</td>
+<td>BIND <strong>不会</strong>去跟随区域外记录，但如果记录在缓存里，就会返回它。如果不在缓存里，BIND 对区域外记录返回 REFUSED。</td>
+</tr>
+</tbody>
+</table></div></div><div class="notes"><aside class="note" id="n4" data-note><button class="note-head" aria-expanded="false" aria-controls="n4-b"><span class="note-dot"></span><span class="note-t">REFUSED 是什么意思？</span></button><div class="note-b" id="n4-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>It will return REFUSED for the out-of-zone record.</code></p>
+</blockquote>
+<p><strong>一句话定义</strong>：REFUSED 是 DNS 应答头部里的「响应码（RCODE）」之一，数值为 5，意思是"我能听懂你的问题，但出于策略原因拒绝回答"。RFC 1035 第 4.1.1 节定义了 0–5 这几个基础响应码。</p>
+<p><strong>常见响应码对照</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>RCODE</th>
+<th>名字</th>
+<th>小白理解</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>NOERROR</td>
+<td>正常</td>
+</tr>
+<tr>
+<td>2</td>
+<td>SERVFAIL</td>
+<td>服务器自己出了故障/查不下去</td>
+</tr>
+<tr>
+<td>3</td>
+<td>NXDOMAIN</td>
+<td>这个名字根本不存在</td>
+</tr>
+<tr>
+<td>5</td>
+<td>REFUSED</td>
+<td>我不想（不被允许）回答你</td>
+</tr>
+</tbody>
+</table>
+<p><strong>用 dig 能看到</strong>：<code>dig @某权威服务器 www.google.com</code>，如果那台服务器不对你提供递归，输出头部会写 <code>status: REFUSED</code>。</p>
+<p><strong>易混淆点</strong>：NXDOMAIN 是"查无此名"（事实陈述），REFUSED 是"无可奉告"（态度）。客户端收到 REFUSED 通常会换下一台服务器再试；收到 NXDOMAIN 则直接认定名字不存在。</p><p class="note-src">来源：<a href="https://www.rfc-editor.org/rfc/rfc1035">RFC 1035 §4.1.1</a> · <a href="https://www.rfc-editor.org/rfc/rfc2308">RFC 2308（否定应答缓存）</a></p></div></div></aside></div></div>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><p>Prior to BIND 9.5 <strong>auth-from-cache</strong> also controlled whether a recursive query (even when <strong>recursion no;</strong> was specified) would return a referral to the root servers (since these would, most likely, be available in the cache). Since BIND 9.5+ such queries are now failed with <strong>REFUSED</strong> status.</p></div><div class="l-zh"><p>在 BIND 9.5 之前，<strong>auth-from-cache</strong> 还控制着：一个递归查询（即使已指定 <strong>recursion no;</strong>）是否会返回一个指向根服务器的转介（referral）——因为根服务器的信息多半能在缓存里找到。从 BIND 9.5+ 起，这类查询一律以 <strong>REFUSED</strong> 状态失败。</p></div></div><div class="notes"><aside class="note" id="n5" data-note><button class="note-head" aria-expanded="false" aria-controls="n5-b"><span class="note-dot"></span><span class="note-t">「转介（referral）」是什么？为什么以前会&quot;指向根&quot;？</span></button><div class="note-b" id="n5-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>would return a referral to the root servers</code></p>
+</blockquote>
+<p><strong>一句话定义</strong>：转介（referral）是一种"我不知道答案，但你可以去问它们"的应答：应答的 Answer 区为空，Authority 区放一组 NS 记录，告诉你下一步该去问哪些服务器。RFC 1034 第 4.3.1 节把它描述为"答案或指向'更接近'答案的其他名字服务器的转介"。</p>
+<p><strong>以前为什么指向根</strong>：一台不递归的服务器遇到它完全不管的名字（比如 <code>www.google.com</code>），它能给出的"最接近答案"的服务器就是根服务器（<code>.</code>）——这几乎没用，客户端本来就知道根在哪；而且这种应答比问题大得多，容易被利用来做放大攻击。所以 BIND 9.5 之后改成直接 REFUSED。</p>
+<p><strong>小勘误</strong>：原文这里写的是 <code>auth-from-cache</code>，但本节讨论的语句其实叫 <code>additional-from-cache</code>，这个名字我在 BIND 的 ARM 和 CHANGELOG 里都没找到，应该是作者笔误（未能找到官方说法证实，但 BIND 里不存在名为 auth-from-cache 的语句是可以确认的）。</p>
+<p><strong>类比</strong>：问路时对方说"我不知道，你去问市政府"——这就是转介；问"这条街在哪"时被指到"去问联合国"——这就是指向根的转介，正确但没用。</p><p class="note-src">来源：<a href="https://www.rfc-editor.org/rfc/rfc1034">RFC 1034 §4.3.1</a> · <a href="https://bind9.readthedocs.io/en/stable/changelog.html">BIND 9 CHANGELOG</a></p></div></div></aside></div></div>
+<h2 id="allow-query-allow-query-on" class="reveal"><span class="l-en">allow-query, allow-query-on</span><span class="l-zh">allow-query、allow-query-on</span></h2>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><pre><code>allow-query { address_match_list };
 allow-query-on { address_match_list };
 allow-query {10.0/16;};
 allow-query-on {192.168.2.1;};
-</code></pre><p><strong>allow-query</strong> defines an <a href="address_match_list.html">match list</a> of IP address(es) which are allowed to issue queries to the server. If not specified all hosts are allowed to make queries (defaults to <strong>allow-query {any;};</strong>).</p><p><strong>allow-query-on</strong> defines the server interface(s) from which queries are accepted and can be useful where a server is multi-homed, perhaps in conjunction with a <a href="view.html">view</a> clause. Defaults to <strong>allow-query-on {any;};</strong>) meaning that queries are accepted on any server interface.</p><p>These statements may be used in a <a href="zone.html">zone</a>, <a href="view.html">view</a> or a global <a href="options.html">options</a> clause.</p></div></div></div>
-<h2 id="allow-query-cache-allow-query-cache-on" class="reveal"><span class="l-en">allow-query-cache, allow-query-cache-on</span></h2>
-<div class="unit reveal"><div class="src"><div class="l-en"><pre><code>allow-query-cache { address_match_list };
+</code></pre><p><strong>allow-query</strong> defines an <a href="address_match_list.html">match list</a> of IP address(es) which are allowed to issue queries to the server. If not specified all hosts are allowed to make queries (defaults to <strong>allow-query {any;};</strong>).</p></div><div class="l-zh"><p><strong>allow-query</strong> 定义一个 IP 地址的<a href="address_match_list.html">匹配列表</a>，列表中的主机被允许向本服务器发起查询。如果没有指定，则所有主机都可以查询（默认值即 <strong>allow-query {any;};</strong>）。</p></div></div><div class="notes"><aside class="note" id="n6" data-note><button class="note-head" aria-expanded="false" aria-controls="n6-b"><span class="note-dot"></span><span class="note-t">address_match_list（地址匹配列表）怎么读？`10.0/16` 是什么写法？</span></button><div class="note-b" id="n6-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>allow-query {10.0/16;};</code></p>
+</blockquote>
+<p><strong>一句话定义</strong>：address_match_list 是 BIND 里通用的"名单"语法：花括号里放一串元素，每个元素后面跟分号；元素可以是单个 IP、网段（前缀）、ACL 名字、内置关键字（<code>any</code>、<code>none</code>、<code>localhost</code>、<code>localnets</code>），前面加 <code>!</code> 表示"排除"。</p>
+<p><strong><code>10.0/16</code> 的含义</strong>：这是 CIDR 前缀写法的缩写。IPv4 地址 32 位，<code>/16</code> 表示前 16 位固定，即前两段数字固定。<code>10.0/16</code> 等于 <code>10.0.0.0/16</code>，覆盖 10.0.0.0 ～ 10.0.255.255，共 2^16 = 65,536 个地址。BIND 允许省略末尾的 <code>.0</code>。</p>
+<p><strong>匹配规则</strong>（ARM 在 blackhole 一节特别强调）：<strong>从上往下，第一个匹配的元素说了算</strong>。所以 <code>{ !10.0.0.5; 10.0/16; }</code> 表示"10.0 网段除了 10.0.0.5 都允许"；而如果把顺序反过来写 <code>{ 10.0/16; !10.0.0.5; }</code>，10.0.0.5 会先被 <code>10.0/16</code> 命中而放行，排除就失效了。</p>
+<p><strong>类比</strong>：保安手里的名单，从第一行往下念，念到符合的那行就照办，后面的不看。类比不准之处：保安可能会通读全名单，而 BIND 绝对是"首次匹配即停"。</p>
+<p><strong>易混淆</strong>：<code>localhost</code> 在 BIND 里不是只指 127.0.0.1，而是"本机所有网卡上的地址"；<code>localnets</code> 是"本机所有网卡所在的整个网段"。</p><p class="note-src">来源：<a href="https://bind9.readthedocs.io/en/stable/reference.html">BIND 9.20 ARM：address_match_list / blackhole</a> · <a href="https://www.rfc-editor.org/rfc/rfc1918">RFC 1918（私有网段）</a></p></div></div></aside></div></div>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><p><strong>allow-query-on</strong> defines the server interface(s) from which queries are accepted and can be useful where a server is multi-homed, perhaps in conjunction with a <a href="view.html">view</a> clause. Defaults to <strong>allow-query-on {any;};</strong>) meaning that queries are accepted on any server interface.</p></div><div class="l-zh"><p><strong>allow-query-on</strong> 定义从哪些服务器网络接口上接受查询，适用于多宿主（multi-homed）服务器，也许会与 <a href="view.html">view</a> 子句配合使用。默认 <strong>allow-query-on {any;};</strong>），即在服务器的任意接口上都接受查询。</p></div></div><div class="notes"><aside class="note" id="n7" data-note><button class="note-head" aria-expanded="false" aria-controls="n7-b"><span class="note-dot"></span><span class="note-t">「多宿主（multi-homed）」和 allow-query vs allow-query-on 的区别</span></button><div class="note-b" id="n7-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>can be useful where a server is multi-homed</code></p>
+</blockquote>
+<p><strong>一句话定义</strong>：多宿主主机是指拥有多个网络接口/多个 IP 地址、同时连在多个网络上的机器，比如一台服务器一只"脚"踩在公司内网 192.168.2.1，另一只"脚"踩在公网 203.0.113.10。</p>
+<p><strong>两条语句看的东西不同</strong>：
+- <code>allow-query</code> 看的是<strong>来访者的源地址</strong>（谁在问）；
+- <code>allow-query-on</code> 看的是<strong>查询打到了本机哪个地址上</strong>（从哪个门进来的）。</p>
+<p><strong>例子</strong>：原文示例 <code>allow-query-on {192.168.2.1;};</code> 意思是：只有发到内网地址 192.168.2.1 的查询才回答；即使有人从公网 IP 来、问的是 203.0.113.10，也一律不理。这样同一台机器可以"内网开门、外网关门"。</p>
+<p><strong>类比</strong>：<code>allow-query</code> 是看访客的身份证；<code>allow-query-on</code> 是看访客走的是前门还是后门。</p>
+<p><strong>现状</strong>：BIND 9.20 ARM 中 allow-query / allow-query-on 依然存在，可用于 options、view 以及多种 zone 类型（primary、secondary、mirror、redirect、stub、static-stub）。ARM 还特别提醒：访问缓存（递归结果）的权限由 <code>allow-query-cache</code> 管，不是 <code>allow-query</code>。</p><p class="note-src">来源：<a href="https://bind9.readthedocs.io/en/stable/reference.html#namedconf-statement-allow-query-cache">BIND 9.20 ARM：allow-query / allow-query-on</a></p></div></div></aside></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>These statements may be used in a <a href="zone.html">zone</a>, <a href="view.html">view</a> or a global <a href="options.html">options</a> clause.</p></div><div class="l-zh"><p>这两条语句可以用在 <a href="zone.html">zone</a>、<a href="view.html">view</a> 或全局 <a href="options.html">options</a> 子句中。</p></div></div></div>
+<h2 id="allow-query-cache-allow-query-cache-on" class="reveal"><span class="l-en">allow-query-cache, allow-query-cache-on</span><span class="l-zh">allow-query-cache、allow-query-cache-on</span></h2>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><pre><code>allow-query-cache { address_match_list };
 allow-query-cache-on { address_match_list };
 allow-query-cache { 10/8; };
 allow-query-cache-on { localhost; };
-</code></pre><p>Since BIND 9.4 <strong>allow-query-cache</strong> (or its default) controls access to the cache and thus effectively determines recursive behavior. This was done to limit the number of, possibly inadvertant, <a href="../ch9/close.html">OPEN</a> DNS resolvers. <strong>allow-query-cache</strong> defines an <a href="address_match_list.html">address_match_list</a> of IP address(es) which are allowed to issue queries that access the local cache - without access to the local cache recursive queries are effectively useless so, in effect, this statement (or its default) controls recursive behavior. Its default setting depends on:</p><ol>
+</code></pre><p>Since BIND 9.4 <strong>allow-query-cache</strong> (or its default) controls access to the cache and thus effectively determines recursive behavior. This was done to limit the number of, possibly inadvertant, <a href="../ch9/close.html">OPEN</a> DNS resolvers. <strong>allow-query-cache</strong> defines an <a href="address_match_list.html">address_match_list</a> of IP address(es) which are allowed to issue queries that access the local cache - without access to the local cache recursive queries are effectively useless so, in effect, this statement (or its default) controls recursive behavior. Its default setting depends on:</p></div><div class="l-zh"><p>从 BIND 9.4 起，<strong>allow-query-cache</strong>（或其默认值）控制对缓存的访问，因此实际上决定了递归行为。这样做是为了减少（往往是无意中开放的）<a href="../ch9/close.html">开放（OPEN）</a> DNS 解析器的数量。<strong>allow-query-cache</strong> 定义一个 <a href="address_match_list.html">address_match_list</a>，列表中的 IP 地址被允许发起访问本地缓存的查询——没有本地缓存的访问权，递归查询实际上毫无用处，所以这条语句（或其默认值）实质上控制着递归行为。它的默认值取决于：</p></div></div><div class="notes"><aside class="note" id="n8" data-note><button class="note-head" aria-expanded="false" aria-controls="n8-b"><span class="note-dot"></span><span class="note-t">为什么「能访问缓存」就等于「能递归」？什么是开放解析器？</span></button><div class="note-b" id="n8-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>without access to the local cache recursive queries are effectively useless</code></p>
+</blockquote>
+<p><strong>一句话定义</strong>：递归（recursive）解析器替客户端跑完整个"从根问到底"的过程，把结果存进缓存（cache），再从缓存里拿出来回答客户端。开放解析器（open resolver）是指<strong>对互联网上任何人</strong>都提供递归服务的解析器。</p>
+<p><strong>为什么缓存 = 递归</strong>：在 BIND 内部，递归查到的结果先落进缓存，最终回答也是从缓存读出来的。如果禁止某个客户端读缓存，那它即使让服务器递归了，结果也拿不到——递归对它就"毫无用处"。因此 ISC 选择用"谁能读缓存"来间接控制"谁能递归"。</p>
+<p><strong>开放解析器的危害（放大攻击）</strong>：RFC 5358 描述了步骤：攻击者伪造受害者的源 IP，向成千上万台开放解析器发一个小查询（几十字节）；解析器把一个大得多的应答发给受害者。查询小、应答大，流量被"放大"，受害者被淹没。</p>
+<p><strong>历史</strong>：BIND 9 CHANGELOG 第 2006 条（9.5.0a1）写道：allow-query-cache 和 allow-recursion 现在默认使用内置 ACL <code>localnets</code> 和 <code>localhost</code>，"使缓存服务器不再那么容易成为反射放大攻击的目标"。（原文说是 9.4；<code>allow-query-cache</code> 这个选项本身确实更早加入，但"默认只对本地网开放"是在 9.5 开发版里落地的。）</p>
+<p><strong>类比</strong>：图书馆（缓存）里的书都是馆员（递归）替你从外面借回来的。不给你进阅览室，你让馆员借书也看不到——等于没给你借书服务。</p><p class="note-src">来源：<a href="https://www.rfc-editor.org/rfc/rfc5358">RFC 5358（防止递归服务器被用于反射攻击）</a> · <a href="https://bind9.readthedocs.io/en/stable/changelog.html">BIND 9 CHANGELOG（第 2006 条）</a> · <a href="https://bind9.readthedocs.io/en/stable/reference.html#namedconf-statement-allow-query-cache">BIND 9.20 ARM：allow-query-cache</a></p></div></div></aside></div></div>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><ol>
 <li>If <strong>recursion no;</strong> present, defaults to <strong>allow-query-cache {none;};</strong>. No local cache access permitted.</li>
 <li>If <strong>recursion yes;</strong> (default) then, if <strong>allow-recursion</strong> present, defaults to the value of <strong>allow-recursion</strong>. Local cache access permitted to the same <a href="address_match_list.html">address_match_list</a> as <strong>allow-recursion</strong>.</li>
 <li>If <strong>recursion yes;</strong> (default) then, if <strong>allow-recursion</strong> is NOT present, defaults to <strong>allow-query-cache {localnets; localhost;};</strong>. Local cache access permitted to <a href="address_match_list.html#reserved-names"><strong>localnets</strong> and <strong>localhost</strong></a> only.</li>
-</ol><p>Both <strong>allow-query-cache</strong> and <strong>allow-recursion</strong> statements are allowed - this is a recipe for conflicts and a debuggers dream come true. Use either statement consistently - by preference <strong>allow-recursion</strong>.</p><p><strong>allow-query-cache-on</strong> defines the server interface(s) from which queries that access the local cache are accepted and can be useful where a server is multi-homed, perhaps in conjunction with a <a href="views.html">view</a> clause. Defaults to <strong>allow-query-cache-on {any;};</strong>) meaning that queries that access the local cache are accepted on any server interface.</p><p>These statements may be used in a <a href="view.html">view</a> or a global <a href="options.html">options</a> clause.</p></div></div></div>
-<h2 id="allow-recursion-allow-recursion-on" class="reveal"><span class="l-en">allow-recursion, allow-recursion-on</span></h2>
+</ol></div><div class="l-zh"><ol>
+<li>如果存在 <strong>recursion no;</strong>，默认为 <strong>allow-query-cache {none;};</strong>。不允许访问本地缓存。</li>
+<li>如果是 <strong>recursion yes;</strong>（默认），并且存在 <strong>allow-recursion</strong>，则默认取 <strong>allow-recursion</strong> 的值。本地缓存的访问权限与 <strong>allow-recursion</strong> 使用同一个 <a href="address_match_list.html">address_match_list</a>。</li>
+<li>如果是 <strong>recursion yes;</strong>（默认），并且<strong>不存在</strong> <strong>allow-recursion</strong>，则默认为 <strong>allow-query-cache {localnets; localhost;};</strong>。只允许 <a href="address_match_list.html#reserved-names"><strong>localnets</strong> 和 <strong>localhost</strong></a> 访问本地缓存。</li>
+</ol></div></div><div class="notes"><aside class="note" id="n9" data-note><button class="note-head" aria-expanded="false" aria-controls="n9-b"><span class="note-dot"></span><span class="note-t">用一张流程图看懂这三条默认规则</span></button><div class="note-b" id="n9-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>Its default setting depends on</code></p>
+</blockquote>
+<p>把原文三条规则（BIND 9.20 ARM 里逐字保留）画成流程：</p>
+<pre><code>recursion 是 no 吗？
+ ├─ 是 → allow-query-cache 默认 { none; }   （谁都读不了缓存）
+ └─ 否（默认 yes）
+      ├─ 写了 allow-recursion？ → 默认 = allow-recursion 的值
+      └─ 没写               → 默认 { localnets; localhost; }
+</code></pre>
+<p><strong>具体例子</strong>：服务器有两块网卡 192.168.1.10/24 和 10.8.0.1/16，什么都没配。那么：
+- 192.168.1.55 来问 <code>www.example.org</code> → 属于 localnets → 递归并回答；
+- 8.8.8.8 来问同样的问题 → 不在名单 → 得到 REFUSED；
+- 但如果它问的是这台服务器权威的区域（例如 <code>corp.example</code>），由 <code>allow-query</code>（默认 any）决定 → 照常回答。</p>
+<p><strong>反过来的规则</strong>：9.20 ARM 对 <code>allow-recursion</code> 的描述是"如果没写，依次看 allow-query-cache、allow-query 是否设置；都没设置则用 localnets; localhost;"。也就是说两者<strong>互相继承</strong>：只写其中一个，另一个会跟着变。这正是下一段作者吐槽"调试者的美梦"的原因。</p><p class="note-src">来源：<a href="https://bind9.readthedocs.io/en/stable/reference.html#namedconf-statement-allow-query-cache">BIND 9.20 ARM：allow-query-cache / allow-recursion</a></p></div></div></aside></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>Both <strong>allow-query-cache</strong> and <strong>allow-recursion</strong> statements are allowed - this is a recipe for conflicts and a debuggers dream come true. Use either statement consistently - by preference <strong>allow-recursion</strong>.</p></div><div class="l-zh"><p><strong>allow-query-cache</strong> 和 <strong>allow-recursion</strong> 两条语句都可以写——这简直是冲突的温床，调试者的"美梦成真"。请坚持只用其中一条——最好用 <strong>allow-recursion</strong>。</p></div></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><p><strong>allow-query-cache-on</strong> defines the server interface(s) from which queries that access the local cache are accepted and can be useful where a server is multi-homed, perhaps in conjunction with a <a href="views.html">view</a> clause. Defaults to <strong>allow-query-cache-on {any;};</strong>) meaning that queries that access the local cache are accepted on any server interface.</p></div><div class="l-zh"><p><strong>allow-query-cache-on</strong> 定义从哪些服务器接口上接受访问本地缓存的查询，适用于多宿主服务器，也许与 <a href="views.html">view</a> 子句配合使用。默认 <strong>allow-query-cache-on {any;};</strong>），即在任意服务器接口上都接受访问本地缓存的查询。</p></div></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>These statements may be used in a <a href="view.html">view</a> or a global <a href="options.html">options</a> clause.</p></div><div class="l-zh"><p>这两条语句可以用在 <a href="view.html">view</a> 或全局 <a href="options.html">options</a> 子句中。</p></div></div></div>
+<h2 id="allow-recursion-allow-recursion-on" class="reveal"><span class="l-en">allow-recursion, allow-recursion-on</span><span class="l-zh">allow-recursion、allow-recursion-on</span></h2>
 <div class="unit reveal"><div class="src"><div class="l-en"><pre><code>allow-recursion { address_match_list };
 allow-recursion-on { address_match_list };
 allow-recursion { 10.0/16; };
 allow-recursion-on { 192.168.2.3; };
-</code></pre><p>Both statements are only relevant if <strong>recursion yes;</strong> is present or defaulted.</p><p><strong>allow-recursion</strong> defines a <a href="address_match_list.html">address_match_list</a> of IP address(es) which are allowed to issue recursive queries to the server. When <strong>allow-recursion</strong> is present <a href="#allow-query-cache">allow-query-cache</a> defaults to the same values. If <strong>allow-recursion</strong> is NOT present the <a href="#allow-query-cache">allow-query-cache</a> default is assumed (localnets, localhost only). Meaning that only localhost (the server's host) and hosts connected to the local LAN (localnets) are permitted to issue recursive queries.</p><p><strong>allow-recursion-on</strong> defines the server interface(s) from which recursive queries are accepted and can be useful where a server is multi-homed, perhaps in conjunction with a <a href="views.html">view</a> clause. Defaults to <strong>allow-recursion-on {any;};</strong> meaning that recursive queries are accepted on any server interface.</p><p>These statements may be used in a <a href="view.html">view</a> or a global <a href="options.html">options</a> clause.</p></div></div></div>
-<h2 id="auth-nxdomain" class="reveal"><span class="l-en">auth-nxdomain</span></h2>
-<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> [auth-nxdomain yes | no;]
-</code></pre><p>If <strong>auth-nxdomain</strong> is 'yes' allows the server to answer authoritatively (the AA bit is set) when returning NXDOMAIN (domain does not exist) answers, if 'no' (the default) the server will not answer authoritatively. <strong>NOTE:</strong> This changes the previous BIND 8 default setting. This statement may be used in a <a href="view.html">view</a> or a global <a href="options.html">options</a> clause.</p></div></div></div>
-<h2 id="blackhole" class="reveal"><span class="l-en">blackhole</span></h2>
-<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> blackhole { address_match_list };
-</code></pre><p><strong>blackhole</strong> defines a <a href="address_match_list.html">address_match_list</a> of hosts that the server will NOT respond to, or answer queries for. The default is 'none' (all hosts are responded to). This statement may only be used in a global <a href="options.html">options</a> clause.</p></div></div></div>
-<h2 id="delegation-only" class="reveal"><span class="l-en">delegation-only</span></h2>
-<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> delegation-only yes | no ;
+</code></pre><p>Both statements are only relevant if <strong>recursion yes;</strong> is present or defaulted.</p></div><div class="l-zh"><p>这两条语句只有在显式写了或默认为 <strong>recursion yes;</strong> 时才有意义。</p></div></div></div>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><p><strong>allow-recursion</strong> defines a <a href="address_match_list.html">address_match_list</a> of IP address(es) which are allowed to issue recursive queries to the server. When <strong>allow-recursion</strong> is present <a href="#allow-query-cache">allow-query-cache</a> defaults to the same values. If <strong>allow-recursion</strong> is NOT present the <a href="#allow-query-cache">allow-query-cache</a> default is assumed (localnets, localhost only). Meaning that only localhost (the server's host) and hosts connected to the local LAN (localnets) are permitted to issue recursive queries.</p></div><div class="l-zh"><p><strong>allow-recursion</strong> 定义一个 <a href="address_match_list.html">address_match_list</a>，列表中的 IP 地址被允许向本服务器发起递归查询。当存在 <strong>allow-recursion</strong> 时，<a href="#allow-query-cache">allow-query-cache</a> 默认取相同的值。如果<strong>不存在</strong> <strong>allow-recursion</strong>，则采用 <a href="#allow-query-cache">allow-query-cache</a> 的默认值（仅 localnets、localhost）。也就是说，只有 localhost（服务器所在主机本身）和连在本地局域网上的主机（localnets）才被允许发起递归查询。</p></div></div><div class="notes"><aside class="note" id="n10" data-note><button class="note-head" aria-expanded="false" aria-controls="n10-b"><span class="note-dot"></span><span class="note-t">「递归查询」到底是谁在递归？RD/RA 标志位</span></button><div class="note-b" id="n10-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>allowed to issue recursive queries to the server</code></p>
+</blockquote>
+<p><strong>一句话定义</strong>：DNS 报文头里有两个比特：RD（Recursion Desired，期望递归）由<strong>提问方</strong>设置，意思是"请你替我查到底"；RA（Recursion Available，可以递归）由<strong>回答方</strong>设置，意思是"我提供递归服务"。RFC 1035 第 4.1.1 节定义了它们。</p>
+<p><strong>一次递归查询的过程（举例查 www.example.com）</strong>：
+1. 你的电脑（存根解析器，stub resolver）向公司 DNS 发查询，RD=1；
+2. 公司 DNS 检查 allow-recursion：你在名单里 → 继续；
+3. 它问根服务器 → 得到 <code>.com</code> 的转介；问 <code>.com</code> → 得到 <code>example.com</code> 的转介；问 <code>example.com</code> 的权威服务器 → 得到 A 记录；
+4. 把答案存进缓存，再回给你，并置 RA=1。</p>
+<p>第 3 步里公司 DNS 和各级服务器之间的每一问都是「迭代」的（RD 通常为 0，对方只给转介）。所以"递归"是指<strong>公司 DNS 替你把整条链跑完</strong>这件事。</p>
+<p><strong>用 dig 观察</strong>：<code>dig www.example.com</code> 输出的 <code>flags: qr rd ra</code> 中，<code>rd</code> 是你要求递归，<code>ra</code> 是服务器同意递归。若服务器拒绝你递归，你会看到 <code>status: REFUSED</code>，并常伴有 "recursion requested but not available" 的警告。</p>
+<p><strong>类比</strong>：递归 = 请秘书"帮我把这事办完再告诉我结果"；迭代 = 秘书只告诉你"去 3 楼问"。</p><p class="note-src">来源：<a href="https://www.rfc-editor.org/rfc/rfc1035">RFC 1035 §4.1.1</a> · <a href="https://www.rfc-editor.org/rfc/rfc1034">RFC 1034 §4.3.1</a> · <a href="https://www.cloudflare.com/learning/dns/what-is-recursive-dns/">Cloudflare：什么是递归 DNS</a> · <a href="https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Cyber-Sicherheitslage/Reaktion/CERT-Bund/CERT-Bund-Reports/HowTo/Offene-DNS-Resolver/Offene-DNS-Resolver_node.html">BSI CERT-Bund：DNS 开放解析器检测（含 dig 输出示例）</a></p></div></div></aside></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><p><strong>allow-recursion-on</strong> defines the server interface(s) from which recursive queries are accepted and can be useful where a server is multi-homed, perhaps in conjunction with a <a href="views.html">view</a> clause. Defaults to <strong>allow-recursion-on {any;};</strong> meaning that recursive queries are accepted on any server interface.</p></div><div class="l-zh"><p><strong>allow-recursion-on</strong> 定义从哪些服务器接口上接受递归查询，适用于多宿主服务器，也许与 <a href="views.html">view</a> 子句配合使用。默认 <strong>allow-recursion-on {any;};</strong>，即在任意服务器接口上都接受递归查询。</p></div></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>These statements may be used in a <a href="view.html">view</a> or a global <a href="options.html">options</a> clause.</p></div><div class="l-zh"><p>这两条语句可以用在 <a href="view.html">view</a> 或全局 <a href="options.html">options</a> 子句中。</p></div></div></div>
+<h2 id="auth-nxdomain" class="reveal"><span class="l-en">auth-nxdomain</span><span class="l-zh">auth-nxdomain</span></h2>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><pre><code> [auth-nxdomain yes | no;]
+</code></pre><p>If <strong>auth-nxdomain</strong> is 'yes' allows the server to answer authoritatively (the AA bit is set) when returning NXDOMAIN (domain does not exist) answers, if 'no' (the default) the server will not answer authoritatively. <strong>NOTE:</strong> This changes the previous BIND 8 default setting. This statement may be used in a <a href="view.html">view</a> or a global <a href="options.html">options</a> clause.</p></div><div class="l-zh"><p>如果 <strong>auth-nxdomain</strong> 为 'yes'，则允许服务器在返回 NXDOMAIN（域名不存在）应答时以权威身份作答（置 AA 位）；如果为 'no'（默认），服务器则不以权威身份作答。<strong>注意：</strong> 这改变了以前 BIND 8 的默认设置。这条语句可以用在 <a href="view.html">view</a> 或全局 <a href="options.html">options</a> 子句中。</p></div></div><div class="notes"><aside class="note" id="n11" data-note><button class="note-head" aria-expanded="false" aria-controls="n11-b"><span class="note-dot"></span><span class="note-t">AA 位、NXDOMAIN，以及为什么&quot;冒充权威&quot;是个坏主意</span></button><div class="note-b" id="n11-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>answer authoritatively (the AA bit is set) when returning NXDOMAIN</code></p>
+</blockquote>
+<p><strong>一句话定义</strong>：AA（Authoritative Answer，权威应答）是 DNS 应答头里的 1 个比特，RFC 1035 第 4.1.1 节说它"仅在应答中有效，表示应答服务器是该问题名字的权威服务器"。NXDOMAIN（RCODE=3）表示"这个名字不存在"。</p>
+<p><strong>这条选项做了什么</strong>：一台<strong>递归</strong>解析器从缓存里转述"不存在"时，它其实不是权威，按理 AA=0。<code>auth-nxdomain yes</code> 会让它<strong>不管是不是权威都把 AA 置 1</strong>。BIND 9.20 ARM 原话："If yes, then the AA bit is always set on NXDOMAIN responses, even if the server is not actually authoritative. The default is no."</p>
+<p><strong>为什么会有这种选项</strong>：据原文所说，BIND 8 默认是 yes；据我理解，当年某些很老的解析器只有在看到 AA=1 时才相信 NXDOMAIN，所以服务器"装权威"是为了兼容它们（这一历史动机我没能在官方文档中核实，属推测）。</p>
+<p><strong>现状</strong>：BIND 9.18 和 9.20 的 ARM 中该选项仍在，默认 <code>no</code>，只能用在 options、view。正常情况下根本不需要碰它。</p>
+<p><strong>易混淆</strong>：NXDOMAIN（名字不存在）≠ NODATA（名字存在但没有你要的类型，RCODE=0 且 Answer 区为空）。RFC 8020 进一步规定：收到某个名字的 NXDOMAIN，意味着它下面的所有子名字也都不存在。</p><p class="note-src">来源：<a href="https://www.rfc-editor.org/rfc/rfc1035">RFC 1035 §4.1.1</a> · <a href="https://bind9.readthedocs.io/en/stable/reference.html#namedconf-statement-auth-nxdomain">BIND 9.20 ARM：auth-nxdomain</a> · <a href="https://www.rfc-editor.org/rfc/rfc8020">RFC 8020</a></p></div></div></aside></div></div>
+<h2 id="blackhole" class="reveal"><span class="l-en">blackhole</span><span class="l-zh">blackhole</span></h2>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><pre><code> blackhole { address_match_list };
+</code></pre><p><strong>blackhole</strong> defines a <a href="address_match_list.html">address_match_list</a> of hosts that the server will NOT respond to, or answer queries for. The default is 'none' (all hosts are responded to). This statement may only be used in a global <a href="options.html">options</a> clause.</p></div><div class="l-zh"><p><strong>blackhole</strong> 定义一个主机的 <a href="address_match_list.html">address_match_list</a>，服务器<strong>不会</strong>回应这些主机，也不会为它们回答查询。默认值为 'none'（回应所有主机）。这条语句只能用在全局 <a href="options.html">options</a> 子句中。</p></div></div><div class="notes"><aside class="note" id="n12" data-note><button class="note-head" aria-expanded="false" aria-controls="n12-b"><span class="note-dot"></span><span class="note-t">blackhole 和 allow-query 有啥不同？一个常见的 `!` 陷阱</span></button><div class="note-b" id="n12-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>hosts that the server will NOT respond to</code></p>
+</blockquote>
+<p><strong>一句话定义</strong>：blackhole（黑洞）名单里的地址，BIND 既<strong>不回答它们的查询</strong>，也<strong>不会把它们当作上游去查询</strong>。9.20 ARM："The server will neither respond to queries from nor send queries to these addresses."（原文只说了前半句。）</p>
+<p><strong>和 allow-query 的区别</strong>：被 allow-query 拒绝的客户端会收到一个 REFUSED 应答——至少知道"被拒了"；被 blackhole 的客户端<strong>什么都收不到</strong>，像石沉大海，只能等超时。对攻击流量用黑洞更省资源（连拒绝包都不发）。</p>
+<p><strong>ARM 特别警告的陷阱</strong>：<code>blackhole { !192.0.2.1; };</code> <strong>不是</strong>"除了 192.0.2.1 都拉黑"。因为首次匹配原则：192.0.2.1 命中 <code>!</code> → 不拉黑；其他地址一个都没命中 → 也不拉黑。要实现"只放过 192.0.2.1"，必须写 <code>blackhole { !192.0.2.1; any; };</code>。</p>
+<p><strong>类比</strong>：allow-query 是门卫说"你不能进"；blackhole 是门卫假装没看见你。</p><p class="note-src">来源：<a href="https://bind9.readthedocs.io/en/stable/reference.html">BIND 9.20 ARM：blackhole</a></p></div></div></aside></div></div>
+<h2 id="delegation-only" class="reveal"><span class="l-en">delegation-only</span><span class="l-zh">delegation-only</span></h2>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><pre><code> delegation-only yes | no ;
  delegation-only no;
-</code></pre><p><strong>delegation-only</strong> applies to hint and stub zones only and defines whether the zone will only respond with delegations (or referrals). See <a href="zone.html#type">type</a> for more information. The default is no. This statement may only be used in a <a href="zone.html">zone</a> clause.</p></div></div></div>
-<h2 id="deny-answer-addresses" class="reveal"><span class="l-en">deny-answer-addresses</span></h2>
-<div class="unit reveal"><div class="src"><div class="l-en"><pre><code>deny-answer-addresses { address_match_list } 
+</code></pre><p><strong>delegation-only</strong> applies to hint and stub zones only and defines whether the zone will only respond with delegations (or referrals). See <a href="zone.html#type">type</a> for more information. The default is no. This statement may only be used in a <a href="zone.html">zone</a> clause.</p></div><div class="l-zh"><p><strong>delegation-only</strong> 仅适用于 hint 和 stub 区域，用于规定该区域是否只以委派（或转介）作答。更多信息见 <a href="zone.html#type">type</a>。默认值为 no。这条语句只能用在 <a href="zone.html">zone</a> 子句中。</p></div></div><div class="notes"><aside class="note" id="n13" data-note><button class="note-head" aria-expanded="false" aria-controls="n13-b"><span class="note-dot"></span><span class="note-t">delegation-only 的来龙去脉：一场 2003 年的风波，以及它在 9.20 被删除</span></button><div class="note-b" id="n13-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>defines whether the zone will only respond with delegations</code></p>
+</blockquote>
+<p><strong>一句话定义</strong>：delegation-only（仅委派）是 BIND 的一种"过滤"：对某个区域（典型是 <code>.com</code>、<code>.net</code> 这类顶级域），只接受它返回的<strong>委派</strong>（"去问下一级服务器"），如果它竟然直接返回了一个地址答案，就把这个答案改成 NXDOMAIN。</p>
+<p><strong>它要解决的问题</strong>：2003 年 9 月 15 日，<code>.com</code>/<code>.net</code> 的运营商 VeriSign 上线了 Site Finder：在 <code>.com</code>/<code>.net</code> 顶级域里加了一条通配符记录，于是<strong>所有未注册的 .com/.net 域名</strong>都解析到 VeriSign 的广告门户。拼错网址、邮件系统判断域名是否存在、反垃圾邮件过滤……全被搅乱。ISC 很快在 BIND 里加了 delegation-only，让 ISP 可以把这种"顶级域直接给出地址"的应答当作不存在。ICANN 施压后 VeriSign 于 2003 年 10 月 4 日关闭了 Site Finder。</p>
+<p><strong>适用范围小勘误</strong>：原文说"仅适用于 hint 和 stub 区域"；9.18 ARM 写的是适用于 <strong>forward、hint、stub</strong> 三种区域。</p>
+<p><strong>现状（重点）</strong>：
+- BIND 9.18 ARM：<code>delegation-only</code> 标记为 deprecated（弃用），"将在未来版本中失效"；
+- <strong>BIND 9.20.0 发行说明：zone 类型 delegation-only、以及 delegation-only 和 root-delegation-only 语句已被删除，使用它们是配置错误。</strong> 理由原话大意：这些语句是为了应对 SiteFinder 争议而创建的；如今顶级域都已做了 DNSSEC 签名，且 DNSSEC 验证默认开启，因此不再需要它们。</p>
+<p><strong>类比</strong>：就像小区物业规定"区政府只能告诉你去哪个街道办，不能直接给你门牌号"——如果区政府直接给了门牌号，你就当它在骗人。</p><p class="note-src">来源：<a href="https://bind9.readthedocs.io/en/v9.20.0/notes.html#removed-features">BIND 9.20.0 发行说明：Removed Features</a> · <a href="https://bind9.readthedocs.io/en/v9.18.44/reference.html">BIND 9.18 ARM：delegation-only</a> · <a href="https://en.wikipedia.org/wiki/Site_Finder">Wikipedia：Site Finder</a></p></div></div></aside></div></div>
+<h2 id="deny-answer-addresses" class="reveal"><span class="l-en">deny-answer-addresses</span><span class="l-zh">deny-answer-addresses</span></h2>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><pre><code>deny-answer-addresses { address_match_list } 
   [ except-from { name_list } ];
 deny-answer-addresses {192.168.2.0/24;} 
    except-from {&quot;example.com&quot;;&quot;example.net&quot;;};
-</code></pre><p>Allows a receiving recursive name server (full function resolver) to discard a query response which contains any IP address (IPv4 or IPv6) defined in the <a href="address_match_list.html">address_match_list</a> (while a <strong>key</strong> parameter is valid within an address_match_list it will be silently ignored in this context). The intent of the statement is to prevent DNS queries to external domains returning IP addresses that lie inside protected or private address space of the receiver (the so-called "re-binding attack").</p><p>The optional <strong>except-from ( name_list )</strong> may contain one or more names (; separated and terminated) which will bypass the <strong>deny-answer-address</strong> processing if the query name is for a matching domain name or a subdomain of a domain name that appears in the <strong>name_list</strong>. In the above example if a query from any domain responds with any address in the network block 192.168.2.0 to 192.169.2.255 it will be discarded (and a SERVFAIL message returned to the client which issued the original query) unless it is returned from a query to the domain or any subdomain of either example.com or example.net (both are defined in the <strong>except-from</strong> parameter which bypasses the filtering check). Thus, if a query to the name servers of domain example.com is issued for www.example.com and it returns an A record of 192.168.2.45 it will be accepted (it was defined in the <strong>except-from name_list</strong>) whereas if a query was issued to, say, the name servers for the domain <strong>someexternaldomain.com</strong> and it returns an A record of 192.168.2.45 it will be discarded. The statement may appear in a global <a href="options.html">options</a> clause.</p></div></div></div>
-<h2 id="deny-answer-aliases" class="reveal"><span class="l-en">deny-answer-aliases</span></h2>
-<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> deny-answer-aliases { name_list } 
+</code></pre><p>Allows a receiving recursive name server (full function resolver) to discard a query response which contains any IP address (IPv4 or IPv6) defined in the <a href="address_match_list.html">address_match_list</a> (while a <strong>key</strong> parameter is valid within an address_match_list it will be silently ignored in this context). The intent of the statement is to prevent DNS queries to external domains returning IP addresses that lie inside protected or private address space of the receiver (the so-called "re-binding attack").</p></div><div class="l-zh"><p>它允许接收应答的递归名字服务器（全功能解析器）丢弃这样的查询应答：其中包含 <a href="address_match_list.html">address_match_list</a> 中定义的任何 IP 地址（IPv4 或 IPv6）（虽然 <strong>key</strong> 参数在 address_match_list 中是合法的，但在此处会被静默忽略）。这条语句的目的，是防止对外部域名的 DNS 查询返回位于接收方受保护的或私有地址空间内的 IP 地址（即所谓的"重绑定攻击"）。</p></div></div><div class="notes"><aside class="note" id="n14" data-note><button class="note-head" aria-expanded="false" aria-controls="n14-b"><span class="note-dot"></span><span class="note-t">DNS 重绑定（rebinding）攻击是怎么回事？</span></button><div class="note-b" id="n14-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>the so-called "re-binding attack"</code></p>
+</blockquote>
+<p><strong>一句话定义</strong>：DNS 重绑定是一种攻击：让受害者浏览器里的恶意网页，借着"同一个域名"的身份，去访问受害者<strong>内网</strong>里的设备（路由器管理页、内网服务等），从而绕过浏览器的同源策略。</p>
+<p><strong>分步骤</strong>：
+1. 攻击者注册 <code>attacker.com</code>，并自己运营它的权威 DNS，把 TTL 设得极短（比如 1 秒）；
+2. 你访问 <code>attacker.com</code>，DNS 返回攻击者服务器的公网 IP，你的浏览器加载了一段 JavaScript；
+3. 这段脚本过一会儿再次请求 <code>attacker.com</code>。浏览器认为"同一个域名，允许"——但这次 DNS 返回的是 <code>192.168.1.1</code>（你家路由器）；
+4. 脚本就以 <code>attacker.com</code> 的身份读到了你路由器的页面，并把内容传回给攻击者。</p>
+<p><strong>deny-answer-addresses 怎么挡</strong>：在你的递归解析器上配置 <code>deny-answer-addresses { 192.168.0.0/16; 10.0.0.0/8; };</code>，那么任何外部域名的应答里如果出现这些内网地址，整条应答被丢弃，客户端收到 SERVFAIL。第 3 步就失败了。</p>
+<p><strong>副作用</strong>：维基百科也提到，有些合法服务确实会把外部名字解析到内网/回环地址（例如邮件系统常用的 DNS 黑名单约定返回 127.0.0.x），过滤会误伤它们，所以需要 <code>except-from</code> 留白名单。</p>
+<p><strong>现状</strong>：9.20 ARM 中该选项仍在，并说明它只检查 Answer 区里的 A/AAAA 记录、address_match_list 里只有 IP 和前缀有意义、<code>key</code> 被静默忽略；被拒应答整条丢弃、不进缓存、给客户端回 SERVFAIL。</p><p class="note-src">来源：<a href="https://bind9.readthedocs.io/en/stable/reference.html#content-filtering">BIND 9.20 ARM：Content Filtering</a> · <a href="https://en.wikipedia.org/wiki/DNS_rebinding">Wikipedia：DNS rebinding</a></p></div></div></aside></div></div>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><p>The optional <strong>except-from ( name_list )</strong> may contain one or more names (; separated and terminated) which will bypass the <strong>deny-answer-address</strong> processing if the query name is for a matching domain name or a subdomain of a domain name that appears in the <strong>name_list</strong>. In the above example if a query from any domain responds with any address in the network block 192.168.2.0 to 192.169.2.255 it will be discarded (and a SERVFAIL message returned to the client which issued the original query) unless it is returned from a query to the domain or any subdomain of either example.com or example.net (both are defined in the <strong>except-from</strong> parameter which bypasses the filtering check). Thus, if a query to the name servers of domain example.com is issued for www.example.com and it returns an A record of 192.168.2.45 it will be accepted (it was defined in the <strong>except-from name_list</strong>) whereas if a query was issued to, say, the name servers for the domain <strong>someexternaldomain.com</strong> and it returns an A record of 192.168.2.45 it will be discarded. The statement may appear in a global <a href="options.html">options</a> clause.</p></div><div class="l-zh"><p>可选的 <strong>except-from ( name_list )</strong> 可以包含一个或多个名字（用 ; 分隔并结尾），如果查询名与 <strong>name_list</strong> 中的某个域名匹配、或是其子域，就会绕过 <strong>deny-answer-address</strong> 的处理。在上面的例子中，如果来自任何域的查询应答中包含 192.168.2.0 到 192.169.2.255 网段内的任何地址，它将被丢弃（并向发起原始查询的客户端返回一条 SERVFAIL 消息），除非它是对 example.com 或 example.net 这两个域（或其任何子域）的查询所返回的（两者都定义在 <strong>except-from</strong> 参数中，可绕过过滤检查）。因此，如果向 example.com 域的名字服务器查询 www.example.com，返回了一条 192.168.2.45 的 A 记录，它将被接受（因为它在 <strong>except-from name_list</strong> 中定义了）；而如果向比如 <strong>someexternaldomain.com</strong> 域的名字服务器发起查询，返回了一条 192.168.2.45 的 A 记录，它将被丢弃。这条语句可以出现在全局 <a href="options.html">options</a> 子句中。</p></div></div><div class="notes"><aside class="note" id="n15" data-note><button class="note-head" aria-expanded="false" aria-controls="n15-b"><span class="note-dot"></span><span class="note-t">原文的一个笔误，以及 SERVFAIL 的含义</span></button><div class="note-b" id="n15-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>the network block 192.168.2.0 to 192.169.2.255</code></p>
+</blockquote>
+<p><strong>笔误</strong>：示例配置是 <code>192.168.2.0/24</code>，<code>/24</code> 表示前 24 位（前三段）固定，只有最后一段可变，所以范围是 <strong>192.168.2.0 ～ 192.168.2.255</strong>，共 256 个地址。原文写成 <code>192.169.2.255</code> 是笔误（169 应为 168）。</p>
+<p><strong>SERVFAIL 是什么</strong>：RCODE=2，RFC 1035 定义为"服务器故障——由于名字服务器自身的问题无法处理该查询"。这里 BIND 用它来表示"我拿到了答案，但出于安全策略我不能给你"。对用户来说，现象就是"这个网址打不开/解析失败"。</p>
+<p><strong>作用域小更新</strong>：原文说这条语句可出现在全局 options 中；9.20 ARM 显示它可用于 <strong>options 和 view</strong> 两处。</p><p class="note-src">来源：<a href="https://bind9.readthedocs.io/en/stable/reference.html#content-filtering">BIND 9.20 ARM：deny-answer-addresses</a> · <a href="https://www.rfc-editor.org/rfc/rfc1035">RFC 1035 §4.1.1</a></p></div></div></aside></div></div>
+<h2 id="deny-answer-aliases" class="reveal"><span class="l-en">deny-answer-aliases</span><span class="l-zh">deny-answer-aliases</span></h2>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><pre><code> deny-answer-aliases { name_list } 
   [ except-from { name_list } ] ;
  deny-answer-aliases {&quot;example.com&quot;;&quot;example.net&quot;;} 
   except-from {&quot;example.com&quot;;&quot;example.net&quot;;};
-</code></pre><p><strong>deny-answer-aliases</strong> is similar to <strong>deny-answer-addresses</strong> but operates on any CNAME (or DNAME) records returned. The <strong>except-from ( name_list )</strong> parameter allows the user to optionally select names which can bypass the filter processing. In the above example if a query returns a CNAME pointing to the domain name (or any subdomain) of either example.com or example.net then the response will be discarded (and a SERVFAIL message returned to the client which issued the original query) unless it is returned from a query to the domain (or any subdomain) of either example.com or example.net (both are defined in the <strong>except-from</strong> parameter which bypasses the filtering check). Thus, if a query to the name servers of the domain example.com is issued for www.example.com and it returns a CNAME pointing to, say, fred.example.com it will be accepted (it was defined in the <strong>except-from name_list</strong>) whereas if a query was issued to, say, the name servers of the domain <strong>someexternaldomain.com</strong> and it returns a CNAME pointing to, say, fred.example.com it will be discarded. The statement may appear in a global <a href="options.html">options</a> clause.</p></div></div></div>
-<h2 id="disable-empty-zone" class="reveal"><span class="l-en">disable-empty-zone</span></h2>
-<div class="unit reveal"><div class="src"><div class="l-en"><pre><code>disable-empty-zone  zone_name ; 
+</code></pre><p><strong>deny-answer-aliases</strong> is similar to <strong>deny-answer-addresses</strong> but operates on any CNAME (or DNAME) records returned. The <strong>except-from ( name_list )</strong> parameter allows the user to optionally select names which can bypass the filter processing. In the above example if a query returns a CNAME pointing to the domain name (or any subdomain) of either example.com or example.net then the response will be discarded (and a SERVFAIL message returned to the client which issued the original query) unless it is returned from a query to the domain (or any subdomain) of either example.com or example.net (both are defined in the <strong>except-from</strong> parameter which bypasses the filtering check). Thus, if a query to the name servers of the domain example.com is issued for www.example.com and it returns a CNAME pointing to, say, fred.example.com it will be accepted (it was defined in the <strong>except-from name_list</strong>) whereas if a query was issued to, say, the name servers of the domain <strong>someexternaldomain.com</strong> and it returns a CNAME pointing to, say, fred.example.com it will be discarded. The statement may appear in a global <a href="options.html">options</a> clause.</p></div><div class="l-zh"><p><strong>deny-answer-aliases</strong> 与 <strong>deny-answer-addresses</strong> 类似，但作用于返回的 CNAME（或 DNAME）记录。<strong>except-from ( name_list )</strong> 参数允许用户有选择地指定可以绕过过滤处理的名字。在上面的例子中，如果某个查询返回一条指向 example.com 或 example.net 域名（或其任何子域）的 CNAME，该应答将被丢弃（并向发起原始查询的客户端返回一条 SERVFAIL 消息），除非它是对 example.com 或 example.net 这两个域（或其任何子域）的查询所返回的（两者都定义在 <strong>except-from</strong> 参数中，可绕过过滤检查）。因此，如果向 example.com 域的名字服务器查询 www.example.com，返回了一条指向比如 fred.example.com 的 CNAME，它将被接受（因为它在 <strong>except-from name_list</strong> 中定义了）；而如果向比如 <strong>someexternaldomain.com</strong> 域的名字服务器发起查询，返回了一条指向比如 fred.example.com 的 CNAME，它将被丢弃。这条语句可以出现在全局 <a href="options.html">options</a> 子句中。</p></div></div><div class="notes"><aside class="note" id="n16" data-note><button class="note-head" aria-expanded="false" aria-controls="n16-b"><span class="note-dot"></span><span class="note-t">CNAME / DNAME 是什么？为什么别名也能拿来做重绑定？</span></button><div class="note-b" id="n16-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>operates on any CNAME (or DNAME) records returned</code></p>
+</blockquote>
+<p><strong>一句话定义</strong>：CNAME（规范名记录）把一个名字声明为另一个名字的<strong>别名</strong>：<code>www.a.com. CNAME b.cdn.net.</code> 意思是"查 www.a.com 请改查 b.cdn.net"。DNAME 是"整棵子树的别名"：<code>a.com. DNAME b.com.</code> 会让 <code>x.a.com</code> 自动对应 <code>x.b.com</code>。</p>
+<p><strong>为什么要过滤别名</strong>：deny-answer-addresses 只能挡 IP。攻击者可以换个花样：让 <code>evil.attacker.com</code> 返回 <code>CNAME intranet.yourcompany.com</code>——你的解析器乖乖地去解析你自己的内网名字，得到内网 IP，绕过了按 IP 过滤（因为这次的内网地址是"你自己的域"给出的）。<code>deny-answer-aliases { "yourcompany.com"; };</code> 就是禁止<strong>外部域名</strong>用别名指向你的内部域。</p>
+<p><strong>ARM 给的配套示例</strong>（内网域 example.net，内网段 192.0.2.0/24）：</p>
+<pre><code>deny-answer-addresses { 192.0.2.0/24; } except-from { &quot;example.net&quot;; };
+deny-answer-aliases { &quot;example.net&quot;; };
+</code></pre>
+<p>ARM 还说明了一个自动豁免：如果别名指向的是<strong>应答者自己区域下的名字</strong>（比如 example.net 的服务器返回 <code>www.example.net CNAME xxx.example.net</code>），不会被过滤——这和原文的 fred.example.com 例子一致。</p>
+<p><strong>类比</strong>：deny-answer-addresses 拦的是"把你骗到我家门牌号"；deny-answer-aliases 拦的是"告诉你'请去找你们公司前台'"——用你自己人的名义把你引进去。</p><p class="note-src">来源：<a href="https://bind9.readthedocs.io/en/stable/reference.html#content-filtering">BIND 9.20 ARM：deny-answer-aliases</a> · <a href="https://www.rfc-editor.org/rfc/rfc1034">RFC 1034 §3.6.2（CNAME）</a></p></div></div></aside></div></div>
+<h2 id="disable-empty-zone" class="reveal"><span class="l-en">disable-empty-zone</span><span class="l-zh">disable-empty-zone</span></h2>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><pre><code>disable-empty-zone  zone_name ; 
 disable-empty-zone &quot;168.192.IN-ADDR.ARPA&quot;;
-</code></pre><p>By default <a href="#empty-zones-enable">empty-zones-enable</a> is set to <strong>yes</strong> which means that reverse queries for IPv4 and IPv6 addresses covered by RFCs 1918, 4193, 5737 and 6598 (as well as IPv6 local address (locally assigned), IPv6 link local addresses, the IPv6 loopback address and the IPv6 unknown address) but which is not covered by a locally defined zone clause will automatically return an NXDOMAIN response from the local name server. This prevents reverse map queries to such addresses escaping to the DNS hierarchy where they are simply noise and increase the already high level of query pollution caused by mis-configuration. <strong>disable-empty-zone</strong> may be used to selectively turn off empty zone responses for any particular zone in which case the query will escape to the DNS hierarchy. To turn off more than one empty-zone, multiple <strong>disable-empty-zone</strong> statements must be defined. There is no need to turn off empty-zones for which the user has defined a local <a href="zone.html">zone</a> clause since BIND automatically detects this, similarly if the name server forwards all queries, the empty-zone process is automatically inhibited. Other than name servers which delegate to the IN-ADDR.ARPA or IP6.ARPA domains, it is not clear who would want to use this statement. Perhaps more imaginative readers can see uses. The statement may appear in a global <a href="options.html">options</a> clause or a <a href="view.html">view</a> clause.</p><p><strong>Note:</strong> An empty zone contains only an SOA and a single NS RR.</p></div></div></div>
-<h2 id="empty-contact" class="reveal"><span class="l-en">empty-contact</span></h2>
-<div class="unit reveal"><div class="src"><div class="l-en"><pre><code>empty-contact  name ; 
+</code></pre><p>By default <a href="#empty-zones-enable">empty-zones-enable</a> is set to <strong>yes</strong> which means that reverse queries for IPv4 and IPv6 addresses covered by RFCs 1918, 4193, 5737 and 6598 (as well as IPv6 local address (locally assigned), IPv6 link local addresses, the IPv6 loopback address and the IPv6 unknown address) but which is not covered by a locally defined zone clause will automatically return an NXDOMAIN response from the local name server. This prevents reverse map queries to such addresses escaping to the DNS hierarchy where they are simply noise and increase the already high level of query pollution caused by mis-configuration. <strong>disable-empty-zone</strong> may be used to selectively turn off empty zone responses for any particular zone in which case the query will escape to the DNS hierarchy. To turn off more than one empty-zone, multiple <strong>disable-empty-zone</strong> statements must be defined. There is no need to turn off empty-zones for which the user has defined a local <a href="zone.html">zone</a> clause since BIND automatically detects this, similarly if the name server forwards all queries, the empty-zone process is automatically inhibited. Other than name servers which delegate to the IN-ADDR.ARPA or IP6.ARPA domains, it is not clear who would want to use this statement. Perhaps more imaginative readers can see uses. The statement may appear in a global <a href="options.html">options</a> clause or a <a href="view.html">view</a> clause.</p></div><div class="l-zh"><p>默认情况下 <a href="#empty-zones-enable">empty-zones-enable</a> 设为 <strong>yes</strong>，这意味着：针对 RFC 1918、4193、5737 和 6598 所涵盖的 IPv4 和 IPv6 地址（以及 IPv6 本地地址（本地分配）、IPv6 链路本地地址、IPv6 回环地址和 IPv6 未指定地址）的反向查询，如果没有被本地定义的 zone 子句覆盖，本地名字服务器会自动返回 NXDOMAIN 应答。这能防止针对这些地址的反向映射查询泄漏到 DNS 层级体系中——在那里它们只是噪音，而且会加重本已严重的、由错误配置造成的查询污染。<strong>disable-empty-zone</strong> 可用于有选择地关闭某个特定区域的空区域应答，此时查询会泄漏到 DNS 层级体系中。要关闭多个空区域，必须写多条 <strong>disable-empty-zone</strong> 语句。对于用户已经定义了本地 <a href="zone.html">zone</a> 子句的空区域，无需关闭，因为 BIND 会自动检测到；同样，如果名字服务器转发所有查询，空区域处理也会被自动抑制。除了那些向 IN-ADDR.ARPA 或 IP6.ARPA 域进行委派的名字服务器之外，谁会想用这条语句还不太清楚。也许想象力更丰富的读者能看出用途。这条语句可以出现在全局 <a href="options.html">options</a> 子句或 <a href="view.html">view</a> 子句中。</p></div></div><div class="notes"><aside class="note" id="n17" data-note><button class="note-head" aria-expanded="false" aria-controls="n17-b"><span class="note-dot"></span><span class="note-t">反向查询、私有地址与「内置空区域」：一次讲透</span></button><div class="note-b" id="n17-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>reverse queries for IPv4 and IPv6 addresses covered by RFCs 1918, 4193, 5737 and 6598</code></p>
+</blockquote>
+<p><strong>先说反向查询</strong>：平时是"名字 → IP"（正向）；反向是"IP → 名字"。DNS 把 IP 倒过来挂在特殊域下：IPv4 地址 192.168.1.20 的反向名字是 <code>20.1.168.192.in-addr.arpa.</code>，查它的 PTR 记录就得到主机名。IPv6 则把 32 个十六进制位逐位倒写挂在 <code>ip6.arpa.</code> 下。</p>
+<p><strong>这几个 RFC 规定了哪些"不该出现在公网上"的地址</strong>（我逐一打开 RFC 核对过）：</p>
+<table>
+<thead>
+<tr>
+<th>RFC</th>
+<th>地址块</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1918</td>
+<td>10.0.0.0/8、172.16.0.0/12、192.168.0.0/16</td>
+<td>私有内网地址</td>
+</tr>
+<tr>
+<td>6598</td>
+<td>100.64.0.0/10</td>
+<td>运营商级 NAT 共享地址</td>
+</tr>
+<tr>
+<td>5737</td>
+<td>192.0.2.0/24、198.51.100.0/24、203.0.113.0/24</td>
+<td>文档示例专用（TEST-NET-1/2/3）</td>
+</tr>
+<tr>
+<td>4193</td>
+<td>fc00::/7</td>
+<td>IPv6 唯一本地地址（ULA）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>问题</strong>：内网里有人执行 <code>ping 192.168.1.20</code>、日志系统想把 IP 翻成主机名……这类反向查询如果本地没人管，就会一路问到公网的根和 <code>in-addr.arpa</code> 服务器——对全世界来说毫无意义的噪音，还会泄露你的内网地址。RFC 6303《本地提供服务的 DNS 区域》建议每台递归解析器<strong>自己就地回答</strong>这些区域。</p>
+<p><strong>BIND 怎么做</strong>：内置一批"空区域"（empty zone），只有 SOA 和 NS 两条记录，任何具体名字都答 NXDOMAIN。9.20 ARM 列出的清单包括 <code>10.IN-ADDR.ARPA</code>、<code>16.172.IN-ADDR.ARPA</code> 到 <code>31.172.IN-ADDR.ARPA</code>、<code>168.192.IN-ADDR.ARPA</code>、<code>64.100.IN-ADDR.ARPA</code> 到 <code>127.100.IN-ADDR.ARPA</code>、<code>D.F.IP6.ARPA</code> 等。</p>
+<p><strong>用 dig 体验</strong>：在装了 BIND 的递归服务器上 <code>dig -x 192.168.99.99</code>，会立刻得到 <code>status: NXDOMAIN</code>，Authority 区里有一条 <code>168.192.IN-ADDR.ARPA. ... SOA ...</code>。</p>
+<p><strong>类比</strong>：前台收到"请问内部分机 8023 是谁"这种问题，直接回答"本楼没这号码"，而不是打电话去问电信总局。</p>
+<p><strong>现状</strong>：empty-zones-enable、disable-empty-zone、empty-server、empty-contact 在 9.20 ARM 中都还在，可用于 options 和 view；ARM 还说明若某个区域已存在、或被 forward only 转发覆盖，就不会再创建对应的空区域。</p><p class="note-src">来源：<a href="https://www.rfc-editor.org/rfc/rfc6303">RFC 6303</a> · <a href="https://www.rfc-editor.org/rfc/rfc1918">RFC 1918</a> · <a href="https://www.rfc-editor.org/rfc/rfc6598">RFC 6598</a> · <a href="https://bind9.readthedocs.io/en/stable/reference.html#built-in-empty-zones">BIND 9.20 ARM：Built-in Empty Zones</a></p></div></div></aside></div></div>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><p><strong>Note:</strong> An empty zone contains only an SOA and a single NS RR.</p></div><div class="l-zh"><p><strong>注意：</strong> 一个空区域只包含一条 SOA 记录和一条 NS 资源记录。</p></div></div><div class="notes"><aside class="note" id="n18" data-note><button class="note-head" aria-expanded="false" aria-controls="n18-b"><span class="note-dot"></span><span class="note-t">SOA 和 NS：一个区域的&quot;户口本首页&quot;</span></button><div class="note-b" id="n18-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>An empty zone contains only an SOA and a single NS RR.</code></p>
+</blockquote>
+<p><strong>一句话定义</strong>：资源记录（Resource Record, RR）是 DNS 里的一条数据。SOA（Start of Authority，权威起始）记录是每个区域必有的第一条记录，描述"这个区域由谁管、参数是什么"；NS（Name Server）记录列出这个区域的权威名字服务器。RFC 1035 第 3.3.13 节定义了 SOA 的 7 个字段。</p>
+<p><strong>SOA 的字段</strong>（RFC 1035）：
+- MNAME：该区域"主"名字服务器的名字；
+- RNAME：负责人的邮箱，<code>@</code> 写成第一个 <code>.</code>，例如 <code>hostmaster.example.com.</code> 代表 hostmaster@example.com；
+- SERIAL（序列号）、REFRESH、RETRY、EXPIRE、MINIMUM：版本号和几个时间参数（区域同步时用）。</p>
+<p><strong>为什么空区域只要这两条</strong>：一个区域要"成立"，至少得说明自己是谁管的（SOA）、由谁提供服务（NS）。有了 SOA，BIND 回答 NXDOMAIN 时就能按 RFC 2308 把 SOA 放进 Authority 区，告诉客户端"这个'不存在'可以缓存多久"（取 SOA 的 MINIMUM 字段和 SOA 自身 TTL 中较小者）。</p>
+<p><strong>类比</strong>：一家只挂了牌子、写着负责人和电话、但里面空无一人的办公室——够用来回答"没这个人"了。</p><p class="note-src">来源：<a href="https://www.rfc-editor.org/rfc/rfc1035">RFC 1035 §3.3.13</a> · <a href="https://www.rfc-editor.org/rfc/rfc2308">RFC 2308 §3、§5</a></p></div></div></aside></div></div>
+<h2 id="empty-contact" class="reveal"><span class="l-en">empty-contact</span><span class="l-zh">empty-contact</span></h2>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><pre><code>empty-contact  name ; 
 empty-contact &quot;hostmaster.example.com&quot;;
-</code></pre><p>By default <a href="#empty-zones-enable">empty-zones-enable</a> is set to <strong>yes</strong> which means that reverse queries for IPv4 and IPv6 addresses covered by RFCs 1918, 4193, 5737 and 6598 (as well as IPv6 local address (locally assigned), IPv6 link local addresses, the IPv6 loopback address and the IPv6 unknown address) but which is not covered by a locally defined zone clause will automatically return an NXDOMAIN response from the local name server. This prevents reverse map queries to such addresses escaping to the DNS hierarchy where they are simply noise and increase the already high level of query pollution caused by mis-configuration. The NXDOMAIN response provides the SOA RR in the <strong>Authority Section:</strong>. The <a href="#../ch8/soa.html">SOA</a> RR contains a number of fields which are synthesized by the empty zone feature. One of the fields is the mail address of a zone contact (the RNAME field). By default this is set to the value "." (a null value). <strong>empty-contact</strong> may be used to define an alternative email address which will be used in the SOA RR for all empty-zone responses. The example above defines <strong>hostmaster@example.com</strong> as an email address to which questions regarding this zone may be sent. The statement may appear in a global <a href="options.html">options</a> clause or a <a href="view.html">view</a> clause.</p><p><strong>Note:</strong> An empty zone contains only an SOA and a single NS RR.</p></div></div></div>
-<h2 id="empty-server" class="reveal"><span class="l-en">empty-server</span></h2>
-<div class="unit reveal"><div class="src"><div class="l-en"><pre><code>empty-server  name ; 
+</code></pre><p>By default <a href="#empty-zones-enable">empty-zones-enable</a> is set to <strong>yes</strong> which means that reverse queries for IPv4 and IPv6 addresses covered by RFCs 1918, 4193, 5737 and 6598 (as well as IPv6 local address (locally assigned), IPv6 link local addresses, the IPv6 loopback address and the IPv6 unknown address) but which is not covered by a locally defined zone clause will automatically return an NXDOMAIN response from the local name server. This prevents reverse map queries to such addresses escaping to the DNS hierarchy where they are simply noise and increase the already high level of query pollution caused by mis-configuration. The NXDOMAIN response provides the SOA RR in the <strong>Authority Section:</strong>. The <a href="#../ch8/soa.html">SOA</a> RR contains a number of fields which are synthesized by the empty zone feature. One of the fields is the mail address of a zone contact (the RNAME field). By default this is set to the value "." (a null value). <strong>empty-contact</strong> may be used to define an alternative email address which will be used in the SOA RR for all empty-zone responses. The example above defines <strong>hostmaster@example.com</strong> as an email address to which questions regarding this zone may be sent. The statement may appear in a global <a href="options.html">options</a> clause or a <a href="view.html">view</a> clause.</p></div><div class="l-zh"><p>默认情况下 <a href="#empty-zones-enable">empty-zones-enable</a> 设为 <strong>yes</strong>，这意味着：针对 RFC 1918、4193、5737 和 6598 所涵盖的 IPv4 和 IPv6 地址（以及 IPv6 本地地址（本地分配）、IPv6 链路本地地址、IPv6 回环地址和 IPv6 未指定地址）的反向查询，如果没有被本地定义的 zone 子句覆盖，本地名字服务器会自动返回 NXDOMAIN 应答。这能防止针对这些地址的反向映射查询泄漏到 DNS 层级体系中——在那里它们只是噪音，而且会加重本已严重的、由错误配置造成的查询污染。NXDOMAIN 应答会在 <strong>Authority Section:</strong>（权威区）中提供 SOA 记录。<a href="#../ch8/soa.html">SOA</a> 记录包含若干字段，由空区域功能合成。其中一个字段是区域联系人的邮箱地址（RNAME 字段）。默认情况下它被设为值 "."（空值）。<strong>empty-contact</strong> 可用来定义另一个邮箱地址，用于所有空区域应答的 SOA 记录中。上例把 <strong>hostmaster@example.com</strong> 定义为可以发送有关本区域问题的邮箱。这条语句可以出现在全局 <a href="options.html">options</a> 子句或 <a href="view.html">view</a> 子句中。</p></div></div><div class="notes"><aside class="note" id="n19" data-note><button class="note-head" aria-expanded="false" aria-controls="n19-b"><span class="note-dot"></span><span class="note-t">为什么邮箱 hostmaster@example.com 要写成 &quot;hostmaster.example.com&quot;？</span></button><div class="note-b" id="n19-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>empty-contact "hostmaster.example.com";</code></p>
+</blockquote>
+<p><strong>一句话定义</strong>：SOA 的 RNAME 字段在 RFC 1035 里的类型是 <code>&lt;domain-name&gt;</code>（域名），不是普通字符串。所以邮箱必须"伪装成域名"：把 <code>@</code> 换成 <code>.</code>，即第一个标签是用户名、其余是邮件域。<code>hostmaster.example.com.</code> ⇔ hostmaster@example.com。</p>
+<p><strong>易错点</strong>：如果用户名本身含点，比如 <code>john.smith@example.com</code>，必须写成 <code>john\.smith.example.com.</code>，用反斜杠转义第一个点，否则会被误读成 john@smith.example.com。（这一转义规则来自 RFC 1035 主文件格式中反斜杠转义字符的规定。）</p>
+<p><strong>默认值 "."</strong>：9.20 ARM 对 empty-contact 的说明是"If none is specified, "." is used"——也就是根，不代表任何邮箱。对内置空区域来说完全够用，改不改纯属锦上添花。</p>
+<p><strong>小提醒</strong>：原文这里的 SOA 链接写成了 <code>#../ch8/soa.html</code>，是原站 HTML 转换残留，指向第 8 章的 SOA 页面。</p><p class="note-src">来源：<a href="https://www.rfc-editor.org/rfc/rfc1035">RFC 1035 §3.3.13、§5.1</a> · <a href="https://bind9.readthedocs.io/en/stable/reference.html#built-in-empty-zones">BIND 9.20 ARM：empty-contact</a></p></div></div></aside></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><p><strong>Note:</strong> An empty zone contains only an SOA and a single NS RR.</p></div><div class="l-zh"><p><strong>注意：</strong> 一个空区域只包含一条 SOA 记录和一条 NS 资源记录。</p></div></div></div>
+<h2 id="empty-server" class="reveal"><span class="l-en">empty-server</span><span class="l-zh">empty-server</span></h2>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><pre><code>empty-server  name ; 
 empty-server &quot;ns1.example.com&quot;;
-</code></pre><p>By default <a href="#empty-zones-enable">empty-zones-enable</a> is set to <strong>yes</strong> which means that reverse queries for IPv4 and IPv6 addresses covered by RFCs 1918, 4193, 5737 and 6598 (as well as IPv6 local address (locally assigned), IPv6 link local addresses, the IPv6 loopback address and the IPv6 unknown address) but which is not not covered by a locally defined zone clause will automatically return an NXDOMAIN response from the local name server. This prevents reverse map queries to such addresses escaping to the DNS hierarchy where they are simply noise and increase the already high level of query pollution caused by mis-configuration. The NXDOMAIN response provides the SOA RR in the <strong>Authority Section:</strong>. The <a href="#../ch8/soa.html">SOA</a> RR contains a number of fields which are synthesized by the empty zone feature. One of the fields is the name of one of the zones names servers (the MNAME field). By default this is set to the value of the synthesized domain name. <strong>empty-server</strong> may be used to define an alternative name which will be used for all empty-zone responses. The example above indicates that <strong>ns1.example.com</strong> will appear as the name server name (MNAME) is all SOA RRs for empty-zone responses. The statement may appear in a global <a href="options.html">options</a> clause or a <a href="view.html">view</a> clause.</p><p><strong>Note:</strong> An empty zone contains only an SOA and a single NS RR.</p></div></div></div>
-<h2 id="empty-zones-enable" class="reveal"><span class="l-en">empty-zones-enable</span></h2>
+</code></pre><p>By default <a href="#empty-zones-enable">empty-zones-enable</a> is set to <strong>yes</strong> which means that reverse queries for IPv4 and IPv6 addresses covered by RFCs 1918, 4193, 5737 and 6598 (as well as IPv6 local address (locally assigned), IPv6 link local addresses, the IPv6 loopback address and the IPv6 unknown address) but which is not not covered by a locally defined zone clause will automatically return an NXDOMAIN response from the local name server. This prevents reverse map queries to such addresses escaping to the DNS hierarchy where they are simply noise and increase the already high level of query pollution caused by mis-configuration. The NXDOMAIN response provides the SOA RR in the <strong>Authority Section:</strong>. The <a href="#../ch8/soa.html">SOA</a> RR contains a number of fields which are synthesized by the empty zone feature. One of the fields is the name of one of the zones names servers (the MNAME field). By default this is set to the value of the synthesized domain name. <strong>empty-server</strong> may be used to define an alternative name which will be used for all empty-zone responses. The example above indicates that <strong>ns1.example.com</strong> will appear as the name server name (MNAME) is all SOA RRs for empty-zone responses. The statement may appear in a global <a href="options.html">options</a> clause or a <a href="view.html">view</a> clause.</p></div><div class="l-zh"><p>默认情况下 <a href="#empty-zones-enable">empty-zones-enable</a> 设为 <strong>yes</strong>，这意味着：针对 RFC 1918、4193、5737 和 6598 所涵盖的 IPv4 和 IPv6 地址（以及 IPv6 本地地址（本地分配）、IPv6 链路本地地址、IPv6 回环地址和 IPv6 未指定地址）的反向查询，如果没有被本地定义的 zone 子句覆盖，本地名字服务器会自动返回 NXDOMAIN 应答。这能防止针对这些地址的反向映射查询泄漏到 DNS 层级体系中——在那里它们只是噪音，而且会加重本已严重的、由错误配置造成的查询污染。NXDOMAIN 应答会在 <strong>Authority Section:</strong>（权威区）中提供 SOA 记录。<a href="#../ch8/soa.html">SOA</a> 记录包含若干字段，由空区域功能合成。其中一个字段是该区域某台名字服务器的名字（MNAME 字段）。默认情况下它被设为所合成的域名本身。<strong>empty-server</strong> 可用来定义另一个名字，用于所有空区域应答中。上例表示 <strong>ns1.example.com</strong> 将作为名字服务器名（MNAME）出现在空区域应答的所有 SOA 记录中。这条语句可以出现在全局 <a href="options.html">options</a> 子句或 <a href="view.html">view</a> 子句中。</p></div></div><div class="notes"><aside class="note" id="n20" data-note><button class="note-head" aria-expanded="false" aria-controls="n20-b"><span class="note-dot"></span><span class="note-t">「合成（synthesized）」是什么意思？</span></button><div class="note-b" id="n20-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>fields which are synthesized by the empty zone feature</code></p>
+</blockquote>
+<p><strong>一句话定义</strong>：合成 = 不是从某个区域文件里读出来的，而是 BIND 在内存里<strong>现场生成</strong>的记录。</p>
+<p><strong>举例</strong>：没有 empty-server 时，查询 <code>dig -x 10.1.2.3</code> 得到的 Authority 区大致是这样（字段值按 ARM 说明推断：MNAME 默认用区域名，RNAME 默认 "."；具体数值以你的服务器输出为准）：</p>
+<pre><code>10.IN-ADDR.ARPA.  86400 IN SOA 10.IN-ADDR.ARPA. . 0 28800 7200 604800 86400
+</code></pre>
+<p>加上 <code>empty-server "ns1.example.com";</code> 和 <code>empty-contact "hostmaster.example.com";</code> 后，SOA 的头两个字段就变成 <code>ns1.example.com. hostmaster.example.com.</code>。</p>
+<p><strong>意义</strong>：纯粹是"留名片"——如果有人排查为什么 10.x 的反查都是 NXDOMAIN，可以从 SOA 看出是谁的服务器、找谁问。对解析结果本身没有任何影响。</p>
+<p><strong>原文小笔误</strong>：<code>is all SOA RRs</code> 应为 <code>in all SOA RRs</code>；本页其他段落里 <code>not not covered</code> 也是重复笔误。</p><p class="note-src">来源：<a href="https://bind9.readthedocs.io/en/stable/reference.html#built-in-empty-zones">BIND 9.20 ARM：empty-server / empty-contact</a> · <a href="https://www.rfc-editor.org/rfc/rfc6303">RFC 6303 §3（空区域的 SOA/NS 内容建议）</a>（上面 SOA 中的具体数字为示意，未能逐一核实 BIND 实际合成值）</p></div></div></aside></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><p><strong>Note:</strong> An empty zone contains only an SOA and a single NS RR.</p></div><div class="l-zh"><p><strong>注意：</strong> 一个空区域只包含一条 SOA 记录和一条 NS 资源记录。</p></div></div></div>
+<h2 id="empty-zones-enable" class="reveal"><span class="l-en">empty-zones-enable</span><span class="l-zh">empty-zones-enable</span></h2>
 <div class="unit reveal"><div class="src"><div class="l-en"><pre><code>empty-zones-enable  yes | no ; 
 empty-zones-enable no;
-</code></pre><p>By default <a href="#empty-zones-enable">empty-zones-enable</a> is set to <strong>yes</strong> which means that reverse queries for IPv4 and IPv6 addresses covered by RFCs 1918, 4193, 5737 and 6598 (as well as IPv6 local address (locally assigned), IPv6 link local addresses, the IPv6 loopback address and the IPv6 unknown address) but which is not not covered by a locally defined zone clause will automatically return an NXDOMAIN response from the local name server. This prevents reverse map queries to such addresses escaping to the DNS hierarchy where they are simply noise and increase the already high level of query pollution caused by mis-configuration. The empty-zone feature may be turned off entirely by specifying <strong>empty-zones-enable no;</strong> or selectively by using one or more <a href="#disable-empty-zone">disable-empty-zone</a> statements. The statement may appear in a global <a href="options.html">options</a> clause or a <a href="view.html">view</a> clause.</p><p><strong>Note:</strong> An empty zone contains only an SOA and a single NS RR.</p></div></div></div>
-<h2 id="forward" class="reveal"><span class="l-en">forward</span></h2>
-<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> forward ( only | first );
-</code></pre><p><strong>forward</strong> is only relevant in conjunction with a valid <a href="#forwarders">forwarders</a> statement. If set to 'only' the server will only forward queries, if set to 'first' (default) it will send the queries to the forwarder and if not answered will attempt to answer the query. This statement may be used in a <a href="zone.html">zone</a>, <a href="view.html">view</a> or a global <a href="options.html">options</a> clause.</p></div></div></div>
-<h2 id="forwarders" class="reveal"><span class="l-en">forwarders</span></h2>
-<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> forwarders { ip_addr [port ip_port] ; [ ip_addr [port ip_port] ; ... ] };
+</code></pre><p>By default <a href="#empty-zones-enable">empty-zones-enable</a> is set to <strong>yes</strong> which means that reverse queries for IPv4 and IPv6 addresses covered by RFCs 1918, 4193, 5737 and 6598 (as well as IPv6 local address (locally assigned), IPv6 link local addresses, the IPv6 loopback address and the IPv6 unknown address) but which is not not covered by a locally defined zone clause will automatically return an NXDOMAIN response from the local name server. This prevents reverse map queries to such addresses escaping to the DNS hierarchy where they are simply noise and increase the already high level of query pollution caused by mis-configuration. The empty-zone feature may be turned off entirely by specifying <strong>empty-zones-enable no;</strong> or selectively by using one or more <a href="#disable-empty-zone">disable-empty-zone</a> statements. The statement may appear in a global <a href="options.html">options</a> clause or a <a href="view.html">view</a> clause.</p></div><div class="l-zh"><p>默认情况下 <a href="#empty-zones-enable">empty-zones-enable</a> 设为 <strong>yes</strong>，这意味着：针对 RFC 1918、4193、5737 和 6598 所涵盖的 IPv4 和 IPv6 地址（以及 IPv6 本地地址（本地分配）、IPv6 链路本地地址、IPv6 回环地址和 IPv6 未指定地址）的反向查询，如果没有被本地定义的 zone 子句覆盖，本地名字服务器会自动返回 NXDOMAIN 应答。这能防止针对这些地址的反向映射查询泄漏到 DNS 层级体系中——在那里它们只是噪音，而且会加重本已严重的、由错误配置造成的查询污染。可以通过指定 <strong>empty-zones-enable no;</strong> 完全关闭空区域功能，或使用一条或多条 <a href="#disable-empty-zone">disable-empty-zone</a> 语句有选择地关闭。这条语句可以出现在全局 <a href="options.html">options</a> 子句或 <a href="view.html">view</a> 子句中。</p></div></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><p><strong>Note:</strong> An empty zone contains only an SOA and a single NS RR.</p></div><div class="l-zh"><p><strong>注意：</strong> 一个空区域只包含一条 SOA 记录和一条 NS 资源记录。</p></div></div></div>
+<h2 id="forward" class="reveal"><span class="l-en">forward</span><span class="l-zh">forward</span></h2>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><pre><code> forward ( only | first );
+</code></pre><p><strong>forward</strong> is only relevant in conjunction with a valid <a href="#forwarders">forwarders</a> statement. If set to 'only' the server will only forward queries, if set to 'first' (default) it will send the queries to the forwarder and if not answered will attempt to answer the query. This statement may be used in a <a href="zone.html">zone</a>, <a href="view.html">view</a> or a global <a href="options.html">options</a> clause.</p></div><div class="l-zh"><p><strong>forward</strong> 只有在与有效的 <a href="#forwarders">forwarders</a> 语句配合时才有意义。如果设为 'only'，服务器只会转发查询；如果设为 'first'（默认），它会把查询发给转发器，如果没有得到回答，则自己尝试回答该查询。这条语句可以用在 <a href="zone.html">zone</a>、<a href="view.html">view</a> 或全局 <a href="options.html">options</a> 子句中。</p></div></div><div class="notes"><aside class="note" id="n21" data-note><button class="note-head" aria-expanded="false" aria-controls="n21-b"><span class="note-dot"></span><span class="note-t">转发器（forwarder）：自己跑腿，还是托人跑腿？first 与 only 的取舍</span></button><div class="note-b" id="n21-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>If set to 'only' the server will only forward queries, if set to 'first' (default)</code></p>
+</blockquote>
+<p><strong>一句话定义</strong>：转发器（forwarder）是另一台递归解析器。配置了 forwarders 后，BIND 遇到自己答不了的问题，不再自己从根开始迭代，而是把问题整个丢给转发器，让它去查。</p>
+<p><strong>两种模式（9.20 ARM 原意）</strong>：
+- <code>forward first;</code>（默认）：先问转发器；如果转发器没给出答案（超时、失败），BIND <strong>自己从根开始查</strong>。
+- <code>forward only;</code>：只问转发器；转发器不行就直接失败（通常给客户端 SERVFAIL），绝不自己去外网。</p>
+<p><strong>什么时候用哪种</strong>：
+- 公司防火墙只允许 DNS 服务器访问某几台上游（比如运营商 DNS），自己根本连不上根服务器 → 用 <code>only</code>，避免白白等待超时；
+- 只是想借上游缓存加速、但希望上游挂了还能自救 → 用 <code>first</code>。</p>
+<p><strong>类比</strong>：<code>first</code> 像"先打电话问朋友，朋友不接我再自己去查"；<code>only</code> 像"只问朋友，问不到就算了"。</p>
+<p><strong>易混淆</strong>：转发器必须是<strong>递归</strong>服务器；把转发器指向一台只做权威的服务器，几乎所有查询都会失败。另外 ARM 提醒：forward 只有在 forwarders 列表非空时才有意义。</p><p class="note-src">来源：<a href="https://bind9.readthedocs.io/en/stable/reference.html">BIND 9.20 ARM：forward / forwarders</a> · <a href="https://www.cloudflare.com/learning/dns/what-is-recursive-dns/">Cloudflare：什么是递归 DNS</a></p></div></div></aside></div></div>
+<h2 id="forwarders" class="reveal"><span class="l-en">forwarders</span><span class="l-zh">forwarders</span></h2>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><pre><code> forwarders { ip_addr [port ip_port] ; [ ip_addr [port ip_port] ; ... ] };
  forwarders { 10.2.3.4; 192.168.2.5; };
-</code></pre><p><strong>forwarders</strong> defines a list of IP address(es) (and optional port numbers) to which queries will be forwarded. Only relevant when used with the related <strong>forward</strong> statement. This statement may be used in a <a href="zone.html">zone</a>, <a href="view.html">view</a> or a global <a href="options.html">options</a> clause.</p></div></div></div>
-<h2 id="minimal-responses" class="reveal"><span class="l-en">minimal-responses</span></h2>
-<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> minimal-responses yes | no ;
+</code></pre><p><strong>forwarders</strong> defines a list of IP address(es) (and optional port numbers) to which queries will be forwarded. Only relevant when used with the related <strong>forward</strong> statement. This statement may be used in a <a href="zone.html">zone</a>, <a href="view.html">view</a> or a global <a href="options.html">options</a> clause.</p></div><div class="l-zh"><p><strong>forwarders</strong> 定义一个 IP 地址列表（可带端口号），查询将被转发到这些地址。只有与相关的 <strong>forward</strong> 语句配合使用时才有意义。这条语句可以用在 <a href="zone.html">zone</a>、<a href="view.html">view</a> 或全局 <a href="options.html">options</a> 子句中。</p></div></div><div class="notes"><aside class="note" id="n22" data-note><button class="note-head" aria-expanded="false" aria-controls="n22-b"><span class="note-dot"></span><span class="note-t">现状：forwarders 现在可以走加密的 DNS-over-TLS</span></button><div class="note-b" id="n22-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>forwarders { ip_addr [port ip_port] ; ...</code></p>
+</blockquote>
+<p><strong>一句话</strong>：BIND 9.20 的 forwarders 语法变成了：</p>
+<pre><code>forwarders [ port &lt;integer&gt; ] [ tls &lt;string&gt; ] { ( &lt;ipv4&gt; | &lt;ipv6&gt; ) [ port &lt;integer&gt; ] [ tls &lt;string&gt; ]; ... };
+</code></pre>
+<p>多出来的 <code>tls</code> 参数引用一个事先定义的 <code>tls { }</code> 块，ARM 原话：如果指定了 TLS 配置，named 连接这些地址时会使用 DNS-over-TLS（DoT）。</p>
+<p><strong>为什么重要</strong>：传统 DNS 走 UDP/TCP 53 端口明文传输，路上任何人都能看到你问了什么、还可能篡改。DoT（RFC 7858，2016 年）把 DNS 包在 TLS 加密通道里，默认使用 853 端口。转发器场景正好受益：公司 DNS 到上游（比如某公共 DNS）之间这段路被加密。</p>
+<p><strong>示例</strong>（结构按 ARM 语法写出，<code>tls</code> 块的细节请查 ARM 的 tls 一节）：</p>
+<pre><code>tls upstream-dot { remote-hostname &quot;dns.example.net&quot;; };
+options {
+    forwarders port 853 tls upstream-dot { 192.0.2.53; };
+    forward only;
+};
+</code></pre>
+<p>ARM 还提醒：TLS 连接只有在 tls 块里指定了 <code>remote-hostname</code> 或 <code>ca-file</code> 时才会<strong>验证对方身份</strong>；否则只是"机会性 TLS"，能防被动窃听，防不了中间人。（这句提醒在 ARM 里是针对 primaries 写的，我推断对 forwarders 的 tls 同样适用，未能逐字核实。）</p>
+<p><strong>另一个变化</strong>：ARM 提到 forwarders 的默认值是空列表（不转发）。</p><p class="note-src">来源：<a href="https://bind9.readthedocs.io/en/stable/reference.html">BIND 9.20 ARM：forwarders</a> · <a href="https://www.rfc-editor.org/rfc/rfc7858">RFC 7858（DNS over TLS）</a></p></div></div></aside></div></div>
+<h2 id="minimal-responses" class="reveal"><span class="l-en">minimal-responses</span><span class="l-zh">minimal-responses</span></h2>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><pre><code> minimal-responses yes | no ;
  minimal-responses yes ;
-</code></pre><p>If <strong>yes</strong> the server will only add <a href="../ch8/ns.html">NS</a> resource records to the <a href="../ch15/index.html#authority">Authority</a> section and <a href="../ch8/a.html">A</a> or <a href="../ch8/aaaa.html">AAAA</a> resource records (RRs) to the <a href="../ch15/index.html#additional">Additional</a> sections of a query response when they are required by the protocol, for instance, delegations (referrals) and negative responses. This may improve the performance of the server by reducing outgoing data volumes especially if the number of name servers is large. The BIND default is <strong>no</strong> which means that the Authority and Additional sections of the query response will always be fully populated (speeding up processing at the resolver). This statement may be used in a <a href="view.html">view</a> or a global <a href="options.html">options</a> clause.</p><p><strong>Note:</strong> In a delegation (referral) query response only the A/AAAA (IP Address) resource records of in-zone name servers are required to be added to the Additional Section of the response.</p></div></div></div>
-<h2 id="prefetch" class="reveal"><span class="l-en">prefetch</span></h2>
-<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> prefetch expiry-ttl-seconds [threshold-ttl-secs];
+</code></pre><p>If <strong>yes</strong> the server will only add <a href="../ch8/ns.html">NS</a> resource records to the <a href="../ch15/index.html#authority">Authority</a> section and <a href="../ch8/a.html">A</a> or <a href="../ch8/aaaa.html">AAAA</a> resource records (RRs) to the <a href="../ch15/index.html#additional">Additional</a> sections of a query response when they are required by the protocol, for instance, delegations (referrals) and negative responses. This may improve the performance of the server by reducing outgoing data volumes especially if the number of name servers is large. The BIND default is <strong>no</strong> which means that the Authority and Additional sections of the query response will always be fully populated (speeding up processing at the resolver). This statement may be used in a <a href="view.html">view</a> or a global <a href="options.html">options</a> clause.</p></div><div class="l-zh"><p>如果为 <strong>yes</strong>，服务器只会在协议要求时（例如委派（转介）和否定应答）才向查询应答的 <a href="../ch15/index.html#authority">Authority</a>（权威）区添加 <a href="../ch8/ns.html">NS</a> 资源记录、向 <a href="../ch15/index.html#additional">Additional</a>（附加）区添加 <a href="../ch8/a.html">A</a> 或 <a href="../ch8/aaaa.html">AAAA</a> 资源记录（RR）。这可以减少外发数据量，从而提升服务器性能，尤其在名字服务器数量很多时。BIND 的默认值是 <strong>no</strong>，意味着查询应答的 Authority 区和 Additional 区总是会被完整填充（以加快解析器端的处理）。这条语句可以用在 <a href="view.html">view</a> 或全局 <a href="options.html">options</a> 子句中。</p></div></div><div class="notes"><aside class="note" id="n23" data-note><button class="note-head" aria-expanded="false" aria-controls="n23-b"><span class="note-dot"></span><span class="note-t">minimal-responses 现在有四个值，默认早已不是 no</span></button><div class="note-b" id="n23-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>The BIND default is **no**</code></p>
+</blockquote>
+<p><strong>一句话定义</strong>：minimal-responses 决定 BIND 在应答里"顺手多给"多少东西——要不要在 Authority 区附上本区域的 NS 记录、在 Additional 区附上这些服务器的地址。</p>
+<p><strong>为什么要省</strong>：每多塞一条记录，服务器就要多查一次数据库、包也更大。UDP 上的 DNS 应答如果超过客户端声明的 EDNS 缓冲区大小，就会被截断（TC 位），客户端只好改用 TCP 重问，反而更慢。</p>
+<p><strong>现状（原文过时）</strong>：
+- BIND 9.12 起默认改了：CHANGELOG 第 4605 条（9.12.0a1）"Enables minimal-responses by default"，随后第 4732 条（9.12.0b1）把默认值定为 <code>no-auth-recursive</code>；
+- 9.20 ARM 列出四个取值：</p>
+<table>
+<thead>
+<tr>
+<th>值</th>
+<th>含义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>no</code></td>
+<td>尽量完整地填充</td>
+</tr>
+<tr>
+<td><code>yes</code></td>
+<td>只在协议必须时才加（委派、否定应答等）</td>
+</tr>
+<tr>
+<td><code>no-auth</code></td>
+<td>Authority 区只在必须时加，Additional 区照常可加</td>
+</tr>
+<tr>
+<td><code>no-auth-recursive</code></td>
+<td>查询带 RD=1（要求递归）时等同 no-auth，否则等同 no</td>
+</tr>
+</tbody>
+</table>
+<p>ARM 解释：no-auth 系列适合回答存根客户端（它们通常不看 Authority 区）；no-auth-recursive 适合"既做权威又做递归"的混合服务器。<strong>当前默认值是 no-auth-recursive</strong>。另外，对 DNSKEY、DS、CDNSKEY、CDS 查询从不添加可选附加记录；对 NS 查询总是做附加区处理。</p>
+<p><strong>类比</strong>：快递员送件时要不要顺便塞一张"本区所有快递点地址"的传单——塞了方便少数人，但每个包裹都变重了。</p><p class="note-src">来源：<a href="https://bind9.readthedocs.io/en/stable/reference.html#namedconf-statement-minimal-responses">BIND 9.20 ARM：minimal-responses</a> · <a href="https://bind9.readthedocs.io/en/stable/changelog.html">BIND 9 CHANGELOG（第 4605、4732 条）</a> · <a href="https://www.rfc-editor.org/rfc/rfc6891">RFC 6891（EDNS(0)）</a></p></div></div></aside></div></div>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><p><strong>Note:</strong> In a delegation (referral) query response only the A/AAAA (IP Address) resource records of in-zone name servers are required to be added to the Additional Section of the response.</p></div><div class="l-zh"><p><strong>注意：</strong> 在委派（转介）查询应答中，只有<strong>区域内</strong>名字服务器的 A/AAAA（IP 地址）资源记录才是必须添加到应答的 Additional 区中的。</p></div></div><div class="notes"><aside class="note" id="n24" data-note><button class="note-head" aria-expanded="false" aria-controls="n24-b"><span class="note-dot"></span><span class="note-t">为什么只有「区域内」的名字服务器必须附地址？——胶水记录</span></button><div class="note-b" id="n24-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>only the A/AAAA (IP Address) resource records of in-zone name servers are required</code></p>
+</blockquote>
+<p><strong>一句话定义</strong>：胶水记录（glue record）是父区域在做委派时，顺带给出的子区域名字服务器的 IP 地址。</p>
+<p><strong>为什么需要</strong>：设想 <code>.com</code> 把 <code>example.com</code> 委派给 <code>ns1.example.com</code>。你想知道 example.com 的事 → 得问 ns1.example.com → 可它的地址又在 example.com 里 → 得先问 example.com……死循环！打破循环的办法：<code>.com</code> 在委派时直接附上 <code>ns1.example.com A 192.0.2.1</code>。这条就是胶水，必须给。</p>
+<p><strong>区域外的就不必</strong>：如果 example.com 的名字服务器叫 <code>ns.otherprovider.net</code>，它的地址可以通过正常解析 otherprovider.net 拿到，不存在循环，所以协议不要求附上。</p>
+<p><strong>ASCII 图</strong>：</p>
+<pre><code>.com 的应答（委派）：
+  AUTHORITY:  example.com. NS ns1.example.com.   ← 区域内名字
+  ADDITIONAL: ns1.example.com. A 192.0.2.1        ← 胶水，必须有
+</code></pre>
+<p><strong>现状补充</strong>：BIND 9.20.0 发行说明提到 <code>glue-cache</code> 选项已被删除，"胶水缓存"功能本身保留并永久开启——就是为了更快地组装这类委派应答。</p><p class="note-src">来源：<a href="https://www.rfc-editor.org/rfc/rfc1034">RFC 1034 §4.2.1（胶水数据）</a> · <a href="https://bind9.readthedocs.io/en/v9.20.0/notes.html#removed-features">BIND 9.20.0 发行说明</a></p></div></div></aside></div></div>
+<h2 id="prefetch" class="reveal"><span class="l-en">prefetch</span><span class="l-zh">prefetch</span></h2>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><pre><code> prefetch expiry-ttl-seconds [threshold-ttl-secs];
  prefetch 5 ;
-</code></pre><p>Introduced with BIND 9.10. This statement applies to recursive servers (full service resolvers) and allows the user to control the time at which the cache may be refreshed. If the recursive server waits until the TTL of any cached record has reached zero then there will be a visible delay while the replacement record is being fetched from the authoritative server. In order to increase user visible performance BIND (since 9.10) by default now prefetches records if it accesses a cached record which has 2 seconds or less of TTL remaining. The <strong>prefetch</strong> statement allows the user to control this behaviour by defining the <strong>expiry-ttl-seconds</strong> which may lie in the range 0 to 10 seconds. The value 0 indicates that prefetch should be disabled (the cache will only be updated when the TTL reaches 0), values in the range 1 to 10 indicate that if a cached record is accessed and its remaining TTL is equal to or less than <strong>expiry-ttl-seconds</strong> the record will be prefetched to ensure consistent user performance (values greater than 10 will be silently reduced to 10).</p><p>The optional <strong>threshold-ttl-seconds</strong> defines the minimum number of seconds of the TTL on the original record to invoke prefetching. If not defined the default for this value is 9 seconds. Thus, if a record is read into the cache with an original TTL of 5 seconds then, assuming the default <strong>threshold-ttl-seconds</strong>, prefetching is inhibited for that record (it is less than the 9 second default value). The <strong>threshold-ttl-seconds</strong> must be at least 6 seconds greater that the <strong>expiry-ttl-seconds</strong>. If this is not the case BIND will silently increase <strong>threshold-ttl-seconds</strong>.</p><p>While on its face this looks as if records can never be discarded from the cache, this is not the case. The prefetch algorithm will in practise only be invoked for high activity cached records since these will, by their nature, be frequently accessed and thus will trigger prefetch behavior checks and action. Low activity records are, by their nature, accessed infrequently and therefore will most likely not invoke prefetch behavior checks and action - they will naturally reach zero and be discarded from the cache. This statement may be used in a global <a href="options.html">options</a> clause.</p></div></div></div>
-<h2 id="query-source-v6" class="reveal"><span class="l-en">query-source[-v6]</span></h2>
-<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> query-source [ address ( ip_addr | * ) ] [ port ( ip_port | * ) ];
+</code></pre><p>Introduced with BIND 9.10. This statement applies to recursive servers (full service resolvers) and allows the user to control the time at which the cache may be refreshed. If the recursive server waits until the TTL of any cached record has reached zero then there will be a visible delay while the replacement record is being fetched from the authoritative server. In order to increase user visible performance BIND (since 9.10) by default now prefetches records if it accesses a cached record which has 2 seconds or less of TTL remaining. The <strong>prefetch</strong> statement allows the user to control this behaviour by defining the <strong>expiry-ttl-seconds</strong> which may lie in the range 0 to 10 seconds. The value 0 indicates that prefetch should be disabled (the cache will only be updated when the TTL reaches 0), values in the range 1 to 10 indicate that if a cached record is accessed and its remaining TTL is equal to or less than <strong>expiry-ttl-seconds</strong> the record will be prefetched to ensure consistent user performance (values greater than 10 will be silently reduced to 10).</p></div><div class="l-zh"><p>自 BIND 9.10 引入。这条语句适用于递归服务器（全功能解析器），允许用户控制缓存可以被刷新的时机。如果递归服务器一直等到某条缓存记录的 TTL 降到零，那么在从权威服务器取回替代记录期间，会出现可见的延迟。为了提高用户可感知的性能，BIND（自 9.10 起）默认会在访问某条剩余 TTL 不超过 2 秒的缓存记录时预取（prefetch）该记录。<strong>prefetch</strong> 语句允许用户通过定义 <strong>expiry-ttl-seconds</strong> 来控制这一行为，其取值范围是 0 到 10 秒。值 0 表示禁用预取（缓存只在 TTL 降到 0 时才更新）；值 1 到 10 表示：如果某条缓存记录被访问时其剩余 TTL 小于或等于 <strong>expiry-ttl-seconds</strong>，就预取该记录，以确保一致的用户性能（大于 10 的值会被静默降为 10）。</p></div></div><div class="notes"><aside class="note" id="n25" data-note><button class="note-head" aria-expanded="false" aria-controls="n25-b"><span class="note-dot"></span><span class="note-t">TTL 与预取：用具体时间线看懂</span></button><div class="note-b" id="n25-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>prefetches records if it accesses a cached record which has 2 seconds or less of TTL remaining</code></p>
+</blockquote>
+<p><strong>一句话定义</strong>：TTL（Time To Live，生存时间）是每条 DNS 记录自带的"保质期"，单位秒，告诉缓存它最多能保存多久。预取（prefetch）是在记录快过期、又有人来问时，提前去权威服务器刷新它。</p>
+<p><strong>没有预取会怎样</strong>：假设 <code>www.example.com</code> 的 TTL 是 300 秒。第 0 秒缓存；第 300 秒过期被丢弃；第 301 秒有人来问 → 缓存里没有 → 必须重新从根/顶级域/权威一路查 → 这位用户要多等几十到几百毫秒。</p>
+<p><strong>有预取（默认 trigger=2，eligibility=9）</strong>：</p>
+<pre><code>t=0    缓存 www.example.com（原始 TTL 300）
+t=298  有人来问，剩余 TTL=2 ≤ 2 → 立即用旧数据回答，同时后台去刷新
+t=298.05 新记录到手，TTL 又是 300
+t=301  别人来问 → 直接命中缓存，无延迟
+</code></pre>
+<p><strong>两个参数（9.20 ARM 的叫法）</strong>：
+- 第一个是"触发 TTL"（trigger），合法值 1–10 秒，大于 10 静默降为 10，0 表示关闭，默认 2；
+- 第二个是"资格 TTL"（eligibility）：记录<strong>原始</strong> TTL 至少要这么大才有资格被预取，默认 9；必须比触发值至少大 6 秒，否则 named 会静默调高。</p>
+<p><strong>类比</strong>：牛奶快过期时，如果有人正好要喝，就顺手去超市买一盒新的放冰箱；没人喝的牛奶就让它过期扔掉。</p><p class="note-src">来源：<a href="https://bind9.readthedocs.io/en/stable/reference.html#namedconf-statement-prefetch">BIND 9.20 ARM：prefetch</a> · <a href="https://bind9.readthedocs.io/en/stable/changelog.html">BIND 9 CHANGELOG（第 3703 条，9.10.0a2）</a> · <a href="https://www.rfc-editor.org/rfc/rfc1035">RFC 1035 §3.2.1（TTL 字段）</a></p></div></div></aside></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The optional <strong>threshold-ttl-seconds</strong> defines the minimum number of seconds of the TTL on the original record to invoke prefetching. If not defined the default for this value is 9 seconds. Thus, if a record is read into the cache with an original TTL of 5 seconds then, assuming the default <strong>threshold-ttl-seconds</strong>, prefetching is inhibited for that record (it is less than the 9 second default value). The <strong>threshold-ttl-seconds</strong> must be at least 6 seconds greater that the <strong>expiry-ttl-seconds</strong>. If this is not the case BIND will silently increase <strong>threshold-ttl-seconds</strong>.</p></div><div class="l-zh"><p>可选的 <strong>threshold-ttl-seconds</strong> 定义原始记录的 TTL 至少要有多少秒才会启用预取。如果不定义，该值默认是 9 秒。因此，如果一条记录读入缓存时原始 TTL 为 5 秒，那么在默认 <strong>threshold-ttl-seconds</strong> 下，该记录的预取会被禁止（它小于默认的 9 秒）。<strong>threshold-ttl-seconds</strong> 必须比 <strong>expiry-ttl-seconds</strong> 至少大 6 秒。如果不满足，BIND 会静默增大 <strong>threshold-ttl-seconds</strong>。</p></div></div></div>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><p>While on its face this looks as if records can never be discarded from the cache, this is not the case. The prefetch algorithm will in practise only be invoked for high activity cached records since these will, by their nature, be frequently accessed and thus will trigger prefetch behavior checks and action. Low activity records are, by their nature, accessed infrequently and therefore will most likely not invoke prefetch behavior checks and action - they will naturally reach zero and be discarded from the cache. This statement may be used in a global <a href="options.html">options</a> clause.</p></div><div class="l-zh"><p>表面上看，这似乎会让记录永远无法从缓存中被丢弃，但事实并非如此。预取算法实际上只会被高活跃度的缓存记录触发，因为这些记录天然会被频繁访问，从而触发预取行为的检查和动作。低活跃度的记录天然很少被访问，因此多半不会触发预取检查和动作——它们会自然地降到零并被从缓存中丢弃。这条语句可以用在全局 <a href="options.html">options</a> 子句中。</p></div></div><div class="notes"><aside class="note" id="n26" data-note><button class="note-head" aria-expanded="false" aria-controls="n26-b"><span class="note-dot"></span><span class="note-t">为什么原始 TTL 太短的记录不预取？以及作用域的更新</span></button><div class="note-b" id="n26-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>if a record is read into the cache with an original TTL of 5 seconds ... prefetching is inhibited</code></p>
+</blockquote>
+<p><strong>原因推演</strong>：TTL 很短（比如 5 秒）的记录，通常是网站运营方<strong>故意</strong>设短的——比如做负载均衡、故障切换，希望客户端频繁重新查询以便快速换 IP。如果解析器对它还预取，等于"每隔几秒就主动去查一遍"，既增加权威服务器负担，也违背了设置短 TTL 的初衷。所以 BIND 设了"资格 TTL"门槛（默认 9 秒）。这是我根据 ARM 的机制描述做的推理，ARM 本身没有写明设计动机。</p>
+<p><strong>为什么"至少大 6 秒"</strong>：ARM 只规定了这条约束，没有解释原因（未能核实设计动机）。</p>
+<p><strong>作用域更新</strong>：原文说只能用在全局 options；9.20 ARM 显示 prefetch 可用于 <strong>options 和 view</strong>。</p><p class="note-src">来源：<a href="https://bind9.readthedocs.io/en/stable/reference.html#namedconf-statement-prefetch">BIND 9.20 ARM：prefetch</a></p></div></div></aside></div></div>
+<h2 id="query-source-v6" class="reveal"><span class="l-en">query-source[-v6]</span><span class="l-zh">query-source[-v6]</span></h2>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><pre><code> query-source [ address ( ip_addr | * ) ] [ port ( ip_port | * ) ];
  query-source address 192.168.2.3 ;
  query-source-v6 [ address ( ip_addr | * ) ] [ port ( ip_port | * ) ];
  query-source-v6 address  * port 1188;
-</code></pre><p>Defines the IP address (IPv4 or IPv6) and optional port to be used as the source for outgoing queries from the server. The BIND default is any server interface IP address and a random unprivileged port (1024 to 65535). The optional port is only used to control UDP operations. <a href="hkpng.html#avoid">avoid-v4-udp-ports and avoid-v6-udp-ports</a> can be used to prevent selection of certain ports. This statement may be used in a <a href="view.html">view</a> or a global <a href="options.html">options</a> clause.</p><p><strong>Health Warning:</strong> Use of this option to define a fixed port number is extremely dangerous and can quickly lead to cache poisoning when used with any caching DNS server definition. An attacker normally has to guess both the transaction ID and the port number (both 16 bit values). If the port is fixed the bad guys have only to guess the transaction ID. You just made their job a lot easier. Don't do it.</p></div></div></div>
-<h2 id="recursion" class="reveal"><span class="l-en">recursion</span></h2>
-<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> recursion yes | no;
-</code></pre><p>If <strong>recursion</strong> is set to 'yes' (the default) the server will always provide <a href="../ch2/index.html#recursive">recursive query</a> behaviour if requested by the client (resolver). If set to 'no' the server will only provide <a href="../ch2/index.html#iterative">iterative query</a> behaviour - normally resulting in a referral. If the answer to the query already exists in the cache it will be returned irrespective of the value of this statement. This statement essentially controls caching behaviour in the server. The <a href="queries.html#allow-recursion">allow-recursion</a> statement and the <a href="view.html">view</a> clauses can provide fine-grained control. This statement may be used in a <a href="view.html">view</a> or a global <a href="options.html">options</a> clause.</p></div></div></div>
-<h2 id="recursive-clients" class="reveal"><span class="l-en">recursive-clients</span></h2>
-<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> recursive-clients number;
+</code></pre><p>Defines the IP address (IPv4 or IPv6) and optional port to be used as the source for outgoing queries from the server. The BIND default is any server interface IP address and a random unprivileged port (1024 to 65535). The optional port is only used to control UDP operations. <a href="hkpng.html#avoid">avoid-v4-udp-ports and avoid-v6-udp-ports</a> can be used to prevent selection of certain ports. This statement may be used in a <a href="view.html">view</a> or a global <a href="options.html">options</a> clause.</p></div><div class="l-zh"><p>定义服务器向外发出查询时使用的源 IP 地址（IPv4 或 IPv6）以及可选端口。BIND 的默认值是服务器任意接口的 IP 地址，以及一个随机的非特权端口（1024 到 65535）。可选的端口只用于控制 UDP 操作。<a href="hkpng.html#avoid">avoid-v4-udp-ports 和 avoid-v6-udp-ports</a> 可用来阻止选用某些端口。这条语句可以用在 <a href="view.html">view</a> 或全局 <a href="options.html">options</a> 子句中。</p></div></div><div class="notes"><aside class="note" id="n27" data-note><button class="note-head" aria-expanded="false" aria-controls="n27-b"><span class="note-dot"></span><span class="note-t">源地址、源端口是什么？为什么端口要随机？</span></button><div class="note-b" id="n27-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>a random unprivileged port (1024 to 65535)</code></p>
+</blockquote>
+<p><strong>一句话定义</strong>：网络上每个数据包都写着"从哪来（源 IP + 源端口）、到哪去（目的 IP + 目的端口）"。BIND 去问别的 DNS 服务器时，目的端口一般是 53；<strong>源端口</strong>是 BIND 自己挑的一个号码，对方的回答会寄回这个端口。端口号是 16 位整数，范围 0–65535；1024 以下是"特权端口"，传统上留给系统服务。</p>
+<p><strong>为什么要随机</strong>：DNS 主要走 UDP，UDP 没有握手，谁都能伪造一个"看起来像回答"的包。BIND 判断回答真伪，主要靠两样东西对得上：
+1. 报文里 16 位的事务 ID（RFC 1035 定义）；
+2. 回答送达的源端口。</p>
+<p>RFC 5452 算过账：只靠 16 位 ID，攻击者平均猜 32,768 次就能中；如果源端口也随机（RFC 5452 指出可用范围约 64,512 个端口，平均需尝试约 32,256 次），两者相乘，难度提高约四个数量级。</p>
+<p><strong>现状</strong>：
+- 9.20 ARM 中 query-source 的语法已变为 <code>query-source [ address ] ( &lt;ipv4_address&gt; | * | none );</code>——<strong>不再列出 port 参数</strong>，并新增 <code>none</code>（禁止用 IPv4 发查询，只问 IPv6 服务器）；
+- CHANGELOG 第 6071 条：在 query-source、transfer-source、notify-source 等处配置 port 已被弃用，avoid-v4/v6-udp-ports、use-v4/v6-udp-ports 同样弃用，使用会记警告；
+- 9.20 ARM 还注明：source 地址对 UDP 和 TCP 都生效，但端口只对 UDP 生效，TCP 查询总是用随机非特权端口。</p><p class="note-src">来源：<a href="https://www.rfc-editor.org/rfc/rfc5452">RFC 5452 §4.3–4.5</a> · <a href="https://bind9.readthedocs.io/en/stable/reference.html#namedconf-statement-query-source">BIND 9.20 ARM：query-source</a> · <a href="https://bind9.readthedocs.io/en/stable/changelog.html">BIND 9 CHANGELOG（第 6071 条）</a></p></div></div></aside></div></div>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><p><strong>Health Warning:</strong> Use of this option to define a fixed port number is extremely dangerous and can quickly lead to cache poisoning when used with any caching DNS server definition. An attacker normally has to guess both the transaction ID and the port number (both 16 bit values). If the port is fixed the bad guys have only to guess the transaction ID. You just made their job a lot easier. Don't do it.</p></div><div class="l-zh"><p><strong>健康警告：</strong> 用这个选项定义固定端口号是<strong>极其危险</strong>的，在任何缓存型 DNS 服务器的配置中这样做，都会很快导致缓存投毒。攻击者通常必须同时猜中事务 ID 和端口号（两者都是 16 位值）。如果端口是固定的，坏人就只需要猜事务 ID。你刚刚让他们的工作轻松了很多。千万别这么干。</p></div></div><div class="notes"><aside class="note" id="n28" data-note><button class="note-head" aria-expanded="false" aria-controls="n28-b"><span class="note-dot"></span><span class="note-t">缓存投毒与 2008 年的「Kaminsky 漏洞」</span></button><div class="note-b" id="n28-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>can quickly lead to cache poisoning</code></p>
+</blockquote>
+<p><strong>一句话定义</strong>：缓存投毒（cache poisoning，又叫 DNS 欺骗）是把伪造的 DNS 记录塞进递归解析器的缓存里，于是在 TTL 到期前，所有向它询问该名字的用户都会被带到错误（通常是恶意）的地址。</p>
+<p><strong>2008 年的大事件</strong>：安全研究员 Dan Kaminsky 发现一种高效的投毒手法，编号 CVE-2008-1447（NVD 发布于 2008-07-08）。NVD 的描述是：影响 BIND 8 以及 9.5.0-P1、9.4.2-P1、9.3.5-P1 之前的 BIND 9、微软 DNS 等多种实现；利用"生日攻击"和"同辖区转介"对递归解析器进行投毒，根源是<strong>事务 ID 和源端口的随机性不足</strong>。当时各厂商的紧急补丁核心就是：<strong>源端口随机化</strong>。</p>
+<p><strong>为什么固定端口会被打穿</strong>：攻击者让你的解析器去查大量不存在的随机名字（<code>aaa1.bank.com</code>、<code>aaa2.bank.com</code>……），每次查询都是一次新的猜 ID 机会；同时狂发伪造应答，伪造应答里夹带"bank.com 的名字服务器是我"。如果端口固定，只需猜 16 位 ID（平均 3 万多次），几秒到几分钟就能命中一次——一次命中，整个 bank.com 都被劫持。</p>
+<p><strong>当年真实教训</strong>：当年一些发行版的默认 named.conf 里写着 <code>query-source port 53;</code>（日本 JPCERT 当年的通告专门提醒过这一点），打了补丁也白打，必须删掉这一行。</p>
+<p><strong>今天的状况</strong>：源端口随机化已是标配；根本解法是 DNSSEC（签名验证），BIND 默认开启 DNSSEC 验证。Cloudflare 的科普文也指出：攻击者需要猜中端口、请求 ID 等多个因素，而 DNSSEC 才能从根本上验证数据真伪。</p><p class="note-src">来源：<a href="https://nvd.nist.gov/vuln/detail/cve-2008-1447">NVD：CVE-2008-1447</a> · <a href="https://www.rfc-editor.org/rfc/rfc5452">RFC 5452</a> · <a href="https://www.cloudflare.com/learning/dns/dns-cache-poisoning/">Cloudflare：什么是 DNS 缓存投毒</a></p></div></div></aside></div></div>
+<h2 id="recursion" class="reveal"><span class="l-en">recursion</span><span class="l-zh">recursion</span></h2>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><pre><code> recursion yes | no;
+</code></pre><p>If <strong>recursion</strong> is set to 'yes' (the default) the server will always provide <a href="../ch2/index.html#recursive">recursive query</a> behaviour if requested by the client (resolver). If set to 'no' the server will only provide <a href="../ch2/index.html#iterative">iterative query</a> behaviour - normally resulting in a referral. If the answer to the query already exists in the cache it will be returned irrespective of the value of this statement. This statement essentially controls caching behaviour in the server. The <a href="queries.html#allow-recursion">allow-recursion</a> statement and the <a href="view.html">view</a> clauses can provide fine-grained control. This statement may be used in a <a href="view.html">view</a> or a global <a href="options.html">options</a> clause.</p></div><div class="l-zh"><p>如果 <strong>recursion</strong> 设为 'yes'（默认），只要客户端（解析器）请求，服务器就总会提供<a href="../ch2/index.html#recursive">递归查询</a>行为。如果设为 'no'，服务器只会提供<a href="../ch2/index.html#iterative">迭代查询</a>行为——通常结果是一个转介。如果查询的答案已经在缓存里，那么不管这条语句取什么值，答案都会被返回。这条语句实质上控制着服务器的缓存行为。<a href="queries.html#allow-recursion">allow-recursion</a> 语句和 <a href="view.html">view</a> 子句可以提供更细粒度的控制。这条语句可以用在 <a href="view.html">view</a> 或全局 <a href="options.html">options</a> 子句中。</p></div></div><div class="notes"><aside class="note" id="n29" data-note><button class="note-head" aria-expanded="false" aria-controls="n29-b"><span class="note-dot"></span><span class="note-t">recursion no 的真实效果：缓存里有答案也一定能拿到吗？</span></button><div class="note-b" id="n29-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>If the answer to the query already exists in the cache it will be returned irrespective of the value of this statement.</code></p>
+</blockquote>
+<p><strong>9.20 ARM 的原意</strong>："如果为 yes 且查询要求递归，服务器会尽力完成回答所需的所有工作；如果递归关闭且服务器不知道答案，就返回一个转介应答。默认 yes。注意 recursion no 并不阻止客户端从服务器缓存中获取数据；它只阻止因客户端查询而产生新的缓存数据。缓存仍可能因服务器内部操作（如 NOTIFY 地址查找）而产生。"</p>
+<p><strong>但是要结合 allow-query-cache 看</strong>：本页前面讲过，<code>recursion no;</code> 时 <code>allow-query-cache</code> 默认为 <code>{ none; }</code>——也就是默认<strong>谁都读不了缓存</strong>。所以在默认配置下，<code>recursion no</code> 的服务器对它不权威的名字，客户端实际看到的通常是 <code>status: REFUSED</code>，而不是缓存里的答案（BSI 给出的 dig 示例正是这种情况）。只有你显式放开 allow-query-cache，原文那句"缓存里有就返回"才成立。</p>
+<p><strong>什么时候用 recursion no</strong>：纯权威服务器（只对外公布自己的区域，比如 <code>ns1.yourcompany.com</code>）应当关闭递归，避免成为开放解析器。ISC 和大量运维实践都建议<strong>权威与递归分开部署</strong>。</p>
+<p><strong>类比</strong>：recursion no 的服务器是"只回答本部门的事"的窗口；你问别的部门的事，它不替你去跑腿。</p><p class="note-src">来源：<a href="https://bind9.readthedocs.io/en/stable/reference.html#namedconf-statement-recursion">BIND 9.20 ARM：recursion</a> · <a href="https://bind9.readthedocs.io/en/stable/reference.html#namedconf-statement-allow-query-cache">BIND 9.20 ARM：allow-query-cache</a> · <a href="https://www.bsi.bund.de/EN/Themen/Unternehmen-und-Organisationen/Cyber-Sicherheitslage/Reaktion/CERT-Bund/CERT-Bund-Reports/HowTo/Offene-DNS-Resolver/Offene-DNS-Resolver_node.html">BSI CERT-Bund：DNS Open-resolver</a></p></div></div></aside></div></div>
+<h2 id="recursive-clients" class="reveal"><span class="l-en">recursive-clients</span><span class="l-zh">recursive-clients</span></h2>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><pre><code> recursive-clients number;
  recursive-clients 25;
-</code></pre><p>Defines the number of simultaneous recursive lookups the server will perform on behalf of its clients. BIND 9 default is 1000, that is, it will support 1000 simultaneous recursive lookup requests - which should be enough! This statement may only be used in a global <a href="options.html">options</a> clause.</p></div></div></div>
-<h2 id="resolver-query-timeout" class="reveal"><span class="l-en">resolver-query-timeout</span></h2>
-<div class="unit reveal"><div class="src"><div class="l-en"><pre><code>resolver-query-timeout seconds;
+</code></pre><p>Defines the number of simultaneous recursive lookups the server will perform on behalf of its clients. BIND 9 default is 1000, that is, it will support 1000 simultaneous recursive lookup requests - which should be enough! This statement may only be used in a global <a href="options.html">options</a> clause.</p></div><div class="l-zh"><p>定义服务器代表其客户端同时执行的递归查找的数量。BIND 9 的默认值是 1000，也就是说它最多支持 1000 个同时进行的递归查找请求——这应该够用了！这条语句只能用在全局 <a href="options.html">options</a> 子句中。</p></div></div><div class="notes"><aside class="note" id="n30" data-note><button class="note-head" aria-expanded="false" aria-controls="n30-b"><span class="note-dot"></span><span class="note-t">1000 个&quot;同时递归&quot;意味着什么？硬配额与软配额</span></button><div class="note-b" id="n30-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>BIND 9 default is 1000</code></p>
+</blockquote>
+<p><strong>一句话定义</strong>：recursive-clients 是一个"硬配额"：同一时刻最多有多少个客户端的递归查询<strong>正在进行中</strong>（还没查完）。注意是"同时进行中"，不是"每秒处理数"——绝大多数查询命中缓存，瞬间答完，根本不占这个名额。</p>
+<p><strong>9.20 ARM 的细节</strong>：
+- 默认 1000；
+- 每个正在递归的客户端大约占用 <strong>20 KB</strong> 内存（ARM 原话 "on the order of 20 kilobytes"），所以 1000 个约 20 MB；内存小的机器可能需要调低；
+- 超过硬配额：新请求不被接受，而且每来一个新请求就丢掉一个旧的待处理请求；
+- 还有一个"软配额"：如果 recursive-clients 大于 1000，软配额 = 值 − 100；否则 = 值的 90%。超过软配额时，新请求被接受，但每接受一个就丢掉一个待处理请求。</p>
+<p><strong>例子</strong>：默认 1000 → 软配额 900。若设 5000 → 软配额 4900。原文示例 <code>recursive-clients 25;</code> → 软配额 22.5（ARM 没说怎么取整，未能核实）。</p>
+<p><strong>什么时候会顶满</strong>：当某个权威服务器很慢或不响应（甚至被攻击者故意制造大量慢查询）时，请求堆积在"进行中"状态，名额就会被耗尽。</p>
+<p><strong>类比</strong>：餐厅只有 1000 张"等位号"。点外卖（命中缓存）的人不用拿号；需要现做的才拿号。后厨卡住时，号很快发完。</p><p class="note-src">来源：<a href="https://bind9.readthedocs.io/en/stable/reference.html">BIND 9.20 ARM：recursive-clients</a></p></div></div></aside></div></div>
+<h2 id="resolver-query-timeout" class="reveal"><span class="l-en">resolver-query-timeout</span><span class="l-zh">resolver-query-timeout</span></h2>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><pre><code>resolver-query-timeout seconds;
 resolver-query-timeout 5;
-</code></pre><p>Applies only to recursive name servers (full service resolvers) and defines the maximum time in seconds a recursive name server will take to perform a recursive operation before returning an error to the requesting client. May take any value between 10 (the default) and 30, with the special value 0 interpreted as the default (10 seconds - go figure). This statement may only be used in a global <a href="options.html">options</a> clause.</p></div></div></div>
-<h2 id="response-policy" class="reveal"><span class="l-en">response-policy</span></h2>
-<div class="unit reveal"><div class="src"><div class="l-en"><p>The <strong>response-policy</strong> statements allows BIND to intercept all queries and, based on a number of triggers and actions, to modify the returned responses. The feature is complex and is described on a <a href="rpz.html">Response Policy Zone</a> page. It can only appear once in a global <a href="options.html">options</a> clause.</p></div></div></div>
-<h2 id="root-delegation-only" class="reveal"><span class="l-en">root-delegation-only</span></h2>
-<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> root-delegation-only [ exclude { &quot;domain_name&quot;; ... } ];
+</code></pre><p>Applies only to recursive name servers (full service resolvers) and defines the maximum time in seconds a recursive name server will take to perform a recursive operation before returning an error to the requesting client. May take any value between 10 (the default) and 30, with the special value 0 interpreted as the default (10 seconds - go figure). This statement may only be used in a global <a href="options.html">options</a> clause.</p></div><div class="l-zh"><p>仅适用于递归名字服务器（全功能解析器），定义递归名字服务器在向发起请求的客户端返回错误之前，执行一次递归操作所花的最长时间（秒）。可以取 10（默认）到 30 之间的任意值，特殊值 0 被解释为默认值（10 秒——想想就好笑）。这条语句只能用在全局 <a href="options.html">options</a> 子句中。</p></div></div><div class="notes"><aside class="note" id="n31" data-note><button class="note-head" aria-expanded="false" aria-controls="n31-b"><span class="note-dot"></span><span class="note-t">单位已经变成毫秒了！新旧值怎么换算</span></button><div class="note-b" id="n31-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>maximum time in seconds ... May take any value between 10 (the default) and 30</code></p>
+</blockquote>
+<p><strong>一句话定义</strong>：resolver-query-timeout 是递归解析器处理<strong>一个客户端查询</strong>的总时限，到点还查不出来就放弃，给客户端回 SERVFAIL。</p>
+<p><strong>现状（原文过时）</strong>：BIND 9.18 和 9.20 的 ARM 都写明单位是<strong>毫秒</strong>：
+- 9.18：默认值和最小值都是 10000（10 秒），最大 30000（30 秒）；
+- 9.20：默认 10000，<strong>最小值降到 301 毫秒</strong>，最大 30000（CHANGELOG 记载最小值下调出现在 BIND 9.20.1 的条目中）；
+- 两者都有兼容规则：<strong>小于等于 300 的值被当作"秒"</strong>，先乘以 1000 再套用上下限；0 表示用默认值。</p>
+<p><strong>拿原文示例 <code>resolver-query-timeout 5;</code> 算一下</strong>：
+- 9.18：5 ≤ 300 → 当作 5 秒 = 5000 ms → 低于最小值 10000 → 实际生效 10 秒；
+- 9.20.1+：5000 ms ≥ 301 → 实际生效 5 秒。
+（这是按 ARM 规则推算的结果。）</p>
+<p><strong>作用域更新</strong>：原文说只能用在 options；9.20 ARM 显示可用于 <strong>options 和 view</strong>。</p>
+<p><strong>类比</strong>：客服给每个客户的工单设了"10 秒内必须给答复，否则回复'暂时无法处理'"的规定。</p><p class="note-src">来源：<a href="https://bind9.readthedocs.io/en/stable/reference.html">BIND 9.20 ARM：resolver-query-timeout</a> · <a href="https://bind9.readthedocs.io/en/v9.18.44/reference.html">BIND 9.18 ARM</a> · <a href="https://bind9.readthedocs.io/en/stable/changelog.html">BIND 9 CHANGELOG</a></p></div></div></aside></div></div>
+<h2 id="response-policy" class="reveal"><span class="l-en">response-policy</span><span class="l-zh">response-policy</span></h2>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><p>The <strong>response-policy</strong> statements allows BIND to intercept all queries and, based on a number of triggers and actions, to modify the returned responses. The feature is complex and is described on a <a href="rpz.html">Response Policy Zone</a> page. It can only appear once in a global <a href="options.html">options</a> clause.</p></div><div class="l-zh"><p><strong>response-policy</strong> 语句允许 BIND 拦截所有查询，并根据若干触发条件和动作来修改返回的应答。这一功能比较复杂，在<a href="rpz.html">响应策略区域（Response Policy Zone）</a>页面中专门介绍。它在全局 <a href="options.html">options</a> 子句中只能出现一次。</p></div></div><div class="notes"><aside class="note" id="n32" data-note><button class="note-head" aria-expanded="false" aria-controls="n32-b"><span class="note-dot"></span><span class="note-t">RPZ：DNS 防火墙一句话版</span></button><div class="note-b" id="n32-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>based on a number of triggers and actions, to modify the returned responses</code></p>
+</blockquote>
+<p><strong>一句话定义</strong>：响应策略区域（RPZ）是一种用"特殊格式的区域文件"来写过滤规则的机制：比如"凡是查询 <code>malware.example</code> 的，一律回答 NXDOMAIN"或"改指向警告页面的地址"。因为规则本身就是一个 DNS 区域，所以可以像普通区域一样通过区域传送从安全厂商那里<strong>订阅更新</strong>。</p>
+<p><strong>常见用途</strong>：企业或运营商屏蔽钓鱼/恶意软件域名、家长控制、内网覆盖某些外部名字。</p>
+<p><strong>现状</strong>：9.20 ARM 的目录里有专门一节"Response Policy Zone (RPZ) Rewriting"，<code>response-policy</code> 仍是现行语句，可用于 options 和 view（原文只说 options）。详细机制请看本书 RPZ 页面的批注。</p><p class="note-src">来源：<a href="https://bind9.readthedocs.io/en/stable/reference.html">BIND 9.20 ARM：Response Policy Zone (RPZ) Rewriting</a></p></div></div></aside></div></div>
+<h2 id="root-delegation-only" class="reveal"><span class="l-en">root-delegation-only</span><span class="l-zh">root-delegation-only</span></h2>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><pre><code> root-delegation-only [ exclude { &quot;domain_name&quot;; ... } ];
  root-delegation-only exclude { &quot;com&quot;; &quot;net&quot; };
-</code></pre><p>If present indicates that all responses will be referrals or delegations. The optional exclude list consist of one or more <strong>domain_name</strong> (a quoted string) parameters. This statement is intended to be used for root domains (the gTLDs and ccTLDs) but the delegation-only statement may be to create the same effect for specific zones. This statement may be used in a <a href="view.html">view</a> or a global <a href="options.html">options</a> clause.</p></div></div></div>
-<h2 id="rrset-order" class="reveal"><span class="l-en">rrset-order</span></h2>
-<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> rrset-order { order_spec ; [ order_spec ; ... ]
-</code></pre><p><strong>rrset-order</strong> defines the order in which multiple records of the same type are returned. This works for any record type in which the records are similar not just A or AAAA RRs and covers results in the ANSWER SECTION and the ADDITIONAL SECTION. The default is cyclic (round-robin).</p><p>The full specification of <strong>rrset-order</strong> is shown below. An 'order_spec' is defined as:</p><pre><code> class class_name ][ type type_name ][ name &quot;domain_name&quot;] order ordering;
-</code></pre><p>Where 'class_name' is the record class, for example, IN (default is 'any'), type is the <a href="../ch8/index.html">Resource Record</a> type (if none specified defaults to 'any'), domain_name limits the statement to a specific domain suffix and defaults to root (all domains), <em>order</em> is a key word and <em>ordering</em> may take one of the following values:</p><ul>
+</code></pre><p>If present indicates that all responses will be referrals or delegations. The optional exclude list consist of one or more <strong>domain_name</strong> (a quoted string) parameters. This statement is intended to be used for root domains (the gTLDs and ccTLDs) but the delegation-only statement may be to create the same effect for specific zones. This statement may be used in a <a href="view.html">view</a> or a global <a href="options.html">options</a> clause.</p></div><div class="l-zh"><p>如果存在这条语句，表示所有应答都将是转介或委派。可选的 exclude 列表由一个或多个 <strong>domain_name</strong>（带引号的字符串）参数组成。这条语句原本用于根域（即 gTLD 和 ccTLD），但也可以用 delegation-only 语句对特定区域实现同样效果。这条语句可以用在 <a href="view.html">view</a> 或全局 <a href="options.html">options</a> 子句中。</p></div></div><div class="notes"><aside class="note" id="n33" data-note><button class="note-head" aria-expanded="false" aria-controls="n33-b"><span class="note-dot"></span><span class="note-t">root-delegation-only 已在 BIND 9.20 删除</span></button><div class="note-b" id="n33-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>root-delegation-only exclude { "com"; "net" };</code></p>
+</blockquote>
+<p><strong>它做什么</strong>：对根区和所有顶级域（TLD）启用上面讲过的 delegation-only 检查——如果某个 TLD 直接返回了地址答案（而不是委派），就当它不存在。<code>exclude</code> 用来豁免那些<strong>本来就会在 TLD 层直接放记录</strong>的顶级域。</p>
+<p><strong>9.18 ARM 的说明</strong>：DS 查询被视为例外；若同一台服务器也服务子区域，可能误判；并且指出有些 TLD 本来就不是"仅委派"的，例如 "DE"、"LV"、"US"、"MUSEUM"（列表并不完整），示例是 <code>root-delegation-only exclude { "de"; "lv"; "us"; "museum"; };</code>。</p>
+<p><strong>原文示例的问题</strong>：<code>exclude { "com"; "net" }</code> 恰恰把最需要防 Site Finder 的 .com/.net 排除了——作为语法示例没问题，但作为实际配置是反着来的。另外语法上最后一个元素后面也应有分号：<code>{ "com"; "net"; }</code>。</p>
+<p><strong>现状</strong>：9.18 中标记 deprecated；<strong>9.20.0 已删除，写了就是配置错误</strong>。官方理由：顶级域都已 DNSSEC 签名，且验证默认开启，不再需要。</p><p class="note-src">来源：<a href="https://bind9.readthedocs.io/en/v9.18.44/reference.html">BIND 9.18 ARM：root-delegation-only</a> · <a href="https://bind9.readthedocs.io/en/v9.20.0/notes.html#removed-features">BIND 9.20.0 发行说明</a></p></div></div></aside></div></div>
+<h2 id="rrset-order" class="reveal"><span class="l-en">rrset-order</span><span class="l-zh">rrset-order</span></h2>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><pre><code> rrset-order { order_spec ; [ order_spec ; ... ]
+</code></pre><p><strong>rrset-order</strong> defines the order in which multiple records of the same type are returned. This works for any record type in which the records are similar not just A or AAAA RRs and covers results in the ANSWER SECTION and the ADDITIONAL SECTION. The default is cyclic (round-robin).</p></div><div class="l-zh"><p><strong>rrset-order</strong> 定义多条同类型记录被返回的顺序。它适用于任何"记录彼此相似"的记录类型，而不仅仅是 A 或 AAAA 记录，并且覆盖 ANSWER SECTION（回答区）和 ADDITIONAL SECTION（附加区）中的结果。默认是 cyclic（轮询）。</p></div></div><div class="notes"><aside class="note" id="n34" data-note><button class="note-head" aria-expanded="false" aria-controls="n34-b"><span class="note-dot"></span><span class="note-t">什么是 RRset？默认顺序其实是 random</span></button><div class="note-b" id="n34-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>The default is cyclic (round-robin).</code></p>
+</blockquote>
+<p><strong>一句话定义</strong>：RRset（资源记录集）是"所有者名、类、类型都相同"的一组记录。比如：</p>
+<pre><code>www.example.com. 300 IN A 192.0.2.1
+www.example.com. 300 IN A 192.0.2.2
+www.example.com. 300 IN A 192.0.2.3
+</code></pre>
+<p>这三条就是一个 RRset。RFC 2181 第 5 节规定 RRset 内的记录 TTL 必须相同，并且 RRset 应被当作一个整体看待。</p>
+<p><strong>顺序有什么用</strong>：很多客户端会优先连接列表里的<strong>第一个</strong>地址。服务器每次换个顺序，就能把访问量粗略地分摊到 3 台机器上——这叫轮询 DNS（round-robin DNS）。维基百科也指出它的缺点：不看服务器负载、不知道某台机器是否宕机，还会被各级缓存打乱，"只是负载分摊，算不上真正的负载均衡"。</p>
+<p><strong>现状（原文过时）</strong>：
+- BIND 9 CHANGELOG 第 4974 条（9.13.2）："Restore default rrset-order to random"——默认是 <strong>random（随机）</strong>，不是 cyclic；
+- 9.20 ARM：如果配置里<strong>完全没有</strong> rrset-order 语句，隐含默认是随机顺序；如果写了 rrset-order 但没有规则匹配某个 RRset，该 RRset 的默认顺序是 <code>none</code>（按数据库取出的顺序）；
+- 9.20 ARM 还新增 <code>none</code> 取值，并注明 random "不保证所有排列均匀分布"。</p><p class="note-src">来源：<a href="https://bind9.readthedocs.io/en/stable/reference.html#namedconf-statement-rrset-order">BIND 9.20 ARM：rrset-order</a> · <a href="https://bind9.readthedocs.io/en/stable/changelog.html">BIND 9 CHANGELOG（第 4974 条）</a> · <a href="https://en.wikipedia.org/wiki/Round-robin_DNS">Wikipedia：Round-robin DNS</a> · <a href="https://www.rfc-editor.org/rfc/rfc2181">RFC 2181 §5</a></p></div></div></aside></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The full specification of <strong>rrset-order</strong> is shown below. An 'order_spec' is defined as:</p></div><div class="l-zh"><p><strong>rrset-order</strong> 的完整规格如下。一个 'order_spec' 定义为：</p></div></div></div>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><pre><code> class class_name ][ type type_name ][ name &quot;domain_name&quot;] order ordering;
+</code></pre><p>Where 'class_name' is the record class, for example, IN (default is 'any'), type is the <a href="../ch8/index.html">Resource Record</a> type (if none specified defaults to 'any'), domain_name limits the statement to a specific domain suffix and defaults to root (all domains), <em>order</em> is a key word and <em>ordering</em> may take one of the following values:</p></div><div class="l-zh"><p>其中 'class_name' 是记录的类，例如 IN（默认是 'any'）；type 是<a href="../ch8/index.html">资源记录</a>类型（未指定时默认为 'any'）；domain_name 把该语句限定到某个特定域名后缀，默认为根（所有域）；<em>order</em> 是关键字，<em>ordering</em> 可以取下列值之一：</p></div></div><div class="notes"><aside class="note" id="n35" data-note><button class="note-head" aria-expanded="false" aria-controls="n35-b"><span class="note-dot"></span><span class="note-t">name 参数现在&quot;只匹配名字本身&quot;，不再是&quot;后缀&quot;</span></button><div class="note-b" id="n35-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>domain_name limits the statement to a specific domain suffix and defaults to root (all domains)</code></p>
+</blockquote>
+<p><strong>9.20 ARM 的规定与原文不同</strong>：
+- 不写 name 时，默认是 <code>*</code>（星号，匹配所有名字）；
+- <code>&lt;domain_name&gt;</code> <strong>只匹配这个名字本身，不匹配它的子域</strong>。要匹配所有子域，得写通配形式 <code>*.&lt;domain_name&gt;</code>；而 <code>*.&lt;domain_name&gt;</code> 又<strong>不匹配</strong> <code>&lt;domain_name&gt;</code> 本身。要同时覆盖一个名字及其所有子域，必须写两条规则。</p>
+<p><strong>例子</strong>：</p>
+<pre><code>rrset-order {
+    name &quot;example.com&quot;   order cyclic;   // 只管 example.com 本身
+    name &quot;*.example.com&quot; order cyclic;   // 管 www.example.com、mail.example.com……
+};
+</code></pre>
+<p>按原文的理解只写第一行，<code>www.example.com</code> 根本不会被这条规则命中。</p>
+<p><strong>其他默认</strong>：class 不写默认 ANY，type 不写默认 ANY（与原文一致）。若一条 rrset-order 里多条规则都匹配，用<strong>第一条</strong>匹配的；options 和 view 两级都写了 rrset-order 时不会合并，view 的那条整体替换 options 的。</p>
+<p><strong>原文语法小残缺</strong>：上面代码块里 <code>class class_name ][ type ...</code> 少了开头的 <code>[</code>，应为 <code>[ class class_name ] [ type type_name ] [ name "domain_name" ] order ordering;</code>。</p><p class="note-src">来源：<a href="https://bind9.readthedocs.io/en/stable/reference.html#namedconf-statement-rrset-order">BIND 9.20 ARM：rrset-order</a></p></div></div></aside></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><ul>
 <li><strong>fixed</strong> - records are returned in the order they are defined in the zone file</li>
 <li><strong>random</strong> - records are returned in a random order</li>
 <li><strong>cyclic</strong> - records are returned in a round-robin fashion</li>
-</ul><p><strong>Note:</strong> For reasons best known to the ISC (BIND's author) the <strong>fixed</strong> value is now (BIND 9.6+) only available if the configure option --with-fixed-rrset is used in the build. Neither BSD nor Debian standard packages use this option. This is likely to be true for Fedora and other RPMs but has not been verified (use named -V to check). For practical purposes only <strong>cyclic</strong> and <strong>random</strong> are the available choices.</p><p><strong>Examples</strong></p><p>Defines that all equal records for all domains will be returned in random order.</p><pre><code>rrset-order {order random;};
-</code></pre><p>Defines that all equal MX records for example.com will be returned in random order all others in cyclic order.</p><pre><code>rrset-order {type MX name &quot;example.com&quot; order random; order cyclic};
-</code></pre><p>This statement may be used in a <a href="view.html">view</a> or a global <a href="options.html">options</a> clause. (For more information on DNS based resilience and load balancing techniques <a href="../ch9/rr.html">see this article</a>.)</p></div></div></div>
-<h2 id="sortlist" class="reveal"><span class="l-en">sortlist</span></h2>
-<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> sortlist { address_match_list; ... };
+</ul></div><div class="l-zh"><ul>
+<li><strong>fixed</strong> —— 记录按它们在区域文件中定义的顺序返回</li>
+<li><strong>random</strong> —— 记录按随机顺序返回</li>
+<li><strong>cyclic</strong> —— 记录以轮询（round-robin）方式返回</li>
+</ul></div></div></div>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><p><strong>Note:</strong> For reasons best known to the ISC (BIND's author) the <strong>fixed</strong> value is now (BIND 9.6+) only available if the configure option --with-fixed-rrset is used in the build. Neither BSD nor Debian standard packages use this option. This is likely to be true for Fedora and other RPMs but has not been verified (use named -V to check). For practical purposes only <strong>cyclic</strong> and <strong>random</strong> are the available choices.</p></div><div class="l-zh"><p><strong>注意：</strong> 出于只有 ISC（BIND 的作者）才最清楚的原因，<strong>fixed</strong> 值现在（BIND 9.6+）只有在编译时使用了配置选项 --with-fixed-rrset 才可用。BSD 和 Debian 的标准软件包都没有使用这个选项。Fedora 和其他 RPM 包很可能也是如此，但未经验证（可用 named -V 检查）。实际上可用的选择只有 <strong>cyclic</strong> 和 <strong>random</strong>。</p></div></div><div class="notes"><aside class="note" id="n36" data-note><button class="note-head" aria-expanded="false" aria-controls="n36-b"><span class="note-dot"></span><span class="note-t">fixed 的编译开关名字，以及它的结局</span></button><div class="note-b" id="n36-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>--with-fixed-rrset</code></p>
+</blockquote>
+<p><strong>开关名纠正</strong>：BIND 9 CHANGELOG 第 2362 条写的是"Make "rrset-order fixed" a compile-time option. settable by "./configure --enable-fixed-rrset""；9.20 ARM 的注释也写 <code>--enable-fixed-rrset</code>。原文的 <code>--with-fixed-rrset</code> 应为 <code>--enable-fixed-rrset</code>。</p>
+<p><strong><code>named -V</code> 是什么</strong>：在命令行运行它，会打印 named 的版本号和<strong>编译时用的 configure 参数</strong>。如果输出里没有 <code>--enable-fixed-rrset</code>，你的 BIND 就不支持 fixed。</p>
+<p><strong>结局</strong>：BIND 9.20.0 发行说明的"已弃用功能"写道：rrset-order 的 fixed 值以及对应的 configure 选项已被弃用，计划在未来的 9.21.x 版本中删除；理由是"用户不应依赖 DNS 消息中资源记录的特定顺序"。CHANGELOG 第 6369 条（9.19.23）记录了这次标记。</p>
+<p><strong>为什么不该依赖顺序</strong>：DNS 应答会经过多级缓存、转发器、客户端操作系统的地址排序（如 IPv6 的默认地址选择规则），你在权威服务器上精心安排的顺序，到达用户手里时很可能已被打乱。</p><p class="note-src">来源：<a href="https://bind9.readthedocs.io/en/stable/changelog.html">BIND 9 CHANGELOG（第 2362、6369 条）</a> · <a href="https://bind9.readthedocs.io/en/v9.20.0/notes.html#deprecated-features">BIND 9.20.0 发行说明：Deprecated Features</a> · <a href="https://en.wikipedia.org/wiki/Round-robin_DNS">Wikipedia：Round-robin DNS</a></p></div></div></aside></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><p><strong>Examples</strong></p></div><div class="l-zh"><p><strong>示例</strong></p></div></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>Defines that all equal records for all domains will be returned in random order.</p></div><div class="l-zh"><p>定义所有域的所有同类记录都以随机顺序返回。</p></div></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code>rrset-order {order random;};
+</code></pre><p>Defines that all equal MX records for example.com will be returned in random order all others in cyclic order.</p></div><div class="l-zh"><p>定义 example.com 的所有同类 MX 记录以随机顺序返回，其他所有记录以轮询顺序返回。</p></div></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code>rrset-order {type MX name &quot;example.com&quot; order random; order cyclic};
+</code></pre><p>This statement may be used in a <a href="view.html">view</a> or a global <a href="options.html">options</a> clause. (For more information on DNS based resilience and load balancing techniques <a href="../ch9/rr.html">see this article</a>.)</p></div><div class="l-zh"><p>这条语句可以用在 <a href="view.html">view</a> 或全局 <a href="options.html">options</a> 子句中。（关于基于 DNS 的弹性与负载均衡技术的更多信息，<a href="../ch9/rr.html">请看这篇文章</a>。）</p></div></div></div>
+<h2 id="sortlist" class="reveal"><span class="l-en">sortlist</span><span class="l-zh">sortlist</span></h2>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><pre><code> sortlist { address_match_list; ... };
  sortlist { {10.2/16; };};
-</code></pre><p>The sortlist statement is used to order RRsets (groups of equal RRs) for use by a resolver (a client). It is the client side of the <a href="#rrset-order">rrset-order</a> statement and can work against the rrset-order statement when being used as part of a load-balancing configuration in that rrset-order may carefully deliver equal RRs in its order of preference to a remote resolver that may then proceed to re-order them with a sortlist statement! The sortlist statement attempts to order returned records based on the IP address of the <strong>client</strong> that initiated the request. This statement may only be used in a global <a href="options.html">options</a> or a <a href="view.html">view</a> clause.</p><p>(For more information on DNS based resilience and load balancing techniques <a href="../ch9/rr.html">see this article</a>.)</p><p>The address_match_list is used very differently from its use in all other statements and assumes that each element of the address_match_list is itself an address_match_list, it becomes a nested address_match_list and is enclosed in braces (curly brackets). Processing depends on whether there is one or more than one element in the nested address_match_list. In the simple case of one element as in the above example if the client's IP address matches 10.2/16 i.e. lies in range 10.2.0.0 to 10.2.255.255) and there are any IP addresses in the response in the same range they will be the first records supplied in the response. Any remaining records will be sorted according to the rrset-order (default is cyclic). If no match is found the records are returned in the order defined by the rrset-order or its default value (cyclic). If two elements are provided in the address match list then the second element is assumed to be an ordered list of preferences. This is best illustrated by an example. Assume the zone example.com has a zone file with multiple A RRs for lots.example.com:</p><pre><code>// zone file example.com
+</code></pre><p>The sortlist statement is used to order RRsets (groups of equal RRs) for use by a resolver (a client). It is the client side of the <a href="#rrset-order">rrset-order</a> statement and can work against the rrset-order statement when being used as part of a load-balancing configuration in that rrset-order may carefully deliver equal RRs in its order of preference to a remote resolver that may then proceed to re-order them with a sortlist statement! The sortlist statement attempts to order returned records based on the IP address of the <strong>client</strong> that initiated the request. This statement may only be used in a global <a href="options.html">options</a> or a <a href="view.html">view</a> clause.</p></div><div class="l-zh"><p>sortlist 语句用于为解析器（客户端）对 RRset（一组同类 RR）排序。它是 <a href="#rrset-order">rrset-order</a> 语句在客户端一侧的对应物，在负载均衡配置中可能与 rrset-order 唱反调：rrset-order 也许精心按自己偏好的顺序把同类 RR 交给远端解析器，而远端解析器接着可能又用 sortlist 语句把它们重新排序！sortlist 语句会根据发起请求的<strong>客户端</strong>的 IP 地址来尝试对返回记录排序。这条语句只能用在全局 <a href="options.html">options</a> 或 <a href="view.html">view</a> 子句中。</p></div></div><div class="notes"><aside class="note" id="n37" data-note><button class="note-head" aria-expanded="false" aria-controls="n37-b"><span class="note-dot"></span><span class="note-t">sortlist 的用意：让客户端优先拿到&quot;离自己近&quot;的地址；已被弃用</span></button><div class="note-b" id="n37-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>attempts to order returned records based on the IP address of the client</code></p>
+</blockquote>
+<p><strong>一句话定义</strong>：sortlist 让递归解析器在把答案交给某个客户端之前，按"这个客户端在哪个网段"把应答中的地址重新排序，把同网段或"更近"的地址排在前面。</p>
+<p><strong>为什么有用</strong>：比如公司有北京、上海两个机房，<code>files.corp</code> 有两个 IP。北京的员工最好先连北京的机器。客户端通常优先用第一个地址，所以把北京机房地址排到前面就行。</p>
+<p><strong>和 rrset-order 的关系</strong>：rrset-order 是"服务器端统一的顺序策略"，sortlist 是"按提问者身份定制顺序"。在同一台递归解析器上，sortlist 会覆盖 rrset-order 的结果，原文说的"唱反调"就是这个意思。</p>
+<p><strong>现状</strong>：
+- BIND 9.20.0 发行说明：sortlist 已被弃用，<strong>计划在未来的 BIND 9.21.x 版本中删除</strong>；"用户不应依赖 DNS 消息中资源记录的特定顺序"；
+- CHANGELOG 第 6368 条（9.19.23）标记了弃用；9.20 ARM 中 sortlist 带 <code>// deprecated</code> 标签。
+- 今天要做"就近访问"，更常见的做法是 BIND 的 view（按客户端来源给不同答案）、或权威侧基于地理位置的 DNS / Anycast。</p><p class="note-src">来源：<a href="https://bind9.readthedocs.io/en/stable/reference.html#namedconf-statement-sortlist">BIND 9.20 ARM：sortlist</a> · <a href="https://bind9.readthedocs.io/en/v9.20.0/notes.html#deprecated-features">BIND 9.20.0 发行说明：Deprecated Features</a></p></div></div></aside></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>(For more information on DNS based resilience and load balancing techniques <a href="../ch9/rr.html">see this article</a>.)</p></div><div class="l-zh"><p>（关于基于 DNS 的弹性与负载均衡技术的更多信息，<a href="../ch9/rr.html">请看这篇文章</a>。）</p></div></div></div>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><p>The address_match_list is used very differently from its use in all other statements and assumes that each element of the address_match_list is itself an address_match_list, it becomes a nested address_match_list and is enclosed in braces (curly brackets). Processing depends on whether there is one or more than one element in the nested address_match_list. In the simple case of one element as in the above example if the client's IP address matches 10.2/16 i.e. lies in range 10.2.0.0 to 10.2.255.255) and there are any IP addresses in the response in the same range they will be the first records supplied in the response. Any remaining records will be sorted according to the rrset-order (default is cyclic). If no match is found the records are returned in the order defined by the rrset-order or its default value (cyclic). If two elements are provided in the address match list then the second element is assumed to be an ordered list of preferences. This is best illustrated by an example. Assume the zone example.com has a zone file with multiple A RRs for lots.example.com:</p></div><div class="l-zh"><p>address_match_list 在这里的用法与它在其他所有语句中的用法大不相同：它假定 address_match_list 的每个元素本身也是一个 address_match_list，于是变成一个嵌套的 address_match_list，并用花括号括起来。处理方式取决于嵌套的 address_match_list 中有一个还是多个元素。在上例这种只有一个元素的简单情况下，如果客户端的 IP 地址匹配 10.2/16（即位于 10.2.0.0 到 10.2.255.255 范围内），并且应答中有同一范围内的 IP 地址，它们将成为应答中最先提供的记录。其余记录按 rrset-order 排序（默认是 cyclic）。如果没有找到匹配，记录按 rrset-order 或其默认值（cyclic）定义的顺序返回。如果地址匹配列表中提供了两个元素，第二个元素被视为一个有序的偏好列表。最好用一个例子来说明。假设区域 example.com 的区域文件中 lots.example.com 有多条 A 记录：</p></div></div><div class="notes"><aside class="note" id="n38" data-note><button class="note-head" aria-expanded="false" aria-controls="n38-b"><span class="note-dot"></span><span class="note-t">嵌套名单怎么读：第一层&quot;看你是谁&quot;，第二层&quot;给你排什么&quot;</span></button><div class="note-b" id="n38-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>each element of the address_match_list is itself an address_match_list</code></p>
+</blockquote>
+<p><strong>结构拆解</strong>（9.20 ARM 的说法）：sortlist 的每个顶层语句必须是一个含 1 或 2 个元素的 address_match_list：</p>
+<pre><code>sortlist {
+    { 第一元素: 用来匹配&quot;提问者&quot;的源地址 ;
+      第二元素(可选): 用来给&quot;答案里的地址&quot;排优先级 ; } ;
+    { ...下一条规则... } ;
+};
+</code></pre>
+<ul>
+<li>顶层规则按顺序拿<strong>查询的源地址</strong>去比对第一元素，<strong>第一个匹配的规则</strong>被选中；</li>
+<li>只有一个元素时：用刚才匹配上源地址的那个"原始元素"，把应答中落在该范围的地址移到最前；</li>
+<li>有两个元素时：第二元素是"拓扑偏好列表"，ARM 原话：每个顶层元素被赋予一个距离，距离最小的地址被移到应答最前面。</li>
+</ul>
+<p><strong>提醒</strong>：ARM 对两元素情况的描述是"把距离最小的地址移到前面"，没有像原文那样逐一说明所有地址的完整排序；原文下面示例给出的完整顺序（第二个是 10.2.4.5）是否就是 BIND 的确切输出，我未能在官方文档中核实（未能核实）。</p>
+<p><strong>另外</strong>：原文说剩余记录"默认 cyclic"，按 9.20 的情况默认应是 random（见上方 rrset-order 批注）。</p><p class="note-src">来源：<a href="https://bind9.readthedocs.io/en/stable/reference.html#namedconf-statement-sortlist">BIND 9.20 ARM：sortlist</a></p></div></div></aside></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code>// zone file example.com
 $ORIGIN example.com.
 lots     IN  A  192.168.3.6
          IN  A  192.168.4.5
          IN  A  192.168.5.5
          IN  A  10.2.4.5
          IN  A  172.17.4.5
-</code></pre><p>The client side server has a sortlist statement as shown below:</p><pre><code>options {
+</code></pre><p>The client side server has a sortlist statement as shown below:</p></div><div class="l-zh"><p>客户端一侧的服务器有如下 sortlist 语句：</p></div></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code>options {
     ....
     sortlist {
     {// 1st preference block start
@@ -235,14 +835,61 @@ lots     IN  A  192.168.3.6
     }; // end second block
    }; // end sortlist
 };
-</code></pre><p>If the client, say a resolver, with an IP address of 192.168.5.33 issues an A query for lots.example.com then the RRs will be returned in the following order:</p><pre><code>192.168.4.5
+</code></pre></div><div class="l-zh"><p>代码说明：这是一个包含两个"偏好块"的 sortlist。第一块：如果客户端 IP 属于 192.168.4/24，则应答中属于 10.2/16 的地址排第一优先、属于 172.17.4/24 的排第二优先。第二块：如果客户端 IP 属于 192.168.5/24，则应答中属于 192.168.4/24 的地址排第一优先、172.18.4/24 第二、10.2/16 第三。注释里的 "1st/2nd preference" 分别表示第一、第二偏好。</p></div></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>If the client, say a resolver, with an IP address of 192.168.5.33 issues an A query for lots.example.com then the RRs will be returned in the following order:</p></div><div class="l-zh"><p>如果某个客户端（比如一个解析器）的 IP 地址是 192.168.5.33，它对 lots.example.com 发出 A 查询，那么记录将按以下顺序返回：</p></div></div></div>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><pre><code>192.168.4.5
 10.2.4.5
 192.168.3.6
 192.168.5.5
 172.17.4.5
-</code></pre><p>The results are computed as follows. The top level of the address_match_list is searched against the client IP (192.168.5.33) address and matches the line with a comment beginning "2nd client IP selection", the nested address_match_list is then treated as an ordered list for the A query result IPs (not the client IPs). The line with a comment terminating with "1st preference" matches so 192.168.4.5 becomes first in returned list, the line with the comment "2nd preference" does not match the returned IPs, the line with the comment "3rd preference" matches so 10.2.4.5 becomes second in the returned list and the remaining 3 RRs do not match any item in the address_match_list so are returned according to the rrset-order statement or its default (cyclic) if not defined.</p><hr></div></div></div>
+</code></pre><p>The results are computed as follows. The top level of the address_match_list is searched against the client IP (192.168.5.33) address and matches the line with a comment beginning "2nd client IP selection", the nested address_match_list is then treated as an ordered list for the A query result IPs (not the client IPs). The line with a comment terminating with "1st preference" matches so 192.168.4.5 becomes first in returned list, the line with the comment "2nd preference" does not match the returned IPs, the line with the comment "3rd preference" matches so 10.2.4.5 becomes second in the returned list and the remaining 3 RRs do not match any item in the address_match_list so are returned according to the rrset-order statement or its default (cyclic) if not defined.</p></div><div class="l-zh"><p>结果是这样算出来的：先拿客户端 IP（192.168.5.33）去搜索 address_match_list 的顶层，匹配到注释以 "2nd client IP selection" 开头的那一行；然后嵌套的 address_match_list 被当作一个有序列表，用来匹配 A 查询结果中的 IP（不是客户端 IP）。注释以 "1st preference" 结尾的那一行匹配，于是 192.168.4.5 成为返回列表中的第一个；注释为 "2nd preference" 的那一行与返回的 IP 不匹配；注释为 "3rd preference" 的那一行匹配，于是 10.2.4.5 成为返回列表中的第二个；其余 3 条 RR 不匹配 address_match_list 中的任何一项，因此按 rrset-order 语句、或在未定义时按其默认值（cyclic）返回。</p></div></div><div class="notes"><aside class="note" id="n39" data-note><button class="note-head" aria-expanded="false" aria-controls="n39-b"><span class="note-dot"></span><span class="note-t">把这个例子手算一遍</span></button><div class="note-b" id="n39-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>matches the line with a comment beginning "2nd client IP selection"</code></p>
+</blockquote>
+<p><strong>第 1 步：看提问者</strong>。客户端 192.168.5.33。
+- 第一块的第一元素是 192.168.4/24（192.168.4.0–192.168.4.255）→ 不匹配；
+- 第二块的第一元素是 192.168.5/24（192.168.5.0–192.168.5.255）→ <strong>匹配</strong>，选中第二块。</p>
+<p><strong>第 2 步：用第二块的偏好列表给答案排队</strong>。答案里有 5 个地址：</p>
+<table>
+<thead>
+<tr>
+<th>地址</th>
+<th>落在哪个偏好里</th>
+<th>名次</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>192.168.4.5</td>
+<td>192.168.4/24（第 1 偏好）</td>
+<td>1</td>
+</tr>
+<tr>
+<td>10.2.4.5</td>
+<td>10.2/16（第 3 偏好；第 2 偏好 172.18.4/24 无人匹配）</td>
+<td>2</td>
+</tr>
+<tr>
+<td>192.168.3.6</td>
+<td>不在列表</td>
+<td>其余</td>
+</tr>
+<tr>
+<td>192.168.5.5</td>
+<td>不在列表</td>
+<td>其余</td>
+</tr>
+<tr>
+<td>172.17.4.5</td>
+<td>不在列表（注意是 172.<strong>17</strong>，不是 172.18）</td>
+<td>其余</td>
+</tr>
+</tbody>
+</table>
+<p><strong>容易看走眼的地方</strong>：172.17.4.5 只匹配<strong>第一块</strong>里的 "172.17.4/24"，但我们选中的是第二块，第二块里写的是 172.18.4/24，所以它不算。</p>
+<p><strong>再提醒一次</strong>：sortlist 在 BIND 9.20 中已被弃用、计划在 9.21.x 删除，这个例子作为理解"嵌套 ACL"的练习很好，但不建议在新配置中使用。</p><p class="note-src">来源：<a href="https://bind9.readthedocs.io/en/stable/reference.html#namedconf-statement-sortlist">BIND 9.20 ARM：sortlist</a> · <a href="https://bind9.readthedocs.io/en/v9.20.0/notes.html#deprecated-features">BIND 9.20.0 发行说明</a></p></div></div></aside></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><hr></div></div></div>
   </article>
-  <nav class="pn"><a class="prev" href="index.html"><small>上一篇 Previous</small><span class="l-en">7. &#x27;named.conf&#x27; Configuration</span><span class="l-zh">7. &#x27;named.conf&#x27; Configuration</span></a><a class="next" href="xfer.html"><small>下一篇 Next</small><span class="l-en">DNS BIND Zone Transfers and Updates</span><span class="l-zh">DNS BIND Zone Transfers and Updates</span></a></nav>
+  <nav class="pn"><a class="prev" href="index.html"><small>上一篇 Previous</small><span class="l-en">7. &#x27;named.conf&#x27; Configuration</span><span class="l-zh">7. named.conf 配置</span></a><a class="next" href="xfer.html"><small>下一篇 Next</small><span class="l-en">DNS BIND Zone Transfers and Updates</span><span class="l-zh">DNS BIND Zone Transfers and Updates</span></a></nav>
   <footer class="foot">
     <p>原著 © ZyTrax, Inc.《DNS for Rocket Scientists》，以 <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 授权；本站据 Internet Archive 2026-04-10 快照恢复，中文翻译与批注为衍生作品，同样以 CC BY-NC 4.0 发布，仅供非商业学习。</p>
   </footer>

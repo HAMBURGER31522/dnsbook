@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Classless Routing Overview — DNS for Rocket Scientists</title>
+<title>Classless Routing Overview · 无类别路由概述 — DNS for Rocket Scientists</title>
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="../style.css">
@@ -13,7 +13,7 @@ if(l)d.dataset.lang=l;if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches
 if(localStorage.getItem('dnsbook-side')==='closed')d.dataset.side='closed';}catch(e){}})();
 </script>
 </head>
-<body data-page="en-only">
+<body data-page="bi">
 <a class="skip" href="#main">跳到正文</a>
 <header class="bar">
   <button class="bracket" id="tocBtn" aria-controls="side" aria-expanded="false"><span>[</span> 目录 <span>]</span></button>
@@ -28,15 +28,66 @@ if(localStorage.getItem('dnsbook-side')==='closed')d.dataset.side='closed';}catc
 </header>
 <div class="scrim" id="scrim" hidden></div>
 <nav class="side" id="side" aria-label="目录">
-  <ol class="toc"><li class="d0"><a href="../index.html"><span class="l-en">DNS for Rocket Scientists</span></a></li><li class="d0"><a href="../todo.html"><span class="l-en">DNS for Rocket Scientists - To Do</span></a></li><li class="d0"><a href="../changelog.html"><span class="l-en">DNS for Rocket Scientists - Change Log</span></a></li><li class="d0"><a href="../ch1/index.html"><span class="l-en">Chapter 1 BoilerPlate &amp; Terminology</span></a></li><li class="d0"><a href="../ch2/index.html"><span class="l-en">2. DNS Concepts</span></a></li><li class="d0"><a href="../ch3/index.html"><span class="l-en">3. DNS Reverse Mapping</span></a></li><li class="d0"><a href="../ch4/index.html"><span class="l-en">4. DNS Configuration Types</span></a></li><li class="d0"><a href="../ch5/index.html"><span class="l-en">Chapter 5. BIND (Berkeley Internet Name Domain)</span></a></li><li class="d1"><a href="../ch5/win2k.html"><span class="l-en">Chapter 5. Bind on Windows</span></a></li><li class="d0"><a href="../ch6/index.html"><span class="l-en">6. DNS Sample BIND Configurations</span></a></li><li class="d0"><a href="../ch7/index.html"><span class="l-en">7. &#x27;named.conf&#x27; Configuration</span></a></li><li class="d1"><a href="../ch7/queries.html"><span class="l-en">DNS BIND9 Query Statements</span></a></li><li class="d1"><a href="../ch7/xfer.html"><span class="l-en">DNS BIND Zone Transfers and Updates</span></a></li><li class="d1"><a href="../ch7/statements.html"><span class="l-en">7. List of Statements</span></a></li><li class="d1"><a href="../ch7/bind9_features.html"><span class="l-en">BIND9 - Features by Version</span></a></li><li class="d1"><a href="../ch7/acl.html"><span class="l-en">DNS BIND acl clause</span></a></li><li class="d1"><a href="../ch7/controls.html"><span class="l-en">DNS BIND controls clause</span></a></li><li class="d1"><a href="../ch7/include.html"><span class="l-en">DNS BIND &#x27;named.conf&#x27; include statement</span></a></li><li class="d1"><a href="../ch7/key.html"><span class="l-en">DNS BIND key Clause</span></a></li><li class="d1"><a href="../ch7/logging.html"><span class="l-en">DNS BIND9 logging Clause</span></a></li><li class="d1"><a href="../ch7/options.html"><span class="l-en">7. Options Clause</span></a></li><li class="d1"><a href="../ch7/server.html"><span class="l-en">DNS BIND Server Clause</span></a></li><li class="d1"><a href="../ch7/trusted_keys.html"><span class="l-en">ch7/trusted-keys.md</span></a></li><li class="d1"><a href="../ch7/view.html"><span class="l-en">DNS BIND view Clause</span></a></li><li class="d1"><a href="../ch7/zone.html"><span class="l-en">DNS BIND zone clause</span></a></li><li class="d1"><a href="../ch7/rpz.html"><span class="l-en">BIND9 - Response Policy Zone Configuration</span></a></li><li class="d0"><a href="../ch8/index.html"><span class="l-en">Chapter 8. DNS Resource Records (RRs)</span></a></li><li class="d1"><a href="../ch8/include.html"><span class="l-en">$INCLUDE Directive</span></a></li><li class="d1"><a href="../ch8/origin.html"><span class="l-en">Chapter 8 - $ORIGIN Directive</span></a></li><li class="d1"><a href="../ch8/generate.html"><span class="l-en">$GENERATE Directive</span></a></li><li class="d1"><a href="../ch8/a.html"><span class="l-en">IPv4 Address Record (A)</span></a></li><li class="d1"><a href="../ch8/aaaa.html"><span class="l-en">IPv6 Address Record (AAAA)</span></a></li><li class="d1"><a href="../ch8/cname.html"><span class="l-en">Canonical Name Record (CNAME)</span></a></li><li class="d1"><a href="../ch8/dname.html"><span class="l-en">DNAME - Redirection in the DNS</span></a></li><li class="d1"><a href="../ch8/hinfo.html"><span class="l-en">System Information Record (HINFO)</span></a></li><li class="d1"><a href="../ch8/key.html"><span class="l-en">Public Key Record (KEY)</span></a></li><li class="d1"><a href="../ch8/mx.html"><span class="l-en">Mail Exchange Record (MX)</span></a></li><li class="d1"><a href="../ch8/naptr.html"><span class="l-en">Name Authority Pointer (NAPTR) RR</span></a></li><li class="d1"><a href="../ch8/ns.html"><span class="l-en">Name Server Record (NS)</span></a></li><li class="d1"><a href="../ch8/ptr.html"><span class="l-en">Pointer Record (PTR)</span></a></li><li class="d1"><a href="../ch8/sig.html"><span class="l-en">Signature Record (SIG)</span></a></li><li class="d1"><a href="../ch8/soa.html"><span class="l-en">Start of Authority Resource Record (SOA RR)</span></a></li><li class="d1"><a href="../ch8/srv.html"><span class="l-en">Services Record (SRV)</span></a></li><li class="d1"><a href="../ch8/txt.html"><span class="l-en">Text Record (TXT)</span></a></li><li class="d0"><a href="../ch9/index.html"><span class="l-en">Chapter 9. HOWTOs</span></a></li><li class="d1"><a href="../ch9/rr.html"><span class="l-en">HOWTO - Configure Load Balancing</span></a></li><li class="d1"><a href="../ch9/suppress.html"><span class="l-en">HOWTO support http://example.com</span></a></li><li class="d1"><a href="../ch9/subdomain.html"><span class="l-en">HOWTO - Configure Sub-domains (a.k.a subzones)</span></a></li><li class="d1"><a href="../ch9/delegate.html"><span class="l-en">HOWTO - Delegate a Sub-domain (a.k.a. subzone)</span></a></li><li class="d1"><a href="../ch9/mail.html"><span class="l-en">HOWTO - Configure Mail Servers fail-over</span></a></li><li class="d1"><a href="../ch9/serial.html"><span class="l-en">HOWTO Fix SOA RR serial numbers</span></a></li><li class="d1"><a href="../ch9/spf.html"><span class="l-en">HOWTO - Define an SPF Record</span></a></li><li class="d1"><a href="../ch9/dkim.html"><span class="l-en">HOWTO define DKIM/ADSP RRs</span></a></li><li class="d1"><a href="../ch9/dhcp.html"><span class="l-en">DNS - DDNS with DHCPv4 and DHCPv6</span></a></li><li class="d1"><a href="../ch9/dnsbl.html"><span class="l-en">DNSBL (DNS Black List)</span></a></li><li class="d1"><a href="../ch9/redirect.html"><span class="l-en">Chapter 9. HOWTO redirect zones</span></a></li><li class="d1"><a href="../ch9/rpz.html"><span class="l-en">BIND9 - Configuring a DNS firewall with RPZ</span></a></li><li class="d0"><a href="../ch10/index.html"><span class="l-en">Chapter 10. DNS Diagnostics and Tools</span></a></li><li class="d0"><a href="../ch13/index.html"><span class="l-en">Chapter 13. Security</span></a></li><li class="d0"><a href="../ch15/index.html"><span class="l-en">Chapter 15 DNS Messages</span></a></li><li class="d0"><a href="../appendices.html"><span class="l-en">Appendices</span></a></li><li class="d0"><a href="index.html"><span class="l-en">Appendix A: Notes, Tips and Explanations</span></a></li><li class="d1"><a href="ttl.html"><span class="l-en">Time-to-Live (TTL) Values</span></a></li><li class="d1"><a href="origin.html"><span class="l-en">$ORIGIN, @ and blank Substitution</span></a></li><li class="d1"><a href="dot.html"><span class="l-en">The DOT in a Zone File</span></a></li><li class="d1"><a href="zones.html"><span class="l-en">Zones and Zone files</span></a></li><li class="d1"><a href="query.html"><span class="l-en">DNS Queries</span></a></li><li class="d1"><a href="resolver.html"><span class="l-en">Resolvers</span></a></li><li class="d1"><a href="referral.html"><span class="l-en">DNS Referrals</span></a></li><li class="d1"><a href="resource.html"><span class="l-en">Resource Records</span></a></li><li class="d1"><a href="conf.html"><span class="l-en">BIND: named.conf file</span></a></li><li class="d1"><a href="classless.html" aria-current="page"><span class="l-en">Classless Routing Overview</span></a></li><li class="d0"><a href="../apb.html"><span class="l-en">Appendix B:</span></a></li><li class="d0"><a href="../apc/index.html"><span class="l-en">Appendix C: DNS Resources</span></a></li><li class="d0"><a href="../apd/index.html"><span class="l-en">Appendix D: DNS and Relevant RFCs</span></a></li><li class="d0"><a href="../apb/index.html"><span class="l-en">Appendix B: Domains and Registration</span></a></li><li class="d0"><a href="../ch12/index.html"><span class="l-en">Chapter 12. BIND API(s)</span></a></li><li class="d0"><a href="../info/index.html"><span class="l-en">DNS Articles and Information</span></a></li></ol>
+  <ol class="toc"><li class="d0"><a href="../index.html"><span class="l-en">DNS for Rocket Scientists</span></a></li><li class="d0"><a href="../todo.html"><span class="l-en">DNS for Rocket Scientists - To Do</span><span class="l-zh">《DNS for Rocket Scientists》待办清单</span></a></li><li class="d0"><a href="../changelog.html"><span class="l-en">DNS for Rocket Scientists - Change Log</span></a></li><li class="d0"><a href="../ch1/index.html"><span class="l-en">Chapter 1 BoilerPlate &amp; Terminology</span></a></li><li class="d0"><a href="../ch2/index.html"><span class="l-en">2. DNS Concepts</span></a></li><li class="d0"><a href="../ch3/index.html"><span class="l-en">3. DNS Reverse Mapping</span></a></li><li class="d0"><a href="../ch4/index.html"><span class="l-en">4. DNS Configuration Types</span></a></li><li class="d0"><a href="../ch5/index.html"><span class="l-en">Chapter 5. BIND (Berkeley Internet Name Domain)</span><span class="l-zh">第 5 章 BIND（伯克利互联网域名服务器）</span></a></li><li class="d1"><a href="../ch5/win2k.html"><span class="l-en">Chapter 5. Bind on Windows</span></a></li><li class="d0"><a href="../ch6/index.html"><span class="l-en">6. DNS Sample BIND Configurations</span></a></li><li class="d0"><a href="../ch7/index.html"><span class="l-en">7. &#x27;named.conf&#x27; Configuration</span><span class="l-zh">7. named.conf 配置</span></a></li><li class="d1"><a href="../ch7/queries.html"><span class="l-en">DNS BIND9 Query Statements</span><span class="l-zh">DNS BIND9 查询类语句</span></a></li><li class="d1"><a href="../ch7/xfer.html"><span class="l-en">DNS BIND Zone Transfers and Updates</span></a></li><li class="d1"><a href="../ch7/statements.html"><span class="l-en">7. List of Statements</span><span class="l-zh">7. 语句列表</span></a></li><li class="d1"><a href="../ch7/bind9_features.html"><span class="l-en">BIND9 - Features by Version</span></a></li><li class="d1"><a href="../ch7/acl.html"><span class="l-en">DNS BIND acl clause</span><span class="l-zh">DNS BIND acl 子句</span></a></li><li class="d1"><a href="../ch7/controls.html"><span class="l-en">DNS BIND controls clause</span></a></li><li class="d1"><a href="../ch7/include.html"><span class="l-en">DNS BIND &#x27;named.conf&#x27; include statement</span></a></li><li class="d1"><a href="../ch7/key.html"><span class="l-en">DNS BIND key Clause</span></a></li><li class="d1"><a href="../ch7/logging.html"><span class="l-en">DNS BIND9 logging Clause</span></a></li><li class="d1"><a href="../ch7/options.html"><span class="l-en">7. Options Clause</span></a></li><li class="d1"><a href="../ch7/server.html"><span class="l-en">DNS BIND Server Clause</span></a></li><li class="d1"><a href="../ch7/trusted_keys.html"><span class="l-en">ch7/trusted-keys.md</span></a></li><li class="d1"><a href="../ch7/view.html"><span class="l-en">DNS BIND view Clause</span></a></li><li class="d1"><a href="../ch7/zone.html"><span class="l-en">DNS BIND zone clause</span></a></li><li class="d1"><a href="../ch7/rpz.html"><span class="l-en">BIND9 - Response Policy Zone Configuration</span></a></li><li class="d0"><a href="../ch8/index.html"><span class="l-en">Chapter 8. DNS Resource Records (RRs)</span></a></li><li class="d1"><a href="../ch8/include.html"><span class="l-en">$INCLUDE Directive</span></a></li><li class="d1"><a href="../ch8/origin.html"><span class="l-en">Chapter 8 - $ORIGIN Directive</span></a></li><li class="d1"><a href="../ch8/generate.html"><span class="l-en">$GENERATE Directive</span></a></li><li class="d1"><a href="../ch8/a.html"><span class="l-en">IPv4 Address Record (A)</span></a></li><li class="d1"><a href="../ch8/aaaa.html"><span class="l-en">IPv6 Address Record (AAAA)</span></a></li><li class="d1"><a href="../ch8/cname.html"><span class="l-en">Canonical Name Record (CNAME)</span></a></li><li class="d1"><a href="../ch8/dname.html"><span class="l-en">DNAME - Redirection in the DNS</span></a></li><li class="d1"><a href="../ch8/hinfo.html"><span class="l-en">System Information Record (HINFO)</span></a></li><li class="d1"><a href="../ch8/key.html"><span class="l-en">Public Key Record (KEY)</span></a></li><li class="d1"><a href="../ch8/mx.html"><span class="l-en">Mail Exchange Record (MX)</span></a></li><li class="d1"><a href="../ch8/naptr.html"><span class="l-en">Name Authority Pointer (NAPTR) RR</span></a></li><li class="d1"><a href="../ch8/ns.html"><span class="l-en">Name Server Record (NS)</span></a></li><li class="d1"><a href="../ch8/ptr.html"><span class="l-en">Pointer Record (PTR)</span></a></li><li class="d1"><a href="../ch8/sig.html"><span class="l-en">Signature Record (SIG)</span></a></li><li class="d1"><a href="../ch8/soa.html"><span class="l-en">Start of Authority Resource Record (SOA RR)</span></a></li><li class="d1"><a href="../ch8/srv.html"><span class="l-en">Services Record (SRV)</span></a></li><li class="d1"><a href="../ch8/txt.html"><span class="l-en">Text Record (TXT)</span></a></li><li class="d0"><a href="../ch9/index.html"><span class="l-en">Chapter 9. HOWTOs</span></a></li><li class="d1"><a href="../ch9/rr.html"><span class="l-en">HOWTO - Configure Load Balancing</span></a></li><li class="d1"><a href="../ch9/suppress.html"><span class="l-en">HOWTO support http://example.com</span></a></li><li class="d1"><a href="../ch9/subdomain.html"><span class="l-en">HOWTO - Configure Sub-domains (a.k.a subzones)</span></a></li><li class="d1"><a href="../ch9/delegate.html"><span class="l-en">HOWTO - Delegate a Sub-domain (a.k.a. subzone)</span></a></li><li class="d1"><a href="../ch9/mail.html"><span class="l-en">HOWTO - Configure Mail Servers fail-over</span></a></li><li class="d1"><a href="../ch9/serial.html"><span class="l-en">HOWTO Fix SOA RR serial numbers</span></a></li><li class="d1"><a href="../ch9/spf.html"><span class="l-en">HOWTO - Define an SPF Record</span></a></li><li class="d1"><a href="../ch9/dkim.html"><span class="l-en">HOWTO define DKIM/ADSP RRs</span></a></li><li class="d1"><a href="../ch9/dhcp.html"><span class="l-en">DNS - DDNS with DHCPv4 and DHCPv6</span></a></li><li class="d1"><a href="../ch9/dnsbl.html"><span class="l-en">DNSBL (DNS Black List)</span></a></li><li class="d1"><a href="../ch9/redirect.html"><span class="l-en">Chapter 9. HOWTO redirect zones</span><span class="l-zh">第 9 章 操作指南：重定向区域</span></a></li><li class="d1"><a href="../ch9/rpz.html"><span class="l-en">BIND9 - Configuring a DNS firewall with RPZ</span><span class="l-zh">BIND9——用 RPZ 配置 DNS 防火墙</span></a></li><li class="d0"><a href="../ch10/index.html"><span class="l-en">Chapter 10. DNS Diagnostics and Tools</span><span class="l-zh">第 10 章 DNS 诊断与工具</span></a></li><li class="d0"><a href="../ch13/index.html"><span class="l-en">Chapter 13. Security</span></a></li><li class="d0"><a href="../ch15/index.html"><span class="l-en">Chapter 15 DNS Messages</span></a></li><li class="d0"><a href="../appendices.html"><span class="l-en">Appendices</span><span class="l-zh">附录</span></a></li><li class="d0"><a href="index.html"><span class="l-en">Appendix A: Notes, Tips and Explanations</span><span class="l-zh">附录 A：笔记、技巧与解释</span></a></li><li class="d1"><a href="ttl.html"><span class="l-en">Time-to-Live (TTL) Values</span></a></li><li class="d1"><a href="origin.html"><span class="l-en">$ORIGIN, @ and blank Substitution</span></a></li><li class="d1"><a href="dot.html"><span class="l-en">The DOT in a Zone File</span></a></li><li class="d1"><a href="zones.html"><span class="l-en">Zones and Zone files</span></a></li><li class="d1"><a href="query.html"><span class="l-en">DNS Queries</span><span class="l-zh">DNS 查询</span></a></li><li class="d1"><a href="resolver.html"><span class="l-en">Resolvers</span></a></li><li class="d1"><a href="referral.html"><span class="l-en">DNS Referrals</span><span class="l-zh">DNS 引荐（Referral）</span></a></li><li class="d1"><a href="resource.html"><span class="l-en">Resource Records</span><span class="l-zh">资源记录</span></a></li><li class="d1"><a href="conf.html"><span class="l-en">BIND: named.conf file</span><span class="l-zh">BIND：named.conf 文件</span></a></li><li class="d1"><a href="classless.html" aria-current="page"><span class="l-en">Classless Routing Overview</span><span class="l-zh">无类别路由概述</span></a></li><li class="d0"><a href="../apb.html"><span class="l-en">Appendix B:</span><span class="l-zh">附录 B：</span></a></li><li class="d0"><a href="../apc/index.html"><span class="l-en">Appendix C: DNS Resources</span></a></li><li class="d0"><a href="../apd/index.html"><span class="l-en">Appendix D: DNS and Relevant RFCs</span></a></li><li class="d0"><a href="../apb/index.html"><span class="l-en">Appendix B: Domains and Registration</span></a></li><li class="d0"><a href="../ch12/index.html"><span class="l-en">Chapter 12. BIND API(s)</span></a></li><li class="d0"><a href="../info/index.html"><span class="l-en">DNS Articles and Information</span><span class="l-zh">DNS 文章与资料</span></a></li></ol>
 </nav>
 <main id="main" class="main">
   <article class="doc">
-    <h1 class="title"><span class="l-en">Classless Routing Overview</span></h1>
-    <div class="unit reveal"><div class="src"><div class="l-en"><p>This is a simplified description of classless routing principles. <a href="../../../tech/protocols/ip_classes.html">For more information</a>.</p><p>Classless routing, defined in RFC 1817, allows for the routing of non-octet boundary subnets and greatly increases the usage of the existing IPv4 address space. Prior to Classless routing only Class boundary routing was supported e.g.:</p><pre><code>CLASS A address e.g. 10.0.0.0 subnet mask 255.0.0.0
+    <h1 class="title"><span class="l-en">Classless Routing Overview</span><span class="l-zh">无类别路由概述</span></h1>
+    <div class="unit reveal"><div class="src"><div class="l-en"><p>This is a simplified description of classless routing principles. <a href="../../../tech/protocols/ip_classes.html">For more information</a>.</p></div><div class="l-zh"><p>这是对无类别路由原理的简化说明。<a href="../../../tech/protocols/ip_classes.html">更多信息见此</a>。</p></div></div></div>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><p>Classless routing, defined in RFC 1817, allows for the routing of non-octet boundary subnets and greatly increases the usage of the existing IPv4 address space. Prior to Classless routing only Class boundary routing was supported e.g.:</p></div><div class="l-zh"><p>无类别路由（Classless routing）由 RFC 1817 定义，它允许对不在八位组（octet）边界上的子网进行路由，从而大大提高了现有 IPv4 地址空间的利用率。在无类别路由出现之前，只支持按类别边界路由，例如：</p></div></div><div class="notes"><aside class="note" id="n1" data-note><button class="note-head" aria-expanded="false" aria-controls="n1-b"><span class="note-dot"></span><span class="note-t">「无类别」之前的「有类别」是什么？以及一个 RFC 编号的小纠正</span></button><div class="note-b" id="n1-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>Classless routing, defined in RFC 1817</code> 和 <code>non-octet boundary subnets</code></p>
+</blockquote>
+<p>一句话定义：<strong>CIDR</strong>（Classless Inter-Domain Routing，无类别域间路由）是一种 IPv4 地址分配与路由方法：网络的大小由一个任意的「前缀长度」决定，而不再被死板地分成 A/B/C 三类。</p>
+<p>先补背景——IPv4 地址是什么：一个 IPv4 地址是 32 个二进制位，为了好读写成 4 段十进制，每段 8 位（这就是「八位组」octet），取值 0–255，例如 192.168.23.64。地址分成两部分：前面的「网络号」标识是哪个网络，后面的「主机号」标识网络里的哪台机器。<strong>子网掩码</strong>用连续的 1 标出网络号占多少位。</p>
+<p>有类别时代的问题：按 RFC 791 的老规则，地址第一段决定类别——A 类网络号占 8 位（每个网络约 1677 万个地址），B 类占 16 位（65536 个），C 类占 24 位（256 个）。一个需要 2000 个地址的公司，C 类不够、只能拿 B 类，浪费六万多个地址。RFC 4632 回顾说，这种 A/B/C 体系的长期扩展性问题，加上路由表膨胀，催生了 CIDR。</p>
+<p>「非八位组边界」的意思：有类别只允许网络号是 8、16、24 位——正好落在点号上。CIDR 允许 27 位、22 位这种「切在一段数字中间」的划分。</p>
+<p><strong>小纠正（原文的 RFC 编号）</strong>：RFC 1817 的标题是《CIDR and Classful Routing》，类别为 Informational（信息性），它讨论的是 CIDR 与有类别路由如何共存，<strong>并不是 CIDR 的定义</strong>。CIDR 最初由 RFC 1519（1993 年）定义，现行规范是 <strong>RFC 4632</strong>（2006 年，BCP 122），它首页明确写着 <code>Obsoletes: 1519</code>。</p>
+<p>类比：有类别像只卖 S/M/L 三种尺码的箱子，CIDR 像可以按需定制任意大小的箱子。不准确之处：CIDR 的大小仍只能是 2 的幂次（256、128、64……），不能是任意整数。</p><p class="note-src">来源：<a href="https://www.rfc-editor.org/rfc/rfc4632">RFC 4632</a> · <a href="https://www.rfc-editor.org/rfc/rfc1817">RFC 1817</a></p></div></div></aside></div></div>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><pre><code>CLASS A address e.g. 10.0.0.0 subnet mask 255.0.0.0
 CLASS B address e.g. 172.16.0.0 subnet mask 255.255.0.0
 CLASS C address e.g. 192.168.0.0 subnet mask 255.255.255.0
-</code></pre><p>Class C address ranges are used for the following examples but the principles apply to all address ranges.</p><p>Classless routing, in this context, describes the process of splitting and routing the Class C space into multiple subnets. Assume we want to allocate and route a 32 address subnet, starting at address 64, in the Class C address 192.168.23.0. This could be written as:</p><p>192.168.23.64 netmask 255.255.255.224</p><p>To simplify the process of writing this, a short-form (sometimes called the 'slash' form, officially an <strong>IP Prefix</strong>) '/x' is used, where x defines the number of contiguous bits in the subnet mask. So the above could be written as:</p><p>192.168.23.64/27 (27 is the number of contiguous bits in the subnet mask 255.255.255.224)</p><p>Remember that the first address in the subnet is reserved as the network address and the last for broadcasting - you always lose two addresses in any subnet.</p><p>The following table shows the relationship between the 'slash' form and the subnet mask - starting with a base address of 0:</p><pre><code>192.168.23.0/24 (subnet mask 255.255.255.0)
+</code></pre></div><div class="l-zh"><p>代码说明：A 类地址示例 10.0.0.0，子网掩码 255.0.0.0；B 类地址示例 172.16.0.0，子网掩码 255.255.0.0；C 类地址示例 192.168.0.0，子网掩码 255.255.255.0。</p></div></div><div class="notes"><aside class="note" id="n2" data-note><button class="note-head" aria-expanded="false" aria-controls="n2-b"><span class="note-dot"></span><span class="note-t">为什么示例偏偏用 10.x、172.16.x、192.168.x？</span></button><div class="note-b" id="n2-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>10.0.0.0</code> <code>172.16.0.0</code> <code>192.168.0.0</code></p>
+</blockquote>
+<p>一句话定义：这三段是 RFC 1918 保留的<strong>私有地址</strong>（private address space），任何组织都可以在内部网络随意使用，但它们在公共互联网上不被路由。</p>
+<p>RFC 1918 规定的范围：
+| 范围 | 前缀写法 |
+| --- | --- |
+| 10.0.0.0 – 10.255.255.255 | 10/8 |
+| 172.16.0.0 – 172.31.255.255 | 172.16/12 |
+| 192.168.0.0 – 192.168.255.255 | 192.168/16 |</p>
+<p>为什么书里爱用它们：写示例时用私有地址，不会意外指向互联网上某个真实的机器。你家路由器给手机分配的 192.168.x.x 就来自这里。</p>
+<p>易混淆点：
+- 这三段私有地址<strong>本身</strong>是 CIDR 块（注意 172.16/12 就不是 8 位边界），所以把 172.16.0.0 称作「B 类」只是指它的掩码长得像 B 类；
+- 写技术文档时，若想用「看起来像公网」的示例地址，RFC 5737 另外保留了 192.0.2.0/24、198.51.100.0/24、203.0.113.0/24 三段「文档专用」地址。</p>
+<p>DNS 关联：私有地址不该出现在公共 DNS 里；BIND 手册在讲 Split DNS（内外有别的 DNS）时就以 RFC 1918 内网为典型场景。</p><p class="note-src">来源：<a href="https://www.rfc-editor.org/rfc/rfc1918">RFC 1918</a> · <a href="https://www.rfc-editor.org/rfc/rfc5737">RFC 5737</a> · <a href="https://bind9.readthedocs.io/en/stable/chapter6.html">BIND 9 手册 6.4 节 Split DNS</a></p></div></div></aside></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>Class C address ranges are used for the following examples but the principles apply to all address ranges.</p></div><div class="l-zh"><p>以下示例都使用 C 类地址范围，但其原理适用于所有地址范围。</p></div></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>Classless routing, in this context, describes the process of splitting and routing the Class C space into multiple subnets. Assume we want to allocate and route a 32 address subnet, starting at address 64, in the Class C address 192.168.23.0. This could be written as:</p></div><div class="l-zh"><p>在这里，无类别路由指的是把 C 类空间拆分成多个子网并分别路由的过程。假设我们要在 C 类地址 192.168.23.0 中，从地址 64 开始分配并路由一个含 32 个地址的子网。可以这样写：</p></div></div></div>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><p>192.168.23.64 netmask 255.255.255.224</p></div><div class="l-zh"><p>192.168.23.64 子网掩码 255.255.255.224</p></div></div><div class="notes"><aside class="note" id="n3" data-note><button class="note-head" aria-expanded="false" aria-controls="n3-b"><span class="note-dot"></span><span class="note-t">255.255.255.224 是怎么算出来的？</span></button><div class="note-b" id="n3-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>192.168.23.64 netmask 255.255.255.224</code></p>
+</blockquote>
+<p>一句话定义：子网掩码是一个 32 位数，从左起连续若干个 1 表示「网络部分」，剩下的 0 表示「主机部分」。</p>
+<p>一步步算：
+1. 我们要 32 个地址。32 = 2^5，所以主机部分需要 <strong>5 位</strong>；
+2. 网络部分就是 32 − 5 = <strong>27 位</strong>；
+3. 写成二进制：<code>11111111.11111111.11111111.11100000</code>；
+4. 最后一段 <code>11100000</code> = 128 + 64 + 32 = <strong>224</strong>，所以掩码是 255.255.255.224。</p>
+<p>为什么起点必须是 64：子网的起始地址必须是子网大小的整数倍。大小为 32 的子网只能从 0、32、64、96、128、160、192、224 开始。64 ÷ 32 = 2，整除，合法；如果你想从 70 开始，就不行。</p>
+<p>这个子网实际包含：192.168.23.64 到 192.168.23.95（64 + 32 − 1 = 95）。判断某个地址在不在里面：把地址和掩码做「按位与」，结果等于 192.168.23.64 就在。比如 192.168.23.80：80 的二进制 <code>01010000</code> 与 <code>11100000</code> 相与得 <code>01000000</code> = 64，在；192.168.23.100：<code>01100100</code> 与 <code>11100000</code> 得 <code>01100000</code> = 96，不在。</p>
+<p>类比：像一条街按「32 个门牌一段」分给不同物业，64–95 号归同一个物业。</p><p class="note-src">来源：<a href="https://www.rfc-editor.org/rfc/rfc4632">RFC 4632 第 3 节（前缀与掩码）</a></p></div></div></aside></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>To simplify the process of writing this, a short-form (sometimes called the 'slash' form, officially an <strong>IP Prefix</strong>) '/x' is used, where x defines the number of contiguous bits in the subnet mask. So the above could be written as:</p></div><div class="l-zh"><p>为了简化书写，人们使用一种简写形式（有时称为「斜杠」形式，正式名称是 <strong>IP 前缀（IP Prefix）</strong>）'/x'，其中 x 表示子网掩码中连续为 1 的位数。所以上面的写法可以改写为：</p></div></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>192.168.23.64/27 (27 is the number of contiguous bits in the subnet mask 255.255.255.224)</p></div><div class="l-zh"><p>192.168.23.64/27（27 是子网掩码 255.255.255.224 中连续为 1 的位数）</p></div></div></div>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><p>Remember that the first address in the subnet is reserved as the network address and the last for broadcasting - you always lose two addresses in any subnet.</p></div><div class="l-zh"><p>记住：子网中的第一个地址被保留作网络地址，最后一个用于广播——任何子网都会损失两个地址。</p></div></div><div class="notes"><aside class="note" id="n4" data-note><button class="note-head" aria-expanded="false" aria-controls="n4-b"><span class="note-dot"></span><span class="note-t">「总是损失两个地址」——基本对，但有例外</span></button><div class="note-b" id="n4-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>you always lose two addresses in any subnet</code></p>
+</blockquote>
+<p>一句话解释：在一个普通子网里，主机号全为 0 的地址代表「这个网络本身」（网络地址），全为 1 的地址是「发给本网所有主机」（广播地址），两者都不能分给具体设备。以上例 192.168.23.64/27 为例：64 是网络地址，95 是广播地址，真正可分配给主机的是 65–94，共 30 个。实际组网时，通常还要再拿一个给路由器（网关）。</p>
+<p>例外（原文的「always」过于绝对）：
+- <strong>/31</strong>：RFC 3021（2000 年 12 月）《在 IPv4 点对点链路上使用 31 位前缀》允许在点对点链路（两端各一台设备，比如两台路由器直连）上用 /31，这时 2 个地址<strong>都</strong>能用，不损失——因为点对点链路根本不需要广播；
+- <strong>/32</strong>：只有一个地址，表示单台主机，常用在路由表或访问控制列表（ACL）里，例如 BIND 的 <code>allow-transfer { 192.0.2.1/32; };</code>；
+- <strong>IPv6</strong> 根本没有广播地址这个概念（RFC 4291 的 IPv6 地址架构只定义单播、任播、组播），所以这条规则不适用于 IPv6。</p>
+<p>和 DNS 的关系：当一个组织只拿到一个比 /24 更小的地址块（比如 /27）时，它的反向映射（in-addr.arpa）就没法按点号边界整块委派，这正是 RFC 2317《无类别 IN-ADDR.ARPA 委派》要解决的问题，书中第 3 章会讲。</p><p class="note-src">来源：<a href="https://www.rfc-editor.org/rfc/rfc3021">RFC 3021</a> · <a href="https://www.rfc-editor.org/rfc/rfc4291">RFC 4291</a> · <a href="https://www.rfc-editor.org/rfc/rfc2317">RFC 2317</a></p></div></div></aside></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The following table shows the relationship between the 'slash' form and the subnet mask - starting with a base address of 0:</p></div><div class="l-zh"><p>下表展示了「斜杠」形式与子网掩码之间的关系——以 0 为基准地址：</p></div></div></div>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><pre><code>192.168.23.0/24 (subnet mask 255.255.255.0)
 192.168.23.0/24 (256 IPs - subnet mask 255.255.255.0)
 192.168.23.0/25 (128 IPs - subnet mask 255.255.255.128)
 192.168.23.128/26 (64 IPs - subnet mask 255.255.255.192)
@@ -44,9 +95,110 @@ CLASS C address e.g. 192.168.0.0 subnet mask 255.255.255.0
 192.168.23.224/28 (16 IPs - subnet mask 255.255.255.240)
 192.168.23.240/29 (8 IPs - subnet mask 255.255.255.248)
 192.168.23.248/30 (4 IPs - subnet mask 255.255.255.252)
-</code></pre><hr></div></div></div>
+</code></pre></div><div class="l-zh"><p>代码说明（逐行）：</p>
+<table>
+<thead>
+<tr>
+<th>前缀写法</th>
+<th>地址数</th>
+<th>子网掩码</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>192.168.23.0/24</td>
+<td>（256 个）</td>
+<td>255.255.255.0</td>
+</tr>
+<tr>
+<td>192.168.23.0/24</td>
+<td>256 个</td>
+<td>255.255.255.0</td>
+</tr>
+<tr>
+<td>192.168.23.0/25</td>
+<td>128 个</td>
+<td>255.255.255.128</td>
+</tr>
+<tr>
+<td>192.168.23.128/26</td>
+<td>64 个</td>
+<td>255.255.255.192</td>
+</tr>
+<tr>
+<td>192.168.23.192/27</td>
+<td>32 个</td>
+<td>255.255.255.224</td>
+</tr>
+<tr>
+<td>192.168.23.224/28</td>
+<td>16 个</td>
+<td>255.255.255.240</td>
+</tr>
+<tr>
+<td>192.168.23.240/29</td>
+<td>8 个</td>
+<td>255.255.255.248</td>
+</tr>
+<tr>
+<td>192.168.23.248/30</td>
+<td>4 个</td>
+<td>255.255.255.252</td>
+</tr>
+</tbody>
+</table></div></div><div class="notes"><aside class="note" id="n5" data-note><button class="note-head" aria-expanded="false" aria-controls="n5-b"><span class="note-dot"></span><span class="note-t">读这张表的规律（以及表里的两处小毛病）</span></button><div class="note-b" id="n5-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>starting with a base address of 0</code></p>
+</blockquote>
+<p>规律：前缀每加 1，子网大小减半、掩码最后一段多一个 1。可以用一个公式算地址数：<strong>2^(32 − 前缀长度)</strong>。验算：/26 → 2^6 = 64；/30 → 2^2 = 4（可用主机只有 2 个，常用于老式点对点链路，现在也可用 /31 代替）。掩码最后一段 = 256 − 子网大小：256 − 64 = 192，256 − 16 = 240，和表一致。</p>
+<p>两处小毛病（原文照录，这里提醒一下）：
+1. 第一行和第二行都是 /24，重复了；
+2. 说明文字说「以 0 为基准地址」，但从 /26 开始，作者给的起点变成了 128、192、224、240、248。这些起点本身都<strong>合法</strong>（都是各自子网大小的整数倍），作者其实是在把同一个 /24 依次「对半切」：0–127 给 /25，128–191 给 /26，192–223 给 /27……一直切到 248–251。如果真要「以 0 为基准」，应写成 192.168.23.0/26、192.168.23.0/27 等。</p>
+<p>快速换算表（我用上面的公式逐个算过）：</p>
+<table>
+<thead>
+<tr>
+<th>前缀</th>
+<th>地址数</th>
+<th>掩码</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>/22</td>
+<td>1024</td>
+<td>255.255.252.0</td>
+</tr>
+<tr>
+<td>/23</td>
+<td>512</td>
+<td>255.255.254.0</td>
+</tr>
+<tr>
+<td>/24</td>
+<td>256</td>
+<td>255.255.255.0</td>
+</tr>
+<tr>
+<td>/27</td>
+<td>32</td>
+<td>255.255.255.224</td>
+</tr>
+<tr>
+<td>/31</td>
+<td>2</td>
+<td>255.255.255.254</td>
+</tr>
+<tr>
+<td>/32</td>
+<td>1</td>
+<td>255.255.255.255</td>
+</tr>
+</tbody>
+</table>
+<p>RFC 4632 第 3.1 节也给出了类似的前缀长度与地址数对照表（例如 /27 对应 32 个地址）。</p><p class="note-src">来源：<a href="https://www.rfc-editor.org/rfc/rfc4632">RFC 4632 第 3.1 节</a></p></div></div></aside></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><hr></div></div></div>
   </article>
-  <nav class="pn"><a class="prev" href="conf.html"><small>上一篇 Previous</small><span class="l-en">BIND: named.conf file</span><span class="l-zh">BIND: named.conf file</span></a><a class="next" href="../apb.html"><small>下一篇 Next</small><span class="l-en">Appendix B:</span><span class="l-zh">Appendix B:</span></a></nav>
+  <nav class="pn"><a class="prev" href="conf.html"><small>上一篇 Previous</small><span class="l-en">BIND: named.conf file</span><span class="l-zh">BIND：named.conf 文件</span></a><a class="next" href="../apb.html"><small>下一篇 Next</small><span class="l-en">Appendix B:</span><span class="l-zh">附录 B：</span></a></nav>
   <footer class="foot">
     <p>原著 © ZyTrax, Inc.《DNS for Rocket Scientists》，以 <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 授权；本站据 Internet Archive 2026-04-10 快照恢复，中文翻译与批注为衍生作品，同样以 CC BY-NC 4.0 发布，仅供非商业学习。</p>
   </footer>

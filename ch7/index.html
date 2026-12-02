@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>7. &#x27;named.conf&#x27; Configuration — DNS for Rocket Scientists</title>
+<title>7. &#x27;named.conf&#x27; Configuration · 7. named.conf 配置 — DNS for Rocket Scientists</title>
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="../style.css">
@@ -13,7 +13,7 @@ if(l)d.dataset.lang=l;if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches
 if(localStorage.getItem('dnsbook-side')==='closed')d.dataset.side='closed';}catch(e){}})();
 </script>
 </head>
-<body data-page="en-only">
+<body data-page="bi">
 <a class="skip" href="#main">跳到正文</a>
 <header class="bar">
   <button class="bracket" id="tocBtn" aria-controls="side" aria-expanded="false"><span>[</span> 目录 <span>]</span></button>
@@ -28,14 +28,81 @@ if(localStorage.getItem('dnsbook-side')==='closed')d.dataset.side='closed';}catc
 </header>
 <div class="scrim" id="scrim" hidden></div>
 <nav class="side" id="side" aria-label="目录">
-  <ol class="toc"><li class="d0"><a href="../index.html"><span class="l-en">DNS for Rocket Scientists</span></a></li><li class="d0"><a href="../todo.html"><span class="l-en">DNS for Rocket Scientists - To Do</span></a></li><li class="d0"><a href="../changelog.html"><span class="l-en">DNS for Rocket Scientists - Change Log</span></a></li><li class="d0"><a href="../ch1/index.html"><span class="l-en">Chapter 1 BoilerPlate &amp; Terminology</span></a></li><li class="d0"><a href="../ch2/index.html"><span class="l-en">2. DNS Concepts</span></a></li><li class="d0"><a href="../ch3/index.html"><span class="l-en">3. DNS Reverse Mapping</span></a></li><li class="d0"><a href="../ch4/index.html"><span class="l-en">4. DNS Configuration Types</span></a></li><li class="d0"><a href="../ch5/index.html"><span class="l-en">Chapter 5. BIND (Berkeley Internet Name Domain)</span></a></li><li class="d1"><a href="../ch5/win2k.html"><span class="l-en">Chapter 5. Bind on Windows</span></a></li><li class="d0"><a href="../ch6/index.html"><span class="l-en">6. DNS Sample BIND Configurations</span></a></li><li class="d0"><a href="index.html" aria-current="page"><span class="l-en">7. &#x27;named.conf&#x27; Configuration</span></a></li><li class="d1"><a href="queries.html"><span class="l-en">DNS BIND9 Query Statements</span></a></li><li class="d1"><a href="xfer.html"><span class="l-en">DNS BIND Zone Transfers and Updates</span></a></li><li class="d1"><a href="statements.html"><span class="l-en">7. List of Statements</span></a></li><li class="d1"><a href="bind9_features.html"><span class="l-en">BIND9 - Features by Version</span></a></li><li class="d1"><a href="acl.html"><span class="l-en">DNS BIND acl clause</span></a></li><li class="d1"><a href="controls.html"><span class="l-en">DNS BIND controls clause</span></a></li><li class="d1"><a href="include.html"><span class="l-en">DNS BIND &#x27;named.conf&#x27; include statement</span></a></li><li class="d1"><a href="key.html"><span class="l-en">DNS BIND key Clause</span></a></li><li class="d1"><a href="logging.html"><span class="l-en">DNS BIND9 logging Clause</span></a></li><li class="d1"><a href="options.html"><span class="l-en">7. Options Clause</span></a></li><li class="d1"><a href="server.html"><span class="l-en">DNS BIND Server Clause</span></a></li><li class="d1"><a href="trusted_keys.html"><span class="l-en">ch7/trusted-keys.md</span></a></li><li class="d1"><a href="view.html"><span class="l-en">DNS BIND view Clause</span></a></li><li class="d1"><a href="zone.html"><span class="l-en">DNS BIND zone clause</span></a></li><li class="d1"><a href="rpz.html"><span class="l-en">BIND9 - Response Policy Zone Configuration</span></a></li><li class="d0"><a href="../ch8/index.html"><span class="l-en">Chapter 8. DNS Resource Records (RRs)</span></a></li><li class="d1"><a href="../ch8/include.html"><span class="l-en">$INCLUDE Directive</span></a></li><li class="d1"><a href="../ch8/origin.html"><span class="l-en">Chapter 8 - $ORIGIN Directive</span></a></li><li class="d1"><a href="../ch8/generate.html"><span class="l-en">$GENERATE Directive</span></a></li><li class="d1"><a href="../ch8/a.html"><span class="l-en">IPv4 Address Record (A)</span></a></li><li class="d1"><a href="../ch8/aaaa.html"><span class="l-en">IPv6 Address Record (AAAA)</span></a></li><li class="d1"><a href="../ch8/cname.html"><span class="l-en">Canonical Name Record (CNAME)</span></a></li><li class="d1"><a href="../ch8/dname.html"><span class="l-en">DNAME - Redirection in the DNS</span></a></li><li class="d1"><a href="../ch8/hinfo.html"><span class="l-en">System Information Record (HINFO)</span></a></li><li class="d1"><a href="../ch8/key.html"><span class="l-en">Public Key Record (KEY)</span></a></li><li class="d1"><a href="../ch8/mx.html"><span class="l-en">Mail Exchange Record (MX)</span></a></li><li class="d1"><a href="../ch8/naptr.html"><span class="l-en">Name Authority Pointer (NAPTR) RR</span></a></li><li class="d1"><a href="../ch8/ns.html"><span class="l-en">Name Server Record (NS)</span></a></li><li class="d1"><a href="../ch8/ptr.html"><span class="l-en">Pointer Record (PTR)</span></a></li><li class="d1"><a href="../ch8/sig.html"><span class="l-en">Signature Record (SIG)</span></a></li><li class="d1"><a href="../ch8/soa.html"><span class="l-en">Start of Authority Resource Record (SOA RR)</span></a></li><li class="d1"><a href="../ch8/srv.html"><span class="l-en">Services Record (SRV)</span></a></li><li class="d1"><a href="../ch8/txt.html"><span class="l-en">Text Record (TXT)</span></a></li><li class="d0"><a href="../ch9/index.html"><span class="l-en">Chapter 9. HOWTOs</span></a></li><li class="d1"><a href="../ch9/rr.html"><span class="l-en">HOWTO - Configure Load Balancing</span></a></li><li class="d1"><a href="../ch9/suppress.html"><span class="l-en">HOWTO support http://example.com</span></a></li><li class="d1"><a href="../ch9/subdomain.html"><span class="l-en">HOWTO - Configure Sub-domains (a.k.a subzones)</span></a></li><li class="d1"><a href="../ch9/delegate.html"><span class="l-en">HOWTO - Delegate a Sub-domain (a.k.a. subzone)</span></a></li><li class="d1"><a href="../ch9/mail.html"><span class="l-en">HOWTO - Configure Mail Servers fail-over</span></a></li><li class="d1"><a href="../ch9/serial.html"><span class="l-en">HOWTO Fix SOA RR serial numbers</span></a></li><li class="d1"><a href="../ch9/spf.html"><span class="l-en">HOWTO - Define an SPF Record</span></a></li><li class="d1"><a href="../ch9/dkim.html"><span class="l-en">HOWTO define DKIM/ADSP RRs</span></a></li><li class="d1"><a href="../ch9/dhcp.html"><span class="l-en">DNS - DDNS with DHCPv4 and DHCPv6</span></a></li><li class="d1"><a href="../ch9/dnsbl.html"><span class="l-en">DNSBL (DNS Black List)</span></a></li><li class="d1"><a href="../ch9/redirect.html"><span class="l-en">Chapter 9. HOWTO redirect zones</span></a></li><li class="d1"><a href="../ch9/rpz.html"><span class="l-en">BIND9 - Configuring a DNS firewall with RPZ</span></a></li><li class="d0"><a href="../ch10/index.html"><span class="l-en">Chapter 10. DNS Diagnostics and Tools</span></a></li><li class="d0"><a href="../ch13/index.html"><span class="l-en">Chapter 13. Security</span></a></li><li class="d0"><a href="../ch15/index.html"><span class="l-en">Chapter 15 DNS Messages</span></a></li><li class="d0"><a href="../appendices.html"><span class="l-en">Appendices</span></a></li><li class="d0"><a href="../apa/index.html"><span class="l-en">Appendix A: Notes, Tips and Explanations</span></a></li><li class="d1"><a href="../apa/ttl.html"><span class="l-en">Time-to-Live (TTL) Values</span></a></li><li class="d1"><a href="../apa/origin.html"><span class="l-en">$ORIGIN, @ and blank Substitution</span></a></li><li class="d1"><a href="../apa/dot.html"><span class="l-en">The DOT in a Zone File</span></a></li><li class="d1"><a href="../apa/zones.html"><span class="l-en">Zones and Zone files</span></a></li><li class="d1"><a href="../apa/query.html"><span class="l-en">DNS Queries</span></a></li><li class="d1"><a href="../apa/resolver.html"><span class="l-en">Resolvers</span></a></li><li class="d1"><a href="../apa/referral.html"><span class="l-en">DNS Referrals</span></a></li><li class="d1"><a href="../apa/resource.html"><span class="l-en">Resource Records</span></a></li><li class="d1"><a href="../apa/conf.html"><span class="l-en">BIND: named.conf file</span></a></li><li class="d1"><a href="../apa/classless.html"><span class="l-en">Classless Routing Overview</span></a></li><li class="d0"><a href="../apb.html"><span class="l-en">Appendix B:</span></a></li><li class="d0"><a href="../apc/index.html"><span class="l-en">Appendix C: DNS Resources</span></a></li><li class="d0"><a href="../apd/index.html"><span class="l-en">Appendix D: DNS and Relevant RFCs</span></a></li><li class="d0"><a href="../apb/index.html"><span class="l-en">Appendix B: Domains and Registration</span></a></li><li class="d0"><a href="../ch12/index.html"><span class="l-en">Chapter 12. BIND API(s)</span></a></li><li class="d0"><a href="../info/index.html"><span class="l-en">DNS Articles and Information</span></a></li></ol>
+  <ol class="toc"><li class="d0"><a href="../index.html"><span class="l-en">DNS for Rocket Scientists</span></a></li><li class="d0"><a href="../todo.html"><span class="l-en">DNS for Rocket Scientists - To Do</span><span class="l-zh">《DNS for Rocket Scientists》待办清单</span></a></li><li class="d0"><a href="../changelog.html"><span class="l-en">DNS for Rocket Scientists - Change Log</span></a></li><li class="d0"><a href="../ch1/index.html"><span class="l-en">Chapter 1 BoilerPlate &amp; Terminology</span></a></li><li class="d0"><a href="../ch2/index.html"><span class="l-en">2. DNS Concepts</span></a></li><li class="d0"><a href="../ch3/index.html"><span class="l-en">3. DNS Reverse Mapping</span></a></li><li class="d0"><a href="../ch4/index.html"><span class="l-en">4. DNS Configuration Types</span></a></li><li class="d0"><a href="../ch5/index.html"><span class="l-en">Chapter 5. BIND (Berkeley Internet Name Domain)</span><span class="l-zh">第 5 章 BIND（伯克利互联网域名服务器）</span></a></li><li class="d1"><a href="../ch5/win2k.html"><span class="l-en">Chapter 5. Bind on Windows</span></a></li><li class="d0"><a href="../ch6/index.html"><span class="l-en">6. DNS Sample BIND Configurations</span></a></li><li class="d0"><a href="index.html" aria-current="page"><span class="l-en">7. &#x27;named.conf&#x27; Configuration</span><span class="l-zh">7. named.conf 配置</span></a></li><li class="d1"><a href="queries.html"><span class="l-en">DNS BIND9 Query Statements</span><span class="l-zh">DNS BIND9 查询类语句</span></a></li><li class="d1"><a href="xfer.html"><span class="l-en">DNS BIND Zone Transfers and Updates</span></a></li><li class="d1"><a href="statements.html"><span class="l-en">7. List of Statements</span><span class="l-zh">7. 语句列表</span></a></li><li class="d1"><a href="bind9_features.html"><span class="l-en">BIND9 - Features by Version</span></a></li><li class="d1"><a href="acl.html"><span class="l-en">DNS BIND acl clause</span><span class="l-zh">DNS BIND acl 子句</span></a></li><li class="d1"><a href="controls.html"><span class="l-en">DNS BIND controls clause</span></a></li><li class="d1"><a href="include.html"><span class="l-en">DNS BIND &#x27;named.conf&#x27; include statement</span></a></li><li class="d1"><a href="key.html"><span class="l-en">DNS BIND key Clause</span></a></li><li class="d1"><a href="logging.html"><span class="l-en">DNS BIND9 logging Clause</span></a></li><li class="d1"><a href="options.html"><span class="l-en">7. Options Clause</span></a></li><li class="d1"><a href="server.html"><span class="l-en">DNS BIND Server Clause</span></a></li><li class="d1"><a href="trusted_keys.html"><span class="l-en">ch7/trusted-keys.md</span></a></li><li class="d1"><a href="view.html"><span class="l-en">DNS BIND view Clause</span></a></li><li class="d1"><a href="zone.html"><span class="l-en">DNS BIND zone clause</span></a></li><li class="d1"><a href="rpz.html"><span class="l-en">BIND9 - Response Policy Zone Configuration</span></a></li><li class="d0"><a href="../ch8/index.html"><span class="l-en">Chapter 8. DNS Resource Records (RRs)</span></a></li><li class="d1"><a href="../ch8/include.html"><span class="l-en">$INCLUDE Directive</span></a></li><li class="d1"><a href="../ch8/origin.html"><span class="l-en">Chapter 8 - $ORIGIN Directive</span></a></li><li class="d1"><a href="../ch8/generate.html"><span class="l-en">$GENERATE Directive</span></a></li><li class="d1"><a href="../ch8/a.html"><span class="l-en">IPv4 Address Record (A)</span></a></li><li class="d1"><a href="../ch8/aaaa.html"><span class="l-en">IPv6 Address Record (AAAA)</span></a></li><li class="d1"><a href="../ch8/cname.html"><span class="l-en">Canonical Name Record (CNAME)</span></a></li><li class="d1"><a href="../ch8/dname.html"><span class="l-en">DNAME - Redirection in the DNS</span></a></li><li class="d1"><a href="../ch8/hinfo.html"><span class="l-en">System Information Record (HINFO)</span></a></li><li class="d1"><a href="../ch8/key.html"><span class="l-en">Public Key Record (KEY)</span></a></li><li class="d1"><a href="../ch8/mx.html"><span class="l-en">Mail Exchange Record (MX)</span></a></li><li class="d1"><a href="../ch8/naptr.html"><span class="l-en">Name Authority Pointer (NAPTR) RR</span></a></li><li class="d1"><a href="../ch8/ns.html"><span class="l-en">Name Server Record (NS)</span></a></li><li class="d1"><a href="../ch8/ptr.html"><span class="l-en">Pointer Record (PTR)</span></a></li><li class="d1"><a href="../ch8/sig.html"><span class="l-en">Signature Record (SIG)</span></a></li><li class="d1"><a href="../ch8/soa.html"><span class="l-en">Start of Authority Resource Record (SOA RR)</span></a></li><li class="d1"><a href="../ch8/srv.html"><span class="l-en">Services Record (SRV)</span></a></li><li class="d1"><a href="../ch8/txt.html"><span class="l-en">Text Record (TXT)</span></a></li><li class="d0"><a href="../ch9/index.html"><span class="l-en">Chapter 9. HOWTOs</span></a></li><li class="d1"><a href="../ch9/rr.html"><span class="l-en">HOWTO - Configure Load Balancing</span></a></li><li class="d1"><a href="../ch9/suppress.html"><span class="l-en">HOWTO support http://example.com</span></a></li><li class="d1"><a href="../ch9/subdomain.html"><span class="l-en">HOWTO - Configure Sub-domains (a.k.a subzones)</span></a></li><li class="d1"><a href="../ch9/delegate.html"><span class="l-en">HOWTO - Delegate a Sub-domain (a.k.a. subzone)</span></a></li><li class="d1"><a href="../ch9/mail.html"><span class="l-en">HOWTO - Configure Mail Servers fail-over</span></a></li><li class="d1"><a href="../ch9/serial.html"><span class="l-en">HOWTO Fix SOA RR serial numbers</span></a></li><li class="d1"><a href="../ch9/spf.html"><span class="l-en">HOWTO - Define an SPF Record</span></a></li><li class="d1"><a href="../ch9/dkim.html"><span class="l-en">HOWTO define DKIM/ADSP RRs</span></a></li><li class="d1"><a href="../ch9/dhcp.html"><span class="l-en">DNS - DDNS with DHCPv4 and DHCPv6</span></a></li><li class="d1"><a href="../ch9/dnsbl.html"><span class="l-en">DNSBL (DNS Black List)</span></a></li><li class="d1"><a href="../ch9/redirect.html"><span class="l-en">Chapter 9. HOWTO redirect zones</span><span class="l-zh">第 9 章 操作指南：重定向区域</span></a></li><li class="d1"><a href="../ch9/rpz.html"><span class="l-en">BIND9 - Configuring a DNS firewall with RPZ</span><span class="l-zh">BIND9——用 RPZ 配置 DNS 防火墙</span></a></li><li class="d0"><a href="../ch10/index.html"><span class="l-en">Chapter 10. DNS Diagnostics and Tools</span><span class="l-zh">第 10 章 DNS 诊断与工具</span></a></li><li class="d0"><a href="../ch13/index.html"><span class="l-en">Chapter 13. Security</span></a></li><li class="d0"><a href="../ch15/index.html"><span class="l-en">Chapter 15 DNS Messages</span></a></li><li class="d0"><a href="../appendices.html"><span class="l-en">Appendices</span><span class="l-zh">附录</span></a></li><li class="d0"><a href="../apa/index.html"><span class="l-en">Appendix A: Notes, Tips and Explanations</span><span class="l-zh">附录 A：笔记、技巧与解释</span></a></li><li class="d1"><a href="../apa/ttl.html"><span class="l-en">Time-to-Live (TTL) Values</span></a></li><li class="d1"><a href="../apa/origin.html"><span class="l-en">$ORIGIN, @ and blank Substitution</span></a></li><li class="d1"><a href="../apa/dot.html"><span class="l-en">The DOT in a Zone File</span></a></li><li class="d1"><a href="../apa/zones.html"><span class="l-en">Zones and Zone files</span></a></li><li class="d1"><a href="../apa/query.html"><span class="l-en">DNS Queries</span><span class="l-zh">DNS 查询</span></a></li><li class="d1"><a href="../apa/resolver.html"><span class="l-en">Resolvers</span></a></li><li class="d1"><a href="../apa/referral.html"><span class="l-en">DNS Referrals</span><span class="l-zh">DNS 引荐（Referral）</span></a></li><li class="d1"><a href="../apa/resource.html"><span class="l-en">Resource Records</span><span class="l-zh">资源记录</span></a></li><li class="d1"><a href="../apa/conf.html"><span class="l-en">BIND: named.conf file</span><span class="l-zh">BIND：named.conf 文件</span></a></li><li class="d1"><a href="../apa/classless.html"><span class="l-en">Classless Routing Overview</span><span class="l-zh">无类别路由概述</span></a></li><li class="d0"><a href="../apb.html"><span class="l-en">Appendix B:</span><span class="l-zh">附录 B：</span></a></li><li class="d0"><a href="../apc/index.html"><span class="l-en">Appendix C: DNS Resources</span></a></li><li class="d0"><a href="../apd/index.html"><span class="l-en">Appendix D: DNS and Relevant RFCs</span></a></li><li class="d0"><a href="../apb/index.html"><span class="l-en">Appendix B: Domains and Registration</span></a></li><li class="d0"><a href="../ch12/index.html"><span class="l-en">Chapter 12. BIND API(s)</span></a></li><li class="d0"><a href="../info/index.html"><span class="l-en">DNS Articles and Information</span><span class="l-zh">DNS 文章与资料</span></a></li></ol>
 </nav>
 <main id="main" class="main">
   <article class="doc">
     <h1 class="title"><span class="l-en"><ol start="7">
 <li>'named.conf' Configuration</li>
+</ol></span><span class="l-zh"><ol start="7">
+<li>named.conf 配置</li>
 </ol></span></h1>
-    <div class="unit reveal"><div class="src"><div class="l-en"><p>This chapter describes the BIND 9 <strong>named.conf</strong> file which controls the behaviour and functionality of BIND. <strong>named.conf</strong> is the only file which is used by BIND - confusingly there are still many references to <strong>boot.conf</strong> which was used by BIND 4 - ignore 'em.</p><p>The <strong>named.conf</strong> file can exist is a confusing number of places depending on your OS. For FreeBSD it's typically in /etc/namedb (or for a non-base install /usr/local/etc), for the *nixes it's typically in /etc and for Windows it's in \Program Files\ISC BIND 9\etc (ancient version installed to \Windows/Winnt\system32\dns\etc).</p><p>BIND releases include a list of the latest statements and options supported. This list is available in /usr/share/docs/bind-version/misc/options (FC) or /usr/src/contrib/bind9/doc/misc/options (FreeBSD) and if you are using the Windows version it ain't there!.</p><p>BIND allows a daunting list of configuration entities. Panic not: you only need a small subset to get operational. Read the first two sections (<a href="#overview">named.conf format, structure and overview</a> and <a href="#required">named.conf required zone files</a>) to get a feel for the things you need, it identifies the MINIMAL values (depending on your requirement). Check the <a href="../ch6/index.html">samples section</a> for configuration specific examples.</p><p><strong>Note:</strong> We got fed-up with inconsistent terminology so we use the term <strong>clause</strong> to describe the structure that group together a set of related <strong>statements</strong>. We don't call 'em options or substatements(!) or phrases - just <strong>clauses</strong> and <strong>statements</strong>. Period.  <a href="../ch1/index.html#terminology">If you want to read more about our reasons.</a></p><ol>
+    <div class="unit reveal has-note"><div class="src"><div class="l-en"><p>This chapter describes the BIND 9 <strong>named.conf</strong> file which controls the behaviour and functionality of BIND. <strong>named.conf</strong> is the only file which is used by BIND - confusingly there are still many references to <strong>boot.conf</strong> which was used by BIND 4 - ignore 'em.</p></div><div class="l-zh"><p>本章介绍 BIND 9 的 <strong>named.conf</strong> 文件，它控制着 BIND 的行为和功能。<strong>named.conf</strong> 是 BIND 唯一使用的配置文件——让人困惑的是，至今仍有很多资料提到 <strong>boot.conf</strong>，那是 BIND 4 用的——别理它们。</p></div></div><div class="notes"><aside class="note" id="n1" data-note><button class="note-head" aria-expanded="false" aria-controls="n1-b"><span class="note-dot"></span><span class="note-t">BIND、named、named.conf 到底是什么关系？</span></button><div class="note-b" id="n1-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>the BIND 9 **named.conf** file which controls the behaviour and functionality of BIND</code></p>
+</blockquote>
+<p><strong>一句话定义</strong>：BIND（Berkeley Internet Name Domain）是一套 DNS 服务器软件，现由 ISC（Internet Systems Consortium）维护；真正在后台运行、监听 53 端口回答 DNS 查询的那个程序叫 <strong>named</strong>（name daemon，“名字守护进程”，读作 name-dee）；<strong>named.conf</strong> 就是 named 启动时读取的那一个配置文件。</p>
+<p><strong>它解决什么问题</strong>：同一个 named 程序，可以被配置成“替用户四处问路的递归解析器”，也可以被配置成“只回答自己负责的域名的权威服务器”，还可以两者兼顾。到底扮演哪种角色、负责哪些区域、谁能来问、日志写到哪——全部由 named.conf 决定。没有它，named 就不知道自己该干什么。</p>
+<p><strong>怎么运作</strong>：
+1. 你执行 <code>named</code>（或由 systemd 启动它）；
+2. named 默认去读 <code>/etc/named.conf</code>（ISC 官方手册页原文：“it defaults to /etc/named.conf”，但各发行版编译时常改成别的路径，见下一条批注）；
+3. 整个文件先被完整解析一遍，有语法错误就拒绝启动；
+4. 解析成功后，named 按里面的 zone 子句去加载各个区域文件，按 options 设置监听地址、访问控制等。</p>
+<p><strong>类比</strong>：named 像一家餐厅的厨师，named.conf 是老板贴在后厨墙上的“营业规定”：今天卖哪些菜（区域）、接待哪些客人（ACL）、出了问题记在哪本本子上（logging）。类比不准之处：厨师不会在开工前把整本规定逐字检查语法，而 named 会，一个分号写错就整店不开门。</p>
+<p><strong>历史与“boot.conf”的小纠错</strong>：原文说 BIND 4 用的是 <strong>boot.conf</strong>，但据 O'Reilly《DNS and BIND》和 Oracle Solaris 的 <code>named-bootconf</code> 手册，BIND 4 的配置文件实际叫 <strong>/etc/named.boot</strong>，BIND 8 起才改成 /etc/named.conf，并提供了 <code>named-bootconf</code> 脚本把旧格式转换成新格式。ISC 的 KB 还特别提醒：BIND 4、8、9 “本质上是不同的软件，而不是同一软件的升级版”。</p>
+<p><strong>现状</strong>：截至 2026 年 11 月，ISC 官网标注 BIND 9.20.31 是“Current Stable ESV”（当前稳定的长期支持版），9.18 已于 2026 年 6 月停止维护（EOL）。所以本批注里凡说“现在”，都以 9.20 的官方手册为准。</p><p class="note-src">来源：<a href="https://bind9.readthedocs.io/en/stable/manpages.html">BIND 9 manual pages（named）</a> · <a href="https://docs.oracle.com/cd/E19455-01/806-0625/6j9vfilr9/index.html">Oracle named-bootconf(1M)</a> · <a href="https://kb.isc.org/docs/bind-9-end-of-life-dates">ISC：BIND 9 End-of-Life Dates</a></p></div></div></aside></div></div>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><p>The <strong>named.conf</strong> file can exist is a confusing number of places depending on your OS. For FreeBSD it's typically in /etc/namedb (or for a non-base install /usr/local/etc), for the *nixes it's typically in /etc and for Windows it's in \Program Files\ISC BIND 9\etc (ancient version installed to \Windows/Winnt\system32\dns\etc).</p></div><div class="l-zh"><p>根据操作系统的不同，<strong>named.conf</strong> 文件可能出现在多得让人困惑的位置。FreeBSD 上通常在 /etc/namedb（如果不是基本系统自带的安装，则在 /usr/local/etc），各种 *nix 上通常在 /etc，Windows 上则在 \Program Files\ISC BIND 9\etc（古老版本装在 \Windows/Winnt\system32\dns\etc）。</p></div></div><div class="notes"><aside class="note" id="n2" data-note><button class="note-head" aria-expanded="false" aria-controls="n2-b"><span class="note-dot"></span><span class="note-t">named.conf 现在到底放在哪？Windows 版还有吗？</span></button><div class="note-b" id="n2-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>can exist is a confusing number of places depending on your OS</code></p>
+</blockquote>
+<p><strong>一句话</strong>：named.conf 的路径是“编译时决定的默认值 + 启动时可用 <code>-c</code> 参数覆盖”，所以不同系统看起来五花八门。</p>
+<p><strong>为什么会乱</strong>：BIND 是源码发布的软件，各个发行版打包时会按自己的目录规范改编译参数。ISC 的 9.20 配置参考手册开篇就写：named.conf “通常位于 /etc 或 /usr/local/etc/namedb，取决于操作系统或发行版”。而 named 的手册页说明，不加 <code>-c</code> 时“默认读取 /etc/named.conf”。</p>
+<p><strong>怎么确认你机器上的真实位置</strong>（实操思路）：
+1. 看 named 是怎么被启动的：systemd 的服务文件或启动脚本里如果有 <code>-c /某路径/named.conf</code>，以它为准；
+2. 用 <code>named -V</code> 可以打印版本号和编译选项（手册页：“reports the version number, build options…”），从编译选项里往往能看出配置目录；
+3. 用 <code>named-checkconf</code> 检查语法——它不带参数时同样默认检查 /etc/named.conf（手册页原文“defaults to /etc/named.conf”）。</p>
+<p><strong>类比</strong>：就像同一本说明书，在不同商场被放在不同的货架上；“默认货架”是 /etc，但店长（发行版）可以改。</p>
+<p><strong>过时之处（重要）</strong>：原文还在讲 Windows 版的安装目录。BIND 的更新日志第 5654 条写明“Windows support has been removed”，该改动出现在 9.17.16 开发版中，因此 9.18 及之后的稳定版都<strong>不再支持 Windows</strong>。今天想在 Windows 上跑 BIND，只能用很老且早已停止维护的 9.16（ISC 列出 9.16 于 2024 年 4 月 EOL），这在安全上不可取。</p><p class="note-src">来源：<a href="https://bind9.readthedocs.io/en/stable/reference.html#configuration-reference">BIND 9.20 配置参考（第 8 章开头）</a> · <a href="https://bind9.readthedocs.io/en/stable/manpages.html">BIND 9 manual pages</a> · <a href="https://bind9.readthedocs.io/en/stable/changelog.html">BIND 9 Changelog</a></p></div></div></aside></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>BIND releases include a list of the latest statements and options supported. This list is available in /usr/share/docs/bind-version/misc/options (FC) or /usr/src/contrib/bind9/doc/misc/options (FreeBSD) and if you are using the Windows version it ain't there!.</p></div><div class="l-zh"><p>BIND 的发行包里附带一份所支持的最新语句和选项的清单。这份清单位于 /usr/share/docs/bind-version/misc/options（FC，即 Fedora Core）或 /usr/src/contrib/bind9/doc/misc/options（FreeBSD）；如果你用的是 Windows 版——那就没有！</p></div></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>BIND allows a daunting list of configuration entities. Panic not: you only need a small subset to get operational. Read the first two sections (<a href="#overview">named.conf format, structure and overview</a> and <a href="#required">named.conf required zone files</a>) to get a feel for the things you need, it identifies the MINIMAL values (depending on your requirement). Check the <a href="../ch6/index.html">samples section</a> for configuration specific examples.</p></div><div class="l-zh"><p>BIND 允许的配置项多得吓人。别慌：你只需要其中一小部分就能让服务器跑起来。先读前两节（<a href="#overview">named.conf 的格式、结构与概览</a> 和 <a href="#required">named.conf 必需的区域文件</a>），了解一下需要哪些东西——这两节指出了（视你的需求而定的）最小配置。具体配置示例请看<a href="../ch6/index.html">示例一节</a>。</p></div></div></div>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><p><strong>Note:</strong> We got fed-up with inconsistent terminology so we use the term <strong>clause</strong> to describe the structure that group together a set of related <strong>statements</strong>. We don't call 'em options or substatements(!) or phrases - just <strong>clauses</strong> and <strong>statements</strong>. Period.  <a href="../ch1/index.html#terminology">If you want to read more about our reasons.</a></p></div><div class="l-zh"><p><strong>注意：</strong> 我们受够了各种不一致的术语，所以我们用 <strong>clause（子句）</strong> 一词来指代把一组相关 <strong>statement（语句）</strong> 组织在一起的结构。我们不叫它们 option（选项），也不叫 substatement（子语句）（！）或 phrase（短语）——只有 <strong>子句</strong> 和 <strong>语句</strong>。就这样。<a href="../ch1/index.html#terminology">如果你想了解我们这么做的理由，请看这里。</a></p></div></div><div class="notes"><aside class="note" id="n3" data-note><button class="note-head" aria-expanded="false" aria-controls="n3-b"><span class="note-dot"></span><span class="note-t">“子句 / 语句”与官方现在的叫法</span></button><div class="note-b" id="n3-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>we use the term **clause** to describe the structure that group together a set of related **statements**</code></p>
+</blockquote>
+<p><strong>一句话</strong>：本书说的 <strong>clause（子句）</strong>，就是用花括号 <code>{ ... };</code> 包起来、里面装着一堆设置的“大块”（如 <code>options { ... };</code>）；<strong>statement（语句）</strong> 就是大块里面一行一行以分号结尾的具体设置（如 <code>recursion yes;</code>）。</p>
+<p><strong>为什么要统一术语</strong>：BIND 的老文档里同一个东西有时叫 statement、有时叫 option、有时叫 clause、有时叫 phrase，新手根本分不清“哪个套哪个”。</p>
+<p><strong>怎么对应到官方说法</strong>：有意思的是，ISC 后来自己也做了同样的事。BIND 9.20 官方手册的说明是：“多年来 ARM（管理员参考手册）积累了一大堆让人眼花缭乱的术语……现在 ARM 只使用 Block（块）、Statement（语句）、Argument（参数）、Value（值）和 Directive（指令）这几个词。”对照如下：</p>
+<table>
+<thead>
+<tr>
+<th>本书叫法</th>
+<th>BIND 9.20 官方叫法</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>clause 子句</td>
+<td>Block 块</td>
+<td><code>options { ... };</code>、<code>zone "example.com" { ... };</code></td>
+</tr>
+<tr>
+<td>statement 语句</td>
+<td>Statement 语句</td>
+<td><code>recursion yes;</code></td>
+</tr>
+<tr>
+<td>（语句里的参数）</td>
+<td>Argument / Value</td>
+<td><code>also-notify port 5353;</code> 中 port 是参数，5353 是值</td>
+</tr>
+<tr>
+<td>include（本书说它“既不是语句也不是子句”）</td>
+<td>Directive 指令</td>
+<td><code>include "/etc/bind/keys.conf";</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>类比</strong>：块像文件柜里的抽屉（贴着标签“options”“logging”），语句是抽屉里的一张张卡片。类比不准之处：有些抽屉可以套在别的抽屉里（比如 zone 块可以放进 view 块），真实文件柜一般不这么干。</p>
+<p><strong>易混点</strong>：你在官方文档里看到 “options block”，就等于本书的 “options clause”，是同一个东西。</p><p class="note-src">来源：<a href="https://bind9.readthedocs.io/en/stable/reference.html#configuration-file-named-conf">BIND 9.20 配置参考 8.1 节（Configuration File）</a></p></div></div></aside></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><ol>
 <li><a href="#overview">named.conf format, structure and overview</a></li>
 <li><a href="#required">named.conf required zone files</a></li>
 <li><a href="#clauses">Full list of clauses.</a></li>
@@ -48,7 +115,22 @@ if(localStorage.getItem('dnsbook-side')==='closed')d.dataset.side='closed';}catc
 <li><a href="zone.html">Statements in zone clauses</a></li>
 <li><a href="bind9_features.html">Features by Release</a>. [BIND9.10]</li>
 <li><a href="rpz.html">Response Policy Zone (RPZ) Technology</a>.</li>
-</ol><p><strong>clauses</strong> supported by BIND are:</p><table>
+</ol></div><div class="l-zh"><ol>
+<li><a href="#overview">named.conf 的格式、结构与概览</a></li>
+<li><a href="#required">named.conf 必需的区域文件</a></li>
+<li><a href="#clauses">全部子句列表。</a></li>
+<li><a href="statements.html">全部语句列表</a>。</li>
+<li><a href="queries.html">控制查询的语句</a></li>
+<li><a href="xfer.html">控制区域传送与 Notify 的语句</a></li>
+<li><a href="periodic.html">控制周期性操作的语句</a></li>
+<li><a href="hkpng.html">控制 BIND 运行行为的语句</a></li>
+<li><a href="security.html">控制安全行为的语句</a></li>
+<li><a href="zone.html">zone 子句中的语句</a></li>
+<li><a href="bind9_features.html">按版本列出的特性</a>。[BIND9.10]</li>
+<li><a href="rpz.html">响应策略区域（Response Policy Zone, RPZ）技术</a>。</li>
+</ol></div></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><p><strong>clauses</strong> supported by BIND are:</p></div><div class="l-zh"><p>BIND 支持的<strong>子句</strong>有：</p></div></div></div>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><table>
 <thead>
 <tr>
 <th></th>
@@ -117,22 +199,177 @@ if(localStorage.getItem('dnsbook-side')==='closed')d.dataset.side='closed';}catc
 <td>Defines the specific zones that your name server will support. In addition there are a number of <a href="#required">special zones</a> that you may need to include. May be nested in a view clause.</td>
 </tr>
 </tbody>
-</table></div></div></div>
-<h3 id="statements-classification" class="reveal"><span class="l-en">Statements Classification</span></h3>
-<div class="unit reveal"><div class="src"><div class="l-en"><p>We have also classified all the statements into the following groups:</p><ol>
+</table></div><div class="l-zh"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="acl.html">acl</a></td>
+<td>访问控制列表（Access Control List）。定义一个或多个访问控制列表——即一组主机，或由密钥标识的一组用户——可在 <a href="view.html">view</a> 以及其他子句或语句中引用。</td>
+</tr>
+<tr>
+<td><a href="controls.html">controls</a></td>
+<td>描述并控制对控制通道（control channel）的访问；远程管理员使用 rndc 工具时就走这个通道。</td>
+</tr>
+<tr>
+<td>dlz</td>
+<td>定义动态加载区域（Dynamically Loaded Zones）。Beta 特性（9.7）。</td>
+</tr>
+<tr>
+<td><a href="include.html">include</a></td>
+<td>既不是语句也不是子句。放在这里没什么特别好的理由。<strong>include</strong> 可以出现在 named.conf 文件的任何位置，子句内外都可以。它允许把外部文件包含进 named.conf，出于管理方便或安全上的考虑。</td>
+</tr>
+<tr>
+<td><a href="key.html">key</a></td>
+<td>定义共享密钥，用于控制和认证诸如动态 DNS（DDNS）以及远程控制通道（controls 子句）这类操作。可嵌套在 view 子句中。</td>
+</tr>
+<tr>
+<td><a href="logging.html">logging</a></td>
+<td>配置 BIND 日志的位置、级别和类型。除非你使用 <strong>syslog</strong>，否则 BIND 需要一个 logging 语句。</td>
+</tr>
+<tr>
+<td><a href="lwres.html">lwres</a></td>
+<td>定义 BIND 作为轻量级解析器（lightweight resolver）运行时的属性。</td>
+</tr>
+<tr>
+<td>managed-keys</td>
+<td>定义按照符合 RFC 5011 的流程动态管理的 DNSSEC 信任锚（trust anchor）。</td>
+</tr>
+<tr>
+<td><a href="masters.html">masters</a></td>
+<td>定义一个或多个主服务器（master）组成的列表，可被 <strong>slave</strong> 类型 <a href="zone.html">zone</a> 子句中的 <a href="zone.html#masters">masters</a> 语句引用，或被 <strong>master</strong> 类型 <a href="zone.html">zone</a> 子句中的 <a href="xfer.html#also-notify">also-notify</a> 语句引用。<strong>注意：</strong> 有点让人困惑，因为 <strong>masters</strong> 这个名字既用作独立的子句，又用作 zone 子句内的一条语句。</td>
+</tr>
+<tr>
+<td><a href="options.html">options</a></td>
+<td>把控制通用或全局行为的语句组织在一起，这些语句的作用范围覆盖所有<a href="zone.html">区域</a>和<a href="view.html">视图</a>，除非在某个 zone、view 或其他子句中被覆盖。</td>
+</tr>
+<tr>
+<td><a href="server.html">server</a></td>
+<td>定义本服务器在访问某台指定的远程服务器或响应它时所采用的属性或行为。可嵌套在 view 子句中。</td>
+</tr>
+<tr>
+<td>statistics-channels</td>
+<td>定义对 XML（浏览器）统计信息的访问。</td>
+</tr>
+<tr>
+<td><a href="trusted_keys.html">trusted-keys</a></td>
+<td>静态管理的 DNSSEC 信任锚。可嵌套在 view 子句中。</td>
+</tr>
+<tr>
+<td><a href="view.html">view</a></td>
+<td>根据主机地址控制 BIND 的功能和行为。</td>
+</tr>
+<tr>
+<td><a href="zone.html">zone</a></td>
+<td>定义你的名字服务器所支持的具体区域。此外还有一些你可能需要包含的<a href="#required">特殊区域</a>。可嵌套在 view 子句中。</td>
+</tr>
+</tbody>
+</table></div></div><div class="notes"><aside class="note" id="n4" data-note><button class="note-head" aria-expanded="false" aria-controls="n4-b"><span class="note-dot"></span><span class="note-t">这张子句清单在 BIND 9.18 / 9.20 里变成了什么样？</span></button><div class="note-b" id="n4-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>lwres</code>、<code>managed-keys</code>、<code>masters</code>、<code>trusted-keys</code>、<code>statistics-channels</code></p>
+</blockquote>
+<p><strong>一句话</strong>：这张表是 BIND 9.10 前后的样子；到 9.20，有的子句被删、有的改名、有的被“废弃但暂时还认”，还新增了好几个。</p>
+<p><strong>逐条核对（以 BIND 9.20 官方配置参考的 “8.2 Blocks” 清单和更新日志为准）</strong>：</p>
+<table>
+<thead>
+<tr>
+<th>本书中的子句</th>
+<th>现状</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>acl / controls / key / logging / options / server / view / zone</td>
+<td>仍然存在</td>
+<td>核心不变</td>
+</tr>
+<tr>
+<td>dlz</td>
+<td>仍然存在</td>
+<td>9.20 手册中 view、zone 里仍有 <code>dlz</code> 语法；但更新日志 5720 条说老式“编译时启用的 DLZ 驱动”已在 9.17.19 删除</td>
+</tr>
+<tr>
+<td>lwres</td>
+<td><strong>已删除</strong></td>
+<td>更新日志 4707 条：轻量级解析器守护进程和库（lwresd、liblwres）已移除，出现在 9.12.0a1</td>
+</tr>
+<tr>
+<td>managed-keys</td>
+<td><strong>已废弃</strong></td>
+<td>9.20 手册：“与 trust-anchors 等同；已废弃，请改用带 initial-key 关键字的 trust-anchors，未来可能删除”</td>
+</tr>
+<tr>
+<td>trusted-keys</td>
+<td><strong>已废弃</strong></td>
+<td>9.20 手册：“请改用带 static-key 关键字的 trust-anchors”</td>
+</tr>
+<tr>
+<td>masters</td>
+<td><strong>改名</strong></td>
+<td>9.17.3 起加入同义词 <code>primaries</code>；9.20 手册把独立子句称为 <strong>remote-servers</strong>，并注明 masters/primaries 仍可用但“不再是首选术语”</td>
+</tr>
+<tr>
+<td>statistics-channels</td>
+<td>仍然存在</td>
+<td>现在除 XML 外也提供 JSON 统计</td>
+</tr>
+</tbody>
+</table>
+<p><strong>9.20 新增、本书没有的块</strong>：<code>dnssec-policy</code>（自动化 DNSSEC 签名策略）、<code>key-store</code>（DNSSEC 密钥存放位置）、<code>tls</code>（DNS over TLS / HTTPS 的证书配置）、<code>http</code>（DoH 端点配置）、<code>trust-anchors</code>（统一的信任锚配置）。</p>
+<p><strong>易混点</strong>：“废弃（deprecated）”≠“删除（removed）”。废弃的写法现在还能用，只是启动时会打警告，将来某个版本会被删掉；删除的写法则直接导致配置报错、named 拒绝启动。</p><p class="note-src">来源：<a href="https://bind9.readthedocs.io/en/stable/reference.html#blocks">BIND 9.20 配置参考 8.2 Blocks</a> · <a href="https://bind9.readthedocs.io/en/stable/changelog.html">BIND 9 Changelog</a></p></div></div></aside></div></div>
+<h3 id="statements-classification" class="reveal"><span class="l-en">Statements Classification</span><span class="l-zh">语句分类</span></h3>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>We have also classified all the statements into the following groups:</p></div><div class="l-zh"><p>我们还把所有语句归入了以下几组：</p></div></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><ol>
 <li><a href="queries.html">Queries</a> - statements controlling query behavior</li>
 <li><a href="xfer.html">Transfer</a> - statements controlling zone transfer and DDNS behavior</li>
 <li><a href="hkpng.html">Operations</a> - statements controlling operational behavior</li>
 <li><a href="security.html">Security</a> - statements controlling security behavior</li>
 <li><a href="statistics.html">Statistics</a> - statements controlling statistical logging behavior</li>
-</ol><p>A full list of all <a href="statements.html">statements</a> is here.</p></div></div></div>
-<h2 id="named-conf-format-structure-and-overview" class="reveal"><span class="l-en">named.conf format, structure and overview</span></h2>
-<div class="unit reveal"><div class="src"><div class="l-en"><p>A <strong>named.conf</strong> file can contain comments and will contain a number of <strong>clauses</strong> which group together related <strong>statements</strong> which control the functionality and security of the BIND server.</p><p>BIND provides a number of comment formats as follows:</p><pre><code>/* C style comment format needs opening and closing markers
+</ol></div><div class="l-zh"><ol>
+<li><a href="queries.html">查询（Queries）</a>——控制查询行为的语句</li>
+<li><a href="xfer.html">传送（Transfer）</a>——控制区域传送和 DDNS 行为的语句</li>
+<li><a href="hkpng.html">运行（Operations）</a>——控制运行行为的语句</li>
+<li><a href="security.html">安全（Security）</a>——控制安全行为的语句</li>
+<li><a href="statistics.html">统计（Statistics）</a>——控制统计日志行为的语句</li>
+</ol></div></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>A full list of all <a href="statements.html">statements</a> is here.</p></div><div class="l-zh"><p>所有<a href="statements.html">语句</a>的完整列表在这里。</p></div></div></div>
+<h2 id="named-conf-format-structure-and-overview" class="reveal"><span class="l-en">named.conf format, structure and overview</span><span class="l-zh">named.conf 的格式、结构与概览</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>A <strong>named.conf</strong> file can contain comments and will contain a number of <strong>clauses</strong> which group together related <strong>statements</strong> which control the functionality and security of the BIND server.</p></div><div class="l-zh"><p><strong>named.conf</strong> 文件可以包含注释，并且会包含若干<strong>子句</strong>；子句把相关的<strong>语句</strong>组织在一起，这些语句控制 BIND 服务器的功能和安全。</p></div></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>BIND provides a number of comment formats as follows:</p></div><div class="l-zh"><p>BIND 提供了以下几种注释格式：</p></div></div></div>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><pre><code>/* C style comment format needs opening and closing markers
 ** but allows multiple lines or */
 /* single lines */
 // C++ style comments single line format no closing required
 # PERL/SHELL style comments single lines no closing required
-</code></pre><p>The whole <strong>named.conf</strong> file is parsed for completeness and correctness before use - this is a major change from previous releases of BIND. Prior to the availability of (or in the absence of) a valid <a href="logging.html">logging</a> clause failures use <strong>syslogd</strong> and are (depending on your syslog.conf file) typically written to /var/log/messages thereafter failures are written to any file(s) defined in your <strong>logging</strong> clause. There are some rules defined for the clause order for BIND 9. The general clause layout of a named.conf file is usually:</p><pre><code> // acl clause if required 
+</code></pre></div><div class="l-zh"><p>代码说明：第一种是 C 语言风格，用 <code>/*</code> 开头、<code>*/</code> 结尾，可以跨多行，也可以只占一行；第二种是 C++ 风格，<code>//</code> 之后到行尾都是注释，不需要结束标记；第三种是 Perl/Shell 风格，<code>#</code> 之后到行尾都是注释。</p></div></div><div class="notes"><aside class="note" id="n5" data-note><button class="note-head" aria-expanded="false" aria-controls="n5-b"><span class="note-dot"></span><span class="note-t">为什么分号 `;` 在这里不能当注释？</span></button><div class="note-b" id="n5-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>BIND provides a number of comment formats</code></p>
+</blockquote>
+<p><strong>一句话</strong>：named.conf 里能用三种注释：<code>/* ... */</code>、<code>// ...</code>、<code># ...</code>；但<strong>不能</strong>用分号 <code>;</code> 开头写注释——这和区域文件（zone file）正好相反，是新手最常踩的坑之一。</p>
+<p><strong>为什么</strong>：在 named.conf 里，分号是“一条语句结束”的标记，比如 <code>recursion yes;</code>。而在区域文件里，分号才是注释符。两种文件语法来源不同：区域文件格式来自 1987 年的 RFC 1035，而 named.conf 的语法是 BIND 8 引入的、仿 C 语言风格的配置语言（BIND 4 时代的 named.boot 反而是用分号写注释的，见 O'Reilly《DNS and BIND》）。</p>
+<p><strong>具体规则（BIND 9.20 手册原文要点）</strong>：
+1. 注释可以出现在任何允许出现空白的地方；
+2. C 风格注释<strong>不能嵌套</strong>：
+   <code>/* 外层 /* 内层 */ 这里已经不是注释了 */</code> ——第一个 <code>*/</code> 就把整个注释结束了，后半句会被当成配置解析，从而报语法错误；
+3. <code>//</code> 和 <code>#</code> 只管到当前这一物理行的末尾，想写多行就每行都加。</p>
+<p><strong>类比</strong>：就像中文里的括号说明，<code>（……）</code> 可以跨行，但你不能在括号里再套一个同样的括号还指望它“记得”外层没结束。</p>
+<p><strong>易混点</strong>：<code>#</code> 在 named.conf 里是注释，但在 dig 的输出、区域文件里都没有这个含义（区域文件用 <code>;</code>）。手册特别加了警告框：“分号不能开始一个注释，这与区域文件不同。”</p><p class="note-src">来源：<a href="https://bind9.readthedocs.io/en/stable/reference.html#comment-syntax">BIND 9.20 配置参考 8.1.1 Comment Syntax</a> · <a href="https://docstore.mik.ua/orelly/networking_2ndEd/dns/ch04_03.htm">O'Reilly《DNS and BIND》第 4 版 4.3 节</a></p></div></div></aside></div></div>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><p>The whole <strong>named.conf</strong> file is parsed for completeness and correctness before use - this is a major change from previous releases of BIND. Prior to the availability of (or in the absence of) a valid <a href="logging.html">logging</a> clause failures use <strong>syslogd</strong> and are (depending on your syslog.conf file) typically written to /var/log/messages thereafter failures are written to any file(s) defined in your <strong>logging</strong> clause. There are some rules defined for the clause order for BIND 9. The general clause layout of a named.conf file is usually:</p></div><div class="l-zh"><p>整个 <strong>named.conf</strong> 文件在使用前会被完整地解析一遍，检查其完整性和正确性——这是相对于 BIND 以前版本的一大变化。在有可用的（或者缺少）有效 <a href="logging.html">logging</a> 子句之前，出错信息使用 <strong>syslogd</strong> 输出，并且（取决于你的 syslog.conf 文件）通常写入 /var/log/messages；之后的错误则写入你在 <strong>logging</strong> 子句中定义的文件。BIND 9 对子句的顺序有一些规则。named.conf 文件的一般子句布局通常如下：</p></div></div><div class="notes"><aside class="note" id="n6" data-note><button class="note-head" aria-expanded="false" aria-controls="n6-b"><span class="note-dot"></span><span class="note-t">“先整体检查再启动”和 named-checkconf</span></button><div class="note-b" id="n6-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>The whole **named.conf** file is parsed for completeness and correctness before use</code></p>
+</blockquote>
+<p><strong>一句话</strong>：named 启动（或重新加载配置）时会先把整个 named.conf 从头到尾读完、检查语法和逻辑，只要有一处错，就不会采用这份配置。</p>
+<p><strong>它解决什么问题</strong>：如果边读边执行，读到第 200 行才发现错误时，前 199 行可能已经生效了一半，服务器处于“半新半旧”的诡异状态。整体检查保证了“要么全部生效，要么一点都不变”。</p>
+<p><strong>出错信息去哪了</strong>：官方手册说明，logging 配置“只有在整个配置文件解析完成后才会建立”；在那之前，关于配置语法错误的消息会进默认通道——默认通道 <code>default_syslog</code> 把消息送往 syslog 的 daemon 设施（facility）；若用 <code>-g</code> 前台启动，则输出到标准错误（屏幕）。至于 syslog 最终写进 /var/log/messages 还是别处，取决于系统的 syslog 配置（今天很多 Linux 发行版用 systemd-journald 收集，可用 <code>journalctl -u named</code> 之类查看——具体服务名因发行版而异，（未能逐一核实））。</p>
+<p><strong>实操建议</strong>：改完配置先跑一遍检查工具，不要直接重启服务：</p>
+<pre><code>named-checkconf            # 默认检查 /etc/named.conf，没输出就是没错
+named-checkconf -z         # 连带把所有 zone 也试加载一遍
+</code></pre>
+<p>（据手册页：<code>named-checkconf</code> 不指定文件时默认检查 /etc/named.conf；<code>-z</code> 的作用是“对 named.conf 中所有 primary 类型的区域做一次试加载”。）</p>
+<p><strong>类比</strong>：像考试交卷前全卷检查一遍，有一道题没写完就不交卷，而不是交一半。</p><p class="note-src">来源：<a href="https://bind9.readthedocs.io/en/stable/reference.html#logging-block-definition-and-usage">BIND 9.20 配置参考 8.2.10 logging</a> · <a href="https://bind9.readthedocs.io/en/stable/manpages.html">BIND 9 manual pages（named-checkconf）</a></p></div></div></aside></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code> // acl clause if required 
  // defining first avoids forward name references
  acl &quot;name&quot; {...}; 
  logging {...};
@@ -144,7 +381,9 @@ if(localStorage.getItem('dnsbook-side')==='closed')d.dataset.side='closed';}catc
  zone {...};
  ....
  zone {...};
-</code></pre><p>If you are using <a href="view.html">view</a> clause the order changes significantly:</p><pre><code>// key clauses if required 
+</code></pre></div><div class="l-zh"><p>代码说明：先写 acl 子句（如有需要），先定义可以避免“向前引用”（引用一个还没定义的名字）；然后是 logging（通常至少需要一个 file 语句，除非你用系统日志）；再是 options；然后是其他需要的子句/语句；最后是各个 zone 子句，包括那些“必需的”区域。</p></div></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>If you are using <a href="view.html">view</a> clause the order changes significantly:</p></div><div class="l-zh"><p>如果你使用了 <a href="view.html">view</a> 子句，顺序会有很大变化：</p></div></div></div>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><pre><code>// key clauses if required 
  // defined first to avoid forward name references from acls
  key &quot;name&quot; {
   ...
@@ -173,9 +412,42 @@ if(localStorage.getItem('dnsbook-side')==='closed')d.dataset.side='closed';}catc
   .....
   zone {...};
  };
-</code></pre><p>BIND is very picky about opening and closing brackets/braces, semicolons and all the other separators defined in the formal <strong>grammars</strong> below, you will see in the literature <a href="../apa/layout.html">various ways to layout statements</a>. These variations are simply attempts to minimise the chance of errors, they have no other significance. Use the method you feel most comfortable with.</p></div></div></div>
-<h2 id="named-conf-required-zone-files" class="reveal"><span class="l-en">named.conf required zone files</span></h2>
-<div class="unit reveal"><div class="src"><div class="l-en"><p>Depending on your requirements BIND needs a number of <a href="zone.html">zone files</a> to allow it to function properly - these are in addition to any zones files that explicitly describe master or slave zones:</p><table>
+</code></pre></div><div class="l-zh"><p>代码说明：先写 key 子句（如有需要），先定义是为了避免 acl 里向前引用它；再写 acl 子句，同样是“先定义后使用”；然后是 logging 和 options；之后每个 view（如 "first"、"second"）内部可以有自己的 options 设置，以及该视图下的所有 zone 子句（包括那些“必需的”区域）。</p></div></div><div class="notes"><aside class="note" id="n7" data-note><button class="note-head" aria-expanded="false" aria-controls="n7-b"><span class="note-dot"></span><span class="note-t">一旦用了 view，所有 zone 都必须“住进” view 里</span></button><div class="note-b" id="n7-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>If you are using [view](view.md) clause the order changes significantly</code></p>
+</blockquote>
+<p><strong>一句话</strong>：view（视图）让同一台 BIND 根据“谁在问”给出不同的答案；而一旦配置文件里出现了任何一个显式的 view，<strong>所有 zone 都必须写在某个 view 里面</strong>，不能再有游离在外的 zone。</p>
+<p><strong>为什么有这条规定</strong>：BIND 9.20 官方手册解释，如果配置文件里一个 view 都没有，named 会自动创建一个“匹配所有客户端”的默认视图（class 为 IN），顶层的 zone 都算进这个默认视图；可一旦你自己写了 view，就不再有这个隐形的默认视图，顶层 zone 便“无家可归”。手册原文：“If any explicit view statements are present, all zone statements must occur inside view statements.”</p>
+<p><strong>怎么运作（一个最小例子）</strong>：</p>
+<pre><code>view &quot;internal&quot; {
+    match-clients { 10.0.0.0/8; };
+    zone &quot;example.com&quot; { type primary; file &quot;internal.db&quot;; };
+};
+view &quot;external&quot; {
+    match-clients { any; };
+    zone &quot;example.com&quot; { type primary; file &quot;external.db&quot;; };
+};
+</code></pre>
+<p>来自 10.x.x.x 的提问走第一个视图，看到内部版本的 example.com；其他人走第二个视图。</p>
+<p><strong>易混点</strong>：示例代码里在 view 里写了 <code>options{...};</code>——这其实只是示意。按 9.20 手册，view 里不需要也不能再套一个 options 块，而是直接把那些“允许出现在 view 中的语句”（如 <code>recursion no;</code>）写在 view 的花括号里；手册说“options 中的许多选项也可以用在 view 语句中，并且只对该视图生效”。（“view 中不能嵌套 options 块”这一点是依据 9.20 view 语法清单中没有 options 一项推断的。）</p>
+<p><strong>更多细节</strong>：见本章 <a href="view.html">view</a> 页的批注。</p><p class="note-src">来源：<a href="https://bind9.readthedocs.io/en/stable/reference.html#namedconf-statement-view">BIND 9.20 配置参考 8.2.31 view Block</a></p></div></div></aside></div></div>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><p>BIND is very picky about opening and closing brackets/braces, semicolons and all the other separators defined in the formal <strong>grammars</strong> below, you will see in the literature <a href="../apa/layout.html">various ways to layout statements</a>. These variations are simply attempts to minimise the chance of errors, they have no other significance. Use the method you feel most comfortable with.</p></div><div class="l-zh"><p>BIND 对花括号的开闭、分号以及下面形式<strong>语法</strong>（grammar）中定义的所有其他分隔符都非常挑剔。你会在各种资料中看到<a href="../apa/layout.html">各种排版语句的方式</a>。这些变化只是为了尽量减少出错的机会，没有其他意义。用你觉得最顺手的方式就好。</p></div></div><div class="notes"><aside class="note" id="n8" data-note><button class="note-head" aria-expanded="false" aria-controls="n8-b"><span class="note-dot"></span><span class="note-t">那些分号和花括号到底怎么配对？</span></button><div class="note-b" id="n8-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>BIND is very picky about opening and closing brackets/braces, semicolons</code></p>
+</blockquote>
+<p><strong>一句话规则</strong>：named.conf 里<strong>每一条语句都以分号结尾，每一个花括号块的右括号 <code>}</code> 后面也要跟一个分号</strong>，哪怕它是嵌套在另一个块里面。</p>
+<p><strong>拆解一个例子</strong>：</p>
+<pre><code>zone &quot;example.com&quot; in {          ← 块开始
+    type secondary;              ← 语句，分号结尾
+    file &quot;secondary.example.com&quot;;← 语句，分号结尾
+    primaries { 10.0.0.1; };     ← 地址列表里每个元素后有分号，列表的 } 后还有分号
+};                               ← 整个 zone 块的 } 后也要分号
+</code></pre>
+<p>少任何一个分号，named-checkconf 都会报类似 “missing ';' before '}'” 的错误（错误措辞因版本而异，（未能逐字核实））。</p>
+<p><strong>为什么这么设计</strong>：named.conf 的语法仿照 C 语言，分号是“语句终结符”而不是“分隔符”。所以列表里最后一个元素后面<strong>也要</strong>分号（<code>{ 10.0.0.1; }</code> 而不是 <code>{ 10.0.0.1 }</code>）——这跟很多人在 JSON 里“最后一个元素后不能加逗号”的直觉正好相反。</p>
+<p><strong>排版风格</strong>：BIND 9.20 手册 8.1.2 节给出了三种写法——整段挤在一行的“紧凑单行风格”、“每行一条语句风格”，以及一个故意排版混乱的“找不同”例子——并说明这些风格只为减少出错，不影响含义。这和本书说法一致。</p>
+<p><strong>类比</strong>：分号像句号，花括号像引号对。中文里一句话说完要句号，引号要成对；named.conf 只是更“较真”：括号收尾后还得再补个句号。</p><p class="note-src">来源：<a href="https://bind9.readthedocs.io/en/stable/reference.html#configuration-layout-styles">BIND 9.20 配置参考 8.1.2 Configuration Layout Styles</a></p></div></div></aside></div></div>
+<h2 id="named-conf-required-zone-files" class="reveal"><span class="l-en">named.conf required zone files</span><span class="l-zh">named.conf 必需的区域文件</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>Depending on your requirements BIND needs a number of <a href="zone.html">zone files</a> to allow it to function properly - these are in addition to any zones files that explicitly describe master or slave zones:</p></div><div class="l-zh"><p>根据你的需求，BIND 需要若干<a href="zone.html">区域文件</a>才能正常工作——这些文件是额外的，不包括那些明确描述主区域或辅区域的区域文件：</p></div></div></div>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><table>
 <thead>
 <tr>
 <th></th>
@@ -200,9 +472,80 @@ if(localStorage.getItem('dnsbook-side')==='closed')d.dataset.side='closed';}catc
 <td>This special zone allows <a href="../ch3/index.html">reverse mapping</a> of the loopback address 127.0.0.1 to satisfy applications which do reverse or double lookups. Any request for the address 127.0.0.1 using this name server will return the name <strong>localhost</strong>. On its face this may seem a little strange and you can either continue to treat the process as magic or get some understanding of <a href="../apa/resolver.html">how resolvers work</a> and the unpleasant issue of <a href="../ch3/index.html">reverse mapping</a>. The 0.0.127.IN-ADDR.ARPA zone is defined as shown below  <code>zone "0.0.127.in-addr.arpa" in{   type master;   file "localhost.rev"; };</code>   In many examples and even the files supplied with BIND 9 a zone specific option <a href="zone.html#allow-update">allow-update</a> statement is shown as <strong>allow-update (none;);</strong>. Since this is BIND 9's default mode it is not required and has been omitted.  An example <a href="../ch6/localhost_rev.html">localhost.rev</a>.</td>
 </tr>
 </tbody>
-</table><hr></div></div></div>
+</table></div><div class="l-zh"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>root.servers</td>
+<td>仅当名字服务器支持递归查询时才适用。这个文件（在大多数发行版中叫 named.ca 或 named.root，本指南把它改名为 root.servers）定义了一份名字服务器列表（a.root-servers.net 到 m.root-servers.net），BIND 可以从这些服务器获取某个顶级域（TLD，如 .com）的服务器列表——也许这就是它被叫作 hint（提示）的原因。当一台支持递归查询的名字服务器（全功能解析器）无法解析某个查询时，它会用获得的名字服务器列表来提供一个转介（referral）（如果是<a href="../ch2/index.html#iterative">迭代</a>查询），或者去找到答案（如果是<a href="../ch2/index.html#recursive">递归</a>查询）。根服务器文件用一个普通的 <a href="zone.html">zone 子句</a>、以 <strong>type hint</strong> 定义，如下片段所示：  <code>zone "." in{ type hint; file "root.servers"; };</code>   其中 'zone "."' 是 <em>根</em>（root）区域的简写，含义是：任何既没有在本地定义（辅或主）、也没有缓存答案的区域。  按惯例，这个文件通常作为第一个 zone 语句写入，但这并没有什么充分的理由——它可以放在任何合适的位置。如果你运行的是只做权威（authoritative only）的服务器，或者是封闭网络上的内部名字服务，就不需要 root.servers 文件或 'hint' 区域。即使没有定义 hint 区域文件，BIND 9 也有一份内置列表可用。  任何 DNS 发行包附带的根服务器文件（不管叫什么名字）都会过时，可以从多个地方更新，包括 <a href="ftp://ftp.internic.net/domain/index.html">ICANN</a>。许多评论者建议定期更新此文件。这并非必需——根服务器的 IP 地址很少变化。BIND 加载 <strong>hint</strong> 区域后做的第一件事，就是从 root.server 文件中的某个地址获取并更新根服务器列表。它会在日志里记录与所提供文件不一致的地方，但会继续使用它自己取回的列表。除了多几条日志之外，更新 root.server 文件似乎没什么好处，除非 BIND 的加载时间至关重要。如果你好奇，可以<a href="../ch6/root_servers.html">看一个 root.server 文件示例</a>。</td>
+</tr>
+<tr>
+<td>localhost</td>
+<td>这个区域使得通过该 DNS 服务器能把名字 <strong>localhost</strong> 解析为环回地址 127.0.0.1。任何主机通过此名字服务器查询 'localhost'，都会得到 127.0.0.1。<strong>localhost</strong> 被 Windows 和 *nix 世界里的许多应用程序使用。乍一看，这一切可能有点奇怪和玄乎，你可以继续把这个过程当成魔法，也可以去了解一下<a href="../apa/resolver.html">解析器是如何工作的</a>。不包含 <strong>localhost</strong> 区域会有两个后果。第一，它会拖慢本地应用程序，因为查询不是在本地得到回答，而是被送往 DNS 层级结构，要花长得多的时间才能得到响应。第二，它会向根服务器发送一个不必要的查询，从而拖慢所有人真正的查询——包括你自己的。除了加固过的权威服务器之外，不包含 localhost 区域文件是“开明的自利”的终极失败，而且简直就是愚蠢。localhost 区域定义如下  <code>zone "localhost" in{ type master; file "master.localhost"; };</code>   在许多示例中，甚至 BIND 9 自带的文件中，都会出现一条区域专用的 <a href="zone.html#allow-update">allow-update</a> 语句，写作 <strong>allow-update (none;);</strong>。由于这是 BIND 9 的默认行为，所以并不需要它，这里将其省略了，不过写上它通常是个好习惯。  一个 <a href="../ch6/localhost.html">master.localhost</a> 示例。</td>
+</tr>
+<tr>
+<td>reverse-map</td>
+<td>反向映射（reverse mapping）描述的是把 IP 地址翻译成主机名的过程。这个过程使用一个名为 IN-ADDR.ARPA 的特殊域，如果要支持它，就需要相应的区域文件。<a href="../ch3/index.html">反向映射及所需的区域文件有详细介绍</a>。反向映射——尤其是在使用 RFC1918 风格的私有地址（形如 192.168.x.x、10.x.x.x 或 172.x.x.x 中的部分地址）时——是大量 DNS/BIND 错误配置的根源，导致毫无意义的查询被发往 DNS 层级结构，从而加剧了本已非常严重的无用查询污染。<a href="queries.html#empty-zones-enable">empty-zones-enable</a> 语句（默认为 yes）就是为减少这一问题而引入的。然而，如果不理解整个过程是怎么运作的、不懂如何正确配置你的 DNS，可能会导致其他更严重的错误配置，这些错误很可能迟早会带来不适、性能损失，极端情况下还会让太阳从天上掉下来。正如你妈妈常说的：最后都会以眼泪收场。</td>
+</tr>
+<tr>
+<td>0.0.127.IN-ADDR.ARPA</td>
+<td>这个特殊区域允许对环回地址 127.0.0.1 进行<a href="../ch3/index.html">反向映射</a>，以满足那些会做反向查询或双重查询的应用程序。通过此名字服务器请求地址 127.0.0.1，都会返回名字 <strong>localhost</strong>。乍一看这可能有点奇怪，你可以继续把这个过程当成魔法，也可以去了解一下<a href="../apa/resolver.html">解析器是如何工作的</a>以及<a href="../ch3/index.html">反向映射</a>这个让人不太愉快的问题。0.0.127.IN-ADDR.ARPA 区域定义如下  <code>zone "0.0.127.in-addr.arpa" in{ type master; file "localhost.rev"; };</code>   在许多示例中，甚至 BIND 9 自带的文件中，都会出现一条区域专用的 <a href="zone.html#allow-update">allow-update</a> 语句，写作 <strong>allow-update (none;);</strong>。由于这是 BIND 9 的默认行为，所以并不需要它，这里将其省略了。  一个 <a href="../ch6/localhost_rev.html">localhost.rev</a> 示例。</td>
+</tr>
+</tbody>
+</table></div></div><div class="notes"><aside class="note" id="n9" data-note><button class="note-head" aria-expanded="false" aria-controls="n9-b"><span class="note-dot"></span><span class="note-t">根提示（hint）区域：13 个根服务器名字是怎么来的、还要不要手动更新？</span></button><div class="note-b" id="n9-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>root.servers ... defines a list of name servers (a.root-servers.net - m.root-servers.net)</code>、<code>type hint</code></p>
+</blockquote>
+<p><strong>一句话定义</strong>：hint 区域里放的是“根服务器的名字和地址清单”，它只是递归解析器开机时的一张<strong>起步地图</strong>，不是权威数据。</p>
+<p><strong>它解决什么问题</strong>：递归解析器要回答 <code>www.example.com</code>，得从根开始一层层问下去（根 → .com → example.com）。可开机那一刻它连根服务器在哪都不知道，就需要这张“提示”清单当作第一块踏脚石。</p>
+<p><strong>具体怎么运作</strong>：
+1. 清单里是 13 个名字 a.root-servers.net 到 m.root-servers.net，每个配一个 IPv4（A）和一个 IPv6（AAAA）地址。InterNIC 官方文件 named.root 当前版本标注“last update: November 12, 2026”，例如 <code>A.ROOT-SERVERS.NET. 3600000 A 198.41.0.4</code>；
+2. named 启动后先向清单里某个地址发一个 “. NS” 查询，拿到根区里<strong>当前真实</strong>的根服务器列表，然后用这份新列表工作。这个过程叫 <strong>priming（预热/引导）</strong>，有专门的 RFC 8109《Initializing a DNS Resolver with Priming Queries》（2017 年，BCP）；
+3. 因此清单里只要还有一个地址能用，解析器就能自我修正——这正是原文说“定期更新并非必需”的道理。</p>
+<p><strong>生活类比</strong>：像你新到一座城市，手上有张旧地图标着 13 个问询处。你只要找到其中任意一个，就能拿到最新的问询处名单。类比不准之处：真实的“问询处”背后是遍布全球的上千个任播（anycast）节点，一个名字对应的不是一栋楼。</p>
+<p><strong>“很少变化”到底多少？一个真实例子</strong>：b.root-servers.net 在 2023-11-27 从 199.9.14.201 换成了 170.247.170.2（IPv6 从 2001:500:200::b 换成 2801:1b8:10::b），运营方 USC/ISI 承诺旧地址至少再服务一年（到 2024-11-27）。维基百科的记录显示 b 根历史上已经改过 3 次地址（2004、2017、2023 年）。所以“很少”是真的，但不是“从不”；发行版的 BIND 包一般会随更新带上新清单。</p>
+<p><strong>原文过时之处</strong>：
+- 原文给的下载地址是 <code>ftp://ftp.internic.net/...</code>，现在通用的是 HTTPS：<code>https://www.internic.net/domain/named.root</code>；
+- 原文 zone 语句里的 <code>type master</code> 在 9.20 推荐写成 <code>type primary</code>（见下面关于 localhost 的批注）；
+- BIND 9.20 手册对 hint 类型的描述是“包含 BIND 9 启动时使用的初始根名字服务器集合”，并说明只有 IN 类有编译进程序的默认 hints——这印证了原文“即使不写 hint 区域，BIND 9 也有内置列表”。</p><p class="note-src">来源：<a href="https://www.internic.net/domain/named.root">InterNIC named.root</a> · <a href="https://www.iana.org/news/2023/future-update-to-ipv4-address-for-dns-root-server">IANA：b.root-servers.net 地址变更公告</a> · <a href="https://en.wikipedia.org/wiki/Root_name_server">Wikipedia: Root name server</a></p></div></div></aside><aside class="note" id="n10" data-note><button class="note-head" aria-expanded="false" aria-controls="n10-b"><span class="note-dot"></span><span class="note-t">localhost 区域：今天还需要自己写吗？</span></button><div class="note-b" id="n10-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>Failure to include a **localhost** zone has two consequences</code>、<code>zone "localhost" in{ type master; file "master.localhost"; };</code></p>
+</blockquote>
+<p><strong>一句话</strong>：localhost 是一个被协议“钦定”的特殊名字，必须永远指向本机环回地址（IPv4 是 127.0.0.1，IPv6 是 ::1）；原文建议在 BIND 里专门建一个 localhost 区域来回答它。</p>
+<p><strong>它解决什么问题</strong>：如果没人在本地拦住，“localhost” 这种查询会被当成普通域名一路问到根服务器，根服务器当然回答“不存在”，白白浪费时间和根服务器的资源。</p>
+<p><strong>今天的规则（RFC 6761，2013 年）</strong>：这份 RFC 第 6.3 节把 “localhost.” 及其下的所有名字定为“特殊用途域名”，并对各类软件提出要求：
+1. <strong>名字解析库（stub resolver）</strong>“SHOULD”把 localhost 识别为特殊名字，对地址查询直接返回环回地址，并且“SHOULD NOT”把这类查询发给配置的 DNS 服务器——也就是说，正常情况下这个查询<strong>根本到不了</strong> BIND；
+2. <strong>缓存（递归）服务器</strong>“SHOULD”直接生成肯定回答（环回地址），对其他类型返回否定回答，不去问权威服务器；
+3. 权威服务器也应如此处理；而且 localhost 的数据“由协议规定，不能被本地配置修改”。</p>
+<p>在实践中，大多数操作系统还会通过 /etc/hosts 里的 <code>127.0.0.1 localhost</code> 行在 DNS 之前就把它解决掉（这是普遍做法，具体因系统而异）。</p>
+<p><strong>所以原文还对吗</strong>：原文的担心（拖慢应用、骚扰根服务器）方向是对的；但“不写 localhost 区域就是愚蠢”的说法在今天已经言重了——多数查询在 stub 层就被截住了。手动写一个 localhost 区域依然无害，很多发行版的默认配置也仍然带着它。</p>
+<p><strong>另一个过时点：<code>type master</code></strong>：BIND 9.13.0 起可用 <code>primary</code>/<code>secondary</code> 作为 <code>master</code>/<code>slave</code> 的同义词；9.20 手册写明“Type master is a synonym for primary”，即旧词仍能用，但官方首选新词。</p>
+<p><strong>关于 <code>allow-update (none;);</code></strong>：原文这里的括号写错了，正确写法是花括号 <code>allow-update { none; };</code>。9.20 手册 allow-update 一节写明“The default is to deny updates from all hosts”（默认拒绝所有主机的动态更新），所以确实可以省略；手册还提醒最好只在 zone 级别设置它，免得在 options 里设了之后被所有区域“继承”而意外放开。</p><p class="note-src">来源：<a href="https://www.rfc-editor.org/rfc/rfc6761.html">RFC 6761 第 6.3 节</a> · <a href="https://bind9.readthedocs.io/en/stable/reference.html">BIND 9.20 配置参考 8.2.33 Zone Types</a> · <a href="https://bind9.readthedocs.io/en/stable/changelog.html">BIND 9 Changelog（4848 条）</a></p></div></div></aside><aside class="note" id="n11" data-note><button class="note-head" aria-expanded="false" aria-controls="n11-b"><span class="note-dot"></span><span class="note-t">私有地址的反向查询与“内置空区域”（empty zones）</span></button><div class="note-b" id="n11-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>RFC1918 style private addresses of the form 192.168.x.x, 10.x.x.x or some addresses in the 172.x.x.x range</code>、<code>The [empty-zones-enable] statement (defaults to yes)</code></p>
+</blockquote>
+<p><strong>一句话</strong>：RFC 1918 划出了三段“谁都可以在内网随便用、但不会出现在公网上”的私有地址；对这些地址做反向查询（“这个 IP 叫什么名字？”）如果被送上公网，就是纯粹的垃圾流量，BIND 用“内置空区域”在本地直接把它们挡掉。</p>
+<p><strong>三段私有地址（RFC 1918 原文）</strong>：
+| 范围 | 简写 | 地址数 |
+| --- | --- | --- |
+| 10.0.0.0 – 10.255.255.255 | 10/8 | 约 1677 万 |
+| 172.16.0.0 – 172.31.255.255 | 172.16/12 | 约 104 万 |
+| 192.168.0.0 – 192.168.255.255 | 192.168/16 | 65,536 |</p>
+<p>这就是原文说“172.x.x.x 中的<strong>部分</strong>地址”的原因：只有 172.16–172.31 这 16 段是私有的，172.15.x.x 或 172.32.x.x 都是公网地址。</p>
+<p><strong>为什么会有垃圾流量</strong>：反向查询要把地址倒过来查，比如 192.168.1.10 的名字要查 <code>10.1.168.192.in-addr.arpa</code> 的 PTR 记录。内网机器（日志系统、邮件服务器）常常对私有地址做反查，如果内网 DNS 没配对应区域，这些查询就一路问到公网。RFC 6761 第 6.1 节专门规定：缓存服务器“SHOULD”把这些私有反向域识别为特殊名字，默认直接本地给出回答，不去打扰根服务器和其他服务器。BIND 9.20 手册也坦言，这类查询多到“不得不部署‘牺牲型’服务器来分流”——这指的就是 AS112 项目（BIND 内置空区域列表里也包括 EMPTY.AS112.ARPA）。</p>
+<p><strong>BIND 怎么做</strong>：BIND 内置了一批只有 SOA 和 NS 记录的“空区域”，覆盖 RFC 1918、RFC 4193（IPv6 唯一本地地址）、RFC 5737（文档示例地址）、RFC 6598（运营商级 NAT 的 100.64/10）等地址的反向域，还有 127.IN-ADDR.ARPA、HOME.ARPA、RESOLVER.ARPA 等。由于区域里没有 PTR 记录，查询会在本地立刻得到“不存在”。<code>empty-zones-enable</code> 默认 yes（9.20 手册：“By default, they are enabled”）；如果你自己定义了同名区域（比如内网真的给 192.168.x.x 配了反向区），BIND 会检测到并<strong>不再</strong>创建对应空区域。</p>
+<p><strong>生活类比</strong>：像公司前台贴了张“内部分机号别打 114 查询”的告示，前台直接回答“查无此号”，免得占用公共查号台。</p><p class="note-src">来源：<a href="https://www.rfc-editor.org/rfc/rfc1918">RFC 1918</a> · <a href="https://www.rfc-editor.org/rfc/rfc6761.html">RFC 6761 第 6.1 节</a> · <a href="https://bind9.readthedocs.io/en/stable/reference.html#built-in-empty-zones">BIND 9.20 配置参考 8.2.13.14 Built-in Empty Zones</a></p></div></div></aside><aside class="note" id="n12" data-note><button class="note-head" aria-expanded="false" aria-controls="n12-b"><span class="note-dot"></span><span class="note-t">0.0.127.in-addr.arpa：环回地址的反向区域，以及和内置空区域的冲突</span></button><div class="note-b" id="n12-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>Any request for the address 127.0.0.1 using this name server will return the name **localhost**</code></p>
+</blockquote>
+<p><strong>一句话</strong>：这个区域负责回答“127.0.0.1 叫什么名字？”——答案是 localhost。</p>
+<p><strong>怎么运作</strong>：反查 127.0.0.1 时，查询名是 <code>1.0.0.127.in-addr.arpa</code>（地址倒序再加后缀）。原文定义的区域 <code>0.0.127.in-addr.arpa</code> 覆盖 127.0.0.x 这 256 个地址，区域文件里放一条 <code>1  IN PTR localhost.</code> 就能让反查返回 localhost。</p>
+<p><strong>和今天 BIND 的关系（容易踩坑）</strong>：BIND 9.20 的内置空区域清单里包含 <strong>127.IN-ADDR.ARPA</strong>，也就是说：如果你<strong>不</strong>自己写这个区域，BIND 默认会用一个空区域来回答，结果是“查无此名”（NXDOMAIN），而不是 localhost；如果你<strong>写了</strong> <code>0.0.127.in-addr.arpa</code>，BIND 会发现本地已有更具体的区域并用你的数据回答。手册说明：服务器会判断某个内置区域是否已经存在（或被 forward only 覆盖），存在就不创建空区域。（“写了更深一层的 0.0.127 区域后，对该子范围以你的区域为准”是按 DNS 最长匹配原则推断的，（未针对此具体组合实测核实）。）</p>
+<p><strong>另外</strong>：和 localhost 一样，许多系统在 DNS 之前就用 /etc/hosts 解决了 127.0.0.1 的反查，所以这个区域在现代环境中的实际作用比原文写作时要小。</p><p class="note-src">来源：<a href="https://bind9.readthedocs.io/en/stable/reference.html#built-in-empty-zones">BIND 9.20 配置参考 8.2.13.14 Built-in Empty Zones</a> · <a href="https://www.rfc-editor.org/rfc/rfc6761.html">RFC 6761</a></p></div></div></aside></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><hr></div></div></div>
   </article>
-  <nav class="pn"><a class="prev" href="../ch6/index.html"><small>上一篇 Previous</small><span class="l-en">6. DNS Sample BIND Configurations</span><span class="l-zh">6. DNS Sample BIND Configurations</span></a><a class="next" href="queries.html"><small>下一篇 Next</small><span class="l-en">DNS BIND9 Query Statements</span><span class="l-zh">DNS BIND9 Query Statements</span></a></nav>
+  <nav class="pn"><a class="prev" href="../ch6/index.html"><small>上一篇 Previous</small><span class="l-en">6. DNS Sample BIND Configurations</span><span class="l-zh">6. DNS Sample BIND Configurations</span></a><a class="next" href="queries.html"><small>下一篇 Next</small><span class="l-en">DNS BIND9 Query Statements</span><span class="l-zh">DNS BIND9 查询类语句</span></a></nav>
   <footer class="foot">
     <p>原著 © ZyTrax, Inc.《DNS for Rocket Scientists》，以 <a href="https://creativecommons.org/licenses/by-nc/4.0/">CC BY-NC 4.0</a> 授权；本站据 Internet Archive 2026-04-10 快照恢复，中文翻译与批注为衍生作品，同样以 CC BY-NC 4.0 发布，仅供非商业学习。</p>
   </footer>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Chapter 5. BIND (Berkeley Internet Name Domain) — DNS for Rocket Scientists</title>
+<title>Chapter 5. BIND (Berkeley Internet Name Domain) · 第 5 章 BIND（伯克利互联网域名服务器） — DNS for Rocket Scientists</title>
 <meta name="color-scheme" content="light dark">
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="../style.css">
@@ -13,7 +13,7 @@ if(l)d.dataset.lang=l;if(!t)t=matchMedia('(prefers-color-scheme: dark)').matches
 if(localStorage.getItem('dnsbook-side')==='closed')d.dataset.side='closed';}catch(e){}})();
 </script>
 </head>
-<body data-page="en-only">
+<body data-page="bi">
 <a class="skip" href="#main">跳到正文</a>
 <header class="bar">
   <button class="bracket" id="tocBtn" aria-controls="side" aria-expanded="false"><span>[</span> 目录 <span>]</span></button>
@@ -28,66 +28,181 @@ if(localStorage.getItem('dnsbook-side')==='closed')d.dataset.side='closed';}catc
 </header>
 <div class="scrim" id="scrim" hidden></div>
 <nav class="side" id="side" aria-label="目录">
-  <ol class="toc"><li class="d0"><a href="../index.html"><span class="l-en">DNS for Rocket Scientists</span></a></li><li class="d0"><a href="../todo.html"><span class="l-en">DNS for Rocket Scientists - To Do</span></a></li><li class="d0"><a href="../changelog.html"><span class="l-en">DNS for Rocket Scientists - Change Log</span></a></li><li class="d0"><a href="../ch1/index.html"><span class="l-en">Chapter 1 BoilerPlate &amp; Terminology</span></a></li><li class="d0"><a href="../ch2/index.html"><span class="l-en">2. DNS Concepts</span></a></li><li class="d0"><a href="../ch3/index.html"><span class="l-en">3. DNS Reverse Mapping</span></a></li><li class="d0"><a href="../ch4/index.html"><span class="l-en">4. DNS Configuration Types</span></a></li><li class="d0"><a href="index.html" aria-current="page"><span class="l-en">Chapter 5. BIND (Berkeley Internet Name Domain)</span></a></li><li class="d1"><a href="win2k.html"><span class="l-en">Chapter 5. Bind on Windows</span></a></li><li class="d0"><a href="../ch6/index.html"><span class="l-en">6. DNS Sample BIND Configurations</span></a></li><li class="d0"><a href="../ch7/index.html"><span class="l-en">7. &#x27;named.conf&#x27; Configuration</span></a></li><li class="d1"><a href="../ch7/queries.html"><span class="l-en">DNS BIND9 Query Statements</span></a></li><li class="d1"><a href="../ch7/xfer.html"><span class="l-en">DNS BIND Zone Transfers and Updates</span></a></li><li class="d1"><a href="../ch7/statements.html"><span class="l-en">7. List of Statements</span></a></li><li class="d1"><a href="../ch7/bind9_features.html"><span class="l-en">BIND9 - Features by Version</span></a></li><li class="d1"><a href="../ch7/acl.html"><span class="l-en">DNS BIND acl clause</span></a></li><li class="d1"><a href="../ch7/controls.html"><span class="l-en">DNS BIND controls clause</span></a></li><li class="d1"><a href="../ch7/include.html"><span class="l-en">DNS BIND &#x27;named.conf&#x27; include statement</span></a></li><li class="d1"><a href="../ch7/key.html"><span class="l-en">DNS BIND key Clause</span></a></li><li class="d1"><a href="../ch7/logging.html"><span class="l-en">DNS BIND9 logging Clause</span></a></li><li class="d1"><a href="../ch7/options.html"><span class="l-en">7. Options Clause</span></a></li><li class="d1"><a href="../ch7/server.html"><span class="l-en">DNS BIND Server Clause</span></a></li><li class="d1"><a href="../ch7/trusted_keys.html"><span class="l-en">ch7/trusted-keys.md</span></a></li><li class="d1"><a href="../ch7/view.html"><span class="l-en">DNS BIND view Clause</span></a></li><li class="d1"><a href="../ch7/zone.html"><span class="l-en">DNS BIND zone clause</span></a></li><li class="d1"><a href="../ch7/rpz.html"><span class="l-en">BIND9 - Response Policy Zone Configuration</span></a></li><li class="d0"><a href="../ch8/index.html"><span class="l-en">Chapter 8. DNS Resource Records (RRs)</span></a></li><li class="d1"><a href="../ch8/include.html"><span class="l-en">$INCLUDE Directive</span></a></li><li class="d1"><a href="../ch8/origin.html"><span class="l-en">Chapter 8 - $ORIGIN Directive</span></a></li><li class="d1"><a href="../ch8/generate.html"><span class="l-en">$GENERATE Directive</span></a></li><li class="d1"><a href="../ch8/a.html"><span class="l-en">IPv4 Address Record (A)</span></a></li><li class="d1"><a href="../ch8/aaaa.html"><span class="l-en">IPv6 Address Record (AAAA)</span></a></li><li class="d1"><a href="../ch8/cname.html"><span class="l-en">Canonical Name Record (CNAME)</span></a></li><li class="d1"><a href="../ch8/dname.html"><span class="l-en">DNAME - Redirection in the DNS</span></a></li><li class="d1"><a href="../ch8/hinfo.html"><span class="l-en">System Information Record (HINFO)</span></a></li><li class="d1"><a href="../ch8/key.html"><span class="l-en">Public Key Record (KEY)</span></a></li><li class="d1"><a href="../ch8/mx.html"><span class="l-en">Mail Exchange Record (MX)</span></a></li><li class="d1"><a href="../ch8/naptr.html"><span class="l-en">Name Authority Pointer (NAPTR) RR</span></a></li><li class="d1"><a href="../ch8/ns.html"><span class="l-en">Name Server Record (NS)</span></a></li><li class="d1"><a href="../ch8/ptr.html"><span class="l-en">Pointer Record (PTR)</span></a></li><li class="d1"><a href="../ch8/sig.html"><span class="l-en">Signature Record (SIG)</span></a></li><li class="d1"><a href="../ch8/soa.html"><span class="l-en">Start of Authority Resource Record (SOA RR)</span></a></li><li class="d1"><a href="../ch8/srv.html"><span class="l-en">Services Record (SRV)</span></a></li><li class="d1"><a href="../ch8/txt.html"><span class="l-en">Text Record (TXT)</span></a></li><li class="d0"><a href="../ch9/index.html"><span class="l-en">Chapter 9. HOWTOs</span></a></li><li class="d1"><a href="../ch9/rr.html"><span class="l-en">HOWTO - Configure Load Balancing</span></a></li><li class="d1"><a href="../ch9/suppress.html"><span class="l-en">HOWTO support http://example.com</span></a></li><li class="d1"><a href="../ch9/subdomain.html"><span class="l-en">HOWTO - Configure Sub-domains (a.k.a subzones)</span></a></li><li class="d1"><a href="../ch9/delegate.html"><span class="l-en">HOWTO - Delegate a Sub-domain (a.k.a. subzone)</span></a></li><li class="d1"><a href="../ch9/mail.html"><span class="l-en">HOWTO - Configure Mail Servers fail-over</span></a></li><li class="d1"><a href="../ch9/serial.html"><span class="l-en">HOWTO Fix SOA RR serial numbers</span></a></li><li class="d1"><a href="../ch9/spf.html"><span class="l-en">HOWTO - Define an SPF Record</span></a></li><li class="d1"><a href="../ch9/dkim.html"><span class="l-en">HOWTO define DKIM/ADSP RRs</span></a></li><li class="d1"><a href="../ch9/dhcp.html"><span class="l-en">DNS - DDNS with DHCPv4 and DHCPv6</span></a></li><li class="d1"><a href="../ch9/dnsbl.html"><span class="l-en">DNSBL (DNS Black List)</span></a></li><li class="d1"><a href="../ch9/redirect.html"><span class="l-en">Chapter 9. HOWTO redirect zones</span></a></li><li class="d1"><a href="../ch9/rpz.html"><span class="l-en">BIND9 - Configuring a DNS firewall with RPZ</span></a></li><li class="d0"><a href="../ch10/index.html"><span class="l-en">Chapter 10. DNS Diagnostics and Tools</span></a></li><li class="d0"><a href="../ch13/index.html"><span class="l-en">Chapter 13. Security</span></a></li><li class="d0"><a href="../ch15/index.html"><span class="l-en">Chapter 15 DNS Messages</span></a></li><li class="d0"><a href="../appendices.html"><span class="l-en">Appendices</span></a></li><li class="d0"><a href="../apa/index.html"><span class="l-en">Appendix A: Notes, Tips and Explanations</span></a></li><li class="d1"><a href="../apa/ttl.html"><span class="l-en">Time-to-Live (TTL) Values</span></a></li><li class="d1"><a href="../apa/origin.html"><span class="l-en">$ORIGIN, @ and blank Substitution</span></a></li><li class="d1"><a href="../apa/dot.html"><span class="l-en">The DOT in a Zone File</span></a></li><li class="d1"><a href="../apa/zones.html"><span class="l-en">Zones and Zone files</span></a></li><li class="d1"><a href="../apa/query.html"><span class="l-en">DNS Queries</span></a></li><li class="d1"><a href="../apa/resolver.html"><span class="l-en">Resolvers</span></a></li><li class="d1"><a href="../apa/referral.html"><span class="l-en">DNS Referrals</span></a></li><li class="d1"><a href="../apa/resource.html"><span class="l-en">Resource Records</span></a></li><li class="d1"><a href="../apa/conf.html"><span class="l-en">BIND: named.conf file</span></a></li><li class="d1"><a href="../apa/classless.html"><span class="l-en">Classless Routing Overview</span></a></li><li class="d0"><a href="../apb.html"><span class="l-en">Appendix B:</span></a></li><li class="d0"><a href="../apc/index.html"><span class="l-en">Appendix C: DNS Resources</span></a></li><li class="d0"><a href="../apd/index.html"><span class="l-en">Appendix D: DNS and Relevant RFCs</span></a></li><li class="d0"><a href="../apb/index.html"><span class="l-en">Appendix B: Domains and Registration</span></a></li><li class="d0"><a href="../ch12/index.html"><span class="l-en">Chapter 12. BIND API(s)</span></a></li><li class="d0"><a href="../info/index.html"><span class="l-en">DNS Articles and Information</span></a></li></ol>
+  <ol class="toc"><li class="d0"><a href="../index.html"><span class="l-en">DNS for Rocket Scientists</span></a></li><li class="d0"><a href="../todo.html"><span class="l-en">DNS for Rocket Scientists - To Do</span><span class="l-zh">《DNS for Rocket Scientists》待办清单</span></a></li><li class="d0"><a href="../changelog.html"><span class="l-en">DNS for Rocket Scientists - Change Log</span></a></li><li class="d0"><a href="../ch1/index.html"><span class="l-en">Chapter 1 BoilerPlate &amp; Terminology</span></a></li><li class="d0"><a href="../ch2/index.html"><span class="l-en">2. DNS Concepts</span></a></li><li class="d0"><a href="../ch3/index.html"><span class="l-en">3. DNS Reverse Mapping</span></a></li><li class="d0"><a href="../ch4/index.html"><span class="l-en">4. DNS Configuration Types</span></a></li><li class="d0"><a href="index.html" aria-current="page"><span class="l-en">Chapter 5. BIND (Berkeley Internet Name Domain)</span><span class="l-zh">第 5 章 BIND（伯克利互联网域名服务器）</span></a></li><li class="d1"><a href="win2k.html"><span class="l-en">Chapter 5. Bind on Windows</span></a></li><li class="d0"><a href="../ch6/index.html"><span class="l-en">6. DNS Sample BIND Configurations</span></a></li><li class="d0"><a href="../ch7/index.html"><span class="l-en">7. &#x27;named.conf&#x27; Configuration</span><span class="l-zh">7. named.conf 配置</span></a></li><li class="d1"><a href="../ch7/queries.html"><span class="l-en">DNS BIND9 Query Statements</span><span class="l-zh">DNS BIND9 查询类语句</span></a></li><li class="d1"><a href="../ch7/xfer.html"><span class="l-en">DNS BIND Zone Transfers and Updates</span></a></li><li class="d1"><a href="../ch7/statements.html"><span class="l-en">7. List of Statements</span><span class="l-zh">7. 语句列表</span></a></li><li class="d1"><a href="../ch7/bind9_features.html"><span class="l-en">BIND9 - Features by Version</span></a></li><li class="d1"><a href="../ch7/acl.html"><span class="l-en">DNS BIND acl clause</span><span class="l-zh">DNS BIND acl 子句</span></a></li><li class="d1"><a href="../ch7/controls.html"><span class="l-en">DNS BIND controls clause</span></a></li><li class="d1"><a href="../ch7/include.html"><span class="l-en">DNS BIND &#x27;named.conf&#x27; include statement</span></a></li><li class="d1"><a href="../ch7/key.html"><span class="l-en">DNS BIND key Clause</span></a></li><li class="d1"><a href="../ch7/logging.html"><span class="l-en">DNS BIND9 logging Clause</span></a></li><li class="d1"><a href="../ch7/options.html"><span class="l-en">7. Options Clause</span></a></li><li class="d1"><a href="../ch7/server.html"><span class="l-en">DNS BIND Server Clause</span></a></li><li class="d1"><a href="../ch7/trusted_keys.html"><span class="l-en">ch7/trusted-keys.md</span></a></li><li class="d1"><a href="../ch7/view.html"><span class="l-en">DNS BIND view Clause</span></a></li><li class="d1"><a href="../ch7/zone.html"><span class="l-en">DNS BIND zone clause</span></a></li><li class="d1"><a href="../ch7/rpz.html"><span class="l-en">BIND9 - Response Policy Zone Configuration</span></a></li><li class="d0"><a href="../ch8/index.html"><span class="l-en">Chapter 8. DNS Resource Records (RRs)</span></a></li><li class="d1"><a href="../ch8/include.html"><span class="l-en">$INCLUDE Directive</span></a></li><li class="d1"><a href="../ch8/origin.html"><span class="l-en">Chapter 8 - $ORIGIN Directive</span></a></li><li class="d1"><a href="../ch8/generate.html"><span class="l-en">$GENERATE Directive</span></a></li><li class="d1"><a href="../ch8/a.html"><span class="l-en">IPv4 Address Record (A)</span></a></li><li class="d1"><a href="../ch8/aaaa.html"><span class="l-en">IPv6 Address Record (AAAA)</span></a></li><li class="d1"><a href="../ch8/cname.html"><span class="l-en">Canonical Name Record (CNAME)</span></a></li><li class="d1"><a href="../ch8/dname.html"><span class="l-en">DNAME - Redirection in the DNS</span></a></li><li class="d1"><a href="../ch8/hinfo.html"><span class="l-en">System Information Record (HINFO)</span></a></li><li class="d1"><a href="../ch8/key.html"><span class="l-en">Public Key Record (KEY)</span></a></li><li class="d1"><a href="../ch8/mx.html"><span class="l-en">Mail Exchange Record (MX)</span></a></li><li class="d1"><a href="../ch8/naptr.html"><span class="l-en">Name Authority Pointer (NAPTR) RR</span></a></li><li class="d1"><a href="../ch8/ns.html"><span class="l-en">Name Server Record (NS)</span></a></li><li class="d1"><a href="../ch8/ptr.html"><span class="l-en">Pointer Record (PTR)</span></a></li><li class="d1"><a href="../ch8/sig.html"><span class="l-en">Signature Record (SIG)</span></a></li><li class="d1"><a href="../ch8/soa.html"><span class="l-en">Start of Authority Resource Record (SOA RR)</span></a></li><li class="d1"><a href="../ch8/srv.html"><span class="l-en">Services Record (SRV)</span></a></li><li class="d1"><a href="../ch8/txt.html"><span class="l-en">Text Record (TXT)</span></a></li><li class="d0"><a href="../ch9/index.html"><span class="l-en">Chapter 9. HOWTOs</span></a></li><li class="d1"><a href="../ch9/rr.html"><span class="l-en">HOWTO - Configure Load Balancing</span></a></li><li class="d1"><a href="../ch9/suppress.html"><span class="l-en">HOWTO support http://example.com</span></a></li><li class="d1"><a href="../ch9/subdomain.html"><span class="l-en">HOWTO - Configure Sub-domains (a.k.a subzones)</span></a></li><li class="d1"><a href="../ch9/delegate.html"><span class="l-en">HOWTO - Delegate a Sub-domain (a.k.a. subzone)</span></a></li><li class="d1"><a href="../ch9/mail.html"><span class="l-en">HOWTO - Configure Mail Servers fail-over</span></a></li><li class="d1"><a href="../ch9/serial.html"><span class="l-en">HOWTO Fix SOA RR serial numbers</span></a></li><li class="d1"><a href="../ch9/spf.html"><span class="l-en">HOWTO - Define an SPF Record</span></a></li><li class="d1"><a href="../ch9/dkim.html"><span class="l-en">HOWTO define DKIM/ADSP RRs</span></a></li><li class="d1"><a href="../ch9/dhcp.html"><span class="l-en">DNS - DDNS with DHCPv4 and DHCPv6</span></a></li><li class="d1"><a href="../ch9/dnsbl.html"><span class="l-en">DNSBL (DNS Black List)</span></a></li><li class="d1"><a href="../ch9/redirect.html"><span class="l-en">Chapter 9. HOWTO redirect zones</span><span class="l-zh">第 9 章 操作指南：重定向区域</span></a></li><li class="d1"><a href="../ch9/rpz.html"><span class="l-en">BIND9 - Configuring a DNS firewall with RPZ</span><span class="l-zh">BIND9——用 RPZ 配置 DNS 防火墙</span></a></li><li class="d0"><a href="../ch10/index.html"><span class="l-en">Chapter 10. DNS Diagnostics and Tools</span><span class="l-zh">第 10 章 DNS 诊断与工具</span></a></li><li class="d0"><a href="../ch13/index.html"><span class="l-en">Chapter 13. Security</span></a></li><li class="d0"><a href="../ch15/index.html"><span class="l-en">Chapter 15 DNS Messages</span></a></li><li class="d0"><a href="../appendices.html"><span class="l-en">Appendices</span><span class="l-zh">附录</span></a></li><li class="d0"><a href="../apa/index.html"><span class="l-en">Appendix A: Notes, Tips and Explanations</span><span class="l-zh">附录 A：笔记、技巧与解释</span></a></li><li class="d1"><a href="../apa/ttl.html"><span class="l-en">Time-to-Live (TTL) Values</span></a></li><li class="d1"><a href="../apa/origin.html"><span class="l-en">$ORIGIN, @ and blank Substitution</span></a></li><li class="d1"><a href="../apa/dot.html"><span class="l-en">The DOT in a Zone File</span></a></li><li class="d1"><a href="../apa/zones.html"><span class="l-en">Zones and Zone files</span></a></li><li class="d1"><a href="../apa/query.html"><span class="l-en">DNS Queries</span><span class="l-zh">DNS 查询</span></a></li><li class="d1"><a href="../apa/resolver.html"><span class="l-en">Resolvers</span></a></li><li class="d1"><a href="../apa/referral.html"><span class="l-en">DNS Referrals</span><span class="l-zh">DNS 引荐（Referral）</span></a></li><li class="d1"><a href="../apa/resource.html"><span class="l-en">Resource Records</span><span class="l-zh">资源记录</span></a></li><li class="d1"><a href="../apa/conf.html"><span class="l-en">BIND: named.conf file</span><span class="l-zh">BIND：named.conf 文件</span></a></li><li class="d1"><a href="../apa/classless.html"><span class="l-en">Classless Routing Overview</span><span class="l-zh">无类别路由概述</span></a></li><li class="d0"><a href="../apb.html"><span class="l-en">Appendix B:</span><span class="l-zh">附录 B：</span></a></li><li class="d0"><a href="../apc/index.html"><span class="l-en">Appendix C: DNS Resources</span></a></li><li class="d0"><a href="../apd/index.html"><span class="l-en">Appendix D: DNS and Relevant RFCs</span></a></li><li class="d0"><a href="../apb/index.html"><span class="l-en">Appendix B: Domains and Registration</span></a></li><li class="d0"><a href="../ch12/index.html"><span class="l-en">Chapter 12. BIND API(s)</span></a></li><li class="d0"><a href="../info/index.html"><span class="l-en">DNS Articles and Information</span><span class="l-zh">DNS 文章与资料</span></a></li></ol>
 </nav>
 <main id="main" class="main">
   <article class="doc">
-    <h1 class="title"><span class="l-en">Chapter 5. BIND (Berkeley Internet Name Domain)</span></h1>
-    <div class="unit reveal"><div class="src"><div class="l-en"><p>This chapter describes HOWTO install BIND 9.x on a variety of OS Platforms as well as BIND's command line arguments. Finally - BIND runs as the daemon <strong>named</strong> on *nix systems and named.exe under Windows.</p><ul>
+    <h1 class="title"><span class="l-en">Chapter 5. BIND (Berkeley Internet Name Domain)</span><span class="l-zh">第 5 章 BIND（伯克利互联网域名服务器）</span></h1>
+    <div class="unit reveal has-note"><div class="src"><div class="l-en"><p>This chapter describes HOWTO install BIND 9.x on a variety of OS Platforms as well as BIND's command line arguments. Finally - BIND runs as the daemon <strong>named</strong> on *nix systems and named.exe under Windows.</p></div><div class="l-zh"><p>本章介绍如何（HOWTO）在多种操作系统平台上安装 BIND 9.x，以及 BIND 的命令行参数。最后说一句：BIND 在 *nix 系统上以守护进程（daemon）<strong>named</strong> 的形式运行，在 Windows 下则是 named.exe。</p></div></div><div class="notes"><aside class="note" id="n1" data-note><button class="note-head" aria-expanded="false" aria-controls="n1-b"><span class="note-dot"></span><span class="note-t">BIND、named、守护进程，到底谁是谁？</span></button><div class="note-b" id="n1-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>BIND runs as the daemon **named** on \*nix systems</code></p>
+</blockquote>
+<p><strong>一句话定义</strong>：BIND（Berkeley Internet Name Domain）是 ISC（Internet Systems Consortium，一家非营利组织）维护的一套开源 DNS 软件；其中真正“干活”的服务器程序叫 <strong>named</strong>（名字通常被理解为 name daemon，“域名守护进程”），其余的是配套工具（dig、rndc、named-checkconf……）。</p>
+<p><strong>守护进程（daemon）是什么？</strong> 就是一个开机后在后台一直运行、没有窗口、默默等着别人来“敲门”的程序。named 启动后会占住 53 号端口（DNS 的标准端口），一有查询到达就作答。（named 启动时读哪个配置文件、有哪些参数，见本章末尾的参数表及其批注。）</p>
+<p><strong>类比</strong>：BIND 像一家“电话号码查询公司”，named 是坐在总机旁 24 小时值班的接线员，dig 等工具则是公司给你的“测试电话”。类比不准的地方：接线员一次只能接一个电话，而 named 是多线程的，同时处理成千上万个查询。</p>
+<p><strong>原文过时之处（2026 年的现状）</strong>：
+- 本书写的是“BIND 9.x”的早期版本。截至 2026 年 11 月，ISC 下载页列出的当前稳定版是 <strong>9.20.31</strong>（标注为 ESV，即扩展支持版，计划支持到 2028 年第二季度）；ISC 的 EOL 日期表显示 9.18 分支已于 2026 年 6 月终止支持（9.16 是 2024 年 4 月）；9.21.x 是开发版。
+- ISC 的规则：偶数小版本（9.18、9.20）是稳定版，每个支持约 4 年；奇数（9.21）是开发版，不要用于生产。
+- “Windows 下是 named.exe”这句话现在也过时了，见下一条批注。</p><p class="note-src">来源：<a href="https://www.isc.org/download">ISC 下载页</a> · <a href="https://kb.isc.org/docs/bind-9-end-of-life-dates">ISC KB：BIND 9 End-of-Life Dates</a> · <a href="https://kb.isc.org/docs/aa-00896">ISC 软件支持政策 KB aa-00896</a></p></div></div></aside></div></div>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><p>:::</p><ul>
 <li><a href="#fbsd">FreeBSD Install</a>;</li>
 <li><a href="#linux">Linux Install</a>;</li>
 <li><a href="win2k.html">Windows Install (Windows 10, Windows 7, Server 2008)</a>;</li>
 <li><a href="#command-line">BIND Command Line Arguments</a>.</li>
-</ul></div></div></div>
-<h2 id="freebsd-installation" class="reveal"><span class="l-en">FreeBSD Installation</span></h2>
-<div class="unit reveal"><div class="src"><div class="l-en"><p>FreeBSD differentiates between a base DNS install and a normal DNS install. There are some serious choices to be made when installing from the ports system. We assume the theory behind this is to enable experimentation with the new software but with the ability to return to the original DNS software by changing configuration options in the rc.conf file if things get a bit wobbly.</p><p>You can either install an updated BIND 9 <em>as well as</em> the default BIND 9 installation or you can replace the base version. The base version is installed in /usr/sbin (and the tools in /usr/bin) whereas a normal (non-base) ports installation is made to /usr/local/sbin (and the tools to /usr/local/bin). Finally the base version assumes the named.conf file in /etc/namedb/named.conf whereas a non-base install assumes /usr/local/etc/named.conf.</p></div></div></div>
-<h3 id="bind-9-non-base-install" class="reveal"><span class="l-en">BIND 9 non-base install</span></h3>
-<div class="unit reveal"><div class="src"><div class="l-en"><p>Assuming you have updated the ports-dns collection proceed as normal:</p><pre><code>cd /usr/ports/dns/bind9
+</ul></div><div class="l-zh"><ul>
+<li><a href="#fbsd">FreeBSD 安装</a>；</li>
+<li><a href="#linux">Linux 安装</a>；</li>
+<li><a href="win2k.html">Windows 安装（Windows 10、Windows 7、Server 2008）</a>；</li>
+<li><a href="#command-line">BIND 命令行参数</a>。</li>
+</ul></div></div><div class="notes"><aside class="note" id="n2" data-note><button class="note-head" aria-expanded="false" aria-controls="n2-b"><span class="note-dot"></span><span class="note-t">今天还能在 Windows 上原生运行 BIND 吗？</span></button><div class="note-b" id="n2-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>Windows Install (Windows 10, Windows 7, Server 2008)</code></p>
+</blockquote>
+<p><strong>结论先行：不能了（官方层面）。</strong> ISC 在 2021 年决定移除 Windows 支持：BIND 9.18 的发布说明写明“对在 Windows 上原生编译和运行 BIND 9 的支持已被完全移除，最后一个能在 Windows 上工作的稳定分支是 BIND 9.16”。ISC 知识库进一步给出时间点：2021 年 6 月的 9.17.16 开发版和 2022 年 1 月的 9.18.0 起不再支持。而 9.16 本身已在 2024 年 4 月终止支持（见上条批注的 EOL 日期表）。</p>
+<p><strong>为什么砍掉？</strong> ISC 2021 年的博客列了几条理由（我按小白能懂的方式转述）：
+1. BIND 大量使用 C11 标准里的“原子操作”（stdatomic.h，可理解为多线程同时改一个数字时不打架的机制），而他们用的 Visual Studio 2017/2019 不支持，只能写很别扭的“垫片”代码；
+2. 没有一个 BIND 开发者日常使用 Windows；
+3. BIND 9 在 Windows 10 / VS2019 上根本编译不过，要改需大量工作；
+4. Windows 现在有 WSL2（在 Windows 里跑一个真正的 Linux 内核），可以在里面原生运行 BIND；ISC 也提供官方 Docker 镜像。</p>
+<p><strong>这对读者意味着什么</strong>：原文第 5 章链接的 Windows 安装教程（Windows 7 / Server 2008 时代）只适用于 9.16 及更早、已经没有安全更新的版本。今天如果你只是想在 Windows 上用 dig 做诊断，可以用 WSL2 里的 Linux 发行版安装 <code>dnsutils</code>/<code>bind9-dnsutils</code> 包；想跑服务器，就用 Linux 或 Docker。</p><p class="note-src">来源：<a href="https://bind9.readthedocs.io/en/v9.18.29/notes.html">BIND 9.18 发布说明（Removed Features）</a> · <a href="https://kb.isc.org/docs/aa-01392">ISC KB：Windows zip files for BIND 9</a> · <a href="https://www.isc.org/blogs/bind-update-summer2021">ISC 博客：BIND Updates（2021 夏）</a></p></div></div></aside></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>:::</p></div></div></div>
+<h2 id="freebsd-installation" class="reveal"><span class="l-en">FreeBSD Installation</span><span class="l-zh">FreeBSD 安装</span></h2>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><p>FreeBSD differentiates between a base DNS install and a normal DNS install. There are some serious choices to be made when installing from the ports system. We assume the theory behind this is to enable experimentation with the new software but with the ability to return to the original DNS software by changing configuration options in the rc.conf file if things get a bit wobbly.</p></div><div class="l-zh"><p>FreeBSD 区分“基础系统（base）DNS 安装”和“普通 DNS 安装”。从 ports 系统安装时，有几个重要的选择要做。我们猜测这样设计的初衷是：既能让你试验新软件，又能在情况有点“摇摇晃晃”时，通过修改 rc.conf 文件里的配置项退回到原来的 DNS 软件。</p></div></div><div class="notes"><aside class="note" id="n3" data-note><button class="note-head" aria-expanded="false" aria-controls="n3-b"><span class="note-dot"></span><span class="note-t">FreeBSD 的 “base” 与 “ports” 是什么？——以及一个大过时点</span></button><div class="note-b" id="n3-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>FreeBSD differentiates between a base DNS install and a normal DNS install</code></p>
+</blockquote>
+<p><strong>两个概念</strong>：
+- <strong>基础系统（base system）</strong>：FreeBSD 官方作为一个整体开发、测试、发布的那部分操作系统（内核 + 核心命令），装好系统就有，程序在 <code>/usr/bin</code>、<code>/usr/sbin</code>，跟着系统版本一起升级。
+- <strong>Ports 套件（Ports Collection）</strong>：一个巨大的“第三方软件菜谱库”，位于 <code>/usr/ports</code>。每个 port 是一份“怎么下载、打补丁、编译、安装某个软件”的说明，装出来的东西放在 <code>/usr/local</code> 下，和基础系统分开。</p>
+<p>所以原文说的“base 安装”= 系统自带的 BIND；“普通安装”= 从 ports 另装一份放在 <code>/usr/local</code>。</p>
+<p><strong>大过时点：今天的 FreeBSD 基础系统里已经没有 BIND 了。</strong> FreeBSD 10.0-RELEASE（2014 年 1 月 20 日发布）的官方公告写道：“Unbound 已被导入基础系统，作为本地缓存 DNS 解析器”；“BIND 已从基础系统中移除”。当时的 UPDATING 文件（2013-09-30 条目）还补充：如果你只需要本地解析器，启用 <code>local_unbound</code> 服务即可；<code>nslookup(1)</code> 和 <code>dig(1)</code> 也不再在基础系统中，可以改用基础系统里的 <code>host(1)</code> 和 <code>drill(1)</code>，或者安装 <code>dns/bind-tools</code> port。</p>
+<p><strong>为什么移除？</strong> 负责此事的 FreeBSD 开发者 Dag-Erling Smørgrav 在博客中说明：BIND 安全公告频繁、生命周期与 FreeBSD 发布节奏对不上，导致 FreeBSD 要维护带着“已停产 BIND”的系统版本；同时 DNSSEC 普及需要一个能做验证的本地缓存解析器。</p>
+<p><strong>结论</strong>：本节“替换 base 版 BIND”的一整套做法（<code>WITH_PORT_REPLACES_BASE_BIND9</code> 等）只适用于 FreeBSD 9 及更早，那些版本早已停止支持。今天在 FreeBSD 上用 BIND，只有“从 ports/pkg 安装到 /usr/local”这一条路。</p><p class="note-src">来源：<a href="https://www.freebsd.org/releases/10.0R/announce/">FreeBSD 10.0-RELEASE 公告</a> · <a href="http://svn.freebsd.org/base/releng/10.0/UPDATING">FreeBSD releng/10.0 UPDATING</a> · <a href="https://blog.des.no/2013/09/dns-in-freebsd-10/">DNS in FreeBSD 10（des 的博客）</a></p></div></div></aside></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>:::</p><p>You can either install an updated BIND 9 <em>as well as</em> the default BIND 9 installation or you can replace the base version. The base version is installed in /usr/sbin (and the tools in /usr/bin) whereas a normal (non-base) ports installation is made to /usr/local/sbin (and the tools to /usr/local/bin). Finally the base version assumes the named.conf file in /etc/namedb/named.conf whereas a non-base install assumes /usr/local/etc/named.conf.</p></div><div class="l-zh"><p>你可以在默认的 BIND 9 <em>之外再</em> 安装一个更新的 BIND 9，也可以替换掉基础系统版本。基础系统版本安装在 /usr/sbin（工具在 /usr/bin），而普通（非 base）的 ports 安装放在 /usr/local/sbin（工具在 /usr/local/bin）。最后，基础系统版本默认 named.conf 位于 /etc/namedb/named.conf，而非 base 安装默认位于 /usr/local/etc/named.conf。</p></div></div></div>
+<h3 id="bind-9-non-base-install" class="reveal"><span class="l-en">BIND 9 non-base install</span><span class="l-zh">BIND 9 非 base 安装</span></h3>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>Assuming you have updated the ports-dns collection proceed as normal:</p></div><div class="l-zh"><p>假设你已经更新了 ports 的 dns 分类，照常进行即可：</p></div></div></div>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><pre><code>cd /usr/ports/dns/bind9
 make install clean
-</code></pre><p>The above sequence installs BIND9 in /usr/local/sbin and the tools in /usr/local/bin and assumes the named.conf file is in /usr/local/etc.</p><p>If you want to run BIND9 at startup you must edit /etc/rc.conf as follows:</p><pre><code># add following line if not present
+</code></pre></div><div class="l-zh"><p>代码说明：进入 ports 树中 BIND 9 的目录，编译并安装，然后清理编译产生的临时文件。注意：今天 ports 树里已没有叫 <code>dns/bind9</code> 的目录，见下方批注。</p></div></div><div class="notes"><aside class="note" id="n4" data-note><button class="note-head" aria-expanded="false" aria-controls="n4-b"><span class="note-dot"></span><span class="note-t">`make install clean` 做了什么？今天该装哪个 port？</span></button><div class="note-b" id="n4-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>cd /usr/ports/dns/bind9</code> / <code>make install clean</code></p>
+</blockquote>
+<p><strong>逐个拆开</strong>：
+1. <code>cd /usr/ports/dns/bind9</code>：进入 ports 树里 “dns 分类 / bind9 这个 port” 的目录。每个目录里有一个 Makefile（编译菜谱）。
+2. <code>make install</code>：按 Makefile 自动下载源码 → 校验 → 打 FreeBSD 补丁 → 编译 → 安装到 <code>/usr/local</code>。
+3. <code>clean</code>：装完后删掉编译时产生的临时工作目录。FreeBSD 手册专门提到：用 <code>make install clean</code> 可以省掉事后单独清理的一步。</p>
+<p><strong>今天的情况（2026 年）</strong>：
+- ports 名字已经带版本号了：当前对应 BIND 9.20 的是 <strong><code>dns/bind920</code></strong>（FreshPorts 显示 2026Q4 分支里是 9.20.31）；对应 9.18 的 <code>dns/bind918</code> 已被标记“End of life”，并于 2026-06-30 过期。
+- 绝大多数人不再自己编译，而是用二进制包：<code>pkg install bind920</code>（FreshPorts 页面给出的就是这条命令，以及 <code>cd /usr/ports/dns/bind920/ &amp;&amp; make install clean</code> 的 ports 方式）。
+- 只需要 dig/nslookup 等工具的话，装 <code>dns/bind-tools</code> 即可。</p>
+<p><strong>类比</strong>：ports 像菜谱，<code>make install clean</code> 是“照菜谱现做一份再把灶台擦干净”；<code>pkg install</code> 是“直接买成品”。不准之处：现做的好处是可以在编译前用 <code>make config</code> 勾选可选功能，买成品就只能用默认选项。</p><p class="note-src">来源：<a href="https://docs.freebsd.org/en/books/handbook/ports/">FreeBSD 手册：Installing Applications: Packages and Ports</a> · <a href="https://www.freshports.org/dns/bind920/?branch=2026Q4">FreshPorts：dns/bind920</a> · <a href="http://www.freshports.org/dns/bind918">FreshPorts：dns/bind918</a></p></div></div></aside></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>:::</p><p>The above sequence installs BIND9 in /usr/local/sbin and the tools in /usr/local/bin and assumes the named.conf file is in /usr/local/etc.</p></div><div class="l-zh"><p>上面的步骤把 BIND9 安装到 /usr/local/sbin，工具安装到 /usr/local/bin，并且默认 named.conf 位于 /usr/local/etc。</p></div></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>If you want to run BIND9 at startup you must edit /etc/rc.conf as follows:</p></div><div class="l-zh"><p>如果你想让 BIND9 开机自动运行，必须按如下方式编辑 /etc/rc.conf：</p></div></div></div>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><pre><code># add following line if not present
 named_enable=&quot;YES&quot;
 # the line below must replace the line named_program=&quot;/usr/sbin/named' if present 
 # otherwise add it
 named_program=&quot;/usr/local/sbin/named&quot;
-</code></pre><p>Either copy your named.conf file from /etc/namedb to /usr/local/etc before you restart Bind or create a new version of the file in this directory.</p><p>To use the BIND9 tools you must precede the command with the BIND9 tool directory path:</p><pre><code>
+</code></pre></div><div class="l-zh"><p>代码说明：<code>named_enable="YES"</code> 让系统开机时启动 named；<code>named_program</code> 告诉启动脚本用哪个可执行文件——这里要指向 ports 版的 <code>/usr/local/sbin/named</code>，而不是基础系统的 <code>/usr/sbin/named</code>。</p></div></div><div class="notes"><aside class="note" id="n5" data-note><button class="note-head" aria-expanded="false" aria-controls="n5-b"><span class="note-dot"></span><span class="note-t">rc.conf 与 /etc/defaults/rc.conf：FreeBSD 的“开机设置表”</span></button><div class="note-b" id="n5-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>you must edit /etc/rc.conf</code></p>
+</blockquote>
+<p><strong>一句话定义</strong>：<code>/etc/rc.conf</code> 是 FreeBSD 开机脚本（rc 系统）读取的配置文件，里面全是 <code>变量名="值"</code> 形式的开关，决定开机时启动哪些服务、用什么参数。</p>
+<p><strong>两层结构</strong>：
+- <code>/etc/defaults/rc.conf</code>：系统提供的<strong>默认值</strong>，每次系统升级都可能被覆盖。FreeBSD 源码里这个文件开头就写着：“You should not edit this file! Put any overrides into one of the ${rc_conf_files}”（不要编辑此文件！把你的覆盖项写进 rc_conf_files 之一）。
+- <code>/etc/rc.conf</code>：<strong>你自己的</strong>覆盖项。同名变量写在这里，就会盖掉默认值。</p>
+<p><strong>和 named 相关的变量</strong>（FreeBSD 9.3 的 rc.conf(5) 手册页列出）：<code>named_enable</code>（是否运行）、<code>named_program</code>（named 路径，默认 <code>/usr/sbin/named</code>）、<code>named_conf</code>（配置文件路径）、<code>named_flags</code>（额外参数）、<code>named_uid</code>（以哪个用户运行）、<code>named_chrootdir</code>（chroot 目录，默认 <code>/var/named</code>，留空则不 chroot）等。</p>
+<p><strong>今天怎么改？</strong> 现在 FreeBSD 推荐用 <code>sysrc</code> 命令改 rc.conf，例如 <code>sysrc named_enable=YES</code>，它会帮你安全地写入，不用手动打开编辑器。另外，ports 版 BIND 自带的启动脚本（<code>dns/bind920/files/named.in</code>）开头注释也列出了同一批变量，说明这套机制今天依然有效。</p><p class="note-src">来源：<a href="https://man.freebsd.org/cgi/man.cgi?apropos=0&amp;manpath=FreeBSD+9.3-RELEASE&amp;query=rc.conf&amp;sektion=0">FreeBSD rc.conf(5)（9.3-RELEASE 手册页）</a> · <a href="https://cgit.freebsd.org/src/tree/libexec/rc/rc.conf?id=8e08080ee581dfd30c128d032035da7b6ae44463">FreeBSD 源码 libexec/rc/rc.conf</a></p></div></div></aside></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>:::</p><p>Either copy your named.conf file from /etc/namedb to /usr/local/etc before you restart Bind or create a new version of the file in this directory.</p></div><div class="l-zh"><p>在重启 BIND 之前，要么把你的 named.conf 从 /etc/namedb 复制到 /usr/local/etc，要么在该目录下新建一份。</p></div></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>To use the BIND9 tools you must precede the command with the BIND9 tool directory path:</p></div><div class="l-zh"><p>要使用 BIND9 的工具，必须在命令前加上 BIND9 工具所在目录的路径：</p></div></div></div>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><pre><code>
 # this will run the newly installed Bind9 version
 /usr/local/bin/dig example.com any
 # but this command
 dig example.com
 # this will run the base dig version
 dig example.com
-</code></pre></div></div></div>
-<h3 id="bind-9-replace-base-install" class="reveal"><span class="l-en">BIND 9 replace base install</span></h3>
-<div class="unit reveal"><div class="src"><div class="l-en"><p>This assumes you either want to run the latest version of BIND as the base system - replacing the exiting BIND - or a new install with Bind 9 as the base system. Assuming you have updated the ports-dns collection proceed as follows:</p><pre><code>cd /usr/ports/dns/bind9
+</code></pre></div><div class="l-zh"><p>代码说明：写全路径 <code>/usr/local/bin/dig</code> 会运行新装的 ports 版 dig；只写 <code>dig</code> 时，系统按 PATH 环境变量里的目录顺序查找，在原文的场景里找到的是基础系统 <code>/usr/bin</code> 下的旧版 dig。（原文注释里“but this command”后面的内容不完整，是原书残留。）</p></div></div><div class="notes"><aside class="note" id="n6" data-note><button class="note-head" aria-expanded="false" aria-controls="n6-b"><span class="note-dot"></span><span class="note-t">`dig example.com any`：ANY 查询今天为什么常常“查不全”？</span></button><div class="note-b" id="n6-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>/usr/local/bin/dig example.com any</code></p>
+</blockquote>
+<p><strong>ANY 是什么</strong>：DNS 查询要指定“记录类型”（A=IPv4 地址、MX=邮件服务器……）。ANY 是一种特殊的查询类型（QTYPE），意思是“这个名字下你有什么记录都给我”。</p>
+<p><strong>为什么它被“半废”了</strong>：
+1. 它是 DDoS 放大攻击的最爱：查询包很小，回答可以很大。美国 CISA 的 TA13-088A 警报说，他们观察到的这类攻击中，大多数伪造查询的类型就是 “ANY”。（放大攻击的原理见第 4 章开头的批注。）
+2. 2019 年发布的 <strong>RFC 8482</strong> 正式允许权威服务器出于安全、性能等“本地策略”不完整回答 ANY。可选的做法之一是只回一个“合成的” HINFO 记录，其 CPU 字段写 <code>"RFC8482"</code>，OS 字段留空，以把回答压到最小。</p>
+<p><strong>实际效果举例</strong>：今天你对 Cloudflare 托管的域名执行 <code>dig example.com ANY</code>，常会只拿到一条 HINFO "RFC8482"，而不是全部记录。所以：<strong>想看某类记录就直接查那一类</strong>（<code>dig example.com MX</code>、<code>dig example.com NS</code>），不要依赖 ANY。</p>
+<p><strong>易混淆</strong>：ANY ≠ 区域传送（AXFR）。AXFR 是辅服务器把整个区域完整复制过来的专门机制（第 4 章会讲），而 ANY 只是对“一个名字”的查询，且从来不保证完整——缓存解析器回答 ANY 时，本来就只给它缓存里恰好有的那几条。</p><p class="note-src">来源：<a href="https://www.rfc-editor.org/rfc/rfc8482">RFC 8482</a> · <a href="https://www.cisa.gov/news-events/alerts/2013/03/29/dns-amplification-attacks">CISA TA13-088A：DNS Amplification Attacks</a></p></div></div></aside></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>:::</p></div></div></div>
+<h3 id="bind-9-replace-base-install" class="reveal"><span class="l-en">BIND 9 replace base install</span><span class="l-zh">BIND 9 替换 base 安装</span></h3>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>This assumes you either want to run the latest version of BIND as the base system - replacing the exiting BIND - or a new install with Bind 9 as the base system. Assuming you have updated the ports-dns collection proceed as follows:</p></div><div class="l-zh"><p>这里假设你要么想把最新版 BIND 作为基础系统版本运行——替换现有的 BIND——要么是全新安装并以 BIND 9 作为基础系统版本。假设你已经更新了 ports 的 dns 分类，按如下步骤进行：</p></div></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code>cd /usr/ports/dns/bind9
 make WITH_PORT_REPLACES_BASE_BIND9=yes install clean
-</code></pre><p>The above sequence installs BIND9 in /usr/sbin and the tools in /usr/bin.</p><p>If you want to run BIND9 at startup you may need to edit /etc/rc.conf as follows:</p><pre><code># add following line if not present
+</code></pre></div><div class="l-zh"><p>代码说明：在编译时加上 <code>WITH_PORT_REPLACES_BASE_BIND9=yes</code> 选项，让 ports 版 BIND 直接安装到基础系统的位置、取代原有版本。此选项只在 BIND 还属于 FreeBSD 基础系统的年代（FreeBSD 9 及以前）有意义，见上方关于 base/ports 的批注。</p></div></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The above sequence installs BIND9 in /usr/sbin and the tools in /usr/bin.</p></div><div class="l-zh"><p>上面的步骤把 BIND9 安装到 /usr/sbin，工具安装到 /usr/bin。</p></div></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>If you want to run BIND9 at startup you may need to edit /etc/rc.conf as follows:</p></div><div class="l-zh"><p>如果你想让 BIND9 开机自动运行，可能需要按如下方式编辑 /etc/rc.conf：</p></div></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code># add following line if not present
 named_enable=&quot;YES&quot;
 # add the line following line if not present
 named_program=&quot;/usr/sbin/named&quot;
-</code></pre><p>No special action is required to run BIND9 tools:</p><pre><code>
+</code></pre></div><div class="l-zh"><p>代码说明：与前面相同：开启 named，并把程序路径指向（此时已被替换的）基础系统位置 <code>/usr/sbin/named</code>。</p></div></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>No special action is required to run BIND9 tools:</p></div><div class="l-zh"><p>运行 BIND9 工具无需任何特殊操作：</p></div></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><pre><code>
 # this will run the Bind9 dig version
 dig example.com
-</code></pre></div></div></div>
-<h2 id="freebsd-issues" class="reveal"><span class="l-en">FreeBSD Issues</span></h2>
-<div class="unit reveal"><div class="src"><div class="l-en"><p>By default FreeBSD installs Bind 9 as the default (or base) version but with the following wrinkles:</p><ol>
+</code></pre></div><div class="l-zh"><p>代码说明：因为新版已经装在默认路径里，直接敲 <code>dig</code> 就会运行 BIND9 版的 dig。</p></div></div></div>
+<h2 id="freebsd-issues" class="reveal"><span class="l-en">FreeBSD Issues</span><span class="l-zh">FreeBSD 的问题</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>By default FreeBSD installs Bind 9 as the default (or base) version but with the following wrinkles:</p></div><div class="l-zh"><p>FreeBSD 默认把 BIND 9 作为默认（即 base）版本安装，但有以下几个“小褶皱”：</p></div></div></div>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><ol>
 <li>Bind9 defaults to run in a chroot jail or a sandbox (which nows seems the "in" term for a jail) in which <em>all</em> BIND9 files are maintained under /var/named - including named.conf, log files and pid files (hard links are provided so you can continue to find the files where you thought they would be). To disable the sandbox add to /etc/rc.conf the following line(s):</li>
-</ol><p><code>named_chrootdir=""                  # disables jail/sandbox 
+</ol></div><div class="l-zh"><ol>
+<li>BIND9 默认运行在 chroot 监狱（chroot jail）或者说沙盒（sandbox，如今似乎是“监狱”的“时髦”说法）里，<em>所有</em> BIND9 文件都保存在 /var/named 之下——包括 named.conf、日志文件和 pid 文件（系统提供了硬链接，所以你仍能在你以为的位置找到这些文件）。要禁用沙盒，在 /etc/rc.conf 中加入以下几行：</li>
+</ol></div></div><div class="notes"><aside class="note" id="n7" data-note><button class="note-head" aria-expanded="false" aria-controls="n7-b"><span class="note-dot"></span><span class="note-t">chroot 监狱：给 named 画一个“假的根目录”</span></button><div class="note-b" id="n7-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>Bind9 defaults to run in a chroot jail or a sandbox</code></p>
+</blockquote>
+<p><strong>一句话定义</strong>：chroot（change root）是 Unix 的一个系统调用，让一个进程把某个目录（比如 <code>/var/named</code>）当成整个文件系统的根 <code>/</code>。从此这个进程“看不见”那个目录之外的任何文件。</p>
+<p><strong>要解决什么问题</strong>：DNS 服务器直接面对互联网，万一 named 有漏洞被攻破，攻击者拿到的就是 named 进程的权限。如果 named 被关在 <code>/var/named</code> 里，攻击者翻来翻去只能看到 DNS 相关文件，碰不到 <code>/etc/passwd</code>、用户目录等。BIND 官方手册称之为把 BIND 放进一个“沙盒”，“可以限制服务器被攻破时造成的损害”。</p>
+<p><strong>具体怎么运作</strong>：BIND 手册给出的例子是 <code>/usr/local/sbin/named -u 202 -t /var/named</code>：<code>-t</code> 指定 chroot 目录，<code>-u</code> 指定启动后切换到的非特权用户（这里是 UID 202）。named 的手册页特别警告：<strong><code>-t</code> 应当和 <code>-u</code> 一起用</strong>，因为一个以 root 身份运行的进程即使被 chroot，在大多数系统上也有办法“越狱”。</p>
+<p><strong>生活类比</strong>：像把一位临时工安排在只有一间办公室的小楼里办公，他在小楼里可以随便走，但出不了楼。不准的地方：如果这位临时工拿着“总经理钥匙”（root 权限），他是能开门出去的——所以必须先收走钥匙（<code>-u</code> 降权）。</p>
+<p><strong>原文中的“硬链接”</strong>：原文说系统提供了硬链接（hard link，同一份文件的另一个“门牌号”），让你在旧路径上也能找到被搬进 <code>/var/named</code> 的文件。</p>
+<p><strong>今天的情况</strong>：FreeBSD 自 10.0 起基础系统已无 BIND（见上方批注），ports 版 BIND 的启动脚本里 <code>named_chrootdir</code> 的注释写的是“Historically, was /var/named”（历史上曾是 /var/named），暗示默认值已经变了（我推断现在默认不自动 chroot，但没有找到明确写出默认值的官方文档，未能核实）。在 Linux 上，现代 named 使用内核的 capabilities 机制降权（见本章末尾关于 <code>-u</code> 的批注），很多发行版用 systemd 的沙盒功能代替 chroot。（各发行版的具体默认值本条未逐一核实。）</p><p class="note-src">来源：<a href="https://bind9.readthedocs.io/en/stable/chapter7.html">BIND 9 ARM 第 7 章：Chroot and Setuid</a> · <a href="https://bind9.readthedocs.io/en/stable/manpages.html">named 手册页（-t 选项的警告）</a> · <a href="https://github.com/chrullrich/freebsd-ports-public/blob/public-local/dns/bind920/files/named.in">ports 中 dns/bind920 的 named.in 启动脚本</a></p></div></div></aside></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>:::</p><p><code>named_chrootdir=""                  # disables jail/sandbox 
    named_pidfile="/var/run/named/pid" # Must set this in named.conf as well
    named_chroot_autoupdate="NO"       # Automatically install/update chrooted
                                       # components of named. See /etc/rc.d/named.
-   named_symlink_enable="NO"             # Symlink the chrooted pid file</code></p><p>The default value of these parameters in /etc/defaults/rc.conf are:</p><p><code>named_enable="YES"                 # Run named, the DNS server (or NO).
+   named_symlink_enable="NO"             # Symlink the chrooted pid file</code></p></div><div class="l-zh"><p>代码说明：逐行含义：<code>named_chrootdir=""</code> 置空即禁用监狱/沙盒；<code>named_pidfile</code> 指定 pid 文件（记录 named 进程号的文件）位置，named.conf 里也必须设成同样的值；<code>named_chroot_autoupdate="NO"</code> 关闭“自动安装/更新 chroot 环境中 named 所需组件”的功能；<code>named_symlink_enable="NO"</code> 关闭为 chroot 内 pid 文件创建符号链接。</p></div></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>The default value of these parameters in /etc/defaults/rc.conf are:</p></div><div class="l-zh"><p>这些参数在 /etc/defaults/rc.conf 中的默认值是：</p></div></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><p><code>named_enable="YES"                 # Run named, the DNS server (or NO).
    named_program="/usr/sbin/named"     # path to named, if you want a different one.
    named_flags="-u bind"              # Flags for named
    named_pidfile="/var/run/named/pid" # Must set this in named.conf as well
    named_chrootdir="/var/named"       # Chroot directory (or "" not to auto-chroot it)
    named_chroot_autoupdate="YES"      # Automatically install/update chrooted
                                       # components of named. See /etc/rc.d/named.
-   named_symlink_enable="YES"         # Symlink the chrooted pid file</code></p><p>As always you should not update the /etc/defaults/rc.conf file but rather edit /etc/rc.conf which will replace entries already defined in /etc/defaults/rc.conf.
-2. The system does not ship with localhost or localhost.ca (localhost.rev in our terminology) files instead there is a script /etc/namedb/named.sh which will help you define these files.</p><p><a href="#contents"><img alt="up icon" src="../../../images/go_up.gif"></a></p></div></div></div>
-<h2 id="linux-installation" class="reveal"><span class="l-en">Linux Installation</span></h2>
-<div class="unit reveal"><div class="src"><div class="l-en"><p>This information was seriously out of date so we will update it - One day real soon now™</p><p><img alt="" src="../../../images/constr.gif"></p><p><a href="#contents"><img alt="up icon" src="../../../images/go_up.gif"></a></p></div></div></div>
-<h2 id="bind-command-line-arguments" class="reveal"><span class="l-en">BIND Command Line Arguments</span></h2>
-<div class="unit reveal"><div class="src"><div class="l-en"><p>This section describes the various command line options for BIND. You can get these using <strong>man named</strong> but reproduced here for consistency.</p><table>
+   named_symlink_enable="YES"         # Symlink the chrooted pid file</code></p></div><div class="l-zh"><p>代码说明：逐行含义：默认运行 named；程序路径 <code>/usr/sbin/named</code>；默认参数 <code>-u bind</code>（以 bind 用户身份运行）；pid 文件路径；chroot 目录默认 <code>/var/named</code>（设为 "" 则不自动 chroot）；默认自动更新 chroot 组件；默认为 pid 文件创建符号链接。</p></div></div></div>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><p>As always you should not update the /etc/defaults/rc.conf file but rather edit /etc/rc.conf which will replace entries already defined in /etc/defaults/rc.conf.
+2. The system does not ship with localhost or localhost.ca (localhost.rev in our terminology) files instead there is a script /etc/namedb/named.sh which will help you define these files.</p></div><div class="l-zh"><p>和往常一样，你不应修改 /etc/defaults/rc.conf 文件，而应编辑 /etc/rc.conf，它会覆盖 /etc/defaults/rc.conf 中已定义的条目。
+2. 系统没有附带 localhost 或 localhost.ca（我们的术语叫 localhost.rev）文件，而是提供了一个脚本 /etc/namedb/named.sh 来帮你生成这些文件。</p></div></div><div class="notes"><aside class="note" id="n8" data-note><button class="note-head" aria-expanded="false" aria-controls="n8-b"><span class="note-dot"></span><span class="note-t">localhost 正向/反向区域文件是干什么的？</span></button><div class="note-b" id="n8-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>localhost or localhost.ca (localhost.rev in our terminology) files</code></p>
+</blockquote>
+<p><strong>一句话定义</strong>：它们是两个很小的区域文件，让 DNS 服务器能自己回答“localhost 是谁”（正向：localhost → 127.0.0.1）和“127.0.0.1 是谁”（反向：1.0.0.127.in-addr.arpa → localhost）。</p>
+<p><strong>为什么需要</strong>：程序经常查询本机自己的名字/地址。如果服务器自己答不上，这些查询就会被送往互联网上的根服务器去问，既慢又给根服务器添乱。</p>
+<p><strong>反向区域的名字为什么倒过来</strong>：反向查询要把 IP 地址的四段倒序写，再加上 <code>in-addr.arpa</code>，因为 DNS 名字是从右往左越来越具体，而 IP 地址是从左往右越来越具体。127.0.0.1 就变成 <code>1.0.0.127.in-addr.arpa</code>。（详见第 3 章关于 IN-ADDR.ARPA 的内容。）</p>
+<p><strong>今天的情况：至少“别把查询漏到互联网”这件事 BIND 已经替你做了</strong>。BIND 9.20 配置参考的“Built-in Empty Zones”一节说：named 内置了一批只含 SOA 和 NS 记录的“空区域”，用于那些本应在本地回答、不该发往根服务器的名字空间；清单里就有 <code>127.IN-ADDR.ARPA</code>、<code>0.IN-ADDR.ARPA</code> 以及 RFC 1918 私网地址的反向区域等，并且 <code>empty-zones-enable</code> 默认开启。</p>
+<p>但要注意差别：内置空区域对这些名字回答的是 NXDOMAIN（“不存在”），<strong>不会</strong>回答“127.0.0.1 是 localhost”。如果你确实需要 DNS 服务器给出 localhost 的 PTR 记录，仍要自己写这类区域文件，同时 BIND 会因为检测到你已定义该区域而不再创建对应的空区域（手册原话：已存在的区域不会被空区域覆盖）。正向的 localhost 解析在大多数系统上由本机 hosts 文件负责（此点本条未查官方来源核实）。</p><p class="note-src">来源：<a href="https://www.rfc-editor.org/rfc/rfc1035">RFC 1035 第 3.5 节 IN-ADDR.ARPA domain</a> · <a href="https://bind9.readthedocs.io/en/stable/reference.html">BIND 9.20 配置参考：Built-in Empty Zones</a></p></div></div></aside></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>:::</p><p><a href="#contents"><img alt="up icon" src="../../../images/go_up.gif"></a></p></div><div class="l-zh"><p><a href="#contents"><img alt="返回目录" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h2 id="linux-installation" class="reveal"><span class="l-en">Linux Installation</span><span class="l-zh">Linux 安装</span></h2>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><p>This information was seriously out of date so we will update it - One day real soon now™</p></div><div class="l-zh"><p>这部分信息已经严重过时，所以我们会更新它——很快的某一天™。</p></div></div><div class="notes"><aside class="note" id="n9" data-note><button class="note-head" aria-expanded="false" aria-controls="n9-b"><span class="note-dot"></span><span class="note-t">原书留白：今天在 Linux 上怎么装 BIND？</span></button><div class="note-b" id="n9-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>This information was seriously out of date so we will update it - One day real soon now™</code></p>
+</blockquote>
+<p>原书作者在这里“挖坑没填”（™ 符号是自嘲：这个“很快”大概永远不会来）。帮你把 2026 年的常见做法补上：</p>
+<p><strong>Debian / Ubuntu</strong>（Ubuntu 官方服务器文档）：</p>
+<pre><code>sudo apt install bind9        # 服务器本体
+sudo apt install dnsutils     # dig、nslookup 等诊断工具
+sudo systemctl restart bind9.service
+</code></pre>
+<p>配置文件在 <code>/etc/bind/</code>：主文件 <code>/etc/bind/named.conf</code> 只是用 include 引入其他文件，例如全局选项放在 <code>/etc/bind/named.conf.options</code>，你自己的区域声明放在 <code>/etc/bind/named.conf.local</code>。注意这和原书一直用的 <code>/etc/named.conf</code> 路径不同——<strong>不同发行版路径不同，先看清楚自己的系统</strong>。</p>
+<p><strong>想要 ISC 官方最新版</strong>：ISC 下载页给每个版本都提供了打包好的仓库——RHEL/CentOS/Fedora 用 COPR，Ubuntu 用 Launchpad PPA，Debian 用 bind.debian.net，另外还有官方 Docker 镜像 <code>internetsystemsconsortium/bind9</code>。</p>
+<p><strong>RHEL/Fedora 系</strong>：包名一般叫 <code>bind</code>（工具在 <code>bind-utils</code>），服务名是 <code>named</code>——这一点我没找到本次打开的官方页面核实（未能核实），使用前请以发行版文档为准。</p>
+<p><strong>装完第一件事</strong>：用第 10 章介绍的 <code>named-checkconf</code> 检查配置语法，再启动服务。</p><p class="note-src">来源：<a href="https://documentation.ubuntu.com/server/how-to/networking/install-dns/">Ubuntu Server 文档：Domain Name Service (DNS)</a> · <a href="https://www.isc.org/download">ISC 下载页（各发行版软件包链接）</a></p></div></div></aside></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>:::</p><p><img alt="" src="../../../images/constr.gif"></p></div><div class="l-zh"><p>（图：施工中）</p></div></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><p><a href="#contents"><img alt="up icon" src="../../../images/go_up.gif"></a></p></div><div class="l-zh"><p><a href="#contents"><img alt="返回目录" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h2 id="bind-command-line-arguments" class="reveal"><span class="l-en">BIND Command Line Arguments</span><span class="l-zh">BIND 命令行参数</span></h2>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>This section describes the various command line options for BIND. You can get these using <strong>man named</strong> but reproduced here for consistency.</p></div><div class="l-zh"><p>本节介绍 BIND 的各个命令行选项。你可以用 <strong>man named</strong> 查到这些内容，这里为了完整起见转载一遍。</p></div></div></div>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><table>
 <thead>
 <tr>
 <th></th>
@@ -147,8 +262,139 @@ dig example.com
 <td>Displays the bind version number to stdout (console) and exit.</td>
 </tr>
 </tbody>
-</table><p>There are two further arguments (-s and -x) which should only be used by developers and have been omitted.</p><p><a href="#contents"><img alt="up icon" src="../../../images/go_up.gif"></a></p></div></div></div>
-<h2 id="install-on-windows-win2k-md" class="reveal"><span class="l-en"><a href="win2k.html">Install on Windows</a></span></h2>
+</table></div><div class="l-zh"><table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>参数</td>
+<td>取值</td>
+<td>说明</td>
+</tr>
+<tr>
+<td>-c</td>
+<td>/path/to/config-file</td>
+<td>配置文件（named.conf）的绝对路径。可借此同时改变该文件的位置和名称。默认值取决于操作系统（Linux = /etc/named.conf；BSD = /etc/namedb/named.conf 或 /etc/local/etc/named.conf；Windows = c:\winnt\system32\dns\etc\named.conf）。</td>
+</tr>
+<tr>
+<td>-d</td>
+<td>调试级别</td>
+<td></td>
+</tr>
+<tr>
+<td>-f</td>
+<td>-</td>
+<td>在前台运行（不作为守护进程运行）——通常只用于调试。</td>
+</tr>
+<tr>
+<td>-g</td>
+<td>-</td>
+<td>在前台运行（不作为守护进程运行），并把日志输出到 stderr（控制台）——通常只用于调试。</td>
+</tr>
+<tr>
+<td>-n</td>
+<td>#cpus</td>
+<td>创建 #cpus 个工作线程以利用多个 CPU。如不指定，named 会尝试检测 CPU 数量并为每个 CPU 创建一个线程；如果无法确定 CPU 数量，则只创建一个工作线程。</td>
+</tr>
+<tr>
+<td>-p</td>
+<td>端口号</td>
+<td>在指定的端口号上监听。默认是 53。一般只用于调试，因为查询通常都是从 53 端口收到的。</td>
+</tr>
+<tr>
+<td>-t</td>
+<td>目录</td>
+<td>当 named 在沙盒（chroot 监狱）中运行时所用目录的路径。在提供此功能作为标准配置或选项的大多数系统（BSD 和 FC2 都提供）上，惯例设为 /var/named/chroot，但你可以设成任何目录。必须与下面的 -u 参数配合使用才能提供有意义的安全性。</td>
+</tr>
+<tr>
+<td>-u</td>
+<td>用户</td>
+<td>让 bind 在创建 53 端口（属于 &lt; 1024 的特权端口范围）上的套接字之后调用 <strong>suid()</strong>（切换用户名）。如果不指定，则以 <strong>root</strong> 用户运行。一般只与 <strong>chroot</strong> 选项（上面的 -t）一起使用，但现在大多数启动脚本即使不 chroot 也会使用 -u named 参数，这意味着日志文件必须设置相应的权限。</td>
+</tr>
+<tr>
+<td>-v</td>
+<td>-</td>
+<td>把 bind 版本号显示到 stdout（控制台）后退出。</td>
+</tr>
+</tbody>
+</table></div></div><div class="notes"><aside class="note" id="n10" data-note><button class="note-head" aria-expanded="false" aria-controls="n10-b"><span class="note-dot"></span><span class="note-t">特权端口与 `-u`：为什么 named 要“先当老板、再当员工”？</span></button><div class="note-b" id="n10-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>Cause bind to **suid()** (change user name) after creating sockets on port 53 (which is in the privileged range of &lt; 1024)</code></p>
+</blockquote>
+<p><strong>一句话定义</strong>：端口号小于 1024 的端口叫<strong>特权端口</strong>（privileged ports，也叫保留端口）。Linux 的 ip(7) 手册写明：只有特权进程（在 Linux 上即拥有 <code>CAP_NET_BIND_SERVICE</code> 能力的进程）才能绑定这些端口。DNS 用的 53 号端口正好在里面。</p>
+<p><strong>矛盾在哪</strong>：named 要占用 53 端口 → 需要 root 权限；但一直以 root 运行很危险，一旦被攻破，攻击者就拿到了整台机器的最高权限。</p>
+<p><strong>解决办法（分步骤）</strong>：
+1. named 以 root 身份启动；
+2. 先把 53 端口的套接字（socket，可理解为“已经接好的电话线”）建好；
+3. 然后调用 setuid 切换成一个普通用户（如 <code>named</code> 或 <code>bind</code>），放弃 root 身份；
+4. 之后它照样能在已经建好的 53 端口上收发查询，但已经没有能力乱改系统了。</p>
+<p><strong>现代 Linux 上更精细</strong>：BIND 9.20 的 named 手册页说明，在 Linux 上 named 使用内核的 capabilities（能力）机制，丢弃 root 的所有特权，只保留“绑定特权端口”和“设置进程资源限制”这两项。这比“要么全有要么全无”的 root 模型精细得多。</p>
+<p><strong>类比</strong>：开店时需要老板亲自去工商局办营业执照（绑定特权端口），执照办完挂在墙上，日常看店交给普通店员（非特权用户）——店员不需要也不应该有老板的银行密码。</p>
+<p><strong>原文的提醒依然有效</strong>：切换用户后，日志、区域文件、journal 文件等必须让这个普通用户有读写权限，否则 named 会因“Permission denied”启动失败或写不了文件。</p><p class="note-src">来源：<a href="https://man7.org/linux/man-pages/man7/ip.7.html">ip(7) Linux 手册页</a> · <a href="https://man7.org/linux/man-pages/man7/capabilities.7.html">capabilities(7)：CAP_NET_BIND_SERVICE</a> · <a href="https://bind9.readthedocs.io/en/stable/manpages.html">named 手册页（-u 选项）</a></p></div></div></aside></div></div>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><p>:::</p></div></div><div class="notes"><aside class="note" id="n11" data-note><button class="note-head" aria-expanded="false" aria-controls="n11-b"><span class="note-dot"></span><span class="note-t">这张参数表在 BIND 9.20 里有哪些变化？</span></button><div class="note-b" id="n11-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>-p | port-no | Listen on defined port number. Default is 53.</code></p>
+</blockquote>
+<p>对照 BIND 9.20 官方 named 手册页，原表要更新这几处：</p>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>原书说法</th>
+<th>9.20 现状</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>-c</td>
+<td>默认值因系统而异</td>
+<td>手册写默认是 <code>/etc/named.conf</code>，并建议用绝对路径，因为 named 读到配置里的 directory 选项后会切换工作目录，相对路径会导致重载时找不到文件。发行版打包时常改成别的路径（如 Debian/Ubuntu 的 <code>/etc/bind/named.conf</code>）。</td>
+</tr>
+<tr>
+<td>-d</td>
+<td>无说明</td>
+<td>设定调试级别，数字越大调试输出越啰嗦。</td>
+</tr>
+<tr>
+<td>-n</td>
+<td>每 CPU 一个线程</td>
+<td>描述基本不变：默认每个检测到的 CPU 一个工作线程，检测不到时一个线程。</td>
+</tr>
+<tr>
+<td>-p</td>
+<td>只能指定端口号</td>
+<td>现在可以写成 <code>dns=&lt;端口&gt;</code>（默认 53）、<code>tls=&lt;端口&gt;</code>（默认 853，DNS over TLS）、<code>https=&lt;端口&gt;</code>（默认 443，DNS over HTTPS）、<code>http=&lt;端口&gt;</code>（默认 80）。这是 DoT/DoH 时代的新东西，原书完全没有。</td>
+</tr>
+<tr>
+<td>-v</td>
+<td>显示版本</td>
+<td>仍然有；另有 <strong>-V</strong>：显示版本、编译选项、支持的加密算法后退出。</td>
+</tr>
+<tr>
+<td>新增</td>
+<td>—</td>
+<td><code>-4</code> / <code>-6</code>（只用 IPv4 / 只用 IPv6）、<code>-C</code>（打印内置默认配置后退出，仅供调试）、<code>-L logfile</code>（日志写入文件而非系统日志）、<code>-F</code>（FIPS 模式）等。</td>
+</tr>
+<tr>
+<td>已移除</td>
+<td>—</td>
+<td><code>-U #listeners</code>：已移除，使用会给出警告；<code>-X lock-file</code>：已移除，使用会导致致命错误。</td>
+</tr>
+</tbody>
+</table>
+<p><strong>名词解释</strong>：stdout / stderr 是程序的“标准输出 / 标准错误输出”，在终端里默认都显示在屏幕上；“前台运行”就是不脱离终端、你按 Ctrl-C 它就停，便于调试。</p><p class="note-src">来源：<a href="https://bind9.readthedocs.io/en/stable/manpages.html">named 手册页（BIND 9.20 manpages）</a></p></div></div></aside></div></div>
+<div class="unit reveal has-note"><div class="src"><div class="l-en"><p>:::</p><p>There are two further arguments (-s and -x) which should only be used by developers and have been omitted.</p></div><div class="l-zh"><p>另外还有两个参数（-s 和 -x），只应由开发者使用，此处从略。</p></div></div><div class="notes"><aside class="note" id="n12" data-note><button class="note-head" aria-expanded="false" aria-controls="n12-b"><span class="note-dot"></span><span class="note-t">被“略过”的 -s 和 -x 现在是什么？</span></button><div class="note-b" id="n12-b"><div class="note-in"><blockquote>
+<p>卡住的原文：<code>There are two further arguments (-s and -x)</code></p>
+</blockquote>
+<p>查 BIND 9.20 的 named 手册页：
+- <strong>-s</strong>：仍然存在，作用是“退出时把内存使用统计写到 stdout”。手册特别注明，这主要是 BIND 9 开发者关心的功能，将来可能被移除或修改——和原书“只给开发者用”的判断一致。
+- <strong>-x</strong>：在 9.20 的 named 选项列表里<strong>找不到</strong>小写 <code>-x</code>；列表中只有大写 <strong>-X lock-file</strong>，并注明“已被移除，使用会导致致命错误”。小写 -x 在原书时代的确切含义，我没能找到原始文档核实（未能核实）。</p>
+<p><strong>给小白的提示</strong>：命令行参数大小写敏感，<code>-v</code> 和 <code>-V</code>、<code>-x</code> 和 <code>-X</code> 是完全不同的参数。</p><p class="note-src">来源：<a href="https://bind9.readthedocs.io/en/stable/manpages.html">named 手册页（BIND 9.20 manpages）</a></p></div></div></aside></div></div>
+<div class="unit reveal"><div class="src"><div class="l-en"><p>:::</p><p><a href="#contents"><img alt="up icon" src="../../../images/go_up.gif"></a></p></div><div class="l-zh"><p><a href="#contents"><img alt="返回目录" src="../../../images/go_up.gif"></a></p></div></div></div>
+<h2 id="install-on-windows-win2k-md" class="reveal"><span class="l-en"><a href="win2k.html">Install on Windows</a></span><span class="l-zh"><a href="win2k.html">在 Windows 上安装</a></span></h2>
 <div class="unit reveal"><div class="src"><div class="l-en"><hr></div></div></div>
   </article>
   <nav class="pn"><a class="prev" href="../ch4/index.html"><small>上一篇 Previous</small><span class="l-en">4. DNS Configuration Types</span><span class="l-zh">4. DNS Configuration Types</span></a><a class="next" href="win2k.html"><small>下一篇 Next</small><span class="l-en">Chapter 5. Bind on Windows</span><span class="l-zh">Chapter 5. Bind on Windows</span></a></nav>
